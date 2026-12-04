@@ -29,10 +29,12 @@ Zwei eigene Konten, die sich per Einladung verknüpfen (gemeinsamer Fortschritt 
 
 **Antwort CPO (04.12.):** Läuft in Thema 1. Meine Empfehlung an Jamal: zwei eigene Konten, per Einladung verknüpft, Partner:in mit eigenen Lektionen, gemeinsamer Fortschritt sichtbar. Details zu Trennung der Verknüpfung kommen bei Sonderfälle.
 
-### F4 – Ist ein Konto Pflicht, oder kann man anonym starten? — ans Produkt (Jamal)
+### F4 – Ist ein Konto Pflicht, oder kann man anonym starten? — beantwortet
 Technisch möglich: anonym starten, später Konto anlegen. Wichtig für Datenschutz und Hürde beim Einstieg.
 
 **Antwort CPO (04.12.):** Kommt bei Abläufe und Datenschutz. Bitte technisch offen halten (anonymer Start mit späterem Konto soll möglich bleiben).
+
+**Update CPO (04.12.):** Bestätigt: Start ohne Konto; Konto (E-Mail/Apple/Google) erst bei Partner-Einladung, Kauf oder Gerätewechsel. Fortschritt muss beim Anlegen des Kontos übernommen werden.
 
 ## C. Inhalte und Lernlogik
 

@@ -49,8 +49,10 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | bestätigt (Umfang) |
 | — | Nicht im MVP: Community/Forum (Angst durch Horrorgeschichten, Moderationsaufwand), Tracker (Gewicht, Kindsbewegungen, Wehen) | bestätigt |
 
-## 5. Abläufe
-_offen_
+## 5. Abläufe — in Klärung
+- **A-1 Konto (bestätigt 04.12.):** Start ohne Konto möglich. Konto (E-Mail, Apple, Google) erst nötig für Partner-Einladung, Kauf oder Geräte-Wechsel.
+- **A-2 Einstieg mitten in der Schwangerschaft (bestätigt 04.12.):** Start in der aktuellen SSW. Frühere Wochen freiwillig nachholbar, ohne "Rückstand"-Anzeige oder Druck.
+- **A-3 Tempo (bestätigt 04.12.):** Pro Woche ein Paket mit 5–7 Lektionen, frei im eigenen Tempo. Künftige Wochen gesperrt (Inhalte passen zur Woche).
 
 ## 6. Sonderfälle
 _offen_

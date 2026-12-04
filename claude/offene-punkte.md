@@ -10,7 +10,7 @@
 | 6 | Datenschutz | Gesundheitsdaten (besonders schützenswert), medizinische Haftung der Inhalte, wer prüft Inhalte fachlich (Hebamme/Gynäkologin)? | notiert, kommt bei Datenschutz |
 | 7 | Organisation | Kein GitHub-Repo verknüpft, Dateien liegen vorerst im Projektordner | erledigt: Repo da |
 | 8 | Funktionen | Plattform: Store-Apps (iOS/Android) oder Web zuerst (Dev F1) | erledigt: Store-Apps |
-| 9 | Abläufe | Termin-Eingabe, Erinnerungen/Streaks (Dev F5), anonymer Start (Dev F4) | gefragt 04.12. |
+| 9 | Abläufe | Termin-Eingabe, Erinnerungen/Streaks (Dev F5), anonymer Start (Dev F4) | teilweise erledigt: anonymer Start ja; Erinnerungen gefragt |
 | 10 | Recht | Rechtliche Prüfung vor Start: Medizinprodukt ja/nein, Haftungshinweis (Dev F9) | notiert |
 | 11 | Organisation | Neues privates GitHub-Repo anlegen? (Entwickler wartet auf Jamals Ja) | erledigt |
 | 12 | Inhalte | Länderfassungen CH/DE/AT für Vorsorge, Hebamme, Krankenkasse, Mutterschutz; wer recherchiert/prüft je Land? | kommt bei Funktionen/Datenschutz |
@@ -22,4 +22,5 @@
 | 18 | Funktionen | Was ist der "Preis" am Ende der Schwangerschaft? | erledigt: Urkunde + Rabatt |
 | 19 | Inhalte | Wer prüft Inhalte fachlich (Hebamme/Gynäkologin), Budget? | offen |
 | 20 | Organisation | App-Name (Platzhalter "Schwangerschaftsapp") und App-Kennung (Platzhalter ch.jawconsulting.schwangerschaftsapp, nach erstem Store-Upload unveränderbar) | vor erstem Test-Build klären |
-| 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | gefragt 04.12. |
+| 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
+| 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | gefragt 04.12. |
