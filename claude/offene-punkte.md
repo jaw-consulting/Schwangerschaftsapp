@@ -21,3 +21,4 @@
 | 17 | Funktionen | MVP-Liste F-01 bis F-10 bestätigen; Forum/Tracker raus aus MVP? | gefragt 04.12. |
 | 18 | Funktionen | Was ist der "Preis" am Ende der Schwangerschaft? | gefragt 04.12. |
 | 19 | Inhalte | Wer prüft Inhalte fachlich (Hebamme/Gynäkologin), Budget? | offen |
+| 20 | Organisation | App-Name (Platzhalter "Schwangerschaftsapp") und App-Kennung (Platzhalter ch.jawconsulting.schwangerschaftsapp, nach erstem Store-Upload unveränderbar) | vor erstem Test-Build klären |
