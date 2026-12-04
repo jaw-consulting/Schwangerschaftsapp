@@ -21,10 +21,10 @@
 | 17 | Funktionen | MVP-Liste F-01 bis F-10 bestätigen; Forum/Tracker raus aus MVP? | erledigt: bestätigt, ohne Forum/Tracker |
 | 18 | Funktionen | Was ist der "Preis" am Ende der Schwangerschaft? | erledigt: Urkunde + Rabatt |
 | 19 | Inhalte | Wer prüft Inhalte fachlich (Hebamme/Gynäkologin), Budget? | offen |
-| 20 | Organisation | App-Name (Platzhalter "Schwangerschaftsapp") und App-Kennung (Platzhalter ch.jawconsulting.schwangerschaftsapp, nach erstem Store-Upload unveränderbar) | vor erstem Test-Build klären |
+| 20 | Organisation | App-Name (Kandidaten 04.12.: Marke "Nestwerk", Kursname "Kugelzeit", Alternative "Wiegenwissen"; nur Kurz-Check App Stores, Markenprüfung CH/DE/AT/EU offen; Platzhalter "Schwangerschaftsapp") und App-Kennung (Platzhalter ch.jawconsulting.schwangerschaftsapp, nach erstem Store-Upload unveränderbar) | vor erstem Test-Build klären |
 | 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
 | 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | erledigt: A-4 bis A-6 |
 | 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | gefragt 04.12. |
-| 24 | Preis | Preismodell P-1–P-5 (Einmalkauf 39 inkl. Partner) bestätigen | gefragt 04.12. |
+| 24 | Preis | Preismodell: Jamal will Abo 12.90 CHF/Monat + DLC einmalig. Offen: Abo-Inhalt, DLC ohne Abo, Einmal-Pass, EUR-Preis | gefragt 04.12. |
 | 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | gefragt 04.12. |
 | 26 | Funktionen | Ideen aus Liven-Screenshots: I-1 Wachstumskarten-Album, I-2 Kurs verschenken, I-3 Brief ans Baby, I-4 Atemübungen (Phase 2); KI-Begleiter bewusst nicht | erledigt: F-11–F-13 im MVP, I-4 Phase 2, kein KI-Begleiter |

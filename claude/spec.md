@@ -81,13 +81,16 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **D-6 Haftung:** Gut sichtbarer Hinweis "ersetzt keine Beratung durch Ärztin oder Hebamme". Die App gibt nur allgemeine Information pro Woche, keine Diagnosen und keine individuellen Empfehlungen aus Gesundheitswerten; damit ist sie nach erster Einschätzung kein Medizinprodukt (MDR stellt auf die Zweckbestimmung ab). Store-Texte und Werbung dürfen keine medizinischen Versprechen machen. Rechtliche Prüfung vor dem Start.
 - **D-7 Fachliche Prüfung:** Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
 
-## 8. Preis — Entwurf CPO, wartet auf Bestätigung
+## 8. Preis — teilweise bestätigt (Abo 12.90 CHF/Monat, DLC einmalig), Details offen
 Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.
-- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete ab Einstieg. Von Anfang an klar sichtbar, was kostet.
-- **P-2 Schwangerschaftskurs:** Einmalkauf für die ganze Schwangerschaft, **inkl. Partner:in**, Vorschlag 39 CHF / 39 € (kein Abo, weil die Schwangerschaft ein festes Ende hat und ein Abo sich unfair anfühlt).
-- **P-3 Folgekurse:** je Kurs Einmalkauf oder Abo (später festlegen), mit Rabatt (Vorschlag 30 %) für Absolvent:innen.
-- **P-4 Zahlung:** über Apple/Google In-App-Kauf (Pflicht für digitale Inhalte; Gebühr 15 % im Small-Business-Programm, sonst 30 %).
-- **P-5 Später prüfen:** Kostenübernahme durch Krankenkassen (wie keleya) als Vertriebsweg.
+**Vorgabe Jamal (04.12.):** Abo 12.90 CHF pro Monat; zusätzliche Kurse ("DLC") als Einmalkauf.
+- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete. Von Anfang an klar sichtbar, was kostet. (Entwurf)
+- **P-2 Abo:** 12.90 CHF/Monat (EUR-Preis offen). Inhalt des Abos: Vorschlag CPO = Schwangerschaftskurs komplett inkl. Partner:in und alle Funktionen. (Inhalt offen)
+- **P-3 DLC-Kurse:** Einmalkauf je Kurs (Wochenbett/Rückbildung, Erziehung, Ernährung ...). Vorschlag CPO: auch ohne Abo kaufbar, für Abonnent:innen und Absolvent:innen vergünstigt. (offen)
+- **P-4 Alternative ohne Abo:** Vorschlag CPO: "Schwangerschafts-Pass" als Einmalkauf für die ganze Schwangerschaft (ca. 79 CHF), weil viele Schwangere kein Abo wollen. (offen)
+- **P-5 Zahlung:** Apple/Google In-App-Kauf (15 % im Small-Business-Programm, sonst 30 %).
+- **P-6 Später prüfen:** Kostenübernahme durch Krankenkassen (wie keleya).
+- CPO-Hinweis: Bei 12.90/Monat kostet eine Schwangerschaft ab Woche 8 rund 100 CHF. Abo plus kostenpflichtige Zusatzkurse kann als "doppelt zahlen" empfunden werden; Store-Bewertungen kritisieren versteckte Kosten. Deshalb muss klar sein, was im Abo enthalten ist.
 
 ## 9. Erfolgsmessung — Entwurf CPO, wartet auf Bestätigung
 Zielwerte werden nach dem ersten Nutzertest festgelegt.
