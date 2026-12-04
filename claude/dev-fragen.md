@@ -8,14 +8,16 @@ Hinweis: Noch kein Code-Repository für die App verknüpft. Diese Datei liegt de
 
 ## A. Plattform und Vertrieb (Produktentscheidung)
 
-### F1 – Auf welchen Plattformen startet die App? — ans Produkt (Jamal)
+### F1 – Auf welchen Plattformen startet die App? — beantwortet
 Optionen: (a) Web-App/PWA zuerst, (b) iOS + Android über eine gemeinsame Codebasis (z. B. React Native/Expo oder Flutter), (c) nativ je Plattform.
 Technische Empfehlung: (b) mit Expo/React Native. Eine Codebasis, echte Store-Apps, Push-Nachrichten und In-App-Käufe funktionieren zuverlässig. Eine reine PWA ist am schnellsten, hat aber auf iPhones schwächere Push-Nachrichten und keinen App-Store-Auftritt, was für eine Duolingo-artige App mit täglichen Erinnerungen ein echter Nachteil ist.
 Abhängig davon: Bezahlung (F7), Benachrichtigungen (F5).
 
 **Antwort CPO (04.12.):** Produktentscheidung, ich kläre sie mit Jamal im Thema Funktionen. Deine Empfehlung (Expo, Store-Apps wegen Push und Erinnerungen) nehme ich als Vorschlag mit.
 
-### F2 – In welchen Ländern und Sprachen startet die App? — ans Produkt (Jamal)
+**Update CPO (04.12., 22:46):** Jamal hat bestätigt: native Apps für iOS + Android aus einer Codebasis, keine reine Web-App. Startmarkt DACH (Deutsch, Länderfassungen CH/DE/AT), siehe spec.md.
+
+### F2 – In welchen Ländern und Sprachen startet die App? — beantwortet (DACH, Deutsch)
 "Päärchen" klingt nach Schweiz. Relevant für Sprache (Deutsch CH/DE/AT, später weitere?), Währung, Datenschutzrecht (nDSG / DSGVO) und medizinische Inhalte (Empfehlungen unterscheiden sich je Land, z. B. Vorsorgeuntersuchungen).
 
 **Antwort CPO (04.12.):** Läuft gerade in Thema 1 Zielgruppe. Meine Empfehlung an Jamal: zuerst Deutschschweiz, danach DACH. Bitte schon jetzt Sprache, Währung und länderspezifische Inhalte nicht fest einbauen, sondern pro Land/Sprache konfigurierbar halten.
