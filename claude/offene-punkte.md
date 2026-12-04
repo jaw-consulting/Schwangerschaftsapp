@@ -27,3 +27,4 @@
 | 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | gefragt 04.12. |
 | 24 | Preis | Preismodell P-1–P-5 (Einmalkauf 39 inkl. Partner) bestätigen | gefragt 04.12. |
 | 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | gefragt 04.12. |
+| 26 | Funktionen | Ideen aus Liven-Screenshots: I-1 Wachstumskarten-Album, I-2 Kurs verschenken, I-3 Brief ans Baby, I-4 Atemübungen (Phase 2); KI-Begleiter bewusst nicht | gefragt 04.12. |
