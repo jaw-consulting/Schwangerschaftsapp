@@ -47,6 +47,11 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation; Preis = persönliche Urkunde für beide Eltern (Babyname, Geburtsdatum) + Rabatt auf Folgekurs | bestätigt (Umfang) |
 | F-09 | Sanfte Erinnerungen (Uhrzeit wählbar, abschaltbar, kein Vorwurf) | bestätigt (Umfang) |
 | F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | bestätigt (Umfang) |
+| F-11 | Wachstumskarten-Album: pro abgeschlossenem Wochenpaket eine Sammelkarte (Baby-Grösse der Woche); am Ende vollständiges Erinnerungsalbum zusammen mit der Urkunde | bestätigt (Umfang, 04.12.) |
+| F-12 | Kurs verschenken: Schwangerschaftskurs als Geschenk kaufen und per Link/Code weitergeben (z. B. Babyparty, Grosseltern) | bestätigt (Umfang, 04.12.) |
+| F-13 | Brief ans Baby: pro Woche eine freiwillige Frage; Antworten nur auf dem Gerät gespeichert; fliessen ins Album | bestätigt (Umfang, 04.12.) |
+| — | Phase 2: Atemübungen und Klänge zur Geburtsvorbereitung | bestätigt |
+| — | Nicht vorgesehen: KI-Begleiter/Chat (Risiko falscher medizinischer Antworten, Medizinprodukt-Einstufung, Haftung); Einstufungen/Etiketten wie "Risiko hoch" im Profil; Streak-Anzeige | bestätigt (04.12.) |
 | — | Nicht im MVP: Community/Forum (Angst durch Horrorgeschichten, Moderationsaufwand), Tracker (Gewicht, Kindsbewegungen, Wehen) | bestätigt |
 
 ## 5. Abläufe — bestätigt (04.12.2026)
