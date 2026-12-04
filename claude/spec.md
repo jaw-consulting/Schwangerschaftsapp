@@ -30,23 +30,24 @@ Annahme (unbelegt, früh testen): Kurze, spielerische Lerneinheiten passend zur 
 - **Gamification ohne Druck (bestätigt 04.12.):** Belohnungen fürs Lernen; keine Strafe bei Pausen (kein Verlust von Streaks), keine vorwurfsvollen Push-Nachrichten.
 - **Abgrenzung (bestätigt 04.12.):** werbefrei; Inhalte fachlich geprüft (Hebamme/Gynäkologie) und mit "geprüft von/am"; Länderfassung CH/DE/AT; eigener Partner-Pfad; ruhiger, nicht belehrender Ton.
 
-## 4. Funktionen — in Klärung
+## 4. Funktionen — bestätigt (04.12.2026), Details folgen in Abläufe/Sonderfälle
 **Plattform (bestätigt 04.12.):** Native Apps für iOS und Android aus einer gemeinsamen Codebasis (Store-Apps, zuverlässige Push-Erinnerungen). Keine reine Web-App.
 
-**MVP-Funktionsliste (Vorschlag CPO, Status: entwurf)**
+**MVP-Funktionsliste (Umfang bestätigt 04.12.)**
+Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst, wenn auch Abläufe/Sonderfälle dazu bestätigt sind (in der Tabelle als "bereit für Auftrag" markiert).
 | # | Funktion | Status |
 |---|----------|--------|
-| F-01 | Einstieg: Land (CH/DE/AT), Rolle (Schwangere / Partner:in), Geburtstermin oder letzte Periode | entwurf |
-| F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | entwurf |
-| F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | entwurf |
-| F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | entwurf |
-| F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | entwurf |
-| F-06 | Ratgeber-PDFs passend zur Woche | entwurf |
-| F-07 | Partner-Pfad mit eigenen Lektionen + Verknüpfung per Einladung, gemeinsamer Fortschritt | entwurf |
-| F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation und Preis | entwurf |
-| F-09 | Sanfte Erinnerungen (Uhrzeit wählbar, abschaltbar, kein Vorwurf) | entwurf |
-| F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | entwurf |
-| — | Nicht im MVP (Vorschlag): Community/Forum, Tracker (Gewicht, Kindsbewegungen, Wehen) | entwurf |
+| F-01 | Einstieg: Land (CH/DE/AT), Rolle (Schwangere / Partner:in), Geburtstermin oder letzte Periode | bestätigt (Umfang) |
+| F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | bestätigt (Umfang) |
+| F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | bestätigt (Umfang) |
+| F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | bestätigt (Umfang) |
+| F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | bestätigt (Umfang) |
+| F-06 | Ratgeber-PDFs passend zur Woche | bestätigt (Umfang) |
+| F-07 | Partner-Pfad mit eigenen Lektionen + Verknüpfung per Einladung, gemeinsamer Fortschritt | bestätigt (Umfang) |
+| F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation; Preis = persönliche Urkunde für beide Eltern (Babyname, Geburtsdatum) + Rabatt auf Folgekurs | bestätigt (Umfang) |
+| F-09 | Sanfte Erinnerungen (Uhrzeit wählbar, abschaltbar, kein Vorwurf) | bestätigt (Umfang) |
+| F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | bestätigt (Umfang) |
+| — | Nicht im MVP: Community/Forum (Angst durch Horrorgeschichten, Moderationsaufwand), Tracker (Gewicht, Kindsbewegungen, Wehen) | bestätigt |
 
 ## 5. Abläufe
 _offen_
