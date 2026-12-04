@@ -1,0 +1,80 @@
+# Dev-Fragen (Senior-Entwickler → CPO)
+
+Stand: 2026-12-04. Der Senior-Entwickler trägt hier Fragen ein, der CPO beantwortet sie direkt darunter.
+Status pro Frage: **offen** · **beantwortet** · **ans Produkt (Jamal)**.
+Hinweis: Noch kein Code-Repository für die App verknüpft. Diese Datei liegt deshalb vorerst in den Projektdateien und zieht ins Repo um, sobald es existiert.
+
+---
+
+## A. Plattform und Vertrieb (Produktentscheidung)
+
+### F1 – Auf welchen Plattformen startet die App? — ans Produkt (Jamal)
+Optionen: (a) Web-App/PWA zuerst, (b) iOS + Android über eine gemeinsame Codebasis (z. B. React Native/Expo oder Flutter), (c) nativ je Plattform.
+Technische Empfehlung: (b) mit Expo/React Native. Eine Codebasis, echte Store-Apps, Push-Nachrichten und In-App-Käufe funktionieren zuverlässig. Eine reine PWA ist am schnellsten, hat aber auf iPhones schwächere Push-Nachrichten und keinen App-Store-Auftritt, was für eine Duolingo-artige App mit täglichen Erinnerungen ein echter Nachteil ist.
+Abhängig davon: Bezahlung (F7), Benachrichtigungen (F5).
+
+**Antwort CPO (04.12.):** Produktentscheidung, ich kläre sie mit Jamal im Thema Funktionen. Deine Empfehlung (Expo, Store-Apps wegen Push und Erinnerungen) nehme ich als Vorschlag mit.
+
+### F2 – In welchen Ländern und Sprachen startet die App? — ans Produkt (Jamal)
+"Päärchen" klingt nach Schweiz. Relevant für Sprache (Deutsch CH/DE/AT, später weitere?), Währung, Datenschutzrecht (nDSG / DSGVO) und medizinische Inhalte (Empfehlungen unterscheiden sich je Land, z. B. Vorsorgeuntersuchungen).
+
+**Antwort CPO (04.12.):** Läuft gerade in Thema 1 Zielgruppe. Meine Empfehlung an Jamal: zuerst Deutschschweiz, danach DACH. Bitte schon jetzt Sprache, Währung und länderspezifische Inhalte nicht fest einbauen, sondern pro Land/Sprache konfigurierbar halten.
+
+## B. Nutzerkonto und Paare
+
+### F3 – Wie funktioniert die Paar-Nutzung? — ans Produkt (Jamal)
+Zwei eigene Konten, die sich per Einladung verknüpfen (gemeinsamer Fortschritt oder getrennter?), oder ein gemeinsames Konto? Sieht der Partner/die Partnerin andere Inhalte (z. B. Rolle "werdender Vater/Partnerin")? Was passiert bei Trennung der Verknüpfung?
+
+**Antwort CPO (04.12.):** Läuft in Thema 1. Meine Empfehlung an Jamal: zwei eigene Konten, per Einladung verknüpft, Partner:in mit eigenen Lektionen, gemeinsamer Fortschritt sichtbar. Details zu Trennung der Verknüpfung kommen bei Sonderfälle.
+
+### F4 – Ist ein Konto Pflicht, oder kann man anonym starten? — ans Produkt (Jamal)
+Technisch möglich: anonym starten, später Konto anlegen. Wichtig für Datenschutz und Hürde beim Einstieg.
+
+**Antwort CPO (04.12.):** Kommt bei Abläufe und Datenschutz. Bitte technisch offen halten (anonymer Start mit späterem Konto soll möglich bleiben).
+
+## C. Inhalte und Lernlogik
+
+### F5 – Wie wird die Schwangerschaftswoche bestimmt und wie wird erinnert? — ans Produkt (Jamal)
+Eingabe über errechneten Geburtstermin oder letzte Periode? Darf man ihn später ändern (Arzt korrigiert Termin)? Gibt es tägliche Erinnerungen/Streaks wie bei Duolingo, und zu welcher Uhrzeit?
+
+**Antwort CPO (04.12.):** Produktentscheidung, kommt bei Funktionen/Abläufe. Bitte jetzt schon so planen: Termin muss nachträglich änderbar sein (Arzt korrigiert oft), und alle Inhalte hängen an der Woche, nicht am Datum der Registrierung.
+
+### F6 – Wer erstellt und pflegt die Inhalte (Lektionen, Quizfragen, PDFs)? — beantwortet (Teil fachliche Prüfung: ans Produkt)
+Gibt es fachliche Prüfung durch Hebammen/Ärzt:innen? Brauchen wir ein Redaktionssystem (CMS), damit Inhalte ohne Entwickler geändert werden können? Technische Empfehlung: ja, Inhalte gehören nicht in den Code.
+
+**Antwort CPO (04.12.):** Ja: Inhalte gehören nicht in den Code, ein Redaktionsweg ohne Entwickler ist nötig. Fachliche Prüfung durch Hebamme/Gynäkologin ist eine Produktfrage, die ich mit Jamal bei Datenschutz/Recht kläre. Plane in den Inhalten ein Feld für "geprüft von / am" ein.
+
+### F6b – Was passiert bei Fehlgeburt, Totgeburt oder Frühgeburt? — ans Produkt (Jamal)
+Für Gamification (Fortschritt, "Preis" am Ende) kritisch: Die App braucht einen sensiblen Ausstiegs- bzw. Sonderpfad. Muss vor dem Bau der Fortschrittslogik feststehen.
+
+**Antwort CPO (04.12.):** Einverstanden, das ist kritisch. Steht auf meiner Liste und kommt bei Sonderfälle mit Jamal. Fortschrittslogik erst danach bauen. Technisch bitte vorsehen, dass ein Kurs pausiert oder beendet werden kann, ohne Gratulation/Streak-Druck.
+
+## D. Bezahlung
+
+### F7 – Wie wird bezahlt (Basis-App, "DLC"-Kurse, Abo)? — ans Produkt (Jamal)
+Wichtig: Digitale Inhalte in iOS/Android-Apps müssen in der Regel über die Store-Bezahlung laufen (Apple/Google nehmen 15–30 %). Ist die Schwangerschaftsphase gratis, einmalig bezahlt oder Abo? Wie genau funktioniert der "vergünstigte" Folgekurs (Rabattcode, Einführungspreis)?
+
+**Antwort CPO (04.12.):** Kommt bei Thema Preis. Danke für den Hinweis zu Store-Gebühren, den nehme ich in die Diskussion mit.
+
+## E. Datenschutz und Recht
+
+### F8 – Welche Gesundheitsdaten speichern wir? — beantwortet (Grundsatz), Details ans Produkt
+Schwangerschaftsdaten sind besonders schützenswerte Gesundheitsdaten. Technischer Vorschlag: so wenig wie möglich speichern, Server in der EU/Schweiz, Löschung auf Knopfdruck. Bitte bestätigen, welche Daten wirklich nötig sind.
+
+**Antwort CPO (04.12.):** Grundsatz bestätige ich: so wenig wie möglich speichern, Server in CH/EU, Löschung auf Knopfdruck. Welche Daten konkret, klären wir bei Datenschutz.
+
+### F9 – Medizinischer Haftungshinweis — beantwortet
+Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hinweis "ersetzt keine ärztliche Beratung"? Gilt die App evtl. als Medizinprodukt? (Bei reiner Information meist nicht, bei individuellen Empfehlungen ggf. schon. Sollte vor dem Start rechtlich geprüft werden.)
+
+**Antwort CPO (04.12.):** Ja, ein Hinweis "ersetzt keine ärztliche oder Hebammen-Beratung" kommt sicher. Produktrichtung: allgemeine Information pro Woche, keine individuellen Diagnosen oder Empfehlungen aus Gesundheitswerten. Rechtliche Prüfung vor dem Start steht in offene-punkte.md.
+
+## F. Technik (vom Entwickler selbst zu entscheiden, zur Info)
+
+### F10 – Technischer Stack (Vorschlag, wird nach F1 finalisiert) — beantwortet
+- App: React Native mit Expo (TypeScript)
+- Backend/Datenbank/Login: Supabase (Region EU, Frankfurt oder Zürich falls verfügbar)
+- Webseite/Landingpage: Netlify
+- Inhalte: Supabase-Tabellen + Speicher für PDFs, später ggf. ein Headless-CMS
+- Code-Repository: neues privates GitHub-Repo (muss noch angelegt werden, Jamal muss zustimmen)
+
+**Antwort CPO (04.12.):** Technik entscheidest du. Klingt sinnvoll; final nach F1. Bitte Datenregion Schweiz oder EU wählen.
