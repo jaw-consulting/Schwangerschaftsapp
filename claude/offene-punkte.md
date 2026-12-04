@@ -2,14 +2,16 @@
 
 | # | Thema | Punkt | Stand |
 |---|-------|-------|-------|
-| 1 | Zielgruppe | Startmarkt (Schweiz, DACH, breiter) | gefragt 04.12. |
-| 2 | Zielgruppe | Wer ist bei Paaren Hauptnutzer:in, eigener Inhalt für Partner:in? | gefragt 04.12. |
-| 3 | Zielgruppe | Fokus Erstgebärende oder alle Schwangeren | gefragt 04.12. |
+| 1 | Zielgruppe | Startmarkt (Schweiz, DACH, breiter) | erledigt: DACH |
+| 2 | Zielgruppe | Wer ist bei Paaren Hauptnutzer:in, eigener Inhalt für Partner:in? | erledigt: Schwangere, Partner:in eigene Lektionen |
+| 3 | Zielgruppe | Fokus Erstgebärende oder alle Schwangeren | erledigt: Erstgebärende |
 | 4 | Zielgruppe | Kinderwunsch-Phase als eigener Kurs (später)? | notiert, noch nicht gefragt |
 | 5 | Sonderfälle | Fehlgeburt/Totgeburt/Abbruch: App darf dann nicht weiter "gratulieren" oder Streaks fordern | notiert, kommt bei Sonderfälle |
 | 6 | Datenschutz | Gesundheitsdaten (besonders schützenswert), medizinische Haftung der Inhalte, wer prüft Inhalte fachlich (Hebamme/Gynäkologin)? | notiert, kommt bei Datenschutz |
-| 7 | Organisation | Kein GitHub-Repo verknüpft, Dateien liegen vorerst im Projektordner | Jamal informiert |
+| 7 | Organisation | Kein GitHub-Repo verknüpft, Dateien liegen vorerst im Projektordner | erledigt: Repo da |
 | 8 | Funktionen | Plattform: Store-Apps (iOS/Android) oder Web zuerst (Dev F1) | kommt bei Funktionen |
 | 9 | Abläufe | Termin-Eingabe, Erinnerungen/Streaks (Dev F5), anonymer Start (Dev F4) | kommt bei Abläufe |
 | 10 | Recht | Rechtliche Prüfung vor Start: Medizinprodukt ja/nein, Haftungshinweis (Dev F9) | notiert |
-| 11 | Organisation | Neues privates GitHub-Repo anlegen? (Entwickler wartet auf Jamals Ja) | Jamal gefragt |
+| 11 | Organisation | Neues privates GitHub-Repo anlegen? (Entwickler wartet auf Jamals Ja) | erledigt |
+| 12 | Inhalte | Länderfassungen CH/DE/AT für Vorsorge, Hebamme, Krankenkasse, Mutterschutz; wer recherchiert/prüft je Land? | kommt bei Funktionen/Datenschutz |
+| 13 | Problem | Hauptproblem der Zielgruppe und Belege dafür | gefragt 04.12. |
