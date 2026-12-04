@@ -23,4 +23,7 @@
 | 19 | Inhalte | Wer prüft Inhalte fachlich (Hebamme/Gynäkologin), Budget? | offen |
 | 20 | Organisation | App-Name (Platzhalter "Schwangerschaftsapp") und App-Kennung (Platzhalter ch.jawconsulting.schwangerschaftsapp, nach erstem Store-Upload unveränderbar) | vor erstem Test-Build klären |
 | 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
-| 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | gefragt 04.12. |
+| 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | erledigt: A-4 bis A-6 |
+| 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | gefragt 04.12. |
+| 24 | Preis | Preismodell P-1–P-5 (Einmalkauf 39 inkl. Partner) bestätigen | gefragt 04.12. |
+| 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | gefragt 04.12. |

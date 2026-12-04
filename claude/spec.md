@@ -49,19 +49,47 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | bestätigt (Umfang) |
 | — | Nicht im MVP: Community/Forum (Angst durch Horrorgeschichten, Moderationsaufwand), Tracker (Gewicht, Kindsbewegungen, Wehen) | bestätigt |
 
-## 5. Abläufe — in Klärung
+## 5. Abläufe — bestätigt (04.12.2026)
 - **A-1 Konto (bestätigt 04.12.):** Start ohne Konto möglich. Konto (E-Mail, Apple, Google) erst nötig für Partner-Einladung, Kauf oder Geräte-Wechsel.
 - **A-2 Einstieg mitten in der Schwangerschaft (bestätigt 04.12.):** Start in der aktuellen SSW. Frühere Wochen freiwillig nachholbar, ohne "Rückstand"-Anzeige oder Druck.
 - **A-3 Tempo (bestätigt 04.12.):** Pro Woche ein Paket mit 5–7 Lektionen, frei im eigenen Tempo. Künftige Wochen gesperrt (Inhalte passen zur Woche).
+- **A-4 Partner-Verknüpfung (bestätigt 04.12.):** Schwangere lädt per Link ein; Geburtstermin wird für beide übernommen und von der Schwangeren gesteuert. Beide sehen nur, welche Lektionen der/die andere abgeschlossen hat, keine Antworten. Gemeinsames Wochenziel ("beide haben das Wochenpaket fertig").
+- **A-5 Erinnerungen (bestätigt 04.12.):** Standard aus. Beim Einstieg Angebot einer täglichen Erinnerung mit frei wählbarer Uhrzeit, plus Hinweis bei Beginn einer neuen Woche. Jederzeit abschaltbar, nie vorwurfsvoll.
+- **A-6 Geburt (bestätigt 04.12.):** Button "Baby ist da" → Gratulation → Eingabe Babyname und Geburtsdatum → Urkunde für beide Eltern → Angebot Folgekurs mit Rabatt. Läuft der Termin ohne Meldung ab, fragt die App nach einigen Tagen sanft nach.
 
-## 6. Sonderfälle
-_offen_
+## 6. Sonderfälle — Entwurf CPO, wartet auf Bestätigung
+- **S-1 Fehlgeburt, Totgeburt, Abbruch:** Eintrag "Schwangerschaft beendet" jederzeit leicht erreichbar (Einstellungen und Wochenseite), neutral formuliert. Danach sofort: keine Baby-Inhalte, keine Abzeichen, keine Erinnerungen, nie ein Verkaufsangebot. Stattdessen ruhige Seite mit Hilfsangeboten je Land (Hebamme, Beratungsstellen zu Kindsverlust). Verknüpfte:r Partner:in wird schonend umgestellt (gleiche Ruhe-Ansicht, ohne Details). Wahl: Daten löschen, behalten oder später neu starten. Bezahlter Kurs kann bei einer neuen Schwangerschaft wieder genutzt werden.
+- **S-2 Frühgeburt:** "Baby ist da" vor dem Termin → Gratulation, Urkunde, Hinweis auf Infos zu Frühchen; restliche Lektionen bleiben freiwillig lesbar.
+- **S-3 Terminkorrektur:** Termin jederzeit änderbar (Ärztin korrigiert oft). Wochen verschieben sich, abgeschlossene Lektionen bleiben erhalten.
+- **S-4 Mehrlinge:** MVP-Inhalte für Einlinge. Bei Angabe "Mehrlinge" klarer Hinweis, dass einiges abweicht, und Empfehlung zur engen ärztlichen Begleitung.
+- **S-5 Warnzeichen und Notfall:** Inhalte zu Warnzeichen (Blutung, starke Schmerzen, weniger Kindsbewegungen, Fruchtwasser) immer mit klarem Hinweis "sofort Ärztin/Hebamme oder Notruf" und Nummer je Land (CH 144, DE/AT 112). Nie als Quiz mit "falscher Antwort".
+- **S-6 Trennung der Partner-Verknüpfung:** Beide können jederzeit trennen; danach sieht niemand mehr etwas vom anderen. Nur Hinweis "Verknüpfung beendet".
+- **S-7 Alleinerziehende und alle Familienformen:** Voll nutzbar ohne Partner:in; Rolle "Partner:in" unabhängig vom Geschlecht. Ansprache "du", schlicht und respektvoll.
+- **S-8 Risikoschwangerschaft/Vorerkrankung:** Inhalte bleiben allgemein, mit Hinweis "bei dir kann es anders sein, frag deine Ärztin/Hebamme". Keine individuellen Empfehlungen.
 
-## 7. Datenschutz
-_offen_
+## 7. Datenschutz und Recht — Entwurf CPO, wartet auf Bestätigung
+- **D-1 Datensparsamkeit:** Gespeichert werden nur Land, Rolle, Geburtstermin, Lernfortschritt, Verknüpfung; mit Konto zusätzlich E-Mail. Babyname nur für die Urkunde. Keine Symptome, kein Gewicht (keine Tracker im MVP).
+- **D-2 Recht:** Schwangerschaftsdaten sind besonders schützenswerte Gesundheitsdaten (nDSG CH, DSGVO DE/AT). Ausdrückliche Einwilligung beim Einstieg, verständlich erklärt.
+- **D-3 Speicherort:** Server in der Schweiz oder EU.
+- **D-4 Keine Werbung, kein Datenverkauf:** Keine Werbe- oder Tracking-SDKs von Dritten. Nutzungsstatistik nur anonymisiert.
+- **D-5 Kontrolle:** Daten exportieren und löschen auf Knopfdruck, auch für Partner:in separat.
+- **D-6 Haftung:** Gut sichtbarer Hinweis "ersetzt keine Beratung durch Ärztin oder Hebamme". Die App gibt nur allgemeine Information pro Woche, keine Diagnosen und keine individuellen Empfehlungen aus Gesundheitswerten; damit ist sie nach erster Einschätzung kein Medizinprodukt (MDR stellt auf die Zweckbestimmung ab). Store-Texte und Werbung dürfen keine medizinischen Versprechen machen. Rechtliche Prüfung vor dem Start.
+- **D-7 Fachliche Prüfung:** Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
 
-## 8. Preis
-_offen_
+## 8. Preis — Entwurf CPO, wartet auf Bestätigung
+Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.
+- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete ab Einstieg. Von Anfang an klar sichtbar, was kostet.
+- **P-2 Schwangerschaftskurs:** Einmalkauf für die ganze Schwangerschaft, **inkl. Partner:in**, Vorschlag 39 CHF / 39 € (kein Abo, weil die Schwangerschaft ein festes Ende hat und ein Abo sich unfair anfühlt).
+- **P-3 Folgekurse:** je Kurs Einmalkauf oder Abo (später festlegen), mit Rabatt (Vorschlag 30 %) für Absolvent:innen.
+- **P-4 Zahlung:** über Apple/Google In-App-Kauf (Pflicht für digitale Inhalte; Gebühr 15 % im Small-Business-Programm, sonst 30 %).
+- **P-5 Später prüfen:** Kostenübernahme durch Krankenkassen (wie keleya) als Vertriebsweg.
 
-## 9. Erfolgsmessung
-_offen_
+## 9. Erfolgsmessung — Entwurf CPO, wartet auf Bestätigung
+Zielwerte werden nach dem ersten Nutzertest festgelegt.
+- **E-1 Kernziel "fühle mich sicherer":** kurze Frage in der App alle 4 Wochen ("Wie sicher fühlst du dich gerade?", 1–5). Erfolg = Wert steigt über die Schwangerschaft.
+- **E-2 Aktivierung:** Anteil, der den Einstieg abschliesst und die erste Lektion macht.
+- **E-3 Dranbleiben:** aktiv nach 1 und 4 Wochen; Anteil abgeschlossener Wochenpakete.
+- **E-4 Paare:** Anteil Schwangerer mit verknüpfter:m Partner:in.
+- **E-5 Umsatz:** Kauf-Quote nach den Gratis-Wochen; Folgekurs-Quote nach der Geburt.
+- **E-6 Vertrauen:** Bewertungen im Store, Löschquote.
+- **E-7 Validierung vor dem Bau des ganzen Inhalts:** Klick-Prototyp mit 5–10 Erstgebärenden (inkl. Partner:in) testen.
