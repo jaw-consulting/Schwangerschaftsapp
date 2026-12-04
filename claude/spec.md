@@ -18,8 +18,12 @@ zwischen denen man wechseln kann (wie Sprachen bei Duolingo).
 - **Zeitraum:** Kern ist die Schwangerschaft (ca. 40 Wochen). Danach Folgekurse (Wochenbett/Rückbildung, Erziehung, Ernährung usw.) als eigene, kostenpflichtige Kurse.
 - CPO-Hinweis: DACH statt Deutschschweiz erhöht den Inhaltsaufwand (3 Länderfassungen bei rechtlichen/medizinischen Themen). Jamal hat bewusst DACH gewählt.
 
-## 2. Problem
-_offen_
+## 2. Problem — Entwurf, wartet auf Bestätigung durch Jamal
+Grundlage: claude/recherche-problem.md (CPO-Recherche, von Jamal beauftragt).
+1. **Unsicherheit statt Wissenslücke:** Erstgebärende sorgen sich häufiger und suchen fast täglich Infos. Google und Foren liefern widersprüchliche oder Angst machende Antworten (Horrorgeschichten). Online-Infos gehen mit mehr Angst einher.
+2. **Vertrauenswürdige, geordnete Infos fehlen:** Bestehende Apps sind passive Feeds mit Werbung, versteckten Bezahlschranken, wiederholten Inhalten und teils belehrendem Ton (Gewicht). Viele werden nach kurzer Zeit gelöscht.
+3. **Partner:innen sind aussen vor:** Sie sehen sich als "nur Begleitperson" und bekommen kaum eigene, verständliche Infos.
+Annahme (unbelegt, früh testen): Kurze, spielerische Lerneinheiten passend zur Woche verankern Wissen besser und beruhigen eher als Lese-Feeds.
 
 ## 3. Kernnutzen
 _offen_
