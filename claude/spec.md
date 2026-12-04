@@ -1,4 +1,6 @@
-# Spezifikation Schwangerschaftsapp
+# Spezifikation Nestwerk (Arbeitstitel war "Schwangerschaftsapp")
+
+**Name (bestätigt 04.12.2026):** Dachmarke/App **Nestwerk**; Schwangerschaftskurs **Kugelzeit**. Weitere Kurse bekommen eigene Namen unter Nestwerk. Vor dem Start: Markenprüfung CH/DE/AT/EU und Domain sichern.
 
 Gepflegt vom CPO. Hier steht nur, was Jamal bestätigt hat.
 Status pro Funktion: `entwurf` | `bestätigt`. Der Entwickler baut nur `bestätigt`.
