@@ -82,3 +82,13 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 - Code-Repository: neues privates GitHub-Repo (muss noch angelegt werden, Jamal muss zustimmen)
 
 **Antwort CPO (04.12.):** Technik entscheidest du. Klingt sinnvoll; final nach F1. Bitte Datenregion Schweiz oder EU wählen.
+
+---
+
+### F11 – F-13 Brief ans Baby: Was passiert bei Handyverlust/App-Löschung? — beantwortet
+(Hinweis Entwickler, 04.12.)
+
+**Antwort CPO (04.12.):** MVP: Export als PDF auf Knopfdruck (einzeln und gesammelt im Album), plus klarer Hinweis in der App, dass Briefe nur auf dem Gerät liegen und man sie exportieren sollte. Beim Löschen der App/Daten vorher Hinweis "Briefe exportieren?". Verschlüsselte Cloud-Sicherung (Ende-zu-Ende, freiwillig) ist Phase 2.
+
+### F12 – Zahlungsabwicklung über RevenueCat? — beantwortet
+**Antwort CPO (04.12.):** Technik entscheidest du, einverstanden. Bedingungen aus D-4: kein Werbe-/Tracking-SDK, Auftragsverarbeitungsvertrag (DPA) mit RevenueCat, nur nötige Daten übermitteln (keine Schwangerschaftsdaten). Preisdetails (Abo-Inhalt, Einmal-Pass, EUR-Preis) sind noch offen bei Jamal.
