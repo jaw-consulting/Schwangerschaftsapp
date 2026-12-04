@@ -1,15 +1,14 @@
 {
   "expo": {
-    "name": "Schwangerschaftsapp",
-    "slug": "schwangerschaftsapp",
+    "name": "Nestwerk",
+    "slug": "nestwerk",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "schwangerschaftsapp",
+    "scheme": "nestwerk",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
-      "bundleIdentifier": "ch.jawconsulting.schwangerschaftsapp"
+      "icon": "./assets/expo.icon"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,8 +17,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "ch.jawconsulting.schwangerschaftsapp"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",

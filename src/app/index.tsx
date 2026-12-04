@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Schwangerschaftsapp</Text>
+      <Text style={styles.title}>Nestwerk</Text>
       <Text>Grundgerüst – noch keine Funktionen.</Text>
     </View>
   );

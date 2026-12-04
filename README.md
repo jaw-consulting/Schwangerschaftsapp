@@ -1,6 +1,6 @@
-# Schwangerschaftsapp
+# Nestwerk
 
-Gamifizierter Schwangerschaftsbegleiter (Lernpfad im Stil von Duolingo) für Einzelpersonen und Paare.
+Nestwerk (erster Kurs: Kugelzeit) – gamifizierter Schwangerschaftsbegleiter (Lernpfad im Stil von Duolingo) für Einzelpersonen und Paare.
 Native App für iOS und Android aus einer Codebasis.
 
 ## Produkt
