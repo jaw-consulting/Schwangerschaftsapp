@@ -14,6 +14,7 @@
 | 10 | Recht | Rechtliche Prüfung vor Start: Medizinprodukt ja/nein, Haftungshinweis (Dev F9) | notiert |
 | 11 | Organisation | Neues privates GitHub-Repo anlegen? (Entwickler wartet auf Jamals Ja) | erledigt |
 | 12 | Inhalte | Länderfassungen CH/DE/AT für Vorsorge, Hebamme, Krankenkasse, Mutterschutz; wer recherchiert/prüft je Land? | kommt bei Funktionen/Datenschutz |
-| 13 | Problem | Hauptproblem der Zielgruppe und Belege dafür | recherchiert, Bestätigung durch Jamal offen |
+| 13 | Problem | Hauptproblem der Zielgruppe und Belege dafür | erledigt: bestätigt |
 | 14 | Validierung | Annahme 'Gamification beruhigt und verankert Wissen' ist unbelegt: früh mit 5–10 Erstgebärenden (inkl. Partner) testen, z. B. Klick-Prototyp | notiert, Vorschlag CPO |
-| 15 | Kernnutzen | Nutzenversprechen in einem Satz; Art der Gamification (kein Streak-Druck?) | gefragt 04.12. |
+| 15 | Kernnutzen | Nutzenversprechen in einem Satz; Art der Gamification (kein Streak-Druck?) | erledigt: bestätigt |
+| 16 | Kernnutzen | Abgrenzung: werbefrei + fachlich geprüfte Inhalte als Versprechen | gefragt 04.12. |

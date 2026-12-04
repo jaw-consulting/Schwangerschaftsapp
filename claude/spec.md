@@ -18,15 +18,17 @@ zwischen denen man wechseln kann (wie Sprachen bei Duolingo).
 - **Zeitraum:** Kern ist die Schwangerschaft (ca. 40 Wochen). Danach Folgekurse (Wochenbett/Rückbildung, Erziehung, Ernährung usw.) als eigene, kostenpflichtige Kurse.
 - CPO-Hinweis: DACH statt Deutschschweiz erhöht den Inhaltsaufwand (3 Länderfassungen bei rechtlichen/medizinischen Themen). Jamal hat bewusst DACH gewählt.
 
-## 2. Problem — Entwurf, wartet auf Bestätigung durch Jamal
+## 2. Problem — bestätigt (04.12.2026)
 Grundlage: claude/recherche-problem.md (CPO-Recherche, von Jamal beauftragt).
 1. **Unsicherheit statt Wissenslücke:** Erstgebärende sorgen sich häufiger und suchen fast täglich Infos. Google und Foren liefern widersprüchliche oder Angst machende Antworten (Horrorgeschichten). Online-Infos gehen mit mehr Angst einher.
 2. **Vertrauenswürdige, geordnete Infos fehlen:** Bestehende Apps sind passive Feeds mit Werbung, versteckten Bezahlschranken, wiederholten Inhalten und teils belehrendem Ton (Gewicht). Viele werden nach kurzer Zeit gelöscht.
 3. **Partner:innen sind aussen vor:** Sie sehen sich als "nur Begleitperson" und bekommen kaum eigene, verständliche Infos.
 Annahme (unbelegt, früh testen): Kurze, spielerische Lerneinheiten passend zur Woche verankern Wissen besser und beruhigen eher als Lese-Feeds.
 
-## 3. Kernnutzen
-_offen_
+## 3. Kernnutzen — in Klärung
+- **Nutzenversprechen (bestätigt 04.12.):** "Sicher und gelassen durch die erste Schwangerschaft: täglich 5 Minuten geprüftes Wissen, passend zur Woche, für beide Eltern."
+- **Gamification ohne Druck (bestätigt 04.12.):** Belohnungen fürs Lernen; keine Strafe bei Pausen (kein Verlust von Streaks), keine vorwurfsvollen Push-Nachrichten.
+- **Abgrenzung (Vorschlag CPO, offen):** werbefrei; Inhalte fachlich geprüft (Hebamme/Gynäkologie) und mit "geprüft von/am"; Länderfassung CH/DE/AT; eigener Partner-Pfad; ruhiger, nicht belehrender Ton.
 
 ## 4. Funktionen
 _offen_
