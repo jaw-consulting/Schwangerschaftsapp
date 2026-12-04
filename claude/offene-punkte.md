@@ -25,6 +25,6 @@
 | 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
 | 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | erledigt: A-4 bis A-6 |
 | 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | gefragt 04.12. |
-| 24 | Preis | Preismodell: Jamal will Abo 12.90 CHF/Monat + DLC einmalig. Offen: Abo-Inhalt, DLC ohne Abo, Einmal-Pass, EUR-Preis | gefragt 04.12. |
+| 24 | Preis | Preismodell: Jamal will Abo 12.90 CHF/Monat + DLC einmalig. Bestätigt 05.12.: Abo = Kugelzeit komplett inkl. Partner; Pass 79 CHF; DLC auch ohne Abo, mit Abo günstiger. Offen: EUR-Preise, Gratis 2 Wochen, Rabatthöhe | gefragt 05.12. |
 | 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | gefragt 04.12. |
 | 26 | Funktionen | Ideen aus Liven-Screenshots: I-1 Wachstumskarten-Album, I-2 Kurs verschenken, I-3 Brief ans Baby, I-4 Atemübungen (Phase 2); KI-Begleiter bewusst nicht | erledigt: F-11–F-13 im MVP, I-4 Phase 2, kein KI-Begleiter |
