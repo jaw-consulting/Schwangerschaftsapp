@@ -41,15 +41,15 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 |---|----------|--------|
 | F-01 | Einstieg: Land (CH/DE/AT), Rolle (Schwangere / Partner:in), Geburtstermin oder letzte Periode | beauftragt (Auftrag 1, 05.12.) |
 | F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | beauftragt (Auftrag 1, 05.12.) |
-| F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | bestätigt (Umfang) |
-| F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | bestätigt (Umfang) |
+| F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | beauftragt (Auftrag 2, 05.12.) |
+| F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | beauftragt (Auftrag 2, 05.12.) |
 | F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | bestätigt (Umfang) |
 | F-06 | Ratgeber-PDFs passend zur Woche | bestätigt (Umfang) |
 | F-07 | Partner-Pfad mit eigenen Lektionen + Verknüpfung per Einladung, gemeinsamer Fortschritt | bestätigt (Umfang) |
-| F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation; Preis = persönliche Urkunde für beide Eltern (Babyname, Geburtsdatum) + Rabatt auf Folgekurs | bestätigt (Umfang) |
+| F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation; Preis = persönliche Urkunde für beide Eltern (Babyname, Geburtsdatum) + Rabatt auf Folgekurs | beauftragt (Auftrag 2, 05.12.) |
 | F-09 | Sanfte Erinnerungen (Uhrzeit wählbar, abschaltbar, kein Vorwurf) | bestätigt (Umfang) |
 | F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | bestätigt (Umfang) |
-| F-11 | Wachstumskarten-Album: pro abgeschlossenem Wochenpaket eine Sammelkarte (Baby-Grösse der Woche); am Ende vollständiges Erinnerungsalbum zusammen mit der Urkunde | bestätigt (Umfang, 04.12.) |
+| F-11 | Wachstumskarten-Album: pro abgeschlossenem Wochenpaket eine Sammelkarte (Baby-Grösse der Woche); am Ende vollständiges Erinnerungsalbum zusammen mit der Urkunde | beauftragt (Auftrag 2, 05.12.) |
 | F-12 | Kurs verschenken: Schwangerschaftskurs als Geschenk kaufen und per Link/Code weitergeben (z. B. Babyparty, Grosseltern) | bestätigt (Umfang, 04.12.) |
 | F-13 | Brief ans Baby: pro Woche eine freiwillige Frage; Antworten nur auf dem Gerät gespeichert; fliessen ins Album; Export als PDF, Hinweis vor Löschen; verschlüsselte Sicherung erst Phase 2 | bestätigt (Umfang, 04.12.) |
 | — | Phase 2: Atemübungen und Klänge zur Geburtsvorbereitung | bestätigt |
@@ -81,7 +81,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **D-4 Keine Werbung, kein Datenverkauf:** Keine Werbe- oder Tracking-SDKs von Dritten. Nutzungsstatistik nur anonymisiert.
 - **D-5 Kontrolle:** Daten exportieren und löschen auf Knopfdruck, auch für Partner:in separat.
 - **D-6 Haftung:** Gut sichtbarer Hinweis "ersetzt keine Beratung durch Ärztin oder Hebamme". Die App gibt nur allgemeine Information pro Woche, keine Diagnosen und keine individuellen Empfehlungen aus Gesundheitswerten; damit ist sie nach erster Einschätzung kein Medizinprodukt (MDR stellt auf die Zweckbestimmung ab). Store-Texte und Werbung dürfen keine medizinischen Versprechen machen. Rechtliche Prüfung vor dem Start.
-- **D-7 Fachliche Prüfung:** (05.12.: Inhalte schreibt eine Autorin aus Jamals Team; Prüfung durch Fachperson bleibt nötig, sofern sie keine ist; Budget dafür einplanen) Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
+- **D-7 Fachliche Prüfung:** (bestätigt 05.12.: Inhalte schreibt eine Autorin aus Jamals Team (Fachfrau Gesundheit) nach claude/redaktionsleitfaden.md; eine freischaffende Hebamme prüft blockweise gegen, bezahlt auf Stundenbasis) Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
 
 ## 8. Preis — bestätigt (05.12.2026); offen: Rabatthöhe Zusatzkurse
 Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.

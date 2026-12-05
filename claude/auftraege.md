@@ -34,3 +34,28 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 - Daten: nur Land, Rolle, Termin und Zeitpunkt der Einwilligung, verschlüsselt auf dem Gerät.
 - Geprüft: 18 automatische Tests, Typprüfung, Lint; App baut für iOS und Android; kompletter Ablauf im Browser durchgeklickt.
 - Offen: Test auf echten Handys braucht Konten bei Expo/Apple/Google und die App-Kennung (dev-fragen.md F13, F14). Kleine Entscheide zur Bestätigung in F15.
+
+## Auftrag 2 (05.12.2026): Lernpfad, Lektionen, Belohnungen, Album und "Schwangerschaft beendet"
+
+**Ziel:** Die Schwangere sieht ihr Wochenpaket als Pfad, macht Lektionen, sammelt Abzeichen und Wochenkarten, ohne Druck. Und die App reagiert richtig, wenn die Schwangerschaft endet.
+
+**Umfang (spec.md):** F-03, F-04, F-08 (ohne Urkunde/Geburt), F-11, A-2, A-3, S-1, S-3. Inhaltsformat: claude/redaktionsleitfaden.md (Abschnitt 2 "Vorlage Lektion").
+
+1. **Inhaltsmodell Lektion** nach Redaktionsleitfaden: SSW, Thema, Zielgruppe (Schwangere/Partner:in), Land, Titel, Lernziel, Erklärkarten, Fragen (Quiz 1 aus 3, Wahr/Falsch, Wischen "Okay oder meiden?") mit Erklärung pro Frage, Quellen, Warnzeichen-Flag, Status/geprüft von/am. Die Autorin soll Inhalte ohne Entwickler pflegen können (z. B. Tabelle/CMS, deine Wahl; einfache Eingabe für Nicht-Techniker:innen ist wichtig).
+2. **Lernpfad (F-03, A-3):** Pro Woche ein Abschnitt mit 5–7 Lektionen als Stationen. Aktuelle Woche frei in eigenem Tempo; künftige Wochen gesperrt (Schloss + "ab SSW x"). Frühere Wochen freiwillig nachholbar, ohne "Rückstand"-Anzeige (A-2).
+3. **Lektions-Ablauf (F-04):** Erklärkarten → Fragen → Abschluss. Nach jeder Antwort Erklärung, bei falscher Antwort freundlich ("Viele denken das ..."). Kein Leben/Herzen-System, keine Strafe. Lektion jederzeit abbrechbar, Fortschritt bleibt.
+4. **Belohnungen (F-08):** Punkte pro Lektion; Abzeichen für "erstes Wochenpaket", Trimester-Meilensteine. KEINE Streak/Serie, keine Verlust-Mechanik, keine vorwurfsvollen Texte.
+5. **Wachstumskarten-Album (F-11):** Nach abgeschlossenem Wochenpaket gibt es die Sammelkarte der Woche (Baby-Grösse + Satz). Album-Ansicht mit gesammelten und noch offenen Karten (offene neutral, nicht als "verpasst").
+6. **Terminänderung (S-3):** Wochen verschieben sich; abgeschlossene Lektionen und Karten bleiben.
+7. **Schwangerschaft beendet (S-1) — sehr sorgfältig:**
+   - Eintrag leicht erreichbar in Einstellungen und auf der Wochenseite (dezent), Text neutral: "Meine Schwangerschaft hat geendet".
+   - Bestätigungsschritt ohne Begründungspflicht.
+   - Danach sofort: keine Baby-Inhalte, keine Wochenseite, keine Abzeichen/Punkte, keine Erinnerungen, keine Kauf-Angebote.
+   - Ruhige Seite: kurzer mitfühlender Text, Hilfsangebote je Land (Inhalt aus Inhaltsquelle, Platzhalter ok), Notfall-Hinweis.
+   - Wahl: "Daten löschen", "Daten behalten", "Später neu starten" (neue Schwangerschaft, Einstieg von vorn; bezahlter Kurs wird später übernommen, Bezahlung ist noch nicht Teil dieses Auftrags).
+   - Partner-Teil folgt mit dem Partner-Auftrag.
+8. **Platzhalter-Inhalte:** Mindestens SSW 12–14 mit je 5 Lektionen als Entwurf, damit man den Ablauf testen kann (gern mit dem Käse-Beispiel aus dem Leitfaden, als "Entwurf, ungeprüft" markiert).
+
+**Nicht in diesem Auftrag:** Partner-Verknüpfung, Konto, Bezahlung/Gratis-Grenze, Erinnerungen, Suche, PDFs, Brief ans Baby, Geburt/Urkunde.
+
+**Fertig, wenn:** Pfad, Lektion, Abzeichen, Album und S-1 laufen auf iOS/Android, Tests grün, Bilder der wichtigsten Screens (inkl. S-1) im Projektordner. Notiz hier + Nachricht an den CPO.
