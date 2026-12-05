@@ -1,9 +1,6 @@
-# Spezifikation Nestwerk (Arbeitstitel war "Schwangerschaftsapp")
+# Spezifikation Sprössling (früher Arbeitstitel "Schwangerschaftsapp", dann "Nestwerk")
 
-**Name (bestätigt 04.12.2026):** Dachmarke/App **Nestwerk**; Schwangerschaftskurs **Kugelzeit**. Weitere Kurse bekommen eigene Namen unter Nestwerk. Vor dem Start: Markenprüfung CH/DE/AT/EU und Domain sichern.
-
-Gepflegt vom CPO. Hier steht nur, was Jamal bestätigt hat.
-Status pro Funktion: `entwurf` | `bestätigt`. Der Entwickler baut nur `bestätigt`.
+**Name (05.12.2026, Jamal):** App/Dachmarke **Sprössling**, Domain sprössling.ch. Schwangerschaftskurs **Kugelzeit**. Maskottchen-Idee: ein Sprössling, der mit allen Kursen mitwächst (Samen in der Schwangerschaft bis Bäumchen beim Kleinkind). Offen: zusätzlich sproessling.ch sichern (Umlaut-Domain), Markenprüfung (TMview), App-Kennung (Vorschlag ch.sproessling.app, ohne Umlaut).
 
 ## Produktidee (Ausgangslage, noch nicht bestätigt)
 Gamifizierter Schwangerschaftsbegleiter im Stil von Duolingo: Schritt für Schritt durch die Schwangerschaft,
