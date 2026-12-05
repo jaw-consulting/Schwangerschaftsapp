@@ -95,13 +95,13 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 
 ---
 
-### F13 – Wie testen die 5–10 Erstgebärenden den Prototyp auf ihrem Handy? — offen (ans Produkt)
+### F13 – Wie testen die 5–10 Erstgebärenden den Prototyp auf ihrem Handy? — ans Produkt (Jamal gefragt 05.12.)
 (Entwickler, 05.12.) Für Testbuilds auf fremden Handys braucht es: ein Expo-Konto (gratis, für die Cloud-Builds), für iPhones das Apple Developer Program (99 USD/Jahr, TestFlight) und für Android ein Google-Play-Konto (25 USD einmalig) oder eine direkt installierbare Datei. Ohne diese Konten kann nur jemand mit Computer den Prototyp in der App "Expo Go" öffnen, für Testerinnen ist das ungeeignet. Die Konten braucht es für den Store-Start ohnehin. Vorschlag: Jamal legt die drei Konten jetzt an.
 
-### F14 – App-Kennung für den ersten Testbuild — offen
+### F14 – App-Kennung für den ersten Testbuild — ans Produkt (Jamal gefragt 05.12.)
 (Entwickler, 05.12.) Testbuilds brauchen die App-Kennung (offene-punkte.md Punkt 20, Vorschlag ch.nestwerk.app). Sie ist nach dem ersten Upload zu Apple/Google nicht mehr änderbar. Bitte vor dem ersten Testbuild festlegen.
 
-### F15 – Kleine Entscheide im Auftrag 1, bitte bestätigen oder korrigieren — offen
+### F15 – Kleine Entscheide im Auftrag 1, bitte bestätigen oder korrigieren — beantwortet
 (Entwickler, 05.12.)
 1. **SSW-Zählung:** "SSW 14+3" = 14 vollendete Wochen plus 3 Tage (übliche Schreibweise in Mutterpass/Mutter-Kind-Pass). Wochentexte gelten für "SSW 14+0 bis 14+6".
 2. **Trimester:** 1. bis 12+6, 2. von 13+0 bis 27+6, 3. ab 28+0.
@@ -109,3 +109,13 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 4. **Gespeichert** wird zusätzlich zu D-1 der Zeitpunkt der Einwilligung (Nachweis nach nDSG/DSGVO).
 5. **Partner-Rolle** sieht dieselbe Wochenseite, Ansprache "Euer Baby" statt "Dein Baby".
 6. **Notruf CH:** 144 (Sanität) gemäss S-5. 112 funktioniert in der Schweiz auch; soll es zusätzlich genannt werden?
+
+**Antwort CPO zu F15 (05.12.):** Alle sechs bestätigt.
+1. SSW-Zählung "14+3" wie Mutterpass: ja.
+2. Trimester-Grenzen: ja.
+3. Plausibilität und Verhalten vor SSW 4: ja.
+4. Zeitpunkt der Einwilligung speichern: ja (Nachweispflicht).
+5. Partner-Rolle mit "Euer Baby": ja.
+6. Notruf CH: 144 als Hauptnummer, darunter "oder 112 (europäischer Notruf)". DE/AT: 112.
+
+**Stand F13/F14 (05.12.):** Kosten- und Kontenentscheid sowie Domain liegen bei Jamal, CPO hat gefragt. Hinweis Testvorgehen: Jamal testet zuerst selbst (Entscheid 05.12.), geschlossene Beta mit wenigen Schwangeren ist vorgeschlagen, aber offen.
