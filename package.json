@@ -7,6 +7,7 @@
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
+    "expo-file-system": "~58.0.16",
     "expo-font": "~58.0.12",
     "expo-glass-effect": "~58.0.6",
     "expo-image": "~58.0.19",
@@ -30,11 +31,14 @@
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.11",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^58.0.4",
     "jest": "^30.5.2",
     "jest-expo": "~58.0.16",
+    "js-yaml": "^4.3.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -44,7 +48,14 @@
     "web": "expo start --web",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "inhalte": "node scripts/inhalte-buendeln.mjs",
+    "prestart": "npm run inhalte",
+    "preandroid": "npm run inhalte",
+    "preios": "npm run inhalte",
+    "pretest": "npm run inhalte",
+    "pretypecheck": "npm run inhalte",
+    "eas-build-post-install": "npm run inhalte"
   },
   "private": true,
   "jest": {

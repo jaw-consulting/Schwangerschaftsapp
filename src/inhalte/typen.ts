@@ -9,13 +9,18 @@ export type Pruefstatus = {
 };
 
 export type Wocheninhalt = Pruefstatus & {
+  id: string;
   woche: number;
   land: Land | "alle";
   vergleich: string;
   laengeCm: number | null;
   gewichtG: number | null;
   ueberblick: string;
+  /** Ein Satz für die Sammelkarte im Album (F-11). */
+  sammelkarte: string;
 };
+
+export type Hilfsangebot = { name: string; beschreibung: string; telefon: string | null; url: string | null };
 
 export type Landinfo = Pruefstatus & {
   code: Land;
@@ -24,10 +29,39 @@ export type Landinfo = Pruefstatus & {
   notrufName: string;
   /** Weitere Notrufnummer, die im Land auch funktioniert (z. B. 112 in der Schweiz). */
   notrufAlternativ: string | null;
+  /** Hilfsangebote, wenn eine Schwangerschaft endet (S-1). */
+  hilfsangebote: Hilfsangebot[];
 };
 
-/** Woher die App ihre Inhalte bekommt. Heute aus content/*.json, später z. B. aus Supabase. */
+export type Zielgruppe = "schwanger" | "partner";
+
+export type Frage =
+  | { typ: "quiz"; frage: string; antworten: string[]; /** 1, 2 oder 3 */ richtig: number; erklaerung: string }
+  | { typ: "wahrfalsch"; aussage: string; wahr: boolean; erklaerung: string }
+  | { typ: "wischen"; aussage: string; okay: boolean; erklaerung: string };
+
+export type Quelle = { titel: string; url: string | null; abgerufenAm: string | null };
+
+/** Eine Lektion nach Redaktionsleitfaden Abschnitt 2. */
+export type Lektion = Pruefstatus & {
+  id: string;
+  ssw: number;
+  reihenfolge: number;
+  thema: string;
+  zielgruppe: Zielgruppe;
+  land: Land | "alle";
+  titel: string;
+  lernziel: string;
+  karten: { text: string }[];
+  fragen: Frage[];
+  quellen: Quelle[];
+  /** Warnzeichen-Inhalt: zeigt immer den Notfall-Hinweis. */
+  warnzeichen: boolean;
+};
+
+/** Woher die App ihre Inhalte bekommt. Heute aus content/, später ggf. von einem Server. */
 export interface Inhaltsquelle {
   wochen(): Wocheninhalt[];
   laender(): Landinfo[];
+  lektionen(): Lektion[];
 }

@@ -1,0 +1,48 @@
+{
+  "ssw": 13,
+  "reihenfolge": 1,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Käse: Was geht?",
+  "lernziel": "Ich weiss, welchen Käse ich ohne Bedenken essen kann.",
+  "karten": [
+    {
+      "text": "Die meisten Käse sind auch jetzt erlaubt. Vorsicht gilt bei Käse aus Rohmilch und bei Weichkäse mit Rinde, weil sich dort Listerien vermehren können."
+    },
+    {
+      "text": "Hartkäse wie Gruyère oder Emmentaler ist in der Regel okay. Gut durcherhitzter Käse, zum Beispiel im Fondue oder auf der Pizza, ebenso."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Camembert aus Rohmilch",
+      "okay": false,
+      "erklaerung": "Rohmilch-Weichkäse kann Listerien enthalten. Gut durcherhitzt ist er okay."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Käse auf einer heissen Pizza ist okay.",
+      "wahr": true,
+      "erklaerung": "Ja. Durch das Erhitzen werden Keime abgetötet."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Emmentaler",
+      "okay": true,
+      "erklaerung": "Hartkäse wie Emmentaler ist in der Regel okay."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

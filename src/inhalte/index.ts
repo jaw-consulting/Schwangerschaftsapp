@@ -1,7 +1,7 @@
 import { dateiQuelle, pruefeInhalte } from "./quelle";
 
-pruefeInhalte(dateiQuelle.wochen(), dateiQuelle.laender());
+pruefeInhalte(dateiQuelle);
 
 export const inhalte = dateiQuelle;
-export { landinfo, wocheninhalt, ERSTE_WOCHE, LETZTE_WOCHE } from "./quelle";
+export { landinfo, lektion, wocheninhalt, wochenpaket, ERSTE_WOCHE, LETZTE_WOCHE } from "./quelle";
 export * from "./typen";

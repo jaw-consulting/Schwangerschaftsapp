@@ -1,6 +1,6 @@
-import { Profil, Speicher, allesLoeschen, deserialisiere, profilLaden, profilSpeichern, serialisiere } from "../daten/profil";
+import { FORTSCHRITT_SCHLUESSEL, Profil, Speicher, allesLoeschen, deserialisiere, profilLaden, profilSpeichern, serialisiere } from "../daten/profil";
 
-const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z" };
+const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null };
 
 function speicher(): Speicher & { daten: Map<string, string> } {
   const daten = new Map<string, string>();
@@ -13,17 +13,31 @@ function speicher(): Speicher & { daten: Map<string, string> } {
 }
 
 test("speichert nur Land, Rolle, Termin und Einwilligung (D-1)", () => {
-  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["einwilligungAm", "land", "rolle", "termin", "version"]);
+  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "land", "rolle", "termin", "version"]);
 });
 
-test("speichern, laden, löschen", async () => {
+test("speichern, laden, löschen (Profil und Fortschritt)", async () => {
   const s = speicher();
+  const f = speicher();
   expect(await profilLaden(s)).toBeNull();
   await profilSpeichern(s, beispiel);
+  await f.schreiben(FORTSCHRITT_SCHLUESSEL, "{}");
   expect(await profilLaden(s)).toEqual(beispiel);
-  await allesLoeschen(s);
+  await allesLoeschen(s, f);
   expect(await profilLaden(s)).toBeNull();
   expect(s.daten.size).toBe(0);
+  expect(f.daten.size).toBe(0);
+});
+
+test("S-1: beendete Schwangerschaft bleibt gespeichert", async () => {
+  const s = speicher();
+  await profilSpeichern(s, { ...beispiel, beendetAm: "2026-12-06T09:00:00.000Z" });
+  expect((await profilLaden(s))?.beendetAm).toBe("2026-12-06T09:00:00.000Z");
+});
+
+test("ältere Profile ohne beendetAm gelten als laufend", () => {
+  const alt = JSON.stringify({ version: 1, land: "DE", rolle: "partner", termin: "2027-06-08", einwilligungAm: "x" });
+  expect(deserialisiere(alt)?.beendetAm).toBeNull();
 });
 
 test("kaputte oder fremde Daten gelten als kein Profil", () => {

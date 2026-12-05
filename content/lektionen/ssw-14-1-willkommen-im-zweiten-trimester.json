@@ -1,0 +1,47 @@
+{
+  "ssw": 14,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Willkommen im zweiten Trimester",
+  "lernziel": "Ich weiss, was sich im zweiten Trimester verändert.",
+  "karten": [
+    {
+      "text": "Mit SSW 13 beginnt das zweite Trimester. Viele fühlen sich jetzt wieder etwas energiegeladener."
+    },
+    {
+      "text": "Dein Baby wächst jetzt schnell und ist etwa so gross wie ein Pfirsich."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Viele Schwangere fühlen sich im zweiten Trimester energiegeladener.",
+      "wahr": true,
+      "erklaerung": "Ja, bei vielen kommt die Energie zurück. Wenn nicht, ist das auch okay."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie gross ist dein Baby in SSW 14 ungefähr?",
+      "antworten": [
+        "Wie ein Pfirsich",
+        "Wie eine Melone",
+        "Wie ein Reiskorn"
+      ],
+      "richtig": 1,
+      "erklaerung": "Etwa wie ein Pfirsich, rund 8 bis 9 Zentimeter."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

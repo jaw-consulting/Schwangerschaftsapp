@@ -1,0 +1,53 @@
+{
+  "ssw": 12,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Folsäure kurz erklärt",
+  "lernziel": "Ich weiss, warum Folsäure am Anfang der Schwangerschaft wichtig ist.",
+  "karten": [
+    {
+      "text": "Folsäure ist ein B-Vitamin. Es hilft, dass sich das Nervensystem deines Babys gut entwickelt, besonders in den ersten Wochen."
+    },
+    {
+      "text": "Viel Folat steckt in grünem Blattgemüse, Hülsenfrüchten und Vollkorn. Ob und wie lange du zusätzlich Folsäure nehmen sollst, sagt dir deine Ärztin oder Hebamme."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Folsäure ist vor allem in den ersten Wochen wichtig.",
+      "wahr": true,
+      "erklaerung": "Ja. Dann entwickelt sich das Nervensystem des Babys."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wo steckt viel Folat drin?",
+      "antworten": [
+        "Grünes Blattgemüse",
+        "Weissbrot",
+        "Zucker"
+      ],
+      "richtig": 1,
+      "erklaerung": "Grünes Blattgemüse wie Spinat oder Salat enthält viel Folat."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Menge an Folsäure-Tabletten bestimme ich am besten selbst.",
+      "wahr": false,
+      "erklaerung": "Viele denken das. Besprich das lieber mit deiner Ärztin, Hebamme oder Apotheke."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

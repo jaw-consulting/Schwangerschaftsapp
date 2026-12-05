@@ -24,9 +24,14 @@ npm test
 ```
 
 ## Inhalte
-Wochentexte und Baby-Grössen liegen in `content/wochen.json`, Länderdaten (Notrufnummern) in `content/laender.json`.
-Jeder Eintrag hat `land` (alle/CH/DE/AT), `status` (entwurf/geprueft), `geprueftVon` und `geprueftAm`.
-Die App prüft die Dateien beim Start (`src/inhalte/quelle.ts`); `npm test` meldet fehlende Wochen oder Prüfvermerke.
+Alle Inhalte liegen in `content/`, nicht im Code:
+- `content/wochen/ssw-XX.json` – Wochenseite und Sammelkarte je SSW
+- `content/lektionen/*.json` – eine Datei pro Lektion (Redaktionsleitfaden Abschnitt 2)
+- `content/laender.json` – Notrufnummern und Hilfsangebote je Land
+
+Die Autorin bearbeitet sie über die Redaktionsoberfläche (`cms/`, Decap CMS): Formulare im Browser, jede Änderung wird ein Commit.
+`npm run inhalte` fasst die Dateien für die App zusammen (läuft automatisch vor start, test, typecheck und in EAS-Builds).
+`npm test` prüft alle Inhalte und meldet verständlich, was fehlt (z. B. Prüfvermerk, Erklärung, 3 Antworten).
 
 ## Daten
-Ohne Konto speichert die App nur Land, Rolle, Geburtstermin und den Zeitpunkt der Einwilligung, verschlüsselt auf dem Gerät (`expo-secure-store`).
+Ohne Konto speichert die App nur Land, Rolle, Geburtstermin, Zeitpunkt der Einwilligung und ggf. "Schwangerschaft beendet" verschlüsselt im Schlüsselbund (`expo-secure-store`), dazu den Lernfortschritt als Datei im privaten App-Ordner (`expo-file-system`). Nichts geht an einen Server.

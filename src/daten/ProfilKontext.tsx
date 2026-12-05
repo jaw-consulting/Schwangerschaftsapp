@@ -1,32 +1,67 @@
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Lektion } from "../inhalte/typen";
 import { Kalenderdatum } from "../logik/datum";
+import {
+  AbzeichenId,
+  Ereignisse,
+  Fortschritt,
+  LEER,
+  deserialisiereFortschritt,
+  lektionAbschliessen as abschliessen,
+  meilensteine as meilensteinePruefen,
+  schrittMerken,
+  serialisiereFortschritt,
+} from "../logik/fortschritt";
+import { dateiSpeicher } from "./dateispeicher";
 import { geraeteSpeicher } from "./geraetespeicher";
-import { Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
+import { FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
 
 type ProfilWert = {
   geladen: boolean;
   profil: Profil | null;
-  einrichten(p: Profil): Promise<void>;
+  fortschritt: Fortschritt;
+  einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
   terminAendern(t: Kalenderdatum): Promise<void>;
   datenLoeschen(): Promise<void>;
+  /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
+  schwangerschaftBeenden(): Promise<void>;
+  lektionSchritt(id: string, schritt: number): void;
+  lektionAbschliessen(l: Lektion, paket: Lektion[]): Promise<Ereignisse>;
+  meilensteine(woche: number): Promise<AbzeichenId[]>;
 };
 
 const Kontext = createContext<ProfilWert | null>(null);
+const jetzt = () => new Date().toISOString();
 
 export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [geladen, setGeladen] = useState(false);
   const [profil, setProfil] = useState<Profil | null>(null);
+  const [fortschritt, setFortschritt] = useState<Fortschritt>(LEER);
+  // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
+  const aktuell = useRef<Fortschritt>(LEER);
 
   useEffect(() => {
-    profilLaden(geraeteSpeicher)
-      .then(setProfil)
+    Promise.all([profilLaden(geraeteSpeicher), dateiSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt)])
+      .then(([p, f]) => {
+        setProfil(p);
+        aktuell.current = f;
+        setFortschritt(f);
+      })
       .catch(() => setProfil(null))
       .finally(() => setGeladen(true));
   }, []);
 
-  const einrichten = useCallback(async (p: Profil) => {
-    await profilSpeichern(geraeteSpeicher, p);
-    setProfil(p);
+  const fortschrittSetzen = useCallback(async (f: Fortschritt) => {
+    if (f === aktuell.current) return;
+    aktuell.current = f;
+    setFortschritt(f);
+    await dateiSpeicher.schreiben(FORTSCHRITT_SCHLUESSEL, serialisiereFortschritt(f));
+  }, []);
+
+  const einrichten = useCallback(async (p: Omit<Profil, "beendetAm">) => {
+    const neu = { ...p, beendetAm: null };
+    await profilSpeichern(geraeteSpeicher, neu);
+    setProfil(neu);
   }, []);
 
   const terminAendern = useCallback(
@@ -39,14 +74,48 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [profil],
   );
 
+  const schwangerschaftBeenden = useCallback(async () => {
+    if (!profil) return;
+    const neu = { ...profil, beendetAm: jetzt() };
+    await profilSpeichern(geraeteSpeicher, neu);
+    setProfil(neu);
+  }, [profil]);
+
   const datenLoeschen = useCallback(async () => {
-    await allesLoeschen(geraeteSpeicher);
+    await allesLoeschen(geraeteSpeicher, dateiSpeicher);
+    aktuell.current = LEER;
+    setFortschritt(LEER);
     setProfil(null);
   }, []);
 
+  const lektionSchritt = useCallback(
+    (id: string, schritt: number) => {
+      fortschrittSetzen(schrittMerken(aktuell.current, id, schritt)).catch(() => {});
+    },
+    [fortschrittSetzen],
+  );
+
+  const lektionAbschliessen = useCallback(
+    async (l: Lektion, paket: Lektion[]) => {
+      const { fortschritt: neu, ereignisse } = abschliessen(aktuell.current, l, paket, jetzt());
+      await fortschrittSetzen(neu);
+      return ereignisse;
+    },
+    [fortschrittSetzen],
+  );
+
+  const meilensteine = useCallback(
+    async (woche: number) => {
+      const { fortschritt: neu, neu: ids } = meilensteinePruefen(aktuell.current, woche, jetzt());
+      await fortschrittSetzen(neu);
+      return ids;
+    },
+    [fortschrittSetzen],
+  );
+
   const wert = useMemo(
-    () => ({ geladen, profil, einrichten, terminAendern, datenLoeschen }),
-    [geladen, profil, einrichten, terminAendern, datenLoeschen],
+    () => ({ geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine }),
+    [geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

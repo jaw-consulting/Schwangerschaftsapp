@@ -1,0 +1,48 @@
+{
+  "ssw": 12,
+  "reihenfolge": 3,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Bewegung tut gut",
+  "lernziel": "Ich weiss, welche Bewegung jetzt guttut.",
+  "karten": [
+    {
+      "text": "Wenn deine Schwangerschaft ohne Komplikationen verläuft, tut Bewegung dir gut: Spazieren, Schwimmen, Velo- oder Radfahren auf ebener Strecke oder Yoga für Schwangere."
+    },
+    {
+      "text": "Faustregel: Du solltest dich beim Sport noch unterhalten können. Besser meiden: Sportarten mit Sturzgefahr oder harten Stössen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Zügiges Spazierengehen",
+      "okay": true,
+      "erklaerung": "Spazieren ist eine sanfte, gute Bewegung für fast alle Schwangeren."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Kampfsport mit Körperkontakt",
+      "okay": false,
+      "erklaerung": "Besser meiden, weil Stösse und Schläge auf den Bauch möglich sind."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schwangere sollten sich schonen und gar keinen Sport machen.",
+      "wahr": false,
+      "erklaerung": "Viele denken das. Ohne Komplikationen ist sanfte Bewegung gut für dich und dein Baby. Frag im Zweifel deine Ärztin oder Hebamme."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

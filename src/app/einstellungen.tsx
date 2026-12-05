@@ -4,18 +4,19 @@ import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
-import { ZumEinstieg } from "../ui/umleitung";
+import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { farben } from "../ui/farben";
 
 export default function Einstellungen() {
   const { profil, datenLoeschen } = useProfil();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
+  if (profil.beendetAm) return <ZumStart />;
 
   const loeschenFragen = () =>
     Alert.alert(
       "Alle Daten löschen?",
-      "Land, Rolle und Geburtstermin werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
+      "Land, Rolle, Geburtstermin und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
       [
         { text: "Abbrechen", style: "cancel" },
         {
@@ -52,6 +53,10 @@ export default function Einstellungen() {
         Datenschutz
       </Link>
 
+      <Link href="/beenden" style={s.leiseLink}>
+        Meine Schwangerschaft hat geendet
+      </Link>
+
       <View style={s.loeschen}>
         <Absatz leise>Deine Daten liegen nur auf diesem Gerät. Wenn du sie löschst, startet Nestwerk wieder mit dem Einstieg.</Absatz>
         <Knopf titel="Alle Daten löschen" art="gefahr" onPress={loeschenFragen} />
@@ -74,5 +79,6 @@ const s = StyleSheet.create({
   name: { fontSize: 15, color: farben.textLeise },
   wert: { fontSize: 15, color: farben.text, fontWeight: "600", flexShrink: 1, textAlign: "right" },
   link: { color: farben.akzent, fontSize: 16 },
+  leiseLink: { color: farben.textLeise, fontSize: 15 },
   loeschen: { gap: 10, marginTop: 16 },
 });

@@ -1,0 +1,50 @@
+{
+  "ssw": 12,
+  "reihenfolge": 4,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Deine Vorsorge-Termine",
+  "lernziel": "Ich weiss, wofür die Vorsorge da ist und wie ich mich vorbereite.",
+  "karten": [
+    {
+      "text": "Bei der Vorsorge schauen deine Ärztin oder Hebamme regelmässig, wie es dir und deinem Baby geht."
+    },
+    {
+      "text": "Wie oft und bei wem du hingehst, ist je nach Land etwas anders. Dazu kommt bald eine eigene Lektion für dein Land."
+    },
+    {
+      "text": "Tipp: Schreib dir Fragen vorher auf. Keine Frage ist zu klein."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was nimmst du am besten zur Vorsorge mit?",
+      "antworten": [
+        "Deine Fragen, aufgeschrieben",
+        "Nichts, es ist ja Routine",
+        "Einen Ausdruck aus einem Forum"
+      ],
+      "richtig": 1,
+      "erklaerung": "Aufgeschriebene Fragen helfen, nichts zu vergessen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei der Vorsorge darf ich auch Fragen stellen, die mir klein vorkommen.",
+      "wahr": true,
+      "erklaerung": "Unbedingt. Dafür ist die Vorsorge auch da."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

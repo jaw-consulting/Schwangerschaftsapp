@@ -1,0 +1,37 @@
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { Text } from "react-native";
+import { useProfil } from "../daten/ProfilKontext";
+import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
+import { farben } from "../ui/farben";
+import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+
+/** S-1: Bestätigung ohne Begründungspflicht. */
+export default function Beenden() {
+  const { profil, schwangerschaftBeenden } = useProfil();
+  const router = useRouter();
+  const [fehler, setFehler] = useState(false);
+  if (!profil) return <ZumEinstieg />;
+  if (profil.beendetAm) return <ZumStart />;
+
+  const bestaetigen = async () => {
+    try {
+      await schwangerschaftBeenden();
+      if (router.canDismiss()) router.dismissAll();
+      router.replace("/");
+    } catch {
+      setFehler(true);
+    }
+  };
+
+  return (
+    <Seite>
+      <Titel>Deine Schwangerschaft hat geendet</Titel>
+      <Absatz>Wenn du das bestätigst, zeigt Nestwerk keine Wochen- und Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
+      <Absatz leise>Deine Daten werden dabei nicht gelöscht. Was mit ihnen passiert, entscheidest du danach in Ruhe.</Absatz>
+      <Knopf titel="Ja, bestätigen" onPress={bestaetigen} />
+      <Knopf titel="Abbrechen" art="neben" onPress={() => router.back()} />
+      {fehler && <Text style={{ color: farben.notfall }}>Das hat nicht geklappt. Bitte versuch es noch einmal.</Text>}
+    </Seite>
+  );
+}

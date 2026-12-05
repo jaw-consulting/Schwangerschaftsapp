@@ -4,7 +4,7 @@ import { Text } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Kalenderdatum } from "../logik/datum";
 import { Absatz, Seite } from "../ui/bausteine";
-import { ZumEinstieg } from "../ui/umleitung";
+import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { farben } from "../ui/farben";
 import { TerminEingabe } from "../ui/TerminEingabe";
 
@@ -13,6 +13,7 @@ export default function TerminAendern() {
   const router = useRouter();
   const [fehler, setFehler] = useState<string | null>(null);
   if (!profil) return <ZumEinstieg />;
+  if (profil.beendetAm) return <ZumStart />;
 
   const speichern = async (termin: Kalenderdatum) => {
     try {

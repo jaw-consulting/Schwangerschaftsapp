@@ -1,0 +1,168 @@
+# Redaktionsoberfläche für Nestwerk (Decap CMS).
+# Die Autorin bearbeitet hier Formulare; jede Änderung wird als Commit in content/ gespeichert.
+# Anmeldung über Netlify Identity (Einladung per E-Mail), kein GitHub-Konto nötig.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Inhalt neu: {{collection}} {{slug}}"
+    update: "Inhalt geändert: {{collection}} {{slug}}"
+    delete: "Inhalt gelöscht: {{collection}} {{slug}}"
+# Lokal testen: `npx decap-server` im Projektordner, dann cms/index.html öffnen.
+local_backend: true
+locale: de
+media_folder: content/medien
+
+collections:
+  - name: lektionen
+    label: Lektionen
+    label_singular: Lektion
+    description: "Eine Lektion pro Eintrag, nach Redaktionsleitfaden Abschnitt 2. Neue Inhalte immer als Entwurf anlegen."
+    folder: content/lektionen
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titel
+    slug: "ssw-{{ssw}}-{{reihenfolge}}-{{slug}}"
+    summary: "SSW {{ssw}} · {{reihenfolge}}. {{titel}} ({{land}}, {{status}})"
+    sortable_fields: [ssw, reihenfolge, titel, status]
+    view_filters:
+      - { label: Entwürfe, field: status, pattern: entwurf }
+      - { label: Geprüft, field: status, pattern: geprueft }
+    view_groups:
+      - { label: SSW, field: ssw }
+    fields:
+      - { label: SSW, name: ssw, widget: number, value_type: int, min: 4, max: 42, hint: "Schwangerschaftswoche 4 bis 42" }
+      - { label: Reihenfolge in der Woche, name: reihenfolge, widget: number, value_type: int, min: 1, max: 9, default: 1 }
+      - label: Thema
+        name: thema
+        widget: select
+        options: ["Körper & Baby", "Ernährung", "Bewegung", "Vorsorge & Termine", "Geburtsvorbereitung", "Gefühle & Partnerschaft", "Recht & Geld"]
+      - label: Für
+        name: zielgruppe
+        widget: select
+        default: schwanger
+        options: [{ label: Schwangere, value: schwanger }, { label: "Partner:in", value: partner }]
+      - label: Land
+        name: land
+        widget: select
+        default: alle
+        hint: "Nur bei Unterschieden je Land (Vorsorge, Kosten, Recht) drei Fassungen schreiben, sonst 'alle'."
+        options: [{ label: "Alle Länder", value: alle }, { label: Schweiz, value: CH }, { label: Deutschland, value: DE }, { label: Österreich, value: AT }]
+      - { label: Titel, name: titel, widget: string, hint: "Höchstens 6 Wörter", pattern: ['^\s*(\S+\s+){0,5}\S+\s*$', "Bitte höchstens 6 Wörter"] }
+      - { label: Lernziel, name: lernziel, widget: string, hint: "Nach der Lektion weiss ich ..." }
+      - label: Erklärkarten
+        name: karten
+        widget: list
+        min: 1
+        max: 4
+        label_singular: Karte
+        summary: "{{fields.text}}"
+        fields:
+          - { label: Text, name: text, widget: text, hint: "Höchstens 40 Wörter", pattern: ['^\s*(\S+\s+){0,39}\S+\s*$', "Bitte höchstens 40 Wörter"] }
+      - label: Fragen
+        name: fragen
+        widget: list
+        required: false
+        max: 5
+        label_singular: Frage
+        hint: "3 bis 5 Fragen. Bei Warnzeichen-Lektionen keine Fragen, nur Karten."
+        typeKey: typ
+        types:
+          - label: "Quiz (1 richtig aus 3)"
+            name: quiz
+            summary: "Quiz: {{fields.frage}}"
+            fields:
+              - { label: Frage, name: frage, widget: string }
+              - { label: Antworten, name: antworten, widget: list, min: 3, max: 3, field: { label: Antwort, name: antwort, widget: string } }
+              - { label: "Nummer der richtigen Antwort (1, 2 oder 3)", name: richtig, widget: number, value_type: int, min: 1, max: 3, default: 1 }
+              - { label: Erklärung nach der Antwort, name: erklaerung, widget: text, hint: "1–2 Sätze, gilt für richtig und falsch" }
+          - label: "Wahr oder falsch"
+            name: wahrfalsch
+            summary: "Wahr/Falsch: {{fields.aussage}}"
+            fields:
+              - { label: Aussage, name: aussage, widget: string }
+              - { label: "Die Aussage ist wahr", name: wahr, widget: boolean, default: false }
+              - { label: Erklärung nach der Antwort, name: erklaerung, widget: text }
+          - label: "Wischen: Okay oder meiden?"
+            name: wischen
+            summary: "Wischen: {{fields.aussage}}"
+            fields:
+              - { label: "Lebensmittel oder Tätigkeit", name: aussage, widget: string }
+              - { label: "Ist okay (aus = besser meiden)", name: okay, widget: boolean, default: false }
+              - { label: Erklärung nach der Antwort, name: erklaerung, widget: text }
+      - label: Quellen
+        name: quellen
+        widget: list
+        label_singular: Quelle
+        summary: "{{fields.titel}}"
+        fields:
+          - { label: Titel, name: titel, widget: string }
+          - { label: Link, name: url, widget: string, required: false }
+          - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+      - { label: "Warnzeichen-Inhalt (Notfall-Hinweis wird angezeigt)", name: warnzeichen, widget: boolean, default: false }
+      - label: Status
+        name: status
+        widget: select
+        default: entwurf
+        hint: "'Geprüft' erst nach Freigabe durch die Hebamme, mit Name und Datum."
+        options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }]
+      - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
+      - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+
+  - name: wochen
+    label: Wochen
+    label_singular: Woche
+    description: "Wochenseite und Sammelkarte je SSW. Wochen werden nicht neu angelegt oder gelöscht."
+    folder: content/wochen
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: vergleich
+    summary: "SSW {{woche}}: {{vergleich}} ({{status}})"
+    sortable_fields: [woche, status]
+    fields:
+      - { label: SSW, name: woche, widget: number, value_type: int, min: 4, max: 42, hint: "Nicht ändern" }
+      - { label: Land, name: land, widget: select, default: alle, options: [{ label: "Alle Länder", value: alle }, { label: Schweiz, value: CH }, { label: Deutschland, value: DE }, { label: Österreich, value: AT }] }
+      - { label: "Baby so gross wie ...", name: vergleich, widget: string, hint: "Mit Artikel, z. B. 'eine Zitrone'" }
+      - { label: "Länge ca. (cm)", name: laengeCm, widget: number, value_type: float, required: false }
+      - { label: "Gewicht ca. (g)", name: gewichtG, widget: number, value_type: int, required: false }
+      - { label: Wochenüberblick, name: ueberblick, widget: text, hint: "2–3 Sätze" }
+      - { label: Sammelkarte, name: sammelkarte, widget: string, hint: "1 Satz, liebevoll" }
+      - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
+      - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
+      - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+
+  - name: laender
+    label: Länder
+    description: "Notrufnummern und Hilfsangebote je Land."
+    files:
+      - label: Länder
+        name: laender
+        file: content/laender.json
+        fields:
+          - label: Länder
+            name: laender
+            widget: list
+            allow_add: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Kürzel, name: code, widget: select, options: [CH, DE, AT] }
+              - { label: Name, name: name, widget: string }
+              - { label: Notrufnummer, name: notruf, widget: string }
+              - { label: Name des Notrufs, name: notrufName, widget: string }
+              - { label: Weitere Notrufnummer, name: notrufAlternativ, widget: string, required: false }
+              - label: "Hilfsangebote, wenn eine Schwangerschaft endet"
+                name: hilfsangebote
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Beschreibung, name: beschreibung, widget: string }
+                  - { label: Telefon, name: telefon, widget: string, required: false }
+                  - { label: Link, name: url, widget: string, required: false }
+              - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
+              - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
+              - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }

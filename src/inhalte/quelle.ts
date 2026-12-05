@@ -1,42 +1,96 @@
-import laenderDatei from "../../content/laender.json";
-import wochenDatei from "../../content/wochen.json";
-import { Inhaltsquelle, Landinfo, LAENDER, Land, Pruefstatus, Wocheninhalt } from "./typen";
+import gebuendelt from "./generiert/inhalte.json";
+import { Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Pruefstatus, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
+export const THEMEN = [
+  "Körper & Baby",
+  "Ernährung",
+  "Bewegung",
+  "Vorsorge & Termine",
+  "Geburtsvorbereitung",
+  "Gefühle & Partnerschaft",
+  "Recht & Geld",
+] as const;
 
-function pruefePruefstatus(e: Pruefstatus, wo: string) {
-  if (e.status !== "entwurf" && e.status !== "geprueft") throw new Error(`${wo}: status ungültig`);
-  if (e.status === "geprueft" && (!e.geprueftVon || !e.geprueftAm)) {
-    throw new Error(`${wo}: geprüfte Inhalte brauchen "geprueftVon" und "geprueftAm"`);
+function pruefePruefstatus(e: Pruefstatus, wo: string, fehler: string[]) {
+  if (e.status !== "entwurf" && e.status !== "geprueft") fehler.push(`${wo}: Status muss "entwurf" oder "geprueft" sein`);
+  if (e.status === "geprueft" && (!e.geprueftVon || !e.geprueftAm)) fehler.push(`${wo}: Geprüfte Inhalte brauchen "geprueftVon" und "geprueftAm"`);
+}
+
+function pruefeFrage(f: Frage, wo: string, fehler: string[]) {
+  if (!f.erklaerung) fehler.push(`${wo}: Erklärung fehlt`);
+  if (f.typ === "quiz") {
+    if (f.antworten?.length !== 3 || f.antworten.some((a) => !a)) fehler.push(`${wo}: Quiz braucht genau 3 Antworten`);
+    if (![1, 2, 3].includes(f.richtig)) fehler.push(`${wo}: "richtig" muss 1, 2 oder 3 sein`);
+  } else if (f.typ === "wahrfalsch") {
+    if (!f.aussage || typeof f.wahr !== "boolean") fehler.push(`${wo}: Aussage oder wahr/falsch fehlt`);
+  } else if (f.typ === "wischen") {
+    if (!f.aussage || typeof f.okay !== "boolean") fehler.push(`${wo}: Aussage oder okay/meiden fehlt`);
+  } else {
+    fehler.push(`${wo}: unbekannter Fragetyp`);
   }
 }
 
-/** Prüft die Inhalte beim Laden, damit Fehler in der Inhaltsquelle sofort auffallen. */
-export function pruefeInhalte(wochen: Wocheninhalt[], laender: Landinfo[]): void {
+function pruefeLektion(l: Lektion, fehler: string[]) {
+  const wo = `Lektion ${l.id}`;
+  if (!Number.isInteger(l.ssw) || l.ssw < ERSTE_WOCHE || l.ssw > LETZTE_WOCHE) fehler.push(`${wo}: SSW ausserhalb ${ERSTE_WOCHE}–${LETZTE_WOCHE}`);
+  if (!Number.isInteger(l.reihenfolge)) fehler.push(`${wo}: Reihenfolge fehlt`);
+  if (!(THEMEN as readonly string[]).includes(l.thema)) fehler.push(`${wo}: unbekanntes Thema "${l.thema}"`);
+  if (l.zielgruppe !== "schwanger" && l.zielgruppe !== "partner") fehler.push(`${wo}: Zielgruppe ungültig`);
+  if (l.land !== "alle" && !LAENDER.includes(l.land)) fehler.push(`${wo}: Land ungültig`);
+  if (!l.titel || !l.lernziel) fehler.push(`${wo}: Titel oder Lernziel fehlt`);
+  if (!l.karten?.length || l.karten.length > 4 || l.karten.some((k) => !k.text)) fehler.push(`${wo}: 1 bis 4 Erklärkarten nötig`);
+  // Warnzeichen-Lektionen dürfen ohne Fragen auskommen (nie "falsch" bei Warnzeichen).
+  if (!l.warnzeichen && !l.fragen?.length) fehler.push(`${wo}: mindestens eine Frage nötig`);
+  (l.fragen ?? []).forEach((f, i) => pruefeFrage(f, `${wo}, Frage ${i + 1}`, fehler));
+  if (typeof l.warnzeichen !== "boolean") fehler.push(`${wo}: Warnzeichen ja/nein fehlt`);
+  if (l.status === "geprueft" && !l.quellen?.some((q) => q.url)) fehler.push(`${wo}: Geprüfte Lektionen brauchen eine Quelle mit Link`);
+  pruefePruefstatus(l, wo, fehler);
+}
+
+/** Prüft alle Inhalte und liefert verständliche Fehlermeldungen (für Redaktion und Tests). */
+export function inhaltsfehler(q: Inhaltsquelle): string[] {
+  const fehler: string[] = [];
+  const wochen = q.wochen();
   for (const w of wochen) {
-    const wo = `Woche ${w.woche} (${w.land})`;
-    if (!Number.isInteger(w.woche) || w.woche < ERSTE_WOCHE || w.woche > LETZTE_WOCHE) throw new Error(`${wo}: Woche ausserhalb ${ERSTE_WOCHE}–${LETZTE_WOCHE}`);
-    if (w.land !== "alle" && !LAENDER.includes(w.land)) throw new Error(`${wo}: Land ungültig`);
-    if (!w.vergleich || !w.ueberblick) throw new Error(`${wo}: Text fehlt`);
-    pruefePruefstatus(w, wo);
+    const wo = `Woche ${w.woche} (${w.id})`;
+    if (!Number.isInteger(w.woche) || w.woche < ERSTE_WOCHE || w.woche > LETZTE_WOCHE) fehler.push(`${wo}: Woche ausserhalb ${ERSTE_WOCHE}–${LETZTE_WOCHE}`);
+    if (w.land !== "alle" && !LAENDER.includes(w.land)) fehler.push(`${wo}: Land ungültig`);
+    if (!w.vergleich || !w.ueberblick || !w.sammelkarte) fehler.push(`${wo}: Vergleich, Überblick oder Sammelkarte fehlt`);
+    pruefePruefstatus(w, wo, fehler);
   }
   for (let woche = ERSTE_WOCHE; woche <= LETZTE_WOCHE; woche++) {
-    if (!wochen.some((w) => w.woche === woche && w.land === "alle")) {
-      throw new Error(`Woche ${woche}: Eintrag für "alle" Länder fehlt`);
-    }
+    if (!wochen.some((w) => w.woche === woche && w.land === "alle")) fehler.push(`Woche ${woche}: Eintrag für "alle" Länder fehlt`);
   }
   for (const land of LAENDER) {
-    const l = laender.find((x) => x.code === land);
-    if (!l) throw new Error(`Land ${land} fehlt`);
-    if (!l.notruf) throw new Error(`Land ${land}: Notrufnummer fehlt`);
-    pruefePruefstatus(l, `Land ${land}`);
+    const l = q.laender().find((x) => x.code === land);
+    if (!l) {
+      fehler.push(`Land ${land} fehlt`);
+      continue;
+    }
+    if (!l.notruf) fehler.push(`Land ${land}: Notrufnummer fehlt`);
+    if (!l.hilfsangebote?.length) fehler.push(`Land ${land}: Hilfsangebote fehlen`);
+    pruefePruefstatus(l, `Land ${land}`, fehler);
   }
+  const ids = new Set<string>();
+  for (const l of q.lektionen()) {
+    if (ids.has(l.id)) fehler.push(`Lektion ${l.id}: doppelt`);
+    ids.add(l.id);
+    pruefeLektion(l, fehler);
+  }
+  return fehler;
+}
+
+export function pruefeInhalte(q: Inhaltsquelle): void {
+  const fehler = inhaltsfehler(q);
+  if (fehler.length) throw new Error(`Inhalte fehlerhaft:\n- ${fehler.join("\n- ")}`);
 }
 
 export const dateiQuelle: Inhaltsquelle = {
-  wochen: () => wochenDatei.wochen as Wocheninhalt[],
-  laender: () => laenderDatei.laender as Landinfo[],
+  wochen: () => gebuendelt.wochen as Wocheninhalt[],
+  laender: () => gebuendelt.laender as Landinfo[],
+  lektionen: () => gebuendelt.lektionen as Lektion[],
 };
 
 /** Inhalt für eine Woche und ein Land. Länderspezifische Einträge gehen vor "alle". */
@@ -52,4 +106,16 @@ export function landinfo(quelle: Inhaltsquelle, land: Land): Landinfo {
   const l = quelle.laender().find((x) => x.code === land);
   if (!l) throw new Error(`Keine Länderdaten für ${land}`);
   return l;
+}
+
+/** Wochenpaket: Lektionen einer Woche für Land und Rolle, sortiert. Länderlektionen ergänzen die allgemeinen. */
+export function wochenpaket(quelle: Inhaltsquelle, woche: number, land: Land, zielgruppe: Zielgruppe): Lektion[] {
+  return quelle
+    .lektionen()
+    .filter((l) => l.ssw === woche && l.zielgruppe === zielgruppe && (l.land === "alle" || l.land === land))
+    .sort((a, b) => a.reihenfolge - b.reihenfolge || a.id.localeCompare(b.id));
+}
+
+export function lektion(quelle: Inhaltsquelle, id: string): Lektion | undefined {
+  return quelle.lektionen().find((l) => l.id === id);
 }

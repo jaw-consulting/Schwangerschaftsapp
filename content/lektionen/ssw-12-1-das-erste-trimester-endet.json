@@ -1,0 +1,53 @@
+{
+  "ssw": 12,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Das erste Trimester endet",
+  "lernziel": "Ich weiss, was in den ersten zwölf Wochen passiert ist.",
+  "karten": [
+    {
+      "text": "Am Ende der 12. Woche sind die Organe deines Babys angelegt. Ab jetzt geht es vor allem ums Wachsen und Reifen."
+    },
+    {
+      "text": "Bei vielen wird die Übelkeit im zweiten Trimester besser. Bei manchen dauert sie länger, und das ist kein schlechtes Zeichen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was ist am Ende des ersten Trimesters schon angelegt?",
+      "antworten": [
+        "Die Organe",
+        "Nur das Herz",
+        "Noch gar nichts"
+      ],
+      "richtig": 1,
+      "erklaerung": "Die Organe sind angelegt. Jetzt wachsen und reifen sie weiter."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei allen Schwangeren hört die Übelkeit genau mit SSW 13 auf.",
+      "wahr": false,
+      "erklaerung": "Bei vielen wird sie besser, aber nicht bei allen gleich. Wenn sie dich sehr belastet, sprich mit deiner Ärztin oder Hebamme."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ab jetzt geht es beim Baby vor allem ums Wachsen.",
+      "wahr": true,
+      "erklaerung": "Genau. Die Anlagen sind da, jetzt wird gewachsen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

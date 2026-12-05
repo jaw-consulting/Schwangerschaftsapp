@@ -12,9 +12,11 @@ export type Profil = {
   rolle: Rolle;
   termin: Kalenderdatum;
   einwilligungAm: string;
+  /** Gesetzt, wenn die Schwangerschaft beendet ist (S-1). Dann keine Baby-Inhalte mehr. */
+  beendetAm: string | null;
 };
 
-type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string };
+type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null };
 
 export interface Speicher {
   lesen(schluessel: string): Promise<string | null>;
@@ -23,9 +25,10 @@ export interface Speicher {
 }
 
 export const PROFIL_SCHLUESSEL = "nestwerk.profil";
+export const FORTSCHRITT_SCHLUESSEL = "nestwerk.fortschritt";
 
 export function serialisiere(p: Profil): string {
-  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm };
+  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm };
   return JSON.stringify(g);
 }
 
@@ -39,7 +42,8 @@ export function deserialisiere(text: string | null): Profil | null {
     if (!LAENDER.includes(g.land as Land)) return null;
     if (g.rolle !== "schwanger" && g.rolle !== "partner") return null;
     if (typeof g.einwilligungAm !== "string") return null;
-    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm };
+    const beendetAm = typeof g.beendetAm === "string" ? g.beendetAm : null;
+    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm };
   } catch {
     return null;
   }
@@ -53,6 +57,7 @@ export async function profilSpeichern(s: Speicher, p: Profil): Promise<void> {
   await s.schreiben(PROFIL_SCHLUESSEL, serialisiere(p));
 }
 
-export async function allesLoeschen(s: Speicher): Promise<void> {
-  await s.loeschen(PROFIL_SCHLUESSEL);
+export async function allesLoeschen(profilSpeicher: Speicher, fortschrittSpeicher: Speicher): Promise<void> {
+  await fortschrittSpeicher.loeschen(FORTSCHRITT_SCHLUESSEL);
+  await profilSpeicher.loeschen(PROFIL_SCHLUESSEL);
 }

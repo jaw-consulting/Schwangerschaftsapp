@@ -1,0 +1,47 @@
+{
+  "ssw": 12,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Gefühle dürfen schwanken",
+  "lernziel": "Ich weiss, dass gemischte Gefühle normal sind.",
+  "karten": [
+    {
+      "text": "Freude, Sorge, Müdigkeit, Vorfreude: In der Schwangerschaft kann alles gleichzeitig da sein. Das ist normal."
+    },
+    {
+      "text": "Wenn Sorgen gross werden oder lange bleiben, hilft Reden: mit deiner Hebamme, deiner Ärztin oder einer vertrauten Person."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es ist normal, sich zu freuen und gleichzeitig Sorgen zu haben.",
+      "wahr": true,
+      "erklaerung": "Ja. Gemischte Gefühle gehören dazu."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft, wenn Sorgen gross werden?",
+      "antworten": [
+        "Darüber reden, zum Beispiel mit der Hebamme",
+        "Alles mit sich allein ausmachen",
+        "Nachts in Foren lesen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Reden entlastet. Hebammen und Ärztinnen kennen diese Sorgen gut."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

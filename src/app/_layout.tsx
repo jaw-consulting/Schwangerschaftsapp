@@ -32,6 +32,10 @@ function Navigation() {
       <Stack.Screen name="einstieg" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="einstellungen" options={{ title: "Einstellungen" }} />
       <Stack.Screen name="termin" options={{ title: "Geburtstermin ändern" }} />
+      <Stack.Screen name="pfad" options={{ title: "Lernpfad" }} />
+      <Stack.Screen name="lektion/[id]" options={{ title: "Lektion" }} />
+      <Stack.Screen name="album" options={{ title: "Album" }} />
+      <Stack.Screen name="beenden" options={{ title: "" }} />
       <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
       <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />
     </Stack>

@@ -1,0 +1,47 @@
+{
+  "ssw": 14,
+  "reihenfolge": 4,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Gemeinsam planen",
+  "lernziel": "Ich weiss, worüber wir jetzt gut reden können.",
+  "karten": [
+    {
+      "text": "Jetzt ist eine gute Zeit, um gemeinsam Wünsche und Sorgen zu besprechen: Wie stellt ihr euch die Geburt vor? Wer unterstützt euch danach?"
+    },
+    {
+      "text": "Viele Geburtsvorbereitungskurse sind schnell ausgebucht. Es lohnt sich, sich früh zu informieren."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es hilft, Sorgen und Wünsche mit der Partnerin oder dem Partner zu besprechen.",
+      "wahr": true,
+      "erklaerung": "Ja. Reden verbindet und entlastet."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was lohnt sich jetzt schon?",
+      "antworten": [
+        "Sich über Geburtsvorbereitungskurse informieren",
+        "Die Kliniktasche packen",
+        "Alles allein entscheiden"
+      ],
+      "richtig": 1,
+      "erklaerung": "Viele Kurse sind schnell voll, früh schauen lohnt sich."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
