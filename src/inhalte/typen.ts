@@ -22,6 +22,8 @@ export type Landinfo = Pruefstatus & {
   name: string;
   notruf: string;
   notrufName: string;
+  /** Weitere Notrufnummer, die im Land auch funktioniert (z. B. 112 in der Schweiz). */
+  notrufAlternativ: string | null;
 };
 
 /** Woher die App ihre Inhalte bekommt. Heute aus content/*.json, später z. B. aus Supabase. */

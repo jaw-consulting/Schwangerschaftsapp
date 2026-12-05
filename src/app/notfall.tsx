@@ -23,6 +23,7 @@ export default function Notfall() {
         <View key={l.code} style={s.land}>
           <Absatz>
             {l.name}: {l.notrufName} {l.notruf}
+            {l.notrufAlternativ ? `, oder ${l.notrufAlternativ}` : ""}
           </Absatz>
           <Knopf titel={`${l.notruf} anrufen`} art="gefahr" onPress={() => Linking.openURL(`tel:${l.notruf}`)} />
         </View>

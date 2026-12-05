@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Länderdaten. Status entwurf, Notrufnummern gemäss spec.md S-5.",
+  "_hinweis": "Länderdaten. Status entwurf, Notrufnummern gemäss spec.md S-5 und dev-fragen F15 (CH: 144, oder 112).",
   "laender": [
     {
       "code": "CH",
@@ -8,7 +8,8 @@
       "notrufName": "Sanitätsnotruf",
       "status": "entwurf",
       "geprueftVon": null,
-      "geprueftAm": null
+      "geprueftAm": null,
+      "notrufAlternativ": "112"
     },
     {
       "code": "DE",
@@ -17,7 +18,8 @@
       "notrufName": "Notruf",
       "status": "entwurf",
       "geprueftVon": null,
-      "geprueftAm": null
+      "geprueftAm": null,
+      "notrufAlternativ": null
     },
     {
       "code": "AT",
@@ -26,7 +28,8 @@
       "notrufName": "Euro-Notruf",
       "status": "entwurf",
       "geprueftVon": null,
-      "geprueftAm": null
+      "geprueftAm": null,
+      "notrufAlternativ": null
     }
   ]
 }
