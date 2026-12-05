@@ -29,4 +29,4 @@
 | 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | Annahme: kein Kontakt, Budget einplanen; Personen noch suchen |
 | 26 | Funktionen | Ideen aus Liven-Screenshots: I-1 Wachstumskarten-Album, I-2 Kurs verschenken, I-3 Brief ans Baby, I-4 Atemübungen (Phase 2); KI-Begleiter bewusst nicht | erledigt: F-11–F-13 im MVP, I-4 Phase 2, kein KI-Begleiter |
 | 27 | Inhalte | Wer erstellt die Inhalte (ca. 40 Wochen × 5–7 Lektionen, PDFs, Länderfassungen)? Vorschlag: Entwurf aus offiziellen Quellen (BAG, BZgA/familienplanung.de, AT-Gesundheitsportal), Prüfung durch Hebamme | gefragt 05.12. |
-| 28 | Validierung | Auftrag 1 als testbarer Prototyp für 5–10 Erstgebärende (E-7): wer rekrutiert Testpersonen? | gefragt 05.12. |
+| 28 | Validierung | Auftrag 1 als testbarer Prototyp für 5–10 Erstgebärende (E-7): Jamal 05.12.: 'wir testen alles selbst'. CPO-Einwand: Selbsttest prüft Technik, nicht ob Erstgebärende sich sicherer fühlen. Vorschlag: zusätzlich kleine geschlossene Beta vor öffentlichem Start | Kompromiss gefragt |

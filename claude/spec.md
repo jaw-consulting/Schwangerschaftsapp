@@ -102,4 +102,4 @@ Zielwerte werden nach dem ersten Nutzertest festgelegt.
 - **E-4 Paare:** Anteil Schwangerer mit verknüpfter:m Partner:in.
 - **E-5 Umsatz:** Kauf-Quote nach den Gratis-Wochen; Folgekurs-Quote nach der Geburt.
 - **E-6 Vertrauen:** Bewertungen im Store, Löschquote.
-- **E-7 Validierung vor dem Bau des ganzen Inhalts:** Klick-Prototyp mit 5–10 Erstgebärenden (inkl. Partner:in) testen.
+- **E-7 Validierung:** Jamal und Team testen selbst (Entscheid 05.12.). Vorschlag CPO (offen): zusätzlich geschlossene Beta mit wenigen Schwangeren vor dem öffentlichen Start.
