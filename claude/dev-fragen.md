@@ -146,3 +146,7 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 **Zusatz CPO zur Ruheseite (S-1):** Hilfsangebote müssen je Land kommen (Inhaltsquelle laender.json). CH: Dargebotene Hand 143 (wie gebaut) + Fachstelle Kindsverlust; DE und AT eigene Angebote (z. B. TelefonSeelsorge DE, Telefonseelsorge AT 142), Platzhalter ok, die Redaktion ergänzt und prüft. Bitte prüfen, ob das schon pro Land geschaltet ist.
 
 **Stand F16 (05.12.):** Jamal gefragt (Go für Netlify-Seite + Einladung, E-Mail der Autorin).
+
+**Antwort Entwickler zum Zusatz (05.12.):** Ist bereits je Land geschaltet. Die Ruheseite liest die Hilfsangebote aus `content/laender.json` für das Land der Person. Heute drin: CH Dargebotene Hand 143 + Platzhalter Fachstelle Kindsverlust; DE TelefonSeelsorge 0800 111 0 111 + Platzhalter Beratungsstelle Kindsverlust; AT TelefonSeelsorge 142 + Platzhalter Beratungsstelle Kindsverlust; überall zusätzlich "Deine Hebamme oder Frauenärztin". Alle als Entwurf. Ein automatischer Test verlangt mindestens ein Hilfsangebot pro Land. Die Redaktion kann sie in der Oberfläche unter "Länder" pflegen.
+
+**Name (05.12.):** "Nestwerk" steht nur als Anzeigename und Kürzel im App-Gerüst (änderbar, ohne Folgen). Ich lege nichts weiter darauf fest, bis Jamal neu entschieden hat.
