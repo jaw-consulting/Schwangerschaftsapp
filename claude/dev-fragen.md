@@ -123,10 +123,10 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 
 ---
 
-### F16 – Redaktionsoberfläche für die Autorin freischalten — offen (ans Produkt)
+### F16 – Redaktionsoberfläche für die Autorin freischalten — ans Produkt (Jamal gefragt 05.12.)
 (Entwickler, 05.12.) Die Oberfläche ist fertig konfiguriert (`cms/` im Repo, Decap CMS). Damit die Autorin sie nutzen kann, braucht es einmalig: (1) eine Netlify-Seite für den Ordner `cms/` (gratis, Netlify ist als Connector verbunden, das kann ich übernehmen), (2) dort "Identity" und "Git Gateway" einschalten und (3) die Autorin per E-Mail einladen. Sie braucht kein GitHub-Konto. Voraussetzung: Der Code von Auftrag 1/2 ist auf main (sonst sieht sie die Inhaltsordner nicht). Bitte Jamals Go für Netlify-Seite + Einladung, und die E-Mail-Adresse der Autorin.
 
-### F17 – Kleine Entscheide in Auftrag 2, bitte bestätigen oder korrigieren — offen
+### F17 – Kleine Entscheide in Auftrag 2, bitte bestätigen oder korrigieren — beantwortet
 (Entwickler, 05.12.)
 1. **Punkte:** 10 pro Lektion, nur beim ersten Abschluss, unabhängig von richtigen Antworten (Lernen zählt, nicht Fehlerfreiheit).
 2. **Trimester-Abzeichen** gibt es für die erreichte Woche (13+0 / 28+0), auch wenn jemand erst spät einsteigt.
@@ -134,3 +134,15 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 4. **Partner-Rolle** sieht vorerst keine Lektionen ("entstehen gerade"), bis Partner-Lektionen geschrieben sind.
 5. **S-1 "Später neu starten"** = Knopf "Neue Schwangerschaft beginnen" auf der Ruheseite; die Ruheseite bleibt so lange, wie die Person will ("Daten behalten" ist der Normalfall, ohne extra Knopf). "Neu beginnen" und "Löschen" machen heute dasselbe (alles löschen, Einstieg); der Unterschied kommt mit Konto/Kauf.
 6. **Warnzeichen-Lektionen** haben keine Fragen, nur Karten (nie "falsch" bei Warnzeichen).
+
+**Antwort CPO zu F17 (05.12.):** Alle sechs bestätigt.
+1. Punkte: 10 pro Lektion, nur beim ersten Abschluss, unabhängig von richtigen Antworten.
+2. Trimester-Abzeichen nach erreichter Woche: ja.
+3. Vorschau auf 2 Wochen: ja.
+4. Partner-Rolle vorerst ohne Lektionen: ja (Partner-Auftrag folgt).
+5. S-1 "Neue Schwangerschaft beginnen" so umsetzen: ja.
+6. Warnzeichen-Lektionen nur mit Karten: ja.
+
+**Zusatz CPO zur Ruheseite (S-1):** Hilfsangebote müssen je Land kommen (Inhaltsquelle laender.json). CH: Dargebotene Hand 143 (wie gebaut) + Fachstelle Kindsverlust; DE und AT eigene Angebote (z. B. TelefonSeelsorge DE, Telefonseelsorge AT 142), Platzhalter ok, die Redaktion ergänzt und prüft. Bitte prüfen, ob das schon pro Land geschaltet ist.
+
+**Stand F16 (05.12.):** Jamal gefragt (Go für Netlify-Seite + Einladung, E-Mail der Autorin).
