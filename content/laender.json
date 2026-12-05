@@ -1,0 +1,32 @@
+{
+  "_hinweis": "Länderdaten. Status entwurf, Notrufnummern gemäss spec.md S-5.",
+  "laender": [
+    {
+      "code": "CH",
+      "name": "Schweiz",
+      "notruf": "144",
+      "notrufName": "Sanitätsnotruf",
+      "status": "entwurf",
+      "geprueftVon": null,
+      "geprueftAm": null
+    },
+    {
+      "code": "DE",
+      "name": "Deutschland",
+      "notruf": "112",
+      "notrufName": "Notruf",
+      "status": "entwurf",
+      "geprueftVon": null,
+      "geprueftAm": null
+    },
+    {
+      "code": "AT",
+      "name": "Österreich",
+      "notruf": "112",
+      "notrufName": "Euro-Notruf",
+      "status": "entwurf",
+      "geprueftVon": null,
+      "geprueftAm": null
+    }
+  ]
+}

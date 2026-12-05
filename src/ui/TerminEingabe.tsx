@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Kalenderdatum, alsText, ausEingabe, heute } from "../logik/datum";
+import { pruefeTermin, terminAusPeriode } from "../logik/schwangerschaft";
+import { Absatz, Auswahl, Knopf } from "./bausteine";
+import { farben } from "./farben";
+
+type Art = "termin" | "periode";
+
+/** Eingabe von Geburtstermin oder erstem Tag der letzten Periode, mit Plausibilitätsprüfung. */
+export function TerminEingabe({
+  start,
+  knopfTitel,
+  onFertig,
+}: {
+  start?: Kalenderdatum;
+  knopfTitel: string;
+  onFertig: (termin: Kalenderdatum) => void;
+}) {
+  const [art, setArt] = useState<Art>("termin");
+  const [text, setText] = useState(start ? alsText(start) : "");
+  const [fehler, setFehler] = useState<string | null>(null);
+
+  const weiter = () => {
+    const datum = ausEingabe(text);
+    if (!datum) {
+      setFehler("Bitte gib das Datum so ein: TT.MM.JJJJ, zum Beispiel 14.06.2027.");
+      return;
+    }
+    const termin = art === "termin" ? datum : terminAusPeriode(datum);
+    const ergebnis = pruefeTermin(termin, heute());
+    if (!ergebnis.ok) {
+      setFehler(ergebnis.grund);
+      return;
+    }
+    setFehler(null);
+    onFertig(termin);
+  };
+
+  return (
+    <View style={s.box}>
+      <Auswahl<Art>
+        optionen={[
+          { wert: "termin", titel: "Ich kenne den Geburtstermin" },
+          { wert: "periode", titel: "Ich kenne den ersten Tag der letzten Periode" },
+        ]}
+        wert={art}
+        onWahl={(a) => {
+          setArt(a);
+          setFehler(null);
+        }}
+      />
+      <Text style={s.label}>{art === "termin" ? "Errechneter Geburtstermin" : "Erster Tag der letzten Periode"}</Text>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder="TT.MM.JJJJ"
+        keyboardType="numbers-and-punctuation"
+        autoCorrect={false}
+        maxLength={10}
+        accessibilityLabel={art === "termin" ? "Geburtstermin" : "Erster Tag der letzten Periode"}
+        style={s.feld}
+        onSubmitEditing={weiter}
+      />
+      {art === "periode" && <Absatz leise>Nestwerk rechnet daraus den Geburtstermin (plus 280 Tage). Du kannst ihn später jederzeit anpassen.</Absatz>}
+      {fehler && (
+        <Text style={s.fehler} accessibilityRole="alert">
+          {fehler}
+        </Text>
+      )}
+      <Knopf titel={knopfTitel} onPress={weiter} deaktiviert={text.trim().length === 0} />
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  box: { gap: 12 },
+  label: { fontSize: 15, fontWeight: "600", color: farben.text },
+  feld: { borderWidth: 1, borderColor: farben.rahmen, borderRadius: 12, padding: 14, fontSize: 18, backgroundColor: farben.flaeche, color: farben.text },
+  fehler: { color: farben.notfall, fontSize: 15 },
+});

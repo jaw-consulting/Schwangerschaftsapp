@@ -20,4 +20,13 @@ npm install
 npm start           # Entwicklungsserver (Expo Go oder Simulator)
 npm run typecheck
 npm run lint
+npm test
 ```
+
+## Inhalte
+Wochentexte und Baby-Grössen liegen in `content/wochen.json`, Länderdaten (Notrufnummern) in `content/laender.json`.
+Jeder Eintrag hat `land` (alle/CH/DE/AT), `status` (entwurf/geprueft), `geprueftVon` und `geprueftAm`.
+Die App prüft die Dateien beim Start (`src/inhalte/quelle.ts`); `npm test` meldet fehlende Wochen oder Prüfvermerke.
+
+## Daten
+Ohne Konto speichert die App nur Land, Rolle, Geburtstermin und den Zeitpunkt der Einwilligung, verschlüsselt auf dem Gerät (`expo-secure-store`).
