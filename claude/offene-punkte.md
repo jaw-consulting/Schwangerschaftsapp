@@ -21,7 +21,7 @@
 | 17 | Funktionen | MVP-Liste F-01 bis F-10 bestätigen; Forum/Tracker raus aus MVP? | erledigt: bestätigt, ohne Forum/Tracker |
 | 18 | Funktionen | Was ist der "Preis" am Ende der Schwangerschaft? | erledigt: Urkunde + Rabatt |
 | 19 | Inhalte | Wer prüft Inhalte fachlich (Hebamme/Gynäkologin), Budget? | offen |
-| 20 | Organisation | Name: erledigt (Nestwerk, Kurs Kugelzeit). Offen: Markenprüfung CH/DE/AT/EU, Domain (z. B. nestwerk.ch), App-Kennung danach festlegen (Vorschlag ch.nestwerk.app, nach Store-Upload unveränderbar) | vor erstem Test-Build |
+| 20 | Organisation | Name: erledigt (Nestwerk, Kurs Kugelzeit). 05.12.: nestwerk.ch und nestwerk.de vergeben (keine aktive Website gefunden). Offen: Markenprüfung via TMview, Alternativ-Domain (nestwerk.app / kugelzeit.ch), App-Kennung danach (z. B. app.nestwerk, nach Store-Upload unveränderbar) | vor erstem Test-Build |
 | 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
 | 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | erledigt: A-4 bis A-6 |
 | 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | erledigt 05.12. |
