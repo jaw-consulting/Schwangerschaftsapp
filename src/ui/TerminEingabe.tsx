@@ -4,6 +4,7 @@ import { Kalenderdatum, alsText, ausEingabe, heute } from "../logik/datum";
 import { pruefeTermin, terminAusPeriode } from "../logik/schwangerschaft";
 import { Absatz, Auswahl, Knopf } from "./bausteine";
 import { farben } from "./farben";
+import { APP_NAME } from "../marke";
 
 type Art = "termin" | "periode";
 
@@ -62,7 +63,7 @@ export function TerminEingabe({
         style={s.feld}
         onSubmitEditing={weiter}
       />
-      {art === "periode" && <Absatz leise>Nestwerk rechnet daraus den Geburtstermin (plus 280 Tage). Du kannst ihn später jederzeit anpassen.</Absatz>}
+      {art === "periode" && <Absatz leise>{APP_NAME} rechnet daraus den Geburtstermin (plus 280 Tage). Du kannst ihn später jederzeit anpassen.</Absatz>}
       {fehler && (
         <Text style={s.fehler} accessibilityRole="alert">
           {fehler}

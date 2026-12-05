@@ -11,6 +11,7 @@ import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Seite } from "
 import { farben } from "../ui/farben";
 import { Ruheseite } from "../ui/Ruheseite";
 import { ZumEinstieg } from "../ui/umleitung";
+import { APP_NAME } from "../marke";
 
 export default function Start() {
   const { profil } = useProfil();
@@ -18,7 +19,7 @@ export default function Start() {
   if (profil.beendetAm) {
     return (
       <>
-        <Stack.Screen options={{ title: "Nestwerk", headerRight: () => null }} />
+        <Stack.Screen options={{ title: APP_NAME, headerRight: () => null }} />
         <Ruheseite />
       </>
     );

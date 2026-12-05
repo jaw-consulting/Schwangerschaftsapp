@@ -5,6 +5,7 @@ import { inhalte, landinfo } from "../inhalte";
 import { Absatz, Karte, Knopf, Seite, Titel } from "./bausteine";
 import { farben } from "./farben";
 import { NotfallHinweis } from "./NotfallHinweis";
+import { APP_NAME } from "../marke";
 
 /**
  * S-1: Ruhige Seite nach dem Ende einer Schwangerschaft.
@@ -59,7 +60,7 @@ export function Ruheseite() {
         <Knopf
           titel="Neue Schwangerschaft beginnen"
           art="neben"
-          onPress={() => loeschen("Neu beginnen?", "Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und Nestwerk startet mit dem Einstieg.")}
+          onPress={() => loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.`)}
         />
         <Knopf
           titel="Alle Daten löschen"

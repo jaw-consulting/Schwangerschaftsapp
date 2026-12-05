@@ -5,6 +5,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+import { APP_NAME } from "../marke";
 
 /** S-1: Bestätigung ohne Begründungspflicht. */
 export default function Beenden() {
@@ -27,7 +28,7 @@ export default function Beenden() {
   return (
     <Seite>
       <Titel>Deine Schwangerschaft hat geendet</Titel>
-      <Absatz>Wenn du das bestätigst, zeigt Nestwerk keine Wochen- und Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
+      <Absatz>Wenn du das bestätigst, zeigt {APP_NAME} keine Wochen- und Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
       <Absatz leise>Deine Daten werden dabei nicht gelöscht. Was mit ihnen passiert, entscheidest du danach in Ruhe.</Absatz>
       <Knopf titel="Ja, bestätigen" onPress={bestaetigen} />
       <Knopf titel="Abbrechen" art="neben" onPress={() => router.back()} />

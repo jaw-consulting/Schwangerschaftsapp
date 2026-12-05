@@ -1,4 +1,4 @@
-# Redaktionsoberfläche für Nestwerk (Decap CMS).
+# Redaktionsoberfläche für Sprössling (Decap CMS).
 # Die Autorin bearbeitet hier Formulare; jede Änderung wird als Commit in content/ gespeichert.
 # Anmeldung über Netlify Identity (Einladung per E-Mail), kein GitHub-Konto nötig.
 backend:

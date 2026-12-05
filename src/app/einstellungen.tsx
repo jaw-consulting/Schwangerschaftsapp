@@ -6,6 +6,7 @@ import { alsText } from "../logik/datum";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { farben } from "../ui/farben";
+import { APP_NAME } from "../marke";
 
 export default function Einstellungen() {
   const { profil, datenLoeschen } = useProfil();
@@ -58,7 +59,7 @@ export default function Einstellungen() {
       </Link>
 
       <View style={s.loeschen}>
-        <Absatz leise>Deine Daten liegen nur auf diesem Gerät. Wenn du sie löschst, startet Nestwerk wieder mit dem Einstieg.</Absatz>
+        <Absatz leise>Deine Daten liegen nur auf diesem Gerät. Wenn du sie löschst, startet {APP_NAME} wieder mit dem Einstieg.</Absatz>
         <Knopf titel="Alle Daten löschen" art="gefahr" onPress={loeschenFragen} />
       </View>
     </Seite>

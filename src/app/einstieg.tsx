@@ -8,6 +8,7 @@ import { Kalenderdatum } from "../logik/datum";
 import { Absatz, Auswahl, KeinErsatzHinweis, Knopf, Seite, Titel } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { TerminEingabe } from "../ui/TerminEingabe";
+import { APP_NAME } from "../marke";
 
 type Schritt = "willkommen" | "einwilligung" | "land" | "rolle" | "termin";
 const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "termin"];
@@ -54,7 +55,7 @@ export default function Einstieg() {
 
       {schritt === "willkommen" && (
         <>
-          <Titel>Willkommen bei Nestwerk</Titel>
+          <Titel>Willkommen bei {APP_NAME}</Titel>
           <Absatz>Kugelzeit begleitet dich Woche für Woche durch deine Schwangerschaft: jeden Tag ein paar Minuten geprüftes Wissen, passend zu deiner Woche. Für dich und, wenn du magst, für dein:e Partner:in.</Absatz>
           <Absatz leise>Du brauchst kein Konto. Deine Angaben bleiben auf diesem Gerät.</Absatz>
           <Knopf titel="Los geht's" onPress={weiter} />
@@ -64,14 +65,14 @@ export default function Einstieg() {
       {schritt === "einwilligung" && (
         <>
           <Titel>Deine Daten</Titel>
-          <Absatz>Damit Nestwerk dir die passende Woche zeigen kann, speichern wir drei Dinge: dein Land, deine Rolle und den Geburtstermin. Weil es um eine Schwangerschaft geht, gelten das als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
+          <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir drei Dinge: dein Land, deine Rolle und den Geburtstermin. Weil es um eine Schwangerschaft geht, gelten das als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
           <Absatz>Die Daten bleiben verschlüsselt auf diesem Gerät. Es gibt keine Werbung und kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
           <Link href="/datenschutz" style={s.link}>
             Mehr zum Datenschutz
           </Link>
           {nachgefragt && (
             <View style={s.info}>
-              <Absatz>Kein Problem. Ohne diese Angaben kann Nestwerk dir leider keine Woche zeigen. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen.</Absatz>
+              <Absatz>Kein Problem. Ohne diese Angaben kann {APP_NAME} dir leider keine Woche zeigen. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen.</Absatz>
             </View>
           )}
           <Knopf
@@ -96,7 +97,7 @@ export default function Einstieg() {
 
       {schritt === "rolle" && (
         <>
-          <Titel>Wer nutzt Nestwerk?</Titel>
+          <Titel>Wer nutzt {APP_NAME}?</Titel>
           <Auswahl<Rolle>
             optionen={[
               { wert: "schwanger", titel: "Ich bin schwanger" },

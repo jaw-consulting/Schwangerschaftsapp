@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { farben } from "./farben";
+import { APP_NAME } from "../marke";
 
 export function Seite({ children }: { children: ReactNode }) {
   return (
@@ -97,7 +98,7 @@ export function EntwurfHinweis({ text = "Entwurf: Inhalt noch nicht fachlich gep
 }
 
 export function KeinErsatzHinweis() {
-  return <Text style={s.kleingedruckt}>Nestwerk gibt allgemeine Informationen und ersetzt keine Beratung durch deine Ärztin, deinen Arzt oder deine Hebamme.</Text>;
+  return <Text style={s.kleingedruckt}>{APP_NAME} gibt allgemeine Informationen und ersetzt keine Beratung durch deine Ärztin, deinen Arzt oder deine Hebamme.</Text>;
 }
 
 const s = StyleSheet.create({

@@ -4,7 +4,7 @@ import { LAENDER, Land } from "../inhalte/typen";
 export type Rolle = "schwanger" | "partner";
 
 /**
- * Alles, was Nestwerk über die Person speichert (D-1): Land, Rolle, Geburtstermin.
+ * Alles, was die App über die Person speichert (D-1): Land, Rolle, Geburtstermin.
  * Dazu der Zeitpunkt der Einwilligung als Nachweis (D-2). Nur auf dem Gerät, verschlüsselt.
  */
 export type Profil = {
@@ -24,8 +24,8 @@ export interface Speicher {
   loeschen(schluessel: string): Promise<void>;
 }
 
-export const PROFIL_SCHLUESSEL = "nestwerk.profil";
-export const FORTSCHRITT_SCHLUESSEL = "nestwerk.fortschritt";
+export const PROFIL_SCHLUESSEL = "app.profil";
+export const FORTSCHRITT_SCHLUESSEL = "app.fortschritt";
 
 export function serialisiere(p: Profil): string {
   const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm };
