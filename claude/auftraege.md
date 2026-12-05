@@ -59,3 +59,16 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 **Nicht in diesem Auftrag:** Partner-Verknüpfung, Konto, Bezahlung/Gratis-Grenze, Erinnerungen, Suche, PDFs, Brief ans Baby, Geburt/Urkunde.
 
 **Fertig, wenn:** Pfad, Lektion, Abzeichen, Album und S-1 laufen auf iOS/Android, Tests grün, Bilder der wichtigsten Screens (inkl. S-1) im Projektordner. Notiz hier + Nachricht an den CPO.
+
+**Notiz Entwickler (05.12.2026): umgesetzt, Gerätetest offen (F13/F14).**
+- Code auf Branch `auftrag-2-lernpfad` (baut auf Auftrag 1 auf), noch nicht auf main. Bilder: Projektordner `nestwerk/bilder-auftrag-2/`.
+- **Inhalte für die Autorin:** eine Datei pro Lektion (`content/lektionen/`) und pro Woche (`content/wochen/`), Felder genau nach Redaktionsleitfaden Abschnitt 2. Dazu eine Redaktionsoberfläche (Decap CMS, `cms/`): Formulare im Browser, Anmeldung per E-Mail-Einladung, kein GitHub-Konto nötig. Jede Änderung wird automatisch geprüft (fehlende Erklärung, nicht genau 3 Antworten, "geprüft" ohne Name/Datum/Quelle usw.). Freischalten der Oberfläche siehe dev-fragen F16.
+- **Lernpfad:** aktuelle Woche als Stationen, nächste 2 Wochen mit Schloss "ab SSW x", frühere Wochen unter "Frühere Wochen ansehen" (freiwillig, ohne Rückstand-Anzeige).
+- **Lektion:** Lernziel, Erklärkarten, Fragen (Quiz, Wahr/Falsch, Wischen mit Knöpfen als Alternative), nach jeder Antwort Erklärung; falsch = "Gute Frage, viele denken das." + richtige Antwort. Kein Herzen-System. Abbrechen jederzeit, die App merkt sich den Schritt.
+- **Belohnungen:** 10 Punkte pro Lektion (nur beim ersten Mal), Abzeichen "Erste Lektion", "Erstes Wochenpaket", "Zweites/Drittes Trimester" (für erreichte Woche, auch bei spätem Einstieg). Keine Serie, nichts kann verloren gehen.
+- **Album:** Sammelkarte nach fertigem Wochenpaket; offene Karten neutral als "SSW x".
+- **S-1:** "Meine Schwangerschaft hat geendet" dezent auf Wochenseite und in Einstellungen → Bestätigung ohne Begründung → danach nur noch die Ruheseite (Hilfsangebote je Land, Notfall-Hinweis ohne Baby-Bezug, Daten behalten / neu beginnen / löschen). Pfad, Lektionen, Album, Punkte sind danach nicht mehr erreichbar (geprüft).
+- **S-3:** Fortschritt hängt an Lektion und Woche, nicht am Termin; bleibt bei Terminänderung.
+- **Platzhalter:** 15 Lektionen SSW 12–14 (Käse-Beispiel aus dem Leitfaden dabei), alle "Entwurf, ungeprüft", Quellen als Platzhalter. Hilfsangebote: Die Dargebotene Hand 143 (CH), TelefonSeelsorge 0800 111 0 111 (DE) und 142 (AT) plus Platzhalter Fachstelle Kindsverlust.
+- **Geprüft:** 40 automatische Tests, Typprüfung, Lint; iOS- und Android-Build; kompletter Ablauf im Browser (Einstieg → 5 Lektionen → Karte/Abzeichen → S-1 → Sperre).
+- **Bitte fachlich prüfen lassen:** alle Lektionstexte und der Notfall-Satz auf der Ruheseite ("Bei starken Blutungen, starken Schmerzen oder Fieber: sofort Ärztin, Hebamme oder Notruf").

@@ -119,3 +119,18 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 6. Notruf CH: 144 als Hauptnummer, darunter "oder 112 (europäischer Notruf)". DE/AT: 112.
 
 **Stand F13/F14 (05.12.):** Kosten- und Kontenentscheid sowie Domain liegen bei Jamal, CPO hat gefragt. Hinweis Testvorgehen: Jamal testet zuerst selbst (Entscheid 05.12.), geschlossene Beta mit wenigen Schwangeren ist vorgeschlagen, aber offen.
+
+
+---
+
+### F16 – Redaktionsoberfläche für die Autorin freischalten — offen (ans Produkt)
+(Entwickler, 05.12.) Die Oberfläche ist fertig konfiguriert (`cms/` im Repo, Decap CMS). Damit die Autorin sie nutzen kann, braucht es einmalig: (1) eine Netlify-Seite für den Ordner `cms/` (gratis, Netlify ist als Connector verbunden, das kann ich übernehmen), (2) dort "Identity" und "Git Gateway" einschalten und (3) die Autorin per E-Mail einladen. Sie braucht kein GitHub-Konto. Voraussetzung: Der Code von Auftrag 1/2 ist auf main (sonst sieht sie die Inhaltsordner nicht). Bitte Jamals Go für Netlify-Seite + Einladung, und die E-Mail-Adresse der Autorin.
+
+### F17 – Kleine Entscheide in Auftrag 2, bitte bestätigen oder korrigieren — offen
+(Entwickler, 05.12.)
+1. **Punkte:** 10 pro Lektion, nur beim ersten Abschluss, unabhängig von richtigen Antworten (Lernen zählt, nicht Fehlerfreiheit).
+2. **Trimester-Abzeichen** gibt es für die erreichte Woche (13+0 / 28+0), auch wenn jemand erst spät einsteigt.
+3. **Vorschau:** Der Pfad zeigt die nächsten 2 Wochen gesperrt, nicht alle bis SSW 42.
+4. **Partner-Rolle** sieht vorerst keine Lektionen ("entstehen gerade"), bis Partner-Lektionen geschrieben sind.
+5. **S-1 "Später neu starten"** = Knopf "Neue Schwangerschaft beginnen" auf der Ruheseite; die Ruheseite bleibt so lange, wie die Person will ("Daten behalten" ist der Normalfall, ohne extra Knopf). "Neu beginnen" und "Löschen" machen heute dasselbe (alles löschen, Einstieg); der Unterschied kommt mit Konto/Kauf.
+6. **Warnzeichen-Lektionen** haben keine Fragen, nur Karten (nie "falsch" bei Warnzeichen).
