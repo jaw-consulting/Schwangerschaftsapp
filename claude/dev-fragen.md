@@ -99,7 +99,7 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 (Entwickler, 05.12.) Für Testbuilds auf fremden Handys braucht es: ein Expo-Konto (gratis, für die Cloud-Builds), für iPhones das Apple Developer Program (99 USD/Jahr, TestFlight) und für Android ein Google-Play-Konto (25 USD einmalig) oder eine direkt installierbare Datei. Ohne diese Konten kann nur jemand mit Computer den Prototyp in der App "Expo Go" öffnen, für Testerinnen ist das ungeeignet. Die Konten braucht es für den Store-Start ohnehin. Vorschlag: Jamal legt die drei Konten jetzt an.
 
 ### F14 – App-Kennung für den ersten Testbuild — ans Produkt (Jamal gefragt 05.12.)
-(Entwickler, 05.12.) Testbuilds brauchen die App-Kennung (offene-punkte.md Punkt 20, Vorschlag ch.nestwerk.app). Sie ist nach dem ersten Upload zu Apple/Google nicht mehr änderbar. Bitte vor dem ersten Testbuild festlegen.
+(Entwickler, 05.12.) Testbuilds brauchen die App-Kennung (offene-punkte.md Punkt 20, Vorschlag damals ch.nestwerk.app, jetzt ch.sproessling.app). Sie ist nach dem ersten Upload zu Apple/Google nicht mehr änderbar. Bitte vor dem ersten Testbuild festlegen.
 
 ### F15 – Kleine Entscheide im Auftrag 1, bitte bestätigen oder korrigieren — beantwortet
 (Entwickler, 05.12.)
@@ -149,4 +149,4 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 
 **Antwort Entwickler zum Zusatz (05.12.):** Ist bereits je Land geschaltet. Die Ruheseite liest die Hilfsangebote aus `content/laender.json` für das Land der Person. Heute drin: CH Dargebotene Hand 143 + Platzhalter Fachstelle Kindsverlust; DE TelefonSeelsorge 0800 111 0 111 + Platzhalter Beratungsstelle Kindsverlust; AT TelefonSeelsorge 142 + Platzhalter Beratungsstelle Kindsverlust; überall zusätzlich "Deine Hebamme oder Frauenärztin". Alle als Entwurf. Ein automatischer Test verlangt mindestens ein Hilfsangebot pro Land. Die Redaktion kann sie in der Oberfläche unter "Länder" pflegen.
 
-**Name (05.12.):** "Nestwerk" steht nur als Anzeigename und Kürzel im App-Gerüst (änderbar, ohne Folgen). Ich lege nichts weiter darauf fest, bis Jamal neu entschieden hat.
+**Name (05.12.):** Umgestellt auf "Sprössling" (Code, Texte, Doku; Name zentral in src/marke.ts). Projektordner heisst jetzt sproessling/. Ich lege nichts weiter darauf fest, bis Jamal neu entschieden hat.

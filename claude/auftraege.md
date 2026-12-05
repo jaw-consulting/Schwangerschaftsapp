@@ -4,12 +4,12 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 
 ## Auftrag 1 (05.12.2026): Einstieg und Wochen-Startseite — erster testbarer Prototyp
 
-**Ziel:** Eine Schwangere (oder Partner:in) öffnet Nestwerk, richtet sich ohne Konto ein und sieht sofort ihre aktuelle Woche. Dieser Stand soll mit 5–10 Erstgebärenden getestet werden (E-7).
+**Ziel:** Eine Schwangere (oder Partner:in) öffnet Sprössling, richtet sich ohne Konto ein und sieht sofort ihre aktuelle Woche. Dieser Stand soll mit 5–10 Erstgebärenden getestet werden (E-7).
 
 **Umfang (spec.md):** F-01, F-02, A-1, A-2 (nur Startwoche), S-3, D-1, D-2, D-6, S-5 (Notfall-Hinweis).
 
 1. **Einstieg ohne Konto (A-1, F-01):**
-   - Begrüssung Nestwerk / Kurs Kugelzeit, kurzer Satz zum Nutzen.
+   - Begrüssung Sprössling / Kurs Kugelzeit, kurzer Satz zum Nutzen.
    - Einwilligung zur Verarbeitung von Gesundheitsdaten, verständlich (D-2), mit Link Datenschutz. Ohne Einwilligung kein Weiter, aber freundlich erklärt.
    - Land wählen: Schweiz, Deutschland, Österreich.
    - Rolle wählen: "Ich bin schwanger" / "Mein:e Partner:in ist schwanger". (Partner-Verknüpfung ist NICHT Teil dieses Auftrags; Partner-Rolle zeigt vorerst dieselbe Wochenseite.)
@@ -61,7 +61,7 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 **Fertig, wenn:** Pfad, Lektion, Abzeichen, Album und S-1 laufen auf iOS/Android, Tests grün, Bilder der wichtigsten Screens (inkl. S-1) im Projektordner. Notiz hier + Nachricht an den CPO.
 
 **Notiz Entwickler (05.12.2026): umgesetzt, Gerätetest offen (F13/F14).**
-- Code auf Branch `auftrag-2-lernpfad` (baut auf Auftrag 1 auf), noch nicht auf main. Bilder: Projektordner `nestwerk/bilder-auftrag-2/`.
+- Code auf Branch `auftrag-2-lernpfad` (baut auf Auftrag 1 auf), noch nicht auf main. Bilder: Projektordner `sproessling/bilder-auftrag-2/`.
 - **Inhalte für die Autorin:** eine Datei pro Lektion (`content/lektionen/`) und pro Woche (`content/wochen/`), Felder genau nach Redaktionsleitfaden Abschnitt 2. Dazu eine Redaktionsoberfläche (Decap CMS, `cms/`): Formulare im Browser, Anmeldung per E-Mail-Einladung, kein GitHub-Konto nötig. Jede Änderung wird automatisch geprüft (fehlende Erklärung, nicht genau 3 Antworten, "geprüft" ohne Name/Datum/Quelle usw.). Freischalten der Oberfläche siehe dev-fragen F16.
 - **Lernpfad:** aktuelle Woche als Stationen, nächste 2 Wochen mit Schloss "ab SSW x", frühere Wochen unter "Frühere Wochen ansehen" (freiwillig, ohne Rückstand-Anzeige).
 - **Lektion:** Lernziel, Erklärkarten, Fragen (Quiz, Wahr/Falsch, Wischen mit Knöpfen als Alternative), nach jeder Antwort Erklärung; falsch = "Gute Frage, viele denken das." + richtige Antwort. Kein Herzen-System. Abbrechen jederzeit, die App merkt sich den Schritt.

@@ -1,4 +1,4 @@
-# Redaktionsleitfaden Kugelzeit (Nestwerk)
+# Redaktionsleitfaden Kugelzeit (Sprössling)
 
 Für die Autorin der Inhalte. Stand 05.12.2026, Entwurf CPO. Grundlage: claude/spec.md.
 
