@@ -26,3 +26,11 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 **Ton:** "du", ruhig, nicht belehrend, keine Gewichts-Ermahnungen.
 
 **Fertig, wenn:** Einstieg und Wochenseite laufen auf iOS und Android (Testbuild oder Expo Go), Termin änderbar, Daten löschbar, Notfallbereich erreichbar. Bitte kurze Notiz in diesem Dokument + Nachricht an den CPO.
+
+**Notiz Entwickler (05.12.2026): umgesetzt, Gerätetest offen.**
+- Code auf Branch `auftrag-1-einstieg-wochenseite` (baut auf `setup/grundgeruest` auf), noch nicht auf main.
+- Umgesetzt: Einstieg in 5 Schritten (Begrüssung, Einwilligung mit "Nicht jetzt"-Erklärung, Land, Rolle, Termin oder Periode mit Prüfung), Hinweis "ersetzt keine Beratung", Wochenseite (SSW+Tag, Trimester, Tage bis Termin, Baby-Grösse mit Vergleich und Mass, Überblick, Entwurf-Vermerk, Wochenpaket-Platzhalter), Termin ändern, "Warnzeichen & Notfall" mit Anruf-Knopf (auch schon im Einstieg erreichbar), "Alle Daten löschen".
+- Inhalte: `content/wochen.json` (SSW 4–42) und `content/laender.json`, mit Land, Status, "geprüft von/am". Alles als Entwurf markiert; Wochentexte sind Platzhalter, Baby-Grössen Richtwerte.
+- Daten: nur Land, Rolle, Termin und Zeitpunkt der Einwilligung, verschlüsselt auf dem Gerät.
+- Geprüft: 18 automatische Tests, Typprüfung, Lint; App baut für iOS und Android; kompletter Ablauf im Browser durchgeklickt.
+- Offen: Test auf echten Handys braucht Konten bei Expo/Apple/Google und die App-Kennung (dev-fragen.md F13, F14). Kleine Entscheide zur Bestätigung in F15.

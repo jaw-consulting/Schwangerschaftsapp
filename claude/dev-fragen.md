@@ -92,3 +92,20 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 
 ### F12 – Zahlungsabwicklung über RevenueCat? — beantwortet
 **Antwort CPO (04.12.):** Technik entscheidest du, einverstanden. Bedingungen aus D-4: kein Werbe-/Tracking-SDK, Auftragsverarbeitungsvertrag (DPA) mit RevenueCat, nur nötige Daten übermitteln (keine Schwangerschaftsdaten). Preisdetails (Abo-Inhalt, Einmal-Pass, EUR-Preis) sind noch offen bei Jamal.
+
+---
+
+### F13 – Wie testen die 5–10 Erstgebärenden den Prototyp auf ihrem Handy? — offen (ans Produkt)
+(Entwickler, 05.12.) Für Testbuilds auf fremden Handys braucht es: ein Expo-Konto (gratis, für die Cloud-Builds), für iPhones das Apple Developer Program (99 USD/Jahr, TestFlight) und für Android ein Google-Play-Konto (25 USD einmalig) oder eine direkt installierbare Datei. Ohne diese Konten kann nur jemand mit Computer den Prototyp in der App "Expo Go" öffnen, für Testerinnen ist das ungeeignet. Die Konten braucht es für den Store-Start ohnehin. Vorschlag: Jamal legt die drei Konten jetzt an.
+
+### F14 – App-Kennung für den ersten Testbuild — offen
+(Entwickler, 05.12.) Testbuilds brauchen die App-Kennung (offene-punkte.md Punkt 20, Vorschlag ch.nestwerk.app). Sie ist nach dem ersten Upload zu Apple/Google nicht mehr änderbar. Bitte vor dem ersten Testbuild festlegen.
+
+### F15 – Kleine Entscheide im Auftrag 1, bitte bestätigen oder korrigieren — offen
+(Entwickler, 05.12.)
+1. **SSW-Zählung:** "SSW 14+3" = 14 vollendete Wochen plus 3 Tage (übliche Schreibweise in Mutterpass/Mutter-Kind-Pass). Wochentexte gelten für "SSW 14+0 bis 14+6".
+2. **Trimester:** 1. bis 12+6, 2. von 13+0 bis 27+6, 3. ab 28+0.
+3. **Plausibilität:** Termin höchstens 280 Tage in der Zukunft und höchstens 14 Tage zurück (= 42+0). Vor SSW 4 zeigt die Wochenseite den Inhalt von SSW 4 mit einem Hinweis.
+4. **Gespeichert** wird zusätzlich zu D-1 der Zeitpunkt der Einwilligung (Nachweis nach nDSG/DSGVO).
+5. **Partner-Rolle** sieht dieselbe Wochenseite, Ansprache "Euer Baby" statt "Dein Baby".
+6. **Notruf CH:** 144 (Sanität) gemäss S-5. 112 funktioniert in der Schweiz auch; soll es zusätzlich genannt werden?
