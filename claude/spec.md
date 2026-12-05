@@ -81,7 +81,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **D-4 Keine Werbung, kein Datenverkauf:** Keine Werbe- oder Tracking-SDKs von Dritten. Nutzungsstatistik nur anonymisiert.
 - **D-5 Kontrolle:** Daten exportieren und löschen auf Knopfdruck, auch für Partner:in separat.
 - **D-6 Haftung:** Gut sichtbarer Hinweis "ersetzt keine Beratung durch Ärztin oder Hebamme". Die App gibt nur allgemeine Information pro Woche, keine Diagnosen und keine individuellen Empfehlungen aus Gesundheitswerten; damit ist sie nach erster Einschätzung kein Medizinprodukt (MDR stellt auf die Zweckbestimmung ab). Store-Texte und Werbung dürfen keine medizinischen Versprechen machen. Rechtliche Prüfung vor dem Start.
-- **D-7 Fachliche Prüfung:** (Annahme 05.12.: Jamal hat keinen festen Kontakt; Budget für bezahlte Fachpersonen wird eingeplant) Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
+- **D-7 Fachliche Prüfung:** (05.12.: Inhalte schreibt eine Autorin aus Jamals Team; Prüfung durch Fachperson bleibt nötig, sofern sie keine ist; Budget dafür einplanen) Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
 
 ## 8. Preis — bestätigt (05.12.2026); offen: Rabatthöhe Zusatzkurse
 Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.
