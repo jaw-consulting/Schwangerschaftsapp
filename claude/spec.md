@@ -39,8 +39,8 @@ Annahme (unbelegt, früh testen): Kurze, spielerische Lerneinheiten passend zur 
 Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst, wenn auch Abläufe/Sonderfälle dazu bestätigt sind (in der Tabelle als "bereit für Auftrag" markiert).
 | # | Funktion | Status |
 |---|----------|--------|
-| F-01 | Einstieg: Land (CH/DE/AT), Rolle (Schwangere / Partner:in), Geburtstermin oder letzte Periode | bestätigt (Umfang) |
-| F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | bestätigt (Umfang) |
+| F-01 | Einstieg: Land (CH/DE/AT), Rolle (Schwangere / Partner:in), Geburtstermin oder letzte Periode | beauftragt (Auftrag 1, 05.12.) |
+| F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | beauftragt (Auftrag 1, 05.12.) |
 | F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | bestätigt (Umfang) |
 | F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | bestätigt (Umfang) |
 | F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | bestätigt (Umfang) |
@@ -64,7 +64,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **A-5 Erinnerungen (bestätigt 04.12.):** Standard aus. Beim Einstieg Angebot einer täglichen Erinnerung mit frei wählbarer Uhrzeit, plus Hinweis bei Beginn einer neuen Woche. Jederzeit abschaltbar, nie vorwurfsvoll.
 - **A-6 Geburt (bestätigt 04.12.):** Button "Baby ist da" → Gratulation → Eingabe Babyname und Geburtsdatum → Urkunde für beide Eltern → Angebot Folgekurs mit Rabatt. Läuft der Termin ohne Meldung ab, fragt die App nach einigen Tagen sanft nach.
 
-## 6. Sonderfälle — Entwurf CPO, wartet auf Bestätigung
+## 6. Sonderfälle — bestätigt (05.12.2026)
 - **S-1 Fehlgeburt, Totgeburt, Abbruch:** Eintrag "Schwangerschaft beendet" jederzeit leicht erreichbar (Einstellungen und Wochenseite), neutral formuliert. Danach sofort: keine Baby-Inhalte, keine Abzeichen, keine Erinnerungen, nie ein Verkaufsangebot. Stattdessen ruhige Seite mit Hilfsangeboten je Land (Hebamme, Beratungsstellen zu Kindsverlust). Verknüpfte:r Partner:in wird schonend umgestellt (gleiche Ruhe-Ansicht, ohne Details). Wahl: Daten löschen, behalten oder später neu starten. Bezahlter Kurs kann bei einer neuen Schwangerschaft wieder genutzt werden.
 - **S-2 Frühgeburt:** "Baby ist da" vor dem Termin → Gratulation, Urkunde, Hinweis auf Infos zu Frühchen; restliche Lektionen bleiben freiwillig lesbar.
 - **S-3 Terminkorrektur:** Termin jederzeit änderbar (Ärztin korrigiert oft). Wochen verschieben sich, abgeschlossene Lektionen bleiben erhalten.
@@ -74,27 +74,27 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **S-7 Alleinerziehende und alle Familienformen:** Voll nutzbar ohne Partner:in; Rolle "Partner:in" unabhängig vom Geschlecht. Ansprache "du", schlicht und respektvoll.
 - **S-8 Risikoschwangerschaft/Vorerkrankung:** Inhalte bleiben allgemein, mit Hinweis "bei dir kann es anders sein, frag deine Ärztin/Hebamme". Keine individuellen Empfehlungen.
 
-## 7. Datenschutz und Recht — Entwurf CPO, wartet auf Bestätigung
+## 7. Datenschutz und Recht — bestätigt (05.12.2026)
 - **D-1 Datensparsamkeit:** Gespeichert werden nur Land, Rolle, Geburtstermin, Lernfortschritt, Verknüpfung; mit Konto zusätzlich E-Mail. Babyname nur für die Urkunde. Keine Symptome, kein Gewicht (keine Tracker im MVP).
 - **D-2 Recht:** Schwangerschaftsdaten sind besonders schützenswerte Gesundheitsdaten (nDSG CH, DSGVO DE/AT). Ausdrückliche Einwilligung beim Einstieg, verständlich erklärt.
 - **D-3 Speicherort:** Server in der Schweiz oder EU.
 - **D-4 Keine Werbung, kein Datenverkauf:** Keine Werbe- oder Tracking-SDKs von Dritten. Nutzungsstatistik nur anonymisiert.
 - **D-5 Kontrolle:** Daten exportieren und löschen auf Knopfdruck, auch für Partner:in separat.
 - **D-6 Haftung:** Gut sichtbarer Hinweis "ersetzt keine Beratung durch Ärztin oder Hebamme". Die App gibt nur allgemeine Information pro Woche, keine Diagnosen und keine individuellen Empfehlungen aus Gesundheitswerten; damit ist sie nach erster Einschätzung kein Medizinprodukt (MDR stellt auf die Zweckbestimmung ab). Store-Texte und Werbung dürfen keine medizinischen Versprechen machen. Rechtliche Prüfung vor dem Start.
-- **D-7 Fachliche Prüfung:** Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
+- **D-7 Fachliche Prüfung:** (Annahme 05.12.: Jamal hat keinen festen Kontakt; Budget für bezahlte Fachpersonen wird eingeplant) Jeder Inhalt wird vor Veröffentlichung von einer Hebamme oder Gynäkologin geprüft, Länder-Inhalte von einer Fachperson des jeweiligen Landes. Vermerk "geprüft von/am" sichtbar.
 
-## 8. Preis — weitgehend bestätigt (05.12.2026); offen: EUR-Preise, Gratis-Umfang
+## 8. Preis — bestätigt (05.12.2026); offen: Rabatthöhe Zusatzkurse
 Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.
 **Vorgabe Jamal (04.12.):** Abo 12.90 CHF pro Monat; zusätzliche Kurse ("DLC") als Einmalkauf.
-- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete. Von Anfang an klar sichtbar, was kostet. (Entwurf)
-- **P-2 Abo:** 12.90 CHF/Monat (EUR-Preis offen). Inhalt: Schwangerschaftskurs Kugelzeit komplett inkl. Partner:in und alle Funktionen. (bestätigt 05.12.; EUR-Preis offen)
+- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete. Von Anfang an klar sichtbar, was kostet. (bestätigt 05.12.)
+- **P-2 Abo:** 12.90 CHF/Monat (EUR-Preis offen). Inhalt: Schwangerschaftskurs Kugelzeit komplett inkl. Partner:in und alle Funktionen. (bestätigt 05.12.; DE/AT: 12.90 € bzw. 79 €)
 - **P-3 DLC-Kurse:** Einmalkauf je Kurs (Wochenbett/Rückbildung, Erziehung, Ernährung ...). Vorschlag CPO: auch ohne Abo kaufbar, für Abonnent:innen und Absolvent:innen vergünstigt. (bestätigt 05.12., Rabatthöhe offen)
-- **P-4 Alternative ohne Abo:** "Schwangerschafts-Pass" als Einmalkauf für die ganze Schwangerschaft, 79 CHF, gleicher Inhalt wie das Abo. (bestätigt 05.12.; EUR-Preis offen)
+- **P-4 Alternative ohne Abo:** "Schwangerschafts-Pass" als Einmalkauf für die ganze Schwangerschaft, 79 CHF, gleicher Inhalt wie das Abo. (bestätigt 05.12.; DE/AT: 12.90 € bzw. 79 €)
 - **P-5 Zahlung:** Apple/Google In-App-Kauf (15 % im Small-Business-Programm, sonst 30 %).
 - **P-6 Später prüfen:** Kostenübernahme durch Krankenkassen (wie keleya).
 - CPO-Hinweis: Bei 12.90/Monat kostet eine Schwangerschaft ab Woche 8 rund 100 CHF. Abo plus kostenpflichtige Zusatzkurse kann als "doppelt zahlen" empfunden werden; Store-Bewertungen kritisieren versteckte Kosten. Deshalb muss klar sein, was im Abo enthalten ist.
 
-## 9. Erfolgsmessung — Entwurf CPO, wartet auf Bestätigung
+## 9. Erfolgsmessung — bestätigt (05.12.2026), Zielwerte nach erstem Nutzertest
 Zielwerte werden nach dem ersten Nutzertest festgelegt.
 - **E-1 Kernziel "fühle mich sicherer":** kurze Frage in der App alle 4 Wochen ("Wie sicher fühlst du dich gerade?", 1–5). Erfolg = Wert steigt über die Schwangerschaft.
 - **E-2 Aktivierung:** Anteil, der den Einstieg abschliesst und die erste Lektion macht.

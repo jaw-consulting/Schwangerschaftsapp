@@ -24,7 +24,9 @@
 | 20 | Organisation | Name: erledigt (Nestwerk, Kurs Kugelzeit). Offen: Markenprüfung CH/DE/AT/EU, Domain (z. B. nestwerk.ch), App-Kennung danach festlegen (Vorschlag ch.nestwerk.app, nach Store-Upload unveränderbar) | vor erstem Test-Build |
 | 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
 | 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | erledigt: A-4 bis A-6 |
-| 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | gefragt 04.12. |
-| 24 | Preis | Preismodell: Jamal will Abo 12.90 CHF/Monat + DLC einmalig. Bestätigt 05.12.: Abo = Kugelzeit komplett inkl. Partner; Pass 79 CHF; DLC auch ohne Abo, mit Abo günstiger. Offen: EUR-Preise, Gratis 2 Wochen, Rabatthöhe | gefragt 05.12. |
-| 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | gefragt 04.12. |
+| 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | erledigt 05.12. |
+| 24 | Preis | Preismodell: Jamal will Abo 12.90 CHF/Monat + DLC einmalig. Bestätigt 05.12.: Abo = Kugelzeit komplett inkl. Partner; Pass 79 CHF; DLC auch ohne Abo, mit Abo günstiger. EUR gleich, 2 Wochen gratis bestätigt 05.12. Offen: Rabatthöhe (Vorschlag 30 %) | offen, nicht blockierend |
+| 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | Annahme: kein Kontakt, Budget einplanen; Personen noch suchen |
 | 26 | Funktionen | Ideen aus Liven-Screenshots: I-1 Wachstumskarten-Album, I-2 Kurs verschenken, I-3 Brief ans Baby, I-4 Atemübungen (Phase 2); KI-Begleiter bewusst nicht | erledigt: F-11–F-13 im MVP, I-4 Phase 2, kein KI-Begleiter |
+| 27 | Inhalte | Wer erstellt die Inhalte (ca. 40 Wochen × 5–7 Lektionen, PDFs, Länderfassungen)? Vorschlag: Entwurf aus offiziellen Quellen (BAG, BZgA/familienplanung.de, AT-Gesundheitsportal), Prüfung durch Hebamme | gefragt 05.12. |
+| 28 | Validierung | Auftrag 1 als testbarer Prototyp für 5–10 Erstgebärende (E-7): wer rekrutiert Testpersonen? | gefragt 05.12. |
