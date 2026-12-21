@@ -16,9 +16,11 @@ export type Profil = {
   beendetAm: string | null;
   /** Wochenfakten auch zum Vater zeigen. Nur eine Anzeigewahl, keine Angabe zur Familie (S-7). Standard: aus. */
   vaterFakten: boolean;
+  /** S-4: Zwillinge oder mehr. Dann Hinweis, dass einiges abweicht. Standard: nein. */
+  mehrlinge: boolean;
 };
 
-type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null; vaterFakten?: boolean };
+type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null; vaterFakten?: boolean; mehrlinge?: boolean };
 
 export interface Speicher {
   lesen(schluessel: string): Promise<string | null>;
@@ -31,7 +33,7 @@ export const FORTSCHRITT_SCHLUESSEL = "app.fortschritt";
 export const ERINNERUNG_SCHLUESSEL = "app.erinnerung";
 
 export function serialisiere(p: Profil): string {
-  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten };
+  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten, mehrlinge: p.mehrlinge };
   return JSON.stringify(g);
 }
 
@@ -46,7 +48,7 @@ export function deserialisiere(text: string | null): Profil | null {
     if (g.rolle !== "schwanger" && g.rolle !== "partner") return null;
     if (typeof g.einwilligungAm !== "string") return null;
     const beendetAm = typeof g.beendetAm === "string" ? g.beendetAm : null;
-    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm, vaterFakten: g.vaterFakten === true };
+    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm, vaterFakten: g.vaterFakten === true, mehrlinge: g.mehrlinge === true };
   } catch {
     return null;
   }

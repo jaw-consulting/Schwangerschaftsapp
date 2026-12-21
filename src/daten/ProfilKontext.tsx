@@ -32,6 +32,8 @@ type ProfilWert = {
   einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
   terminAendern(t: Kalenderdatum): Promise<void>;
   vaterFaktenAendern(an: boolean): Promise<void>;
+  /** S-4 */
+  mehrlingeAendern(ja: boolean): Promise<void>;
   datenLoeschen(): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
   schwangerschaftBeenden(): Promise<void>;
@@ -128,6 +130,16 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [profil],
   );
 
+  const mehrlingeAendern = useCallback(
+    async (mehrlinge: boolean) => {
+      if (!profil) return;
+      const neu = { ...profil, mehrlinge };
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [profil],
+  );
+
   const vaterFaktenAendern = useCallback(
     async (vaterFakten: boolean) => {
       if (!profil) return;
@@ -186,8 +198,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

@@ -22,6 +22,7 @@ export function datenExport(
   zeilen.push(`- Rolle: ${p.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"}`);
   zeilen.push(`- Geburtstermin: ${alsText(p.termin)}`);
   zeilen.push(`- Fakten zum Vater zeigen: ${p.vaterFakten ? "ja" : "nein"}`);
+  zeilen.push(`- Zwillinge oder mehr: ${p.mehrlinge ? "ja" : "nein"}`);
   zeilen.push(`- Einwilligung am: ${datum(p.einwilligungAm)}`);
   if (p.beendetAm) zeilen.push(`- Schwangerschaft beendet am: ${datum(p.beendetAm)}`);
   zeilen.push("", "Erinnerungen");
@@ -39,7 +40,7 @@ export function datenExport(
   const maschinenlesbar = {
     format: "sproessling-export-1",
     erstelltAm: erstelltAm.toISOString(),
-    profil: { land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten },
+    profil: { land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten, mehrlinge: p.mehrlinge },
     erinnerung: e,
     fortschritt: { lektionen: f.lektionen, angefangen: f.angefangen, karten: f.karten, abzeichen: f.abzeichen },
   };

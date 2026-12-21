@@ -18,6 +18,7 @@ import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand, radius, schrift, text } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
+import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
 
 export default function Start() {
@@ -134,6 +135,8 @@ function Wochenseite() {
                 </Text>
               )}
             </Karte>
+
+            {p.mehrlinge && <MehrlingeHinweis />}
 
             <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
             <KeinErsatzHinweis />

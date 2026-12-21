@@ -13,7 +13,7 @@ import { useDatenExport } from "../ui/datenExport";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 export default function Einstellungen() {
-  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern } = useProfil();
+  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern } = useProfil();
   const exportieren = useDatenExport();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
@@ -57,6 +57,16 @@ export default function Einstellungen() {
         <View style={s.schalter}>
           <Text style={s.schalterText}>Wochenfakten auch zum Vater</Text>
           <Switch accessibilityLabel="Wochenfakten auch zum Vater" value={profil.vaterFakten} onValueChange={vaterFaktenUmschalten} trackColor={{ true: farben.akzent }} />
+        </View>
+        <View style={s.linie} />
+        <View style={s.schalter}>
+          <Text style={s.schalterText}>Zwillinge oder mehr</Text>
+          <Switch
+            accessibilityLabel="Zwillinge oder mehr"
+            value={profil.mehrlinge}
+            onValueChange={(ja) => mehrlingeAendern(ja).catch(() => Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal."))}
+            trackColor={{ true: farben.akzent }}
+          />
         </View>
       </Karte>
 

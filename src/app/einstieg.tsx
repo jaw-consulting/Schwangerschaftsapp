@@ -1,6 +1,6 @@
 import { Link, Redirect, useRouter } from "expo-router";
 import { ReactNode, useState } from "react";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, Switch, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
@@ -28,6 +28,7 @@ export default function Einstieg() {
   const [land, setLand] = useState<Land | null>(null);
   const [rolle, setRolle] = useState<Rolle | null>(null);
   /** null = übersprungen, dann erscheinen keine Fakten zum Vater. */
+  const [mehrlinge, setMehrlinge] = useState(false);
   const [vaterFakten, setVaterFakten] = useState<"ja" | "nein" | null>(null);
   const [termin, setTermin] = useState<Kalenderdatum | null>(null);
   const [erinnerung, setErinnerung] = useState<Erinnerung>(VORSCHLAG);
@@ -50,7 +51,7 @@ export default function Einstieg() {
           return;
         }
       }
-      await einrichten({ land, rolle, termin, einwilligungAm, vaterFakten: vaterFakten === "ja" });
+      await einrichten({ land, rolle, termin, einwilligungAm, vaterFakten: vaterFakten === "ja", mehrlinge });
       router.replace("/");
     } catch {
       setFehler("Das Speichern hat nicht geklappt. Bitte versuch es noch einmal.");
@@ -115,6 +116,7 @@ export default function Einstieg() {
           <Karte>
             <Punkt>dein Land, deine Rolle und den Geburtstermin</Punkt>
             <Punkt>ob du auch Fakten zum Vater sehen möchtest</Punkt>
+            <Punkt>falls du es angibst: dass ihr Zwillinge oder mehr erwartet</Punkt>
             <Punkt>wenn du lernst: deinen Lernfortschritt, also welche Lektionen du gemacht hast</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
             <Punkt>falls du sie einschaltest: die Uhrzeit deiner Erinnerungen</Punkt>
@@ -187,6 +189,12 @@ export default function Einstieg() {
               setTermin(t);
               weiter();
             }}
+            zusatz={
+              <View style={s.mehrlinge}>
+                <Text style={[text.normal, s.voll]}>Wir erwarten Zwillinge oder mehr</Text>
+                <Switch accessibilityLabel="Wir erwarten Zwillinge oder mehr" value={mehrlinge} onValueChange={setMehrlinge} trackColor={{ true: farben.akzent }} />
+              </View>
+            }
           />
           <KeinErsatzHinweis />
         </>
@@ -220,6 +228,8 @@ function Punkt({ children }: { children: ReactNode }) {
 }
 
 const s = StyleSheet.create({
+  mehrlinge: { flexDirection: "row", alignItems: "center", gap: abstand.m },
+  voll: { flex: 1 },
   kopf: { flexDirection: "row", alignItems: "center", paddingHorizontal: abstand.s, minHeight: 52 },
   platz: { width: 44, height: 44 },
   schritte: { flex: 1, flexDirection: "row", justifyContent: "center", gap: 6 },

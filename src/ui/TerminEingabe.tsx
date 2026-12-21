@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { Kalenderdatum, alsText, ausEingabe, eingabeFormatieren, heute } from "../logik/datum";
 import { pruefeTermin, terminAusPeriode } from "../logik/schwangerschaft";
@@ -14,10 +14,13 @@ export function TerminEingabe({
   start,
   knopfTitel,
   onFertig,
+  zusatz,
 }: {
   start?: Kalenderdatum;
   knopfTitel: string;
   onFertig: (termin: Kalenderdatum) => void;
+  /** Weitere Angabe direkt über dem Knopf (z. B. Mehrlinge im Einstieg). */
+  zusatz?: ReactNode;
 }) {
   const [art, setArt] = useState<Art>("termin");
   const [text, setText] = useState(start ? alsText(start) : "");
@@ -70,6 +73,7 @@ export function TerminEingabe({
           {fehler}
         </Text>
       )}
+      {zusatz}
       <Knopf titel={knopfTitel} onPress={weiter} deaktiviert={text.trim().length === 0} />
     </View>
   );
