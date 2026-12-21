@@ -1,6 +1,6 @@
 import { FORTSCHRITT_SCHLUESSEL, Profil, Speicher, allesLoeschen, deserialisiere, profilLaden, profilSpeichern, serialisiere } from "../daten/profil";
 
-const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null, vaterFakten: false, mehrlinge: false };
+const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null, vaterFakten: false, mehrlinge: false, geburt: null, nachfrageAb: null };
 
 function speicher(): Speicher & { daten: Map<string, string> } {
   const daten = new Map<string, string>();
@@ -13,7 +13,7 @@ function speicher(): Speicher & { daten: Map<string, string> } {
 }
 
 test("speichert nur Land, Rolle, Termin, Einwilligung , die Wahl der Fakten und Mehrlinge (D-1, S-4)", () => {
-  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "land", "mehrlinge", "rolle", "termin", "vaterFakten", "version"]);
+  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "geburt", "land", "mehrlinge", "nachfrageAb", "rolle", "termin", "vaterFakten", "version"]);
 });
 
 test("speichern, laden, löschen (Profil und Fortschritt)", async () => {
