@@ -2,6 +2,7 @@ import { AppState } from "react-native";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Lektion } from "../inhalte/typen";
 import { Kalenderdatum, heute } from "../logik/datum";
+import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import {
   AbzeichenId,
@@ -22,6 +23,8 @@ import { installationsMarker } from "./installation";
 import { beiNeuinstallationAufraeumen } from "./neuinstallation";
 import { ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
 
+type Neu = Omit<Profil, "beendetAm" | "geburt" | "nachfrageAb">;
+
 type ProfilWert = {
   geladen: boolean;
   profil: Profil | null;
@@ -29,7 +32,11 @@ type ProfilWert = {
   erinnerung: Erinnerung;
   /** F-09: speichert die Wahl und plant neu. Gibt false zurück, wenn das System keine Benachrichtigungen erlaubt. */
   erinnerungSetzen(e: Erinnerung): Promise<boolean>;
-  einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
+  einrichten(p: Neu): Promise<void>;
+  /** A-6: "Baby ist da". */
+  babyIstDa(g: Geburt): Promise<void>;
+  /** A-6: "Noch schwanger" auf die Nachfrage. */
+  nochSchwanger(): Promise<void>;
   terminAendern(t: Kalenderdatum): Promise<void>;
   vaterFaktenAendern(an: boolean): Promise<void>;
   /** S-4 */
@@ -97,7 +104,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
       ? erinnerungsplan({
           einstellung: erinnerung,
           termin: profil.termin,
-          beendet: profil.beendetAm !== null,
+          // Nach S-1 und nach der Geburt keine Erinnerungen mehr (S-1, F18.3).
+          beendet: profil.beendetAm !== null || profil.geburt !== null,
           heute: heute(jetztDatum),
           stunde: jetztDatum.getHours(),
           minute: jetztDatum.getMinutes(),
@@ -114,8 +122,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     return erlaubt;
   }, []);
 
-  const einrichten = useCallback(async (p: Omit<Profil, "beendetAm">) => {
-    const neu = { ...p, beendetAm: null };
+  const einrichten = useCallback(async (p: Neu) => {
+    const neu: Profil = { ...p, beendetAm: null, geburt: null, nachfrageAb: null };
     await profilSpeichern(geraeteSpeicher, neu);
     setProfil(neu);
   }, []);
@@ -129,6 +137,24 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     },
     [profil],
   );
+
+  const babyIstDa = useCallback(
+    async (geburt: Geburt) => {
+      if (!profil) return;
+      const neu = { ...profil, geburt, nachfrageAb: null };
+      await benachrichtigungen.allesAbsagen().catch(() => {});
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [profil],
+  );
+
+  const nochSchwanger = useCallback(async () => {
+    if (!profil) return;
+    const neu = { ...profil, nachfrageAb: spaeterFragen(heute()) };
+    await profilSpeichern(geraeteSpeicher, neu);
+    setProfil(neu);
+  }, [profil]);
 
   const mehrlingeAendern = useCallback(
     async (mehrlinge: boolean) => {
@@ -198,8 +224,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

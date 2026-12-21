@@ -1,0 +1,64 @@
+import { deserialisiere, serialisiere, Profil } from "../daten/profil";
+import { plusTage } from "../logik/datum";
+import { erinnerungsplan } from "../logik/erinnerung";
+import { datenExport } from "../logik/export";
+import { LEER } from "../logik/fortschritt";
+import { istFruehgeburt, nameBereinigen, phase, pruefeGeburtsdatum, spaeterFragen } from "../logik/geburt";
+
+const termin = { jahr: 2027, monat: 6, tag: 26 };
+const nach = (tage: number) => plusTage(termin, tage);
+
+describe("A-6 Geburt", () => {
+  test("Nachfrage erst 7 Tage nach dem Termin, ab 42+0 keine Wocheninhalte mehr", () => {
+    expect(phase(termin, nach(-30), null, null)).toBe("normal");
+    expect(phase(termin, nach(6), null, null)).toBe("normal");
+    expect(phase(termin, nach(7), null, null)).toBe("nachfrage");
+    expect(phase(termin, nach(13), null, null)).toBe("nachfrage");
+    expect(phase(termin, nach(14), null, null)).toBe("ohneInhalte");
+    expect(phase(termin, nach(40), null, null)).toBe("ohneInhalte");
+  });
+
+  test("'Noch schwanger' schiebt die Nachfrage um 3 Tage, aber nicht über 42+0 hinaus", () => {
+    const ab = spaeterFragen(nach(8));
+    expect(phase(termin, nach(9), null, ab)).toBe("normal");
+    expect(phase(termin, nach(11), null, ab)).toBe("nachfrage");
+    expect(phase(termin, nach(14), null, spaeterFragen(nach(13)))).toBe("ohneInhalte");
+  });
+
+  test("nach 'Baby ist da' gilt immer geboren, auch vor dem Termin (S-2)", () => {
+    const g = { am: nach(-50), name: null };
+    expect(phase(termin, nach(-49), g, null)).toBe("geboren");
+    expect(istFruehgeburt(termin, nach(-50))).toBe(true);
+    expect(istFruehgeburt(termin, nach(-21))).toBe(false); // 37+0
+    expect(istFruehgeburt(termin, nach(-22))).toBe(true); // 36+6
+  });
+
+  test("Geburtsdatum: nicht in der Zukunft, nicht vor Beginn der Schwangerschaft", () => {
+    expect(pruefeGeburtsdatum(termin, nach(2), nach(1)).ok).toBe(false);
+    expect(pruefeGeburtsdatum(termin, nach(-281), nach(1)).ok).toBe(false);
+    expect(pruefeGeburtsdatum(termin, nach(1), nach(1)).ok).toBe(true);
+  });
+
+  test("Babyname freiwillig und bereinigt (D-1)", () => {
+    expect(nameBereinigen("   ")).toBeNull();
+    expect(nameBereinigen("  Lia   Marie ")).toBe("Lia Marie");
+    expect(nameBereinigen("x".repeat(80))).toHaveLength(40);
+  });
+
+  const profil: Profil = { land: "CH", rolle: "schwanger", termin, einwilligungAm: "2026-12-21T10:00:00.000Z", beendetAm: null, vaterFakten: false, mehrlinge: false, geburt: null, nachfrageAb: null };
+
+  test("Geburt und Nachfrage werden gespeichert, alte Profile haben keine", () => {
+    const p = { ...profil, geburt: { am: nach(3), name: "Lia" }, nachfrageAb: nach(10) };
+    expect(deserialisiere(serialisiere(p))).toEqual(p);
+    expect(deserialisiere(serialisiere(profil))?.geburt).toBeNull();
+  });
+
+  test("Export nennt Geburt und Name", () => {
+    const text = datenExport({ ...profil, geburt: { am: nach(3), name: "Lia" } }, LEER, { taeglich: false, neueWoche: false, stunde: 19, minute: 0 }, { app: "Sprössling", land: "Schweiz", lektion: () => undefined }, new Date());
+    expect(text).toContain("Geburt: 29.06.2027, Name: Lia");
+  });
+
+  test("Erinnerungsplan ist leer, wenn als beendet übergeben (gilt nach der Geburt)", () => {
+    expect(erinnerungsplan({ einstellung: { taeglich: true, neueWoche: true, stunde: 19, minute: 0 }, termin, beendet: true, heute: nach(-30), stunde: 8, minute: 0 })).toEqual([]);
+  });
+});

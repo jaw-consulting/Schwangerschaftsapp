@@ -1,5 +1,5 @@
 import { Profil } from "../daten/profil";
-import { alsIso, alsText } from "./datum";
+import { alsIso, alsText, heute } from "./datum";
 import { Erinnerung, uhrzeitText } from "./erinnerung";
 import { ABZEICHEN, AbzeichenId, Fortschritt, punkte } from "./fortschritt";
 
@@ -14,7 +14,8 @@ export function datenExport(
   namen: { land: string; lektion: (id: string) => string | undefined; app: string },
   erstelltAm: Date,
 ): string {
-  const datum = (iso: string) => alsText({ jahr: +iso.slice(0, 4), monat: +iso.slice(5, 7), tag: +iso.slice(8, 10) });
+  // Ortszeit des Geräts, nicht UTC (QA Q-35).
+  const datum = (iso: string) => alsText(heute(new Date(iso)));
   const zeilen: string[] = [];
   zeilen.push(`${namen.app}: deine Daten`, `Erstellt am ${datum(erstelltAm.toISOString())}`, "");
   zeilen.push("Angaben");
@@ -24,6 +25,7 @@ export function datenExport(
   zeilen.push(`- Fakten zum Vater zeigen: ${p.vaterFakten ? "ja" : "nein"}`);
   zeilen.push(`- Zwillinge oder mehr: ${p.mehrlinge ? "ja" : "nein"}`);
   zeilen.push(`- Einwilligung am: ${datum(p.einwilligungAm)}`);
+  if (p.geburt) zeilen.push(`- Geburt: ${alsText(p.geburt.am)}${p.geburt.name ? `, Name: ${p.geburt.name}` : ""}`);
   if (p.beendetAm) zeilen.push(`- Schwangerschaft beendet am: ${datum(p.beendetAm)}`);
   zeilen.push("", "Erinnerungen");
   zeilen.push(`- Täglich: ${e.taeglich ? `ja, um ${uhrzeitText(e.stunde, e.minute)}` : "aus"}`);
@@ -40,7 +42,7 @@ export function datenExport(
   const maschinenlesbar = {
     format: "sproessling-export-1",
     erstelltAm: erstelltAm.toISOString(),
-    profil: { land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten, mehrlinge: p.mehrlinge },
+    profil: { land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten, mehrlinge: p.mehrlinge, geburt: p.geburt ? { am: alsIso(p.geburt.am), name: p.geburt.name } : null },
     erinnerung: e,
     fortschritt: { lektionen: f.lektionen, angefangen: f.angefangen, karten: f.karten, abzeichen: f.abzeichen },
   };

@@ -1,4 +1,5 @@
 import { Kalenderdatum, ausIso, alsIso } from "../logik/datum";
+import { Geburt, nameBereinigen } from "../logik/geburt";
 import { LAENDER, Land } from "../inhalte/typen";
 
 export type Rolle = "schwanger" | "partner";
@@ -18,9 +19,24 @@ export type Profil = {
   vaterFakten: boolean;
   /** S-4: Zwillinge oder mehr. Dann Hinweis, dass einiges abweicht. Standard: nein. */
   mehrlinge: boolean;
+  /** A-6: gesetzt nach "Baby ist da". Name freiwillig, nur für die Urkunde (D-1). */
+  geburt: Geburt | null;
+  /** "Noch schwanger" gewählt: vor diesem Tag nicht wieder nachfragen. */
+  nachfrageAb: Kalenderdatum | null;
 };
 
-type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null; vaterFakten?: boolean; mehrlinge?: boolean };
+type Gespeichert = {
+  version: 1;
+  land: string;
+  rolle: string;
+  termin: string;
+  einwilligungAm: string;
+  beendetAm?: string | null;
+  vaterFakten?: boolean;
+  mehrlinge?: boolean;
+  geburt?: { am: string; name: string | null } | null;
+  nachfrageAb?: string | null;
+};
 
 export interface Speicher {
   lesen(schluessel: string): Promise<string | null>;
@@ -33,7 +49,18 @@ export const FORTSCHRITT_SCHLUESSEL = "app.fortschritt";
 export const ERINNERUNG_SCHLUESSEL = "app.erinnerung";
 
 export function serialisiere(p: Profil): string {
-  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten, mehrlinge: p.mehrlinge };
+  const g: Gespeichert = {
+    version: 1,
+    land: p.land,
+    rolle: p.rolle,
+    termin: alsIso(p.termin),
+    einwilligungAm: p.einwilligungAm,
+    beendetAm: p.beendetAm,
+    vaterFakten: p.vaterFakten,
+    mehrlinge: p.mehrlinge,
+    geburt: p.geburt ? { am: alsIso(p.geburt.am), name: p.geburt.name } : null,
+    nachfrageAb: p.nachfrageAb ? alsIso(p.nachfrageAb) : null,
+  };
   return JSON.stringify(g);
 }
 
@@ -48,10 +75,32 @@ export function deserialisiere(text: string | null): Profil | null {
     if (g.rolle !== "schwanger" && g.rolle !== "partner") return null;
     if (typeof g.einwilligungAm !== "string") return null;
     const beendetAm = typeof g.beendetAm === "string" ? g.beendetAm : null;
-    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm, vaterFakten: g.vaterFakten === true, mehrlinge: g.mehrlinge === true };
+    return {
+      land: g.land as Land,
+      rolle: g.rolle,
+      termin,
+      einwilligungAm: g.einwilligungAm,
+      beendetAm,
+      vaterFakten: g.vaterFakten === true,
+      mehrlinge: g.mehrlinge === true,
+      geburt: geburtLesen(g.geburt),
+      nachfrageAb:
+        typeof g.nachfrageAb === "string" ? ausIso(g.nachfrageAb) : null,
+    };
   } catch {
     return null;
   }
+}
+
+function geburtLesen(g: unknown): Geburt | null {
+  if (!g || typeof g !== "object") return null;
+  const { am, name } = g as { am?: unknown; name?: unknown };
+  const datum = typeof am === "string" ? ausIso(am) : null;
+  if (!datum) return null;
+  return {
+    am: datum,
+    name: typeof name === "string" ? nameBereinigen(name) : null,
+  };
 }
 
 export async function profilLaden(s: Speicher): Promise<Profil | null> {
@@ -62,7 +111,10 @@ export async function profilSpeichern(s: Speicher, p: Profil): Promise<void> {
   await s.schreiben(PROFIL_SCHLUESSEL, serialisiere(p));
 }
 
-export async function allesLoeschen(profilSpeicher: Speicher, fortschrittSpeicher: Speicher): Promise<void> {
+export async function allesLoeschen(
+  profilSpeicher: Speicher,
+  fortschrittSpeicher: Speicher,
+): Promise<void> {
   await fortschrittSpeicher.loeschen(FORTSCHRITT_SCHLUESSEL);
   await profilSpeicher.loeschen(ERINNERUNG_SCHLUESSEL);
   await profilSpeicher.loeschen(PROFIL_SCHLUESSEL);

@@ -53,6 +53,8 @@ function Navigation() {
       <Stack.Screen name="entwicklung" options={{ title: "Wie dein Baby wächst" }} />
       <Stack.Screen name="lektion/[id]" options={{ headerShown: false }} />
       <Stack.Screen name="beenden" options={{ title: "" }} />
+      <Stack.Screen name="geburt" options={{ title: "" }} />
+      <Stack.Screen name="urkunde" options={{ title: "Urkunde" }} />
       <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
       <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />
     </Stack>

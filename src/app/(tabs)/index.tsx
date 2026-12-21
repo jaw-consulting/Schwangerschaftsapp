@@ -8,7 +8,7 @@ import { masseText, terminText } from "../../logik/anzeige";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { anzeigewoche, standAlsText, standAm } from "../../logik/schwangerschaft";
-import { endeEintrag } from "../../logik/texte";
+import { endeEintrag, geburtTexte } from "../../logik/texte";
 import { KURS_NAME } from "../../marke";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
@@ -19,16 +19,23 @@ import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
 import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
+import { GeburtNachfrage, NachfrageSeite } from "../../ui/GeburtNachfrage";
+import { NachGeburt } from "../../ui/NachGeburt";
+import { phase } from "../../logik/geburt";
 import { stile, useThema } from "../../ui/thema";
 
 export default function Start() {
   const { profil } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <Ruheseite />;
-  return <Wochenseite />;
+  // A-6: nach der Geburt eigene Seite, nach dem Termin sanfte Nachfrage, ab 42+0 keine Wocheninhalte mehr.
+  const ph = phase(profil.termin, heute(), profil.geburt, profil.nachfrageAb);
+  if (ph === "geboren") return <NachGeburt />;
+  if (ph === "ohneInhalte") return <NachfrageSeite />;
+  return <Wochenseite nachfrage={ph === "nachfrage"} />;
 }
 
-function Wochenseite() {
+function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   const { farben, text } = useThema();
   const s = useStile();
   const { profil, fortschritt, meilensteine, meilensteineGesehen } = useProfil();
@@ -107,6 +114,8 @@ function Wochenseite() {
               )}
             </Karte>
 
+            {nachfrage && <GeburtNachfrage ueberfaellig={false} />}
+
             {gefeiert.length > 0 && (
               <Karte style={s.feier}>
                 <View style={s.feierZeile}>
@@ -144,6 +153,9 @@ function Wochenseite() {
 
             <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
             <KeinErsatzHinweis />
+            <Link href="/geburt" style={s.beenden}>
+              {geburtTexte(p.mehrlinge).eintrag}
+            </Link>
             <Link href="/beenden" style={s.beenden}>
               {endeEintrag(p.rolle)}
             </Link>

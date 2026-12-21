@@ -3,7 +3,7 @@ import { ERINNERUNG_AUS } from "../logik/erinnerung";
 import { datenExport } from "../logik/export";
 import { LEER } from "../logik/fortschritt";
 
-const profil: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 26 }, einwilligungAm: "2026-12-21T10:00:00.000Z", beendetAm: null, vaterFakten: false, mehrlinge: false };
+const profil: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 26 }, einwilligungAm: "2026-12-21T10:00:00.000Z", beendetAm: null, vaterFakten: false, mehrlinge: false, geburt: null, nachfrageAb: null };
 const namen = { app: "Sprössling", land: "Schweiz", lektion: (id: string) => (id === "a" ? "Käse: Was geht?" : undefined) };
 
 describe("D-5 Datenexport", () => {
@@ -21,4 +21,11 @@ describe("D-5 Datenexport", () => {
     expect(text).toContain("Schwangerschaft beendet am: 05.01.2027");
     expect(text).toContain("Noch keine Lektion abgeschlossen");
   });
+});
+
+test("Q-35: Daten in Ortszeit, nicht UTC", () => {
+  const spaet = new Date(2026, 11, 22, 0, 30); // 22.12. 00:30 Ortszeit
+  const text = datenExport({ ...profil, einwilligungAm: spaet.toISOString() }, LEER, ERINNERUNG_AUS, namen, spaet);
+  expect(text).toContain("Erstellt am 22.12.2026");
+  expect(text).toContain("Einwilligung am: 22.12.2026");
 });
