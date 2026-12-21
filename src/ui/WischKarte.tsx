@@ -1,45 +1,64 @@
-import { useMemo, useState } from "react";
-import { Animated, PanResponder, Text, View } from "react-native";
+import { useMemo } from "react";
+import { Text, View } from "react-native";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { Knopf } from "./bausteine";
 import { abstand, radius, schrift } from "./stil";
 import { stile } from "./thema";
 
 const SCHWELLE = 90;
 
+/** Wo die Karte nach dem Loslassen ausrollen würde. So zählt auch ein kurzer, schneller Wisch. */
+function auslauf(tempo: number): number {
+  "worklet";
+  return (tempo / 1000) * 80;
+}
+
 /** "Okay oder meiden?": nach rechts wischen = okay, nach links = meiden. Knöpfe für alle, die nicht wischen wollen. */
-export function WischKarte({ aussage, onWahl, gesperrt }: { aussage: string; onWahl: (okay: boolean) => void; gesperrt: boolean }) {
+export function WischKarte({ aussage, onWahl, gesperrt, loesung }: { aussage: string; onWahl: (okay: boolean) => void; gesperrt: boolean; /** Nach der Antwort: Die Karte trägt die richtige Marke. */ loesung?: boolean }) {
   const s = useStile();
-  const [x] = useState(() => new Animated.Value(0));
-  const pan = useMemo(
+  const x = useSharedValue(0);
+  const griff = useSharedValue(0);
+  const wisch = useMemo(
     () =>
-      PanResponder.create({
-        onMoveShouldSetPanResponder: (_, g) => !gesperrt && Math.abs(g.dx) > 8,
-        onPanResponderMove: Animated.event([null, { dx: x }], { useNativeDriver: false }),
-        onPanResponderRelease: (_, g) => {
-          if (Math.abs(g.dx) > SCHWELLE) onWahl(g.dx > 0);
-          Animated.spring(x, { toValue: 0, useNativeDriver: false }).start();
-        },
-        onPanResponderTerminate: () => Animated.spring(x, { toValue: 0, useNativeDriver: false }).start(),
-      }),
-    [x, gesperrt, onWahl],
+      Gesture.Pan()
+        .enabled(!gesperrt)
+        .activeOffsetX([-10, 10])
+        .failOffsetY([-14, 14])
+        .onStart(() => {
+          griff.set(x.get());
+        })
+        .onUpdate((e) => {
+          x.set(griff.get() + e.translationX);
+        })
+        .onEnd((e) => {
+          const ziel = x.get() + auslauf(e.velocityX);
+          if (Math.abs(ziel) > SCHWELLE) scheduleOnRN(onWahl, ziel > 0);
+        })
+        .onFinalize((e) => {
+          x.set(withSpring(0, { duration: 400, dampingRatio: 0.8, velocity: e.velocityX }));
+        }),
+    [gesperrt, onWahl, x, griff],
   );
-  const { drehung, okay, meiden } = useMemo(
-    () => ({
-      drehung: x.interpolate({ inputRange: [-200, 0, 200], outputRange: ["-8deg", "0deg", "8deg"] }),
-      okay: x.interpolate({ inputRange: [20, SCHWELLE], outputRange: [0, 1], extrapolate: "clamp" }),
-      meiden: x.interpolate({ inputRange: [-SCHWELLE, -20], outputRange: [1, 0], extrapolate: "clamp" }),
-    }),
-    [x],
-  );
+  const lage = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }, { rotate: `${interpolate(x.get(), [-200, 200], [-8, 8], Extrapolation.CLAMP)}deg` }] }));
+  const okay = useAnimatedStyle(() => ({ opacity: loesung === true ? 1 : gesperrt ? 0 : interpolate(x.get(), [20, SCHWELLE], [0, 1], Extrapolation.CLAMP) }));
+  const meiden = useAnimatedStyle(() => ({ opacity: loesung === false ? 1 : gesperrt ? 0 : interpolate(x.get(), [-SCHWELLE, -20], [1, 0], Extrapolation.CLAMP) }));
 
   return (
     <View style={s.box}>
-      <Animated.View {...pan.panHandlers} style={[s.karte, { transform: [{ translateX: x }, { rotate: drehung }] }]}>
-        <Animated.Text style={[s.marke, s.markeLinks, { opacity: meiden }]}>Besser meiden</Animated.Text>
-        <Animated.Text style={[s.marke, s.markeRechts, { opacity: okay }]}>Okay</Animated.Text>
-        <Text style={s.aussage}>{aussage}</Text>
-        {!gesperrt && <Text style={s.hilfe}>Wisch die Karte oder tippe unten</Text>}
-      </Animated.View>
+      <GestureDetector gesture={wisch}>
+        <Animated.View style={[s.karte, lage]}>
+          <Animated.Text style={[s.marke, s.markeLinks, meiden]} aria-hidden>
+            Besser meiden
+          </Animated.Text>
+          <Animated.Text style={[s.marke, s.markeRechts, okay]} aria-hidden>
+            Okay
+          </Animated.Text>
+          <Text style={s.aussage}>{aussage}</Text>
+          {!gesperrt && <Text style={s.hilfe}>Wisch die Karte oder tippe unten</Text>}
+        </Animated.View>
+      </GestureDetector>
       {!gesperrt && (
         <View style={s.knoepfe}>
           <View style={s.haelfte}>
