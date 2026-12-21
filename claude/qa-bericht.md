@@ -158,3 +158,16 @@ Keine neuen Befunde. Offen sind nur noch Q-16 und Q-17 (Gestaltung).
 | Q-19 | D-2 Gesundheitsdaten, D-1 Datensparsamkeit | Benachrichtigungen erscheinen auf dem Sperrbildschirm mit "SSW 6 beginnt" und "Euer Baby ist jetzt etwa so gross wie …". Wer die Schwangerschaft (oft bis SSW 12) noch nicht öffentlich gemacht hat, wird so auf dem Sperrbildschirm sichtbar. Soll: neutrale Texte ohne SSW und ohne Baby (z. B. Titel "Kugelzeit", Text "Neues für dich ist da"). | mittel |
 | Q-20 | F15.5 Ansprache, F17.4 Partner-Rolle | Der Wochenhinweis sagt immer "Euer Baby" (die Schwangere liest sonst "Dein Baby") und "Dein neues Wochenpaket ist da", auch für die Partner-Rolle, die noch keine Lektionen hat. Löst sich mit Q-19 weitgehend; sonst Text je Rolle. | niedrig |
 | Q-21 | A-5 | Lehnt das System beim Einstieg die Mitteilungen ab, geht der Einstieg ohne Hinweis weiter. Die Person glaubt, die Erinnerung sei eingeschaltet. Der Hinweis erscheint erst auf der Einstellungsseite. Soll: kurzer Hinweis direkt im Einstieg. | niedrig |
+
+---
+
+## Prüfung 8 (21.12.2026): Entwicklungsbilder (F-02, Wunsch Jamal 21.12.)
+
+**Geprüfter Stand:** PR 2, Branch `claude/project-thread-92llna`, Commit 91393a5. Code, 14 Stufentexte (`content/entwicklung/`) und Bildübersicht `sproessling/baby-entwicklung-2026-12-21/` angesehen. Fachliche Richtigkeit muss die Hebamme bestätigen (D-7).
+
+**Gesamturteil:** Die Umsetzung entspricht dem Wunsch und dem Vorschlag in spec.md F-02: Zeichnungen statt Fotos, Hinweis "ungefähre Zeichnung, nicht in echter Grösse", als Entwurf markiert, mit Quelle je Stufe, nicht auf Ruhe- und Notfallseite (die Übersicht `/entwicklung` leitet nach S-1 um). Die Beschriftungen sind neutral ("Die ersten Zellen", "Embryo", "Fötus"). Die Texte zu SSW 4–10 passen zur Zählung ab der letzten Periode (Embryonalzeit bis SSW 10, danach Fötus). 2 Befunde niedrig, beide fürs Hebammen-Gegenlesen.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-22 | F-02, D-7 | SSW 6: "Das Herz beginnt zu schlagen". Das Herz schlägt nach gängigen Lehrbüchern ab etwa SSW 5+3, sichtbar im Ultraschall meist ab SSW 6. Vorschlag: "Das Herz schlägt schon". Beim Gegenlesen prüfen. | niedrig |
+| Q-23 | F-02 "ungefähr aussieht" | Die Zeichnungen für SSW 9 und 10 sehen schon fast wie ein fertiges Baby aus (wie ab SSW 11). Text und Bezeichnung sagen "Embryo". Im Bild ist der Übergang kaum zu sehen. Beim Gegenlesen klären, ob die Proportionen für SSW 9–10 stimmen. | niedrig |
