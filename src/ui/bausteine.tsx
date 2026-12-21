@@ -220,7 +220,7 @@ const useStile = stile(({ farben, text }) => ({
   knopfNotruf: { backgroundColor: farben.notruf },
   knopfAus: { opacity: 0.4 },
   gedrueckt: { opacity: 0.65 },
-  hauptGedrueckt: { backgroundColor: farben.akzentDunkel },
+  hauptGedrueckt: { backgroundColor: farben.akzentDunkel, transform: [{ scale: 0.98 }] },
   knopfText: { fontFamily: schrift.titel, fontSize: 18, lineHeight: 23, textAlign: "center", flexShrink: 1 },
   symbolKnopf: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   zeile: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m, paddingVertical: abstand.s },

@@ -14,6 +14,7 @@ export const HELL = {
   akzentText: "#FFFFFF",
   spross: "#7CC46C",
   sonne: "#FFC94A",
+  bluete: "#FF9DB5",
   /** Dunkle Schrift auf sonne und spross, in beiden Fassungen gleich. */
   tinte: "#1D2E25",
   rahmen: "#DCE6D7",
@@ -56,6 +57,7 @@ export const DUNKEL: Farben = {
   akzentText: "#0E2417",
   spross: "#6DB55E",
   sonne: "#E5B544",
+  bluete: "#E58BA3",
   tinte: "#1D2E25",
   rahmen: "#38483E",
   schalterKnopf: "#E6EFE7",

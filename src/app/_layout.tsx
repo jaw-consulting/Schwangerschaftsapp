@@ -7,6 +7,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { ProfilAnbieter, useProfil } from "../daten/ProfilKontext";
 import { schrift } from "../ui/stil";
 import { useThema } from "../ui/thema";
@@ -60,9 +61,11 @@ function Navigation() {
 
 export default function Wurzel() {
   return (
-    <ProfilAnbieter>
-      <StatusBar style="auto" />
-      <Navigation />
-    </ProfilAnbieter>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ProfilAnbieter>
+        <StatusBar style="auto" />
+        <Navigation />
+      </ProfilAnbieter>
+    </GestureHandlerRootView>
   );
 }
