@@ -18,16 +18,18 @@ export function geburtTexte(mehrlinge: boolean) {
     ? {
         eintrag: "Die Babys sind da",
         gratulation: "Deine Babys sind da. Wir freuen uns von Herzen mit dir.",
+        datumFrage: "Wann sind deine Babys geboren?",
         nameFrage: "Wie heissen deine Babys?",
-        nameHinweis: "Freiwillig. Die Namen stehen nur auf der Urkunde.",
+        nameHinweis: "Freiwillig. Die Namen stehen auf deiner Urkunde und bleiben auf diesem Gerät.",
         fruehchen:
           "Deine Babys sind früher gekommen als erwartet. Frag im Spital oder bei deiner Hebamme nach Begleitung und Informationen für Frühgeborene. Du musst das nicht allein schaffen.",
       }
     : {
         eintrag: "Das Baby ist da",
         gratulation: "Dein Baby ist da. Wir freuen uns von Herzen mit dir.",
+        datumFrage: "Wann ist dein Baby geboren?",
         nameFrage: "Wie heisst dein Baby?",
-        nameHinweis: "Freiwillig. Der Name steht nur auf der Urkunde.",
+        nameHinweis: "Freiwillig. Der Name steht auf deiner Urkunde und bleibt auf diesem Gerät.",
         fruehchen:
           "Dein Baby ist früher gekommen als erwartet. Frag im Spital oder bei deiner Hebamme nach Begleitung und Informationen für Frühgeborene. Du musst das nicht allein schaffen.",
       };

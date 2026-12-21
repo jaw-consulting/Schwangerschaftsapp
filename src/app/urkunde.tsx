@@ -1,14 +1,15 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { stile } from "../ui/thema";
 import { useProfil } from "../daten/ProfilKontext";
-import { alsText } from "../logik/datum";
+import { datumLang } from "../logik/datum";
 import { punkte } from "../logik/fortschritt";
 import { istFruehgeburt } from "../logik/geburt";
 import { geburtTexte } from "../logik/texte";
 import { KURS_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
-import { Sproessling } from "../ui/Bild";
+import { Blaetterregen } from "../ui/Blaetterregen";
+import { Fruchtbild, Sproessling } from "../ui/Bild";
 import { abstand, radius } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
@@ -20,52 +21,66 @@ export default function Urkunde() {
   const s = useStile();
   const { profil, fortschritt } = useProfil();
   const router = useRouter();
+  // Nur direkt nach dem Eintragen, nicht bei jedem Ansehen.
+  const { neu } = useLocalSearchParams<{ neu?: string }>();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm || !profil.geburt) return <ZumStart />;
   const { am, name } = profil.geburt;
   const lektionen = Object.keys(fortschritt.lektionen).length;
   const t = geburtTexte(profil.mehrlinge);
 
+  const ueberschrift = name ?? (profil.mehrlinge ? "Willkommen, ihr Kleinen" : "Willkommen, kleiner Mensch");
+  const lob =
+    lektionen > 0 ? `Du hast dich mit ${KURS_NAME} vorbereitet: ${lektionen} ${lektionen === 1 ? "Lektion" : "Lektionen"}, ${punkte(fortschritt)} Punkte.` : `Schön, dass du ${KURS_NAME} dabeihattest.`;
+  // Die letzten gesammelten Wachstumskarten als kleine Erinnerung.
+  const karten = [...fortschritt.karten].sort((a, b) => a - b).slice(-5);
+  const zuFrueh = istFruehgeburt(profil.termin, am);
+
   return (
-    <Seite>
-      <View style={s.urkunde} accessible accessibilityLabel={`Urkunde. ${name ?? ""} geboren am ${alsText(am)}.`}>
-        <Text style={s.klein}>Urkunde</Text>
-        <Sproessling stufe={3} laune="froh" groesse={110} />
-        <Text style={s.name}>{name ?? (profil.mehrlinge ? "Willkommen, ihr Kleinen" : "Willkommen, kleiner Mensch")}</Text>
-        <Text style={s.datum}>geboren am {alsText(am)}</Text>
-        <View style={s.linie} />
-        <Text style={s.text}>
-          {lektionen > 0
-            ? `Du hast dich mit ${KURS_NAME} vorbereitet: ${lektionen} ${lektionen === 1 ? "Lektion" : "Lektionen"}, ${punkte(fortschritt)} Punkte.`
-            : `Schön, dass du ${KURS_NAME} dabeihattest.`}
-        </Text>
-      </View>
+    <View style={s.voll}>
+      <Seite>
+        <View style={s.urkunde} accessible accessibilityLabel={`Urkunde. ${ueberschrift}, geboren am ${datumLang(am)}. ${lob}`}>
+          <View style={s.innen}>
+            <Text style={s.klein}>Urkunde</Text>
+            <View style={s.buehne}>
+              <Sproessling stufe={3} laune="froh" groesse={124} />
+            </View>
+            <Text style={s.name}>{ueberschrift}</Text>
+            <Text style={s.datum}>geboren am {datumLang(am)}</Text>
+            {karten.length > 0 && (
+              <View style={s.fruechte}>
+                {karten.map((w) => (
+                  <Fruchtbild key={w} woche={w} groesse={36} />
+                ))}
+              </View>
+            )}
+            <Text style={s.text}>{lob}</Text>
+          </View>
+        </View>
 
-      {istFruehgeburt(profil.termin, am) && (
-        <Karte>
-          <Absatz>{t.fruehchen}</Absatz>
-        </Karte>
-      )}
+        {zuFrueh && (
+          <Karte>
+            <Absatz>{t.fruehchen}</Absatz>
+          </Karte>
+        )}
 
-      <Knopf titel="Zum Album" art="neben" onPress={() => router.push("/album")} />
-      <Knopf titel="Fertig" onPress={() => router.replace("/")} />
-    </Seite>
+        <Knopf titel="Zum Album" art="neben" onPress={() => router.push("/album")} />
+        <Knopf titel="Fertig" onPress={() => router.replace("/")} />
+      </Seite>
+      {/* S-2: Nach einer Frühgeburt bleibt es ruhig. */}
+      {neu && !zuFrueh && <Blaetterregen />}
+    </View>
   );
 }
 
 const useStile = stile(({ farben, text }) => ({
-  urkunde: {
-    alignItems: "center",
-    gap: abstand.s,
-    padding: abstand.xl,
-    borderRadius: radius.l,
-    borderWidth: 3,
-    borderColor: farben.sonne,
-    backgroundColor: farben.flaeche,
-  },
+  voll: { flex: 1 },
+  urkunde: { padding: 6, borderRadius: radius.l, borderCurve: "continuous", borderWidth: 3, borderColor: farben.sonne, backgroundColor: farben.flaeche },
+  innen: { alignItems: "center", gap: abstand.s, padding: abstand.l, borderRadius: radius.m, borderCurve: "continuous", borderWidth: 1, borderColor: farben.sonne },
   klein: { ...text.kleinBetont, letterSpacing: 2, textTransform: "uppercase", color: farben.textLeise },
-  name: { ...text.titel, textAlign: "center" },
+  buehne: { width: 160, height: 160, borderRadius: 80, backgroundColor: farben.felder.rosa, alignItems: "center", justifyContent: "center", marginVertical: abstand.s },
+  name: { ...text.riesig, fontSize: 34, lineHeight: 40, textAlign: "center" },
   datum: { ...text.betont, textAlign: "center" },
-  linie: { alignSelf: "stretch", height: 1, backgroundColor: farben.rahmen, marginVertical: abstand.s },
-  text: { ...text.normal, textAlign: "center" },
+  fruechte: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: abstand.xs, marginTop: abstand.s },
+  text: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: abstand.xs },
 }));

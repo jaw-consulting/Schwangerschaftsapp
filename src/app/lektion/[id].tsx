@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
-import Animated, { FadeIn, FadeInDown, Keyframe, useAnimatedStyle, withTiming } from "react-native-reanimated";
+import Animated, { FadeIn, FadeInDown, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { useProfil } from "../../daten/ProfilKontext";
 import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
 import { heute } from "../../logik/datum";
@@ -13,19 +13,12 @@ import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
 import { abstand, radius, schrift } from "../../ui/stil";
+import { auftritt } from "../../ui/auftritt";
 import { Blaetterregen } from "../../ui/Blaetterregen";
 import { antwortSpueren, feierSpueren } from "../../ui/spuerbar";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
 import { WischKarte } from "../../ui/WischKarte";
 import { stile, useThema } from "../../ui/thema";
-
-/** Auftritt für Karte und Figur am Schluss. Bei "Bewegung reduzieren" lässt Reanimated ihn weg. */
-const auftritt = () =>
-  new Keyframe({
-    0: { opacity: 0, transform: [{ scale: 0.85 }] },
-    60: { opacity: 1, transform: [{ scale: 1.04 }] },
-    100: { opacity: 1, transform: [{ scale: 1 }] },
-  }).duration(520);
 
 export default function LektionSeite() {
   const { id } = useLocalSearchParams<{ id: string }>();
