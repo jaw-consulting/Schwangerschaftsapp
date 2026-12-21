@@ -1,0 +1,26 @@
+{
+  "von": 8,
+  "bis": 8,
+  "bezeichnung": "Embryo",
+  "text": "An den Händen zeichnen sich Finger ab. Die Augen sind gut zu sehen, und der Rücken streckt sich langsam.",
+  "quellen": [
+    {
+      "titel": "UNSW Embryology: Carnegie-Stadien",
+      "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_table",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Mayo Clinic: Fetal development, first trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "MedlinePlus: Fetal development",
+      "url": "https://medlineplus.gov/ency/article/002398.htm",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

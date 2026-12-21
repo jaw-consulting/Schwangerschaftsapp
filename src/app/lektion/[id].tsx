@@ -169,6 +169,9 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
         {l.status === "entwurf" && <EntwurfHinweis text="Entwurf, ungeprüft" />}
       </View>
 
+      {/* S-5: immer oben, damit niemand am Hinweis vorbeitippt (QA Q-16). */}
+      {l.warnzeichen && <NotfallHinweis land={p.land} />}
+
       {schritt.art === "karte" && (
         <>
           {nr === 0 && (
@@ -220,8 +223,6 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
           )}
         </Animated.View>
       )}
-
-      {l.warnzeichen && <NotfallHinweis land={p.land} />}
     </Seite>
   );
 }
