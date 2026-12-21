@@ -86,7 +86,10 @@ export function meilensteine(f: Fortschritt, woche: number, am: string): { forts
   };
   pruefe("trimester-2", 13);
   pruefe("trimester-3", 28);
-  return { fortschritt: neu.length ? { ...f, abzeichen, ungesehen: [...f.ungesehen, ...neu] } : f, neu };
+  // Gefeiert wird nur das aktuelle Trimester; ein übersprungenes früheres Abzeichen kommt still dazu (QA Q-12).
+  const aktuell: AbzeichenId | null = woche >= 28 ? "trimester-3" : woche >= 13 ? "trimester-2" : null;
+  const feiern = neu.filter((id) => id === aktuell);
+  return { fortschritt: neu.length ? { ...f, abzeichen, ungesehen: [...f.ungesehen, ...feiern] } : f, neu };
 }
 
 export function gesehen(f: Fortschritt): Fortschritt {

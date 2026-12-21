@@ -22,9 +22,9 @@ function ordner(name) {
 }
 
 const laender = JSON.parse(readFileSync(join(inhalt, "laender.json"), "utf8")).laender;
-const daten = { wochen: ordner("wochen"), lektionen: ordner("lektionen"), laender };
+const daten = { wochen: ordner("wochen"), lektionen: ordner("lektionen"), darfIch: ordner("darf-ich"), laender };
 
 const ziel = join(wurzel, "src", "inhalte", "generiert");
 mkdirSync(ziel, { recursive: true });
 writeFileSync(join(ziel, "inhalte.json"), JSON.stringify(daten));
-console.log(`Inhalte gebündelt: ${daten.wochen.length} Wochen, ${daten.lektionen.length} Lektionen, ${laender.length} Länder`);
+console.log(`Inhalte gebündelt: ${daten.wochen.length} Wochen, ${daten.lektionen.length} Lektionen, ${daten.darfIch.length} "Darf ich"-Einträge, ${laender.length} Länder`);

@@ -108,6 +108,9 @@ function Wochenseite() {
         <Knopf titel="Lernpfad ansehen" art="neben" onPress={() => router.push("/pfad")} />
       </Karte>
 
+      <Link href="/suche" style={s.album}>
+        Darf ich …? Nachschlagen
+      </Link>
       <Link href="/album" style={s.album}>
         Album und Abzeichen · {punkte(fortschritt)} Punkte
       </Link>

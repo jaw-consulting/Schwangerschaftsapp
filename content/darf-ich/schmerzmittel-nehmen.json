@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich Schmerzmittel nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Nimm Schmerzmittel und andere Medikamente nur nach Rücksprache. Manche sind in bestimmten Wochen nicht geeignet. Frag deine Ärztin, Hebamme oder Apotheke, bevor du etwas nimmst.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Medikament",
+    "Kopfschmerzen",
+    "Tablette",
+    "Paracetamol",
+    "Ibuprofen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

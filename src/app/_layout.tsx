@@ -35,6 +35,7 @@ function Navigation() {
       <Stack.Screen name="pfad" options={{ title: "Lernpfad" }} />
       <Stack.Screen name="lektion/[id]" options={{ title: "Lektion" }} />
       <Stack.Screen name="album" options={{ title: "Album" }} />
+      <Stack.Screen name="suche" options={{ title: "Darf ich …?" }} />
       <Stack.Screen name="beenden" options={{ title: "" }} />
       <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
       <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />

@@ -59,9 +59,27 @@ export type Lektion = Pruefstatus & {
   warnzeichen: boolean;
 };
 
+export type Kurzantwort = "ja" | "nein" | "vorsicht";
+export type DarfIchKategorie = "essen" | "bewegung" | "alltag" | "medikament";
+
+/** Eintrag für die Suche "Darf ich ...?" (F-05, Redaktionsleitfaden Abschnitt 3). */
+export type DarfIch = Pruefstatus & {
+  id: string;
+  frage: string;
+  kurzantwort: Kurzantwort;
+  /** Höchstens 60 Wörter. Bei Medikamenten nie Dosierungen. */
+  erklaerung: string;
+  kategorie: DarfIchKategorie;
+  /** Weitere Suchwörter, z. B. "Koffein" für Kaffee. */
+  stichworte: string[];
+  land: Land | "alle";
+  quellen: Quelle[];
+};
+
 /** Woher die App ihre Inhalte bekommt. Heute aus content/, später ggf. von einem Server. */
 export interface Inhaltsquelle {
   wochen(): Wocheninhalt[];
   laender(): Landinfo[];
   lektionen(): Lektion[];
+  darfIch(): DarfIch[];
 }

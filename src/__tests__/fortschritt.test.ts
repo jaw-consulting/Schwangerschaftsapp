@@ -52,7 +52,11 @@ describe("Fortschritt", () => {
     const a = meilensteine(LEER, 30, am);
     expect(a.neu).toEqual(["trimester-2", "trimester-3"]);
     expect(meilensteine(a.fortschritt, 31, am).neu).toEqual([]);
-    expect(a.fortschritt.ungesehen).toEqual(["trimester-2", "trimester-3"]);
+    // Q-12: beim Einstieg ab SSW 28 nur das aktuelle Trimester feiern
+    expect(a.fortschritt.ungesehen).toEqual(["trimester-3"]);
+    const b = meilensteine(LEER, 20, am);
+    expect(b.fortschritt.ungesehen).toEqual(["trimester-2"]);
+    expect(meilensteine(b.fortschritt, 28, am).fortschritt.ungesehen).toEqual(["trimester-2", "trimester-3"]);
     expect(gesehen(a.fortschritt).ungesehen).toEqual([]);
   });
   test("Terminänderung (S-3): Fortschritt hängt an Lektionen und Wochen, nicht am Termin", () => {

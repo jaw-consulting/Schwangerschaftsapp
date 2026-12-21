@@ -38,3 +38,7 @@ describe("Redaktionsoberfläche (cms/config.yml)", () => {
     expect(namen(liste.fields!)).toEqual(Object.keys(dateiQuelle.laender()[0]).sort());
   });
 });
+
+test("Darf ich: gleiche Felder wie die Inhaltsdateien", () => {
+  expect(namen(sammlung("darfich").fields!)).toEqual(ohneId(dateiQuelle.darfIch()[0]));
+});

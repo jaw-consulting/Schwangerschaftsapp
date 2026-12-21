@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Pruefstatus, Wocheninhalt, Zielgruppe } from "./typen";
+import { DarfIch, Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Pruefstatus, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -50,6 +50,26 @@ function pruefeLektion(l: Lektion, fehler: string[]) {
   pruefePruefstatus(l, wo, fehler);
 }
 
+const KURZANTWORTEN = ["ja", "nein", "vorsicht"];
+const KATEGORIEN = ["essen", "bewegung", "alltag", "medikament"];
+const woerter = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
+
+function pruefeDarfIch(d: DarfIch, fehler: string[]) {
+  const wo = `"Darf ich" ${d.id}`;
+  if (!d.frage) fehler.push(`${wo}: Frage fehlt`);
+  if (!KURZANTWORTEN.includes(d.kurzantwort)) fehler.push(`${wo}: Kurzantwort muss ja, nein oder vorsicht sein`);
+  if (!KATEGORIEN.includes(d.kategorie)) fehler.push(`${wo}: Kategorie ungültig`);
+  if (!d.erklaerung) fehler.push(`${wo}: Erklärung fehlt`);
+  else if (woerter(d.erklaerung) > 60) fehler.push(`${wo}: Erklärung hat mehr als 60 Wörter`);
+  if (d.land !== "alle" && !LAENDER.includes(d.land)) fehler.push(`${wo}: Land ungültig`);
+  // Leitfaden 3: bei Medikamenten nie Dosierungen.
+  if (d.kategorie === "medikament" && /\d\s*(mg|g|ml|µg|mcg|tabletten?|stück)\b/i.test(d.erklaerung)) {
+    fehler.push(`${wo}: Bei Medikamenten keine Dosierungen nennen`);
+  }
+  if (d.status === "geprueft" && !d.quellen?.some((q) => q.url)) fehler.push(`${wo}: Geprüfte Einträge brauchen eine Quelle mit Link`);
+  pruefePruefstatus(d, wo, fehler);
+}
+
 /** Prüft alle Inhalte und liefert verständliche Fehlermeldungen (für Redaktion und Tests). */
 export function inhaltsfehler(q: Inhaltsquelle): string[] {
   const fehler: string[] = [];
@@ -80,6 +100,7 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
     ids.add(l.id);
     pruefeLektion(l, fehler);
   }
+  for (const d of q.darfIch()) pruefeDarfIch(d, fehler);
   return fehler;
 }
 
@@ -92,6 +113,7 @@ export const dateiQuelle: Inhaltsquelle = {
   wochen: () => gebuendelt.wochen as Wocheninhalt[],
   laender: () => gebuendelt.laender as Landinfo[],
   lektionen: () => gebuendelt.lektionen as Lektion[],
+  darfIch: () => gebuendelt.darfIch as DarfIch[],
 };
 
 /** Inhalt für eine Woche und ein Land. Länderspezifische Einträge gehen vor "alle". */

@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Alkohol trinken?",
+  "kurzantwort": "nein",
+  "erklaerung": "Für Alkohol in der Schwangerschaft gibt es keine Menge, die als sicher gilt. Deshalb ganz darauf verzichten, auch auf kleine Mengen zum Anstossen.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Wein",
+    "Bier",
+    "Sekt",
+    "Anstossen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

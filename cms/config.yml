@@ -111,6 +111,50 @@ collections:
       - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
       - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
 
+  - name: darfich
+    label: "Darf ich …?"
+    label_singular: Eintrag
+    description: "Einträge für die Suche, nach Redaktionsleitfaden Abschnitt 3. Bei Medikamenten nie Dosierungen."
+    folder: content/darf-ich
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: frage
+    slug: "{{slug}}"
+    summary: "{{frage}} ({{kurzantwort}}, {{status}})"
+    sortable_fields: [frage, kategorie, status]
+    view_filters:
+      - { label: Entwürfe, field: status, pattern: entwurf }
+      - { label: Medikamente, field: kategorie, pattern: medikament }
+    fields:
+      - { label: Frage, name: frage, widget: string, hint: "Beginnt mit 'Darf ich', z. B. 'Darf ich Sushi essen?'" }
+      - label: Kurzantwort
+        name: kurzantwort
+        widget: select
+        options: [{ label: "Ja", value: ja }, { label: "Mit Vorsicht", value: vorsicht }, { label: "Nein / besser meiden", value: nein }]
+      - { label: Erklärung, name: erklaerung, widget: text, hint: "Höchstens 60 Wörter: was geht und was nicht", pattern: ['^\s*(\S+\s+){0,59}\S+\s*$', "Bitte höchstens 60 Wörter"] }
+      - label: Kategorie
+        name: kategorie
+        widget: select
+        default: essen
+        hint: "Bei 'Medikament' zeigt die App immer 'Frag deine Ärztin, Hebamme oder Apotheke'."
+        options: [{ label: Essen und Trinken, value: essen }, { label: Bewegung, value: bewegung }, { label: Alltag, value: alltag }, { label: Medikament, value: medikament }]
+      - { label: "Weitere Suchwörter", name: stichworte, widget: list, required: false, field: { label: Wort, name: wort, widget: string }, hint: "z. B. 'Koffein' für Kaffee" }
+      - { label: Land, name: land, widget: select, default: alle, options: [{ label: "Alle Länder", value: alle }, { label: Schweiz, value: CH }, { label: Deutschland, value: DE }, { label: Österreich, value: AT }] }
+      - label: Quellen
+        name: quellen
+        widget: list
+        label_singular: Quelle
+        summary: "{{fields.titel}}"
+        fields:
+          - { label: Titel, name: titel, widget: string }
+          - { label: Link, name: url, widget: string, required: false }
+          - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+      - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
+      - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
+      - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+
   - name: wochen
     label: Wochen
     label_singular: Woche
