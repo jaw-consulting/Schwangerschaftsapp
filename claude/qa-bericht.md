@@ -116,3 +116,17 @@ Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlun
 |---|---|---|---|
 | Q-16 | S-5 "immer mit klarem Hinweis", Leitfaden 5 | In Warnzeichen-Lektionen steht der Notfall-Hinweis am Ende des scrollbaren Bereichs, "Weiter" ist fest unten angeheftet. Bei längerem Kartentext, kleinem Handy oder grosser Schrift kann man durch die ganze Lektion tippen, ohne den Hinweis je zu sehen. Soll: Hinweis über dem Kartentext oder fest im unteren Bereich über "Weiter". | mittel |
 | Q-17 | D-2 "verständlich erklärt" | Einwilligung: Die Knöpfe sind fest unten angeheftet und verdecken den Rest des Textes ("Du kannst alles jederzeit … löschen") und den Link "Mehr zum Datenschutz". Man kann einwilligen, ohne beides gesehen zu haben. Soll: Text so kürzen, dass alles sichtbar ist, oder Knöpfe ans Textende setzen. | niedrig |
+
+---
+
+## Prüfung 5 (21.12.2026): Q-13 bis Q-15
+
+**Geprüfter Stand:** Branch `auftrag-2-lernpfad`, Commit 93e7fac (64 Tests laut Entwicklung). Änderungen gelesen.
+
+| # | Ergebnis |
+|---|---|
+| Q-13 | behoben: Beim ersten Start ohne Markerdatei werden Profil und Fortschritt im Schlüsselbund gelöscht. Hinweis: Das gilt auch für das erste Update von einer Version ohne Marker. Bisherige Testgeräte starten also einmal leer. Für die öffentliche Version ist das kein Problem, weil es dort keine Vorversion gibt. |
+| Q-14 | behoben: Vergleich am Wortanfang, einfache Mehrzahl. "Ei" und "Eier" finden Tiramisu, "Wein" und "Weichkäse" werden nicht mehr getroffen. |
+| Q-15 | behoben: Beim Löschen werden beide Ablagen und das alte Format bis zur ersten Lücke geleert. |
+
+Keine neuen Befunde. Offen sind nur noch Q-16 und Q-17 (Gestaltung).
