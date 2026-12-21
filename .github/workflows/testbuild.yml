@@ -1,0 +1,28 @@
+# Testbuild per Knopfdruck: GitHub → Actions → "Testbuild" → "Run workflow".
+# Braucht das Repo-Geheimnis EXPO_TOKEN (Anleitung: Projektordner sproessling/anleitung-testbuilds.md).
+# Android: installierbare APK, ohne Google-Konto. iOS: erst, wenn das Apple-Konto eingerichtet ist.
+name: Testbuild
+on:
+  workflow_dispatch:
+    inputs:
+      plattform:
+        description: "android, ios oder all"
+        default: android
+        required: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npm test
+      - name: Build bei Expo starten
+        run: eas build --profile test --platform ${{ inputs.plattform }} --non-interactive --no-wait
