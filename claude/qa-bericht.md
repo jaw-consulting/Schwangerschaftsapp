@@ -200,3 +200,11 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 | Q-26 | Ton, Kernnutzen "für beide Eltern" | Die Vater-Fakten SSW 5 bis 14 und 24 bis 30 drehen sich fast nur um Samenzellen, Hoden und Prostata. Sie sind sachlich richtig, haben aber wenig mit der Schwangerschaft zu tun und können manche befremden. Ab SSW 32 (Hormone, Bindung, Haut an Haut) sind sie deutlich näher am Kernnutzen. Vorschlag für die Redaktion: mehr Fakten zur Vaterrolle in der Schwangerschaft, weniger reine Männer-Anatomie. Kein Korrekturauftrag, nur ein Hinweis. | niedrig |
 
 **Hinweis:** Die Vater-Fakten SSW 39 bis 42 ("Neugeborenes im Arm", "frisch gewordene Väter") setzen eine bereits erfolgte Geburt voraus. Das passt zu den späten Wochen, solange "Baby ist da" (A-6) noch nicht gebaut ist. Ab dann bitte prüfen, ob diese Fakten vor der Geburt noch gezeigt werden.
+
+**Nachprüfung Wochenfakten (Commit 3aa65f7):**
+
+| # | Ergebnis |
+|---|---|
+| Q-24 | behoben: Auftrag 4 (b592e4b) ist eingemergt. Der Einstieg hat die Schritte "vaterfakt" und "erinnerung", und Einwilligung und Datenschutz nennen beide Angaben. Q-16, Q-17 und Q-19 sind weiterhin vorhanden. |
+| Q-25 | behoben. |
+| Q-26 | teilweise: Die Vater-Fakten wechseln jetzt besser ab. In SSW 24–33 stehen aber weiterhin mehrere Fakten zu Prostata und Hoden. Das bleibt ein Hinweis für die Redaktion beim Überarbeiten der Inhalte, ein Korrekturauftrag ist nicht nötig. |
