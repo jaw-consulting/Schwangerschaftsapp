@@ -31,6 +31,12 @@
       ],
       "richtig": 1,
       "erklaerung": "Reden entlastet. Hebammen und Ärztinnen kennen diese Sorgen gut."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Über Sorgen spreche ich erst, wenn es gar nicht mehr geht.",
+      "wahr": false,
+      "erklaerung": "Du darfst jederzeit darüber reden. Auch kleine Sorgen sind ein guter Grund."
     }
   ],
   "quellen": [

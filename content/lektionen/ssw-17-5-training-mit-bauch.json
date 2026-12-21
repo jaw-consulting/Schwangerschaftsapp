@@ -1,0 +1,51 @@
+{
+  "ssw": 17,
+  "reihenfolge": 5,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Training mit Bauch",
+  "lernziel": "Ich weiss, wie ich mein Training anpasse.",
+  "karten": [
+    {
+      "text": "Dein Bauch wächst, dein Schwerpunkt verschiebt sich. Pass dein Training Schritt für Schritt an. Beim Reden sollte dir nie die Luft ausgehen."
+    },
+    {
+      "text": "Beim Krafttraining gilt: lieber leichte Gewichte und mehr Wiederholungen. Atme ruhig weiter."
+    },
+    {
+      "text": "Die geraden Bauchmuskeln trainierst du ab der 20. Woche nicht mehr gezielt, also keine klassischen Sit-ups. Bei Schmerzen oder Unwohlsein hörst du auf und fragst nach."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Leichte Hanteln, viele Wiederholungen",
+      "okay": true,
+      "erklaerung": "So trainierst du kräftig, aber schonend."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sit-ups nach der 20. Woche",
+      "okay": false,
+      "erklaerung": "Die geraden Bauchmuskeln werden dann nicht mehr gezielt trainiert."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer schon lange joggt, muss in der Schwangerschaft sofort aufhören.",
+      "wahr": false,
+      "erklaerung": "Geübte dürfen meist weiterlaufen, solange es sich gut anfühlt. Frag bei deinem Termin nach."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

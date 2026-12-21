@@ -31,6 +31,12 @@
       ],
       "richtig": 1,
       "erklaerung": "Viele Kurse sind schnell voll, früh schauen lohnt sich."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch ohne Partnerin oder Partner kann ich mir früh Unterstützung suchen.",
+      "wahr": true,
+      "erklaerung": "Eine Freundin, die Familie oder deine Hebamme können dich begleiten."
     }
   ],
   "quellen": [

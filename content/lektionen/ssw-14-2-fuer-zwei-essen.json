@@ -31,6 +31,12 @@
       ],
       "richtig": 1,
       "erklaerung": "Abwechslungsreich essen versorgt dich und dein Baby gut."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Vollkornbrot und Gemüse",
+      "okay": true,
+      "erklaerung": "Beides liefert viele Nährstoffe und Ballaststoffe."
     }
   ],
   "quellen": [

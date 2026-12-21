@@ -1,0 +1,56 @@
+{
+  "ssw": 16,
+  "reihenfolge": 4,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn die Haut spannt",
+  "lernziel": "Ich weiss, was gespannter Haut guttut.",
+  "karten": [
+    {
+      "text": "Dein Bauch wächst, und die Haut dehnt sich mit. Ein leichtes Jucken ist häufig. Bei vielen entstehen später feine Streifen an Bauch, Po oder Brüsten."
+    },
+    {
+      "text": "Eine Creme ohne Duftstoffe, lauwarmes Duschen und lockere Baumwolle beruhigen die Haut. Ob du Streifen bekommst, liegt auch in der Familie. Nach der Geburt verblassen sie."
+    },
+    {
+      "text": "Juckt es stark, vor allem nachts oder an Handflächen und Fusssohlen? Dann ruf noch am selben Tag deine Ärztin oder Hebamme an. Das kann von der Leber kommen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Eine Creme ohne Duftstoffe",
+      "okay": true,
+      "erklaerung": "Sie pflegt die Haut, ohne sie zu reizen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit der richtigen Creme lassen sich Streifen sicher verhindern.",
+      "wahr": false,
+      "erklaerung": "Das kann keine Creme versprechen. Die Veranlagung spielt eine grosse Rolle."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schwangerschaftsstreifen verblassen nach der Geburt.",
+      "wahr": true,
+      "erklaerung": "Sie werden meist heller, verschwinden aber nicht immer ganz."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "NHS: Itching in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/complications/itching-and-intrahepatic-cholestasis/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -54,6 +54,12 @@
           "url": "https://www.telefonseelsorge.de"
         },
         {
+          "name": "Schwangerschaftsberatung in deiner Nähe",
+          "beschreibung": "Kostenlos und auf Wunsch anonym. Über die Suche findest du eine Stelle bei dir.",
+          "telefon": null,
+          "url": "https://www.familienplanung.de/beratung/beratungsstelle-finden/"
+        },
+        {
           "name": "fehlgeburt.info",
           "beschreibung": "Beratung nach einer Fehlgeburt, per Telefon, Chat oder E-Mail.",
           "telefon": null,

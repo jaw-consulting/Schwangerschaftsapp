@@ -34,6 +34,12 @@
       "aussage": "Bei der Vorsorge darf ich auch Fragen stellen, die mir klein vorkommen.",
       "wahr": true,
       "erklaerung": "Unbedingt. Dafür ist die Vorsorge auch da."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf mir vor dem Termin Notizen machen und sie mitnehmen.",
+      "wahr": true,
+      "erklaerung": "So geht im Gespräch nichts vergessen."
     }
   ],
   "quellen": [

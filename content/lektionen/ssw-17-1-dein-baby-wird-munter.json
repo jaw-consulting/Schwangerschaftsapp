@@ -1,0 +1,66 @@
+{
+  "ssw": 17,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Dein Baby wird munter",
+  "lernziel": "Ich weiss, was mein Baby jetzt übt.",
+  "karten": [
+    {
+      "text": "Dein Baby bewegt sich viel und rollt sich herum. Auch die Zehennägel beginnen jetzt zu wachsen."
+    },
+    {
+      "text": "Manche spüren in dieser Zeit schon einen Schluckauf oder ein leichtes Stupsen. Andere brauchen noch einige Wochen. Beides ist in Ordnung."
+    },
+    {
+      "text": "Dein Bauch beginnt sich zu wölben. Die Gebärmutter braucht mehr Platz und drückt vielleicht auf die Blase. Darum musst du öfter auf die Toilette."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dass ich öfter auf die Toilette muss, kommt vom Platzbedarf der Gebärmutter.",
+      "wahr": true,
+      "erklaerung": "Sie drückt auf die Blase. Trink trotzdem genug."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was beginnt jetzt an den Zehen deines Babys zu wachsen?",
+      "antworten": [
+        "Haare",
+        "Nägel",
+        "Hornhaut"
+      ],
+      "richtig": 2,
+      "erklaerung": "Bis die Nägel an die Zehenspitzen reichen, dauert es noch viele Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer in SSW 17 noch nichts spürt, muss sich Sorgen machen.",
+      "wahr": false,
+      "erklaerung": "Beim ersten Kind dauert es oft bis nach der 20. Woche."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 2nd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 17. bis 20. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Your baby’s movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

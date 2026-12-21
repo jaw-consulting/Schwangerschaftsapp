@@ -24,13 +24,24 @@
         "In den Schultern"
       ],
       "richtig": 1,
-      "erklaerung": "Genau, unten im Becken."
+      "erklaerung": "Er liegt unten im Becken und trägt deine Organe."
     },
     {
       "typ": "wahrfalsch",
       "aussage": "Den Beckenboden kann man schon in der Schwangerschaft sanft trainieren.",
       "wahr": true,
       "erklaerung": "Ja. Sanftes Training ist gut. Lass dir die Übungen am besten zeigen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer zeigt dir Übungen für den Beckenboden?",
+      "antworten": [
+        "Nur ein Fitnessstudio",
+        "Niemand, das geht von allein",
+        "Eine Hebamme oder Physiotherapeutin"
+      ],
+      "richtig": 3,
+      "erklaerung": "Hebammen und Physiotherapeutinnen kennen passende Übungen für die Schwangerschaft."
     }
   ],
   "quellen": [

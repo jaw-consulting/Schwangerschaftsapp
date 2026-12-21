@@ -1,0 +1,61 @@
+{
+  "ssw": 15,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Kalzium für starke Knochen",
+  "lernziel": "Ich weiss, wie ich genug Kalzium esse.",
+  "karten": [
+    {
+      "text": "Kalzium ist wichtig für die Knochen, für deine und die deines Babys. Viel davon steckt in Milch, Joghurt, Quark und Käse."
+    },
+    {
+      "text": "Als Richtwert gelten drei Portionen am Tag. Eine Portion ist zum Beispiel ein Becher Joghurt, ein Glas Milch oder ein Stück Hartkäse."
+    },
+    {
+      "text": "Du trinkst keine Milch? Dann achte bei Pflanzendrinks darauf, dass Kalzium zugesetzt ist. Bist du unsicher, frag bei deinem nächsten Termin."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie viele Portionen Milchprodukte am Tag gelten als Richtwert?",
+      "antworten": [
+        "Eine",
+        "Drei",
+        "Acht"
+      ],
+      "richtig": 2,
+      "erklaerung": "Drei Portionen decken den Bedarf an Kalzium in der Regel gut."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sojadrink mit zugesetztem Kalzium",
+      "okay": true,
+      "erklaerung": "Das ist eine gute Wahl, wenn du keine Milch trinkst."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Jeder Pflanzendrink enthält von Natur aus so viel Kalzium wie Milch.",
+      "wahr": false,
+      "erklaerung": "Viele enthalten nur wenig. Ein Blick auf die Packung zeigt, ob Kalzium zugesetzt ist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

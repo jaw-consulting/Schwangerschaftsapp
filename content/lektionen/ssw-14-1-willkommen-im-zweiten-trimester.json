@@ -31,6 +31,12 @@
       ],
       "richtig": 1,
       "erklaerung": "Etwa wie ein Pfirsich, rund 8 bis 9 Zentimeter."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wenn ich im zweiten Trimester noch müde bin, stimmt etwas nicht.",
+      "wahr": false,
+      "erklaerung": "Müdigkeit kommt auch jetzt oft vor. Bist du ständig erschöpft, sprich es beim nächsten Termin an."
     }
   ],
   "quellen": [
