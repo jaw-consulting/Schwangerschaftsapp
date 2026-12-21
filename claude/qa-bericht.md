@@ -130,3 +130,16 @@ Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlun
 | Q-15 | behoben: Beim Löschen werden beide Ablagen und das alte Format bis zur ersten Lücke geleert. |
 
 Keine neuen Befunde. Offen sind nur noch Q-16 und Q-17 (Gestaltung).
+
+---
+
+## Prüfung 6 (21.12.2026): Q-16 und Q-17
+
+**Geprüfter Stand:** PR 2, Branch `claude/project-thread-92llna`, Commit 05fefd3 (enthält 93e7fac). Änderungen gelesen.
+
+| # | Ergebnis |
+|---|---|
+| Q-16 | behoben: Der Notfall-Hinweis steht in Warnzeichen-Lektionen auf jeder Karte ganz oben. |
+| Q-17 | behoben: Die Einwilligungsknöpfe stehen am Textende nach dem Link "Mehr zum Datenschutz". |
+
+**Stand nach Prüfung 6:** Alle Befunde Q-1 bis Q-17 sind behoben. Offen ist nur noch der Gerätetest auf echten Handys (F13/F14).
