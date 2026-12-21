@@ -124,6 +124,7 @@ export default function Einstieg() {
             <Punkt>deine Auswahl: Fakten zum Vater, Zwillinge oder mehr, Uhrzeit deiner Erinnerungen</Punkt>
             <Punkt>welche Lektionen du gemacht hast</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
+            <Punkt>nach der Geburt, falls du es einträgst: Geburtsdatum und freiwillig den Namen des Babys, nur für die Urkunde</Punkt>
           </Karte>
           <Absatz>Das sind Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
           <Absatz>Alles bleibt verschlüsselt auf diesem Gerät und kommt nicht in Backups. Keine Werbung, kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>

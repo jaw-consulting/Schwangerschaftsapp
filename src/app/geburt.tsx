@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { stile, useThema } from "../ui/thema";
@@ -21,7 +21,9 @@ export default function GeburtEintragen() {
   const [name, setName] = useState("");
   const [fehler, setFehler] = useState<string | null>(null);
   if (!profil) return <ZumEinstieg />;
-  if (profil.beendetAm || profil.geburt) return <ZumStart />;
+  if (profil.beendetAm) return <ZumStart />;
+  // Nach dem Speichern (oder bei erneutem Aufruf) direkt zur Urkunde.
+  if (profil.geburt) return <Redirect href="/urkunde" />;
   const t = geburtTexte(profil.mehrlinge);
 
   const speichern = async () => {
@@ -31,8 +33,6 @@ export default function GeburtEintragen() {
     if (!pruefung.ok) return setFehler(pruefung.grund);
     try {
       await babyIstDa({ am, name: nameBereinigen(name) });
-      if (router.canDismiss()) router.dismissAll();
-      router.replace("/urkunde");
     } catch {
       setFehler("Das Speichern hat nicht geklappt. Bitte versuch es noch einmal.");
     }
