@@ -56,18 +56,6 @@ export default function Einstieg() {
       fuss={
         <Fuss>
           {schritt === "willkommen" && <Knopf titel="Los geht's" onPress={weiter} />}
-          {schritt === "einwilligung" && (
-            <>
-              <Knopf
-                titel="Ich willige ein"
-                onPress={() => {
-                  setEinwilligungAm(new Date().toISOString());
-                  weiter();
-                }}
-              />
-              <Knopf titel="Nicht jetzt" art="neben" onPress={() => setNachgefragt(true)} />
-            </>
-          )}
           {schritt === "land" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land} />}
           {schritt === "rolle" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />}
           <Link href="/notfall" style={s.notfall}>
@@ -90,11 +78,6 @@ export default function Einstieg() {
       {schritt === "einwilligung" && (
         <>
           <Titel>Deine Daten</Titel>
-          {nachgefragt && (
-            <Karte style={s.info}>
-              <Absatz>Kein Problem. Ohne diese Angaben kann {APP_NAME} dir leider keine Woche zeigen. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen.</Absatz>
-            </Karte>
-          )}
           <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir:</Absatz>
           <Karte>
             <Punkt>dein Land, deine Rolle und den Geburtstermin</Punkt>
@@ -106,6 +89,20 @@ export default function Einstieg() {
           <Link href="/datenschutz" style={s.link}>
             Mehr zum Datenschutz
           </Link>
+          {nachgefragt && (
+            <Karte style={s.info}>
+              <Absatz>Kein Problem. Ohne diese Angaben kann {APP_NAME} dir leider keine Woche zeigen. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen.</Absatz>
+            </Karte>
+          )}
+          {/* Knöpfe am Textende statt im Fuss: Man sieht alles, bevor man einwilligt (QA Q-17). */}
+          <Knopf
+            titel="Ich willige ein"
+            onPress={() => {
+              setEinwilligungAm(new Date().toISOString());
+              weiter();
+            }}
+          />
+          <Knopf titel="Nicht jetzt" art="neben" onPress={() => setNachgefragt(true)} />
         </>
       )}
 
