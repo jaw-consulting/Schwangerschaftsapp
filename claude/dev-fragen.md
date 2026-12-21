@@ -150,3 +150,12 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 **Antwort Entwickler zum Zusatz (05.12.):** Ist bereits je Land geschaltet. Die Ruheseite liest die Hilfsangebote aus `content/laender.json` für das Land der Person. Heute drin: CH Dargebotene Hand 143 + Platzhalter Fachstelle Kindsverlust; DE TelefonSeelsorge 0800 111 0 111 + Platzhalter Beratungsstelle Kindsverlust; AT TelefonSeelsorge 142 + Platzhalter Beratungsstelle Kindsverlust; überall zusätzlich "Deine Hebamme oder Frauenärztin". Alle als Entwurf. Ein automatischer Test verlangt mindestens ein Hilfsangebot pro Land. Die Redaktion kann sie in der Oberfläche unter "Länder" pflegen.
 
 **Name (05.12.):** Umgestellt auf "Sprössling" (Code, Texte, Doku; Name zentral in src/marke.ts). Projektordner heisst jetzt sproessling/. Ich lege nichts weiter darauf fest, bis Jamal neu entschieden hat.
+
+### F18 – Lücken in A-6 "Geburt" (Auftrag 5) — ans Produkt, bis dahin zurückhaltend gebaut
+Gebaut wurde jeweils die zurückhaltendste Fassung. Bitte bestätigen oder korrigieren:
+1. **"Einige Tage" nach dem Termin:** Die Nachfrage erscheint ab 7 Tagen nach dem Termin (SSW 41+0). Wer "Noch schwanger" wählt, wird 3 Tage später wieder gefragt.
+2. **Ab 42+0 ohne Meldung:** keine Wocheninhalte mehr (keine Baby-Grösse), nur noch die neutrale Nachfrage mit der Möglichkeit, den Termin zu korrigieren.
+3. **Nach der Geburt:** Statt der Wochenseite erscheint eine ruhige Seite mit Gratulation, Urkunde und Album. Alle Lektionen bleiben freiwillig lesbar (wie S-2 für Frühgeburten, gilt für alle). Erinnerungen werden ausgeschaltet.
+4. **Frühgeburt:** gilt bei Geburt vor 37+0. Der Hinweis empfiehlt, im Spital oder bei der Hebamme nach Begleitung für Frühgeborene zu fragen. Konkrete Anlaufstellen je Land (z. B. Elternvereine) gehören in die Länderinhalte und sollten von der Autorin ergänzt werden.
+5. **Urkunde:** im Moment eine Seite in der App (Name, Datum, abgeschlossene Lektionen). Soll sie als PDF zum Drucken/Teilen kommen? Das braucht eine zusätzliche Bibliothek, aber keinen Server.
+6. **Folgekurs-Angebot:** fehlt, bis Bezahlung und Rabatthöhe stehen.
