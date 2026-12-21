@@ -1,6 +1,6 @@
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
 import { DarfIch, Inhaltsquelle } from "../inhalte/typen";
-import { normalisieren, suchen } from "../logik/suche";
+import { normalisieren, suchen, wortformen } from "../logik/suche";
 
 const alle = dateiQuelle.darfIch();
 const fragen = (text: string, land: "CH" | "DE" | "AT" = "CH") => suchen(alle, text, land).map((e) => e.frage);
@@ -17,6 +17,13 @@ describe("Suche 'Darf ich …?' (F-05)", () => {
     expect(fragen("raeucherlachs")).toEqual(["Darf ich Räucherlachs essen?"]);
     expect(fragen("darf ich in der schwangerschaft kaffee trinken")).toEqual(["Darf ich Kaffee trinken?"]);
     expect(fragen("käse").length).toBeGreaterThanOrEqual(2);
+  });
+  test("Q-14: Wortanfang statt Teilstring, einfache Mehrzahl", () => {
+    expect(fragen("Ei")).toEqual(["Darf ich Tiramisu essen?"]);
+    expect(fragen("Eier")).toEqual(["Darf ich Tiramisu essen?"]);
+    expect(fragen("Wei")).toContain("Darf ich Camembert oder Brie essen?");
+    expect(fragen("Katzen")).toEqual(["Darf ich mit der Katze kuscheln?"]);
+    expect(wortformen("eier")).toContain("ei");
   });
   test("leere Suche zeigt alles, unbekanntes Wort nichts", () => {
     expect(fragen("")).toHaveLength(alle.length);

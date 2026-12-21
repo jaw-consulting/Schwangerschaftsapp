@@ -15,6 +15,8 @@ import {
 } from "../logik/fortschritt";
 import { geraeteSpeicher } from "./geraetespeicher";
 import { geteilterSpeicher } from "./geteilterSpeicher";
+import { installationsMarker } from "./installation";
+import { beiNeuinstallationAufraeumen } from "./neuinstallation";
 import { FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
 
 type ProfilWert = {
@@ -45,7 +47,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const aktuell = useRef<Fortschritt>(LEER);
 
   useEffect(() => {
-    Promise.all([profilLaden(geraeteSpeicher), fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt)])
+    beiNeuinstallationAufraeumen(installationsMarker, geraeteSpeicher, fortschrittSpeicher)
+      .then(() => Promise.all([profilLaden(geraeteSpeicher), fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt)]))
       .then(([p, f]) => {
         setProfil(p);
         aktuell.current = f;

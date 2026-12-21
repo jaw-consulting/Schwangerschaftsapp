@@ -35,7 +35,19 @@ export function suchen(eintraege: DarfIch[], text: string, land: Land): DarfIch[
     .filter((w) => w.length > 1 && !FUELLWOERTER.has(w));
   if (!woerter.length) return liste;
   return liste.filter((e) => {
-    const heuhaufen = normalisieren([e.frage, ...e.stichworte].join(" "));
-    return woerter.every((w) => heuhaufen.includes(w));
+    const woerterImEintrag = normalisieren([e.frage, ...e.stichworte].join(" ")).split(" ");
+    return woerter.every((w) => wortformen(w).some((f) => woerterImEintrag.some((x) => x.startsWith(f))));
   });
+}
+
+/**
+ * Suchwort plus einfache Einzahl-Formen ("eier" → "ei", "kaesesorten" bleibt), verglichen mit Wortanfängen (QA Q-14):
+ * "Ei" trifft nicht mehr "Wein" oder "Weichkäse", "Eier" findet Einträge mit "Ei".
+ */
+export function wortformen(w: string): string[] {
+  const formen = new Set([w]);
+  for (const endung of ["en", "er", "n", "e", "s"]) {
+    if (w.endsWith(endung) && w.length - endung.length >= 2) formen.add(w.slice(0, -endung.length));
+  }
+  return [...formen];
 }
