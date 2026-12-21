@@ -184,3 +184,19 @@ Keine neuen Befunde. Offen sind nur noch Q-16 und Q-17 (Gestaltung).
 | Q-21 | behoben: Lehnt das System ab, erscheint im Einstieg ein Hinweis mit Link zu den Handy-Einstellungen. |
 
 Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
+
+---
+
+## Prüfung 9 (21.12.2026): Wochenfakten Mutter, Vater, Kind (F-02, Wunsch Jamal 21.12.)
+
+**Geprüfter Stand:** PR 3, Branch `claude/project-thread-geke46`, Commit 2c13ac9 (baut auf PR 2, 6fb0d1d). Code und alle 117 Fakten (`sproessling/wochenfakten-entwurf.md`) gelesen. Fachliche Richtigkeit muss die Hebamme bestätigen (D-7).
+
+**Gesamturteil:** Die Umsetzung entspricht Jamals Wunsch und seinem Entscheid "Vater nur bei Bedarf". Die Frage im Einstieg ist neutral und überspringbar (S-7), in den Einstellungen änderbar, in Einwilligung und Datenschutz genannt (D-1/D-2), ohne Fakten auf Ruhe- und Notfallseite. Jeder Fakt hat eine Quelle und ist als Entwurf markiert. Der Ton ist ruhig. Nichts ist belehrend, es gibt kein Gewichtsthema und keine Warnzeichen als Fakt. SSW 24 (Blutdruck) ist sachlich und beunruhigt nicht. 1 Befund mittel, 2 niedrig.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-24 | Integration Auftrag 4 | PR 3 baut auf PR 2 auf, aber nicht auf Auftrag 4 (Erinnerungen). Beide ändern den Einstieg (neuer Schritt "vaterfakt" bzw. "erinnerung"), die Einwilligungsliste und die Datenschutzseite. Beim Zusammenführen müssen beide Schritte und beide neuen Datenschutz-Angaben (Vater-Fakten, Uhrzeit der Erinnerungen) erhalten bleiben. Nach dem Zusammenführen erneut prüfen. | mittel |
+| Q-25 | D-7 fachlich | SSW 5 Mutter: "hCG meldet den Eierstöcken, dass sie vorerst keine Eizellen mehr freigeben sollen." Stark vereinfacht: hCG erhält den Gelbkörper, dessen Progesteron den Eisprung unterdrückt. Vorschlag: "Das Hormon hCG sorgt dafür, dass der Eisprung jetzt Pause macht." Beim Gegenlesen prüfen. | niedrig |
+| Q-26 | Ton, Kernnutzen "für beide Eltern" | Die Vater-Fakten SSW 5 bis 14 und 24 bis 30 drehen sich fast nur um Samenzellen, Hoden und Prostata. Sie sind sachlich richtig, haben aber wenig mit der Schwangerschaft zu tun und können manche befremden. Ab SSW 32 (Hormone, Bindung, Haut an Haut) sind sie deutlich näher am Kernnutzen. Vorschlag für die Redaktion: mehr Fakten zur Vaterrolle in der Schwangerschaft, weniger reine Männer-Anatomie. Kein Korrekturauftrag, nur ein Hinweis. | niedrig |
+
+**Hinweis:** Die Vater-Fakten SSW 39 bis 42 ("Neugeborenes im Arm", "frisch gewordene Väter") setzen eine bereits erfolgte Geburt voraus. Das passt zu den späten Wochen, solange "Baby ist da" (A-6) noch nicht gebaut ist. Ab dann bitte prüfen, ob diese Fakten vor der Geburt noch gezeigt werden.
