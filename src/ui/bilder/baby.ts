@@ -148,7 +148,7 @@ function woche8(): string {
 }
 
 function woche9(): string {
-  return figur({ w: 9, kopf: 48, dick: 0.62, bauch: 1.12, glied: 0.72, haut: HAUT, schatten: HAUT_SCHATTEN, auge: "punkt", reife: 0, haar: 0, braue: 0 });
+  return figur({ w: 9, kopf: 55, dick: 0.6, bauch: 1.16, glied: 0.5, haut: "#F9B7AB", schatten: "#EB9089", auge: "punkt", reife: -0.8, haar: 0, braue: 0 });
 }
 
 type Figur = {
@@ -163,7 +163,7 @@ type Figur = {
   haut: string;
   schatten: string;
   auge: "punkt" | "zu" | "offen";
-  /** 0 = frühes Gesicht (kleine Nase, kaum Kinn), 1 = Gesicht eines Neugeborenen. */
+  /** Unter 0 = Embryo (vorgewölbte Stirn, tiefe Ohren, Auge seitlich), 0 = frühes Gesicht, 1 = Gesicht eines Neugeborenen. */
   reife: number;
   haar: number;
   braue: number;
@@ -235,10 +235,11 @@ function figur(f: Figur): string {
     `C${0.93 + 0.1 * n} 0.46 0.93 0.45 0.91 0.5C1 0.53 1 0.61 0.93 0.64C0.98 0.68 0.95 0.76 0.87 0.78C${0.86 + 0.04 * n} 0.9 ${0.72 + 0.08 * n} ${0.95 + 0.05 * n} ${0.58 + 0.06 * n} ${0.95 + 0.04 * n}C0.36 0.98 0.2 0.92 0 0.88C-0.6 0.84 -0.95 0.6 -0.98 0.08Z`;
   const ohrY = mix(0.52, 0.3, f.reife);
   const augeY = mix(0.26, 0.2, f.reife);
-  const lw = 1 / R;
+  const embryo = f.reife < 0;
+  const augeX = embryo ? 0.64 + 0.18 * f.reife : 0.64;
   const auge =
     f.auge === "punkt"
-      ? `<circle cx="0.64" cy="${augeY}" r="0.13" fill="#4C3D50"/><circle cx="0.61" cy="${augeY - 0.04}" r="0.035" fill="#fff" opacity="0.8"/><path d="M0.48 ${augeY - 0.13}Q0.64 ${augeY - 0.25} 0.79 ${augeY - 0.11}" fill="none" stroke="${linieF}" stroke-width="${z(22 * lw) / 10}" stroke-linecap="round"/>`
+      ? `<circle cx="${z(augeX * 100) / 100}" cy="${augeY}" r="0.12" fill="#4C3D50"/><circle cx="${z(augeX * 100) / 100 - 0.03}" cy="${augeY - 0.04}" r="0.032" fill="#fff" opacity="0.8"/>`
       : f.auge === "offen"
         ? `<ellipse cx="0.65" cy="${augeY}" rx="0.1" ry="0.115" fill="#3E3440"/><circle cx="0.62" cy="${augeY - 0.05}" r="0.034" fill="#fff"/><path d="M0.49 ${augeY - 0.05}Q0.62 ${augeY - 0.2} 0.79 ${augeY - 0.07}" fill="none" stroke="#7A4A45" stroke-width="0.05" stroke-linecap="round"/>`
         : `<path d="M0.52 ${augeY}Q0.65 ${augeY + 0.11} 0.79 ${augeY + 0.01}" fill="none" stroke="#7A4A45" stroke-width="0.055" stroke-linecap="round"/>`;
@@ -247,7 +248,7 @@ function figur(f: Figur): string {
     : "";
   const kopfG =
     `<g transform="translate(${hx} ${z(hy)}) rotate(16) scale(${z(R)})">` +
-    `<defs><clipPath id="ID9"><path d="${kopf}"/></clipPath></defs><path d="${kopf}" fill="${f.schatten}"/><g clip-path="url(#ID9)"><path d="${kopf}" fill="${f.haut}" transform="translate(-0.09 -0.1)"/><circle cx="0.62" cy="0.55" r="0.2" fill="#F0807C" opacity="0.35"/>${haar}</g>` +
+    `<defs><clipPath id="ID9"><path d="${kopf}"/></clipPath></defs><path d="${kopf}" fill="${f.schatten}"/><g clip-path="url(#ID9)"><path d="${kopf}" fill="${f.haut}" transform="translate(-0.09 -0.1)"/>${embryo ? "" : `<circle cx="0.62" cy="0.55" r="0.2" fill="#F0807C" opacity="0.35"/>`}${haar}</g>` +
     `<path d="M0.09 ${ohrY - 0.15}C-0.1 ${ohrY - 0.23} -0.2 ${ohrY - 0.02} -0.08 ${ohrY + 0.1}C-0.02 ${ohrY + 0.2} 0.1 ${ohrY + 0.2} 0.1 ${ohrY + 0.08}" fill="${f.haut}" stroke="${linieF}" stroke-width="0.055" stroke-linecap="round"/>` +
     auge +
     (f.braue ? `<path d="M0.52 ${augeY - 0.24}Q0.66 ${augeY - 0.33} 0.82 ${augeY - 0.24}" fill="none" stroke="#8A5A44" stroke-width="0.05" stroke-linecap="round" opacity="${f.braue}"/>` : "") +
@@ -272,14 +273,14 @@ function foetus(w: number): string {
   const satt = verlauf(w, [[10, 0], [22, 0.35], [28, 0.7], [40, 1]]);
   return figur({
     w,
-    kopf: verlauf(w, [[10, 44], [12, 42], [16, 37], [20, 35], [28, 35], [40, 39]]),
+    kopf: verlauf(w, [[10, 50], [11, 44], [12, 42], [16, 37], [20, 35], [28, 35], [40, 39]]),
     dick: verlauf(w, [[10, 0.55], [14, 0.56], [22, 0.64], [28, 0.78], [34, 0.95], [40, 1.08]]),
     bauch: verlauf(w, [[10, 1.05], [14, 0.95], [24, 0.98], [34, 1.08], [40, 1.14]]),
-    glied: verlauf(w, [[10, 0.82], [14, 0.98], [20, 1.08], [40, 1.05]]),
+    glied: verlauf(w, [[10, 0.64], [11, 0.84], [14, 0.98], [20, 1.08], [40, 1.05]]),
     haut: farbmix("#F9BFB0", "#FBC9AE", satt),
     schatten: farbmix("#EE9C90", "#EDA283", satt),
     auge: w < 11 ? "punkt" : w >= 28 && w < 36 ? "offen" : "zu",
-    reife: verlauf(w, [[10, 0.1], [14, 0.5], [20, 0.85], [28, 1]]),
+    reife: verlauf(w, [[10, -0.4], [11, 0.2], [14, 0.5], [20, 0.85], [28, 1]]),
     haar: w < 22 ? 0 : verlauf(w, [[22, 0.1], [30, 0.25], [40, 0.6]]),
     braue: w < 22 ? 0 : 0.55,
   });
