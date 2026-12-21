@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich in die Sauna gehen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Mit Mass ist es meist möglich, wenn du Sauna gewohnt bist und dich wohlfühlst. Geh kürzer und weniger heiss, und nie allein. Bei Kreislaufproblemen lass es sein. Frag vorher deine Ärztin oder Hebamme.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Dampfbad",
+    "Wellness",
+    "Hitze",
+    "Therme"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

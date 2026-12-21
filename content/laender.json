@@ -24,10 +24,10 @@
           "url": "https://www.143.ch"
         },
         {
-          "name": "Platzhalter: Fachstelle Kindsverlust",
-          "beschreibung": "Wird von der Redaktion ergänzt.",
-          "telefon": null,
-          "url": null
+          "name": "Fachstelle Kindsverlust",
+          "beschreibung": "Kostenlose Beratung, wenn ein Kind in der Schwangerschaft oder rund um die Geburt stirbt. Telefon Dienstag und Donnerstag, 8.30 bis 11.30 Uhr, sonst per E-Mail.",
+          "telefon": "031 333 33 60",
+          "url": "https://www.kindsverlust.ch"
         }
       ]
     },
@@ -54,10 +54,10 @@
           "url": "https://www.telefonseelsorge.de"
         },
         {
-          "name": "Platzhalter: Beratungsstelle Kindsverlust",
-          "beschreibung": "Wird von der Redaktion ergänzt.",
+          "name": "fehlgeburt.info",
+          "beschreibung": "Beratung nach einer Fehlgeburt, per Telefon, Chat oder E-Mail.",
           "telefon": null,
-          "url": null
+          "url": "https://www.fehlgeburt.info"
         }
       ]
     },
@@ -84,10 +84,10 @@
           "url": "https://www.telefonseelsorge.at"
         },
         {
-          "name": "Platzhalter: Beratungsstelle Kindsverlust",
-          "beschreibung": "Wird von der Redaktion ergänzt.",
+          "name": "Familienberatungsstellen",
+          "beschreibung": "Kostenlose und anonyme Beratung in ganz Österreich, auch bei Trauer und Verlust.",
           "telefon": null,
-          "url": null
+          "url": "https://www.familienberatung.gv.at"
         }
       ]
     }

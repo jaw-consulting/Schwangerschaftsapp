@@ -175,6 +175,15 @@ collections:
       - { label: "Gewicht ca. (g)", name: gewichtG, widget: number, value_type: int, required: false }
       - { label: Wochenüberblick, name: ueberblick, widget: text, hint: "2–3 Sätze" }
       - { label: Sammelkarte, name: sammelkarte, widget: string, hint: "1 Satz, liebevoll" }
+      - label: Quellen
+        name: quellen
+        widget: list
+        label_singular: Quelle
+        summary: "{{fields.titel}}"
+        fields:
+          - { label: Titel, name: titel, widget: string }
+          - { label: Link, name: url, widget: string, required: false }
+          - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
       - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
       - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
       - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }

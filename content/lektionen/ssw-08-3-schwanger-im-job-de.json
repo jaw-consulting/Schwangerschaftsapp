@@ -1,0 +1,56 @@
+{
+  "ssw": 8,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Schwanger im Job",
+  "lernziel": "Ich kenne meine wichtigsten Rechte bei der Arbeit.",
+  "karten": [
+    {
+      "text": "Sag im Betrieb Bescheid, sobald du dich bereit fühlst. Erst dann kann dich das Mutterschutzgesetz richtig schützen."
+    },
+    {
+      "text": "Ab Beginn der Schwangerschaft bis vier Monate nach der Geburt darf dir nur in seltenen Ausnahmen gekündigt werden."
+    },
+    {
+      "text": "Der Mutterschutz beginnt sechs Wochen vor dem Termin und dauert in der Regel bis acht Wochen nach der Geburt. Nachts und an Sonntagen zu arbeiten ist grundsätzlich nicht erlaubt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann beginnt der Mutterschutz vor der Geburt?",
+      "antworten": [
+        "Sechs Wochen vorher",
+        "Am Tag der Geburt",
+        "Drei Monate vorher"
+      ],
+      "richtig": 1,
+      "erklaerung": "Danach gelten in der Regel noch acht Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bis vier Monate nach der Geburt darf mir grundsätzlich nicht gekündigt werden.",
+      "wahr": true,
+      "erklaerung": "Es gibt nur wenige Ausnahmen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Betrieb kann mich erst schützen, wenn er von der Schwangerschaft weiss.",
+      "wahr": true,
+      "erklaerung": "Dann prüft er deinen Arbeitsplatz und legt Schutzmassnahmen fest."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BMBFSFJ: Mutterschutz und Mutterschaftsleistungen",
+      "url": "https://www.bmbfsfj.bund.de/bmbfsfj/themen/familie/familienleistungen/mutterschaftsleistungen/mutterschutz-und-mutterschaftsleistungen-73754",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

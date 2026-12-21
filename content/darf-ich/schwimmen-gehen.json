@@ -1,19 +1,25 @@
 {
   "frage": "Darf ich schwimmen gehen?",
   "kurzantwort": "ja",
-  "erklaerung": "Schwimmen ist eine sanfte Bewegung, die vielen Schwangeren guttut. Wenn deine Ärztin oder Hebamme nichts dagegen hat, kannst du bis zum Ende der Schwangerschaft schwimmen.",
+  "erklaerung": "Schwimmen ist eine sanfte Bewegung, die vielen Schwangeren guttut, auch wenn du neu damit anfängst. Hast du Beschwerden oder Vorerkrankungen, frag vorher deine Ärztin oder Hebamme.",
   "kategorie": "bewegung",
   "stichworte": [
     "Sport",
     "Bewegung",
-    "Hallenbad"
+    "Hallenbad",
+    "Aquafit"
   ],
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

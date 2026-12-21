@@ -1,0 +1,71 @@
+{
+  "ssw": 10,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Der erste grosse Ultraschall",
+  "lernziel": "Ich weiss, was beim ersten grossen Ultraschall geschieht.",
+  "karten": [
+    {
+      "text": "Zwischen der 8. und 16. Woche steht je nach Land der erste grosse Ultraschall an. Man schaut, ob das Herz schlägt, und misst, wie gross dein Baby ist."
+    },
+    {
+      "text": "Mit der Grösse lässt sich der Geburtstermin genauer schätzen. Man sieht auch, ob es ein Kind ist oder mehrere."
+    },
+    {
+      "text": "Du darfst jemanden mitnehmen und nachfragen, wenn du etwas nicht verstehst. Bist du aufgeregt, sag es ruhig. Das geht vielen so."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wozu misst man dein Baby?",
+      "antworten": [
+        "Um den Termin genauer zu schätzen",
+        "Um die Augenfarbe zu bestimmen",
+        "Um das Geburtsgewicht festzulegen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Am Anfang wachsen Babys sehr ähnlich. Darum passt die Schätzung dann gut."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim Ultraschall kann man sehen, ob es Zwillinge sind.",
+      "wahr": true,
+      "erklaerung": "Man schaut, wie viele Babys da sind."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf bei der Untersuchung Fragen stellen.",
+      "wahr": true,
+      "erklaerung": "Unbedingt. Lass dir alles in Ruhe erklären."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BAG: Krankenversicherung, Leistungen bei Mutterschaft",
+      "url": "https://bag.admin.ch/bag/de/home/versicherungen/krankenversicherung/krankenversicherung-leistungen-tarife/Leistungen-bei-Mutterschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Vorsorgeuntersuchungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

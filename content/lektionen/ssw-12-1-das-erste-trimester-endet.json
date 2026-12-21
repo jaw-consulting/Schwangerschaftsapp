@@ -41,9 +41,19 @@
   ],
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "Mayo Clinic: Fetal development, 1st trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Übelkeit und Erbrechen",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/uebelkeit-und-erbrechen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "warnzeichen": false,

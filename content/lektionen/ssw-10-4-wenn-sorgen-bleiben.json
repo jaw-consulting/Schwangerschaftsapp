@@ -1,0 +1,56 @@
+{
+  "ssw": 10,
+  "reihenfolge": 4,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn Sorgen bleiben",
+  "lernziel": "Ich weiss, wo ich Unterstützung finde.",
+  "karten": [
+    {
+      "text": "Sorgen gehören bei vielen dazu. Oft hilft es, sie aufzuschreiben oder auszusprechen. Weniger im Netz zu suchen, tut vielen ebenfalls gut."
+    },
+    {
+      "text": "Bist du über längere Zeit traurig, erschöpft oder ohne Freude, ist das kein Versagen. Das kann eine Depression sein, und dafür gibt es Hilfe."
+    },
+    {
+      "text": "Sprich mit deiner Hebamme, deiner Ärztin oder einer Beratungsstelle. Du musst nicht warten, bis es ganz schlimm ist."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Depression kommt nur nach der Geburt vor.",
+      "wahr": false,
+      "erklaerung": "Auch in der Schwangerschaft ist sie möglich. Es gibt gute Hilfe."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was kann bei Sorgen entlasten?",
+      "antworten": [
+        "Nächtelang im Netz suchen",
+        "Alles für sich behalten",
+        "Mit jemandem darüber sprechen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Reden tut oft gut, mit vertrauten Menschen oder mit Fachleuten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hilfe darf ich holen, auch wenn es noch nicht ganz schlimm ist.",
+      "wahr": true,
+      "erklaerung": "Früh reden macht es oft leichter."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 21. bis 24. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

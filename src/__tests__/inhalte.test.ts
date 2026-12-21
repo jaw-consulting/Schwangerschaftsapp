@@ -1,5 +1,5 @@
 import { dateiQuelle, ERSTE_WOCHE, inhaltsfehler, LETZTE_WOCHE, landinfo, wocheninhalt, wochenpaket } from "../inhalte/quelle";
-import { Inhaltsquelle, Lektion, Wocheninhalt } from "../inhalte/typen";
+import { Inhaltsquelle, LAENDER, Lektion, Wocheninhalt } from "../inhalte/typen";
 import { masseText, terminText } from "../logik/anzeige";
 
 const mit = (aenderung: Partial<Inhaltsquelle>): Inhaltsquelle => ({ ...dateiQuelle, ...aenderung });
@@ -40,8 +40,27 @@ describe("Inhaltsquelle", () => {
 });
 
 describe("Lektionen", () => {
-  test("SSW 12–14 haben je mindestens 5 Lektionen für Schwangere", () => {
-    for (const w of [12, 13, 14]) expect(wochenpaket(dateiQuelle, w, "CH", "schwanger").length).toBeGreaterThanOrEqual(5);
+  test("SSW 4–14 haben in jedem Land 5 bis 7 Lektionen für Schwangere (A-3)", () => {
+    for (let w = 4; w <= 14; w++) {
+      for (const land of LAENDER) {
+        const n = wochenpaket(dateiQuelle, w, land, "schwanger").length;
+        expect(n).toBeGreaterThanOrEqual(5);
+        expect(n).toBeLessThanOrEqual(7);
+      }
+    }
+  });
+  test("kein Wochentext ist mehr ein Platzhalter, jeder hat eine Quelle mit Link", () => {
+    for (const w of dateiQuelle.wochen()) {
+      expect(w.ueberblick + w.sammelkarte).not.toMatch(/Platzhalter/);
+      expect(w.quellen.some((q) => q.url)).toBe(true);
+    }
+  });
+  test("Umfang nach Redaktionsleitfaden: Titel höchstens 6, Karten höchstens 40 Wörter", () => {
+    const woerter = (t: string) => t.trim().split(/\s+/).length;
+    for (const l of dateiQuelle.lektionen()) {
+      expect(woerter(l.titel)).toBeLessThanOrEqual(6);
+      for (const k of l.karten) expect(woerter(k.text)).toBeLessThanOrEqual(40);
+    }
   });
   test("Wochenpaket: sortiert, nur passendes Land und passende Zielgruppe", () => {
     const basis = dateiQuelle.lektionen();
@@ -80,7 +99,7 @@ describe("Lektionen", () => {
     expect(inhaltsfehler(mit({ lektionen: () => [{ ...l, warnzeichen: true }] }))).toEqual([]);
   });
   test("geprüfte Lektion braucht Quelle mit Link", () => {
-    const l: Lektion = { ...ersteLektion(), status: "geprueft", geprueftVon: "Hebamme X", geprueftAm: "2026-12-05" };
+    const l: Lektion = { ...ersteLektion(), status: "geprueft", geprueftVon: "Hebamme X", geprueftAm: "2026-12-05", quellen: [{ titel: "Ohne Link", url: null, abgerufenAm: null }] };
     expect(inhaltsfehler(mit({ lektionen: () => [l] })).join()).toMatch(/Quelle mit Link/);
   });
 });

@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich meine Haare färben?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Nach heutigem Wissen gibt es keine Hinweise, dass Haarefärben deinem Baby schadet. Manche warten trotzdem bis nach SSW 12 oder wählen Strähnen, bei denen wenig Farbe auf die Kopfhaut kommt. Trag Handschuhe und lüfte gut.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Coiffeur",
+    "Friseur",
+    "Tönung",
+    "Henna",
+    "Strähnen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Haare färben (2015)",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/haare-faerben-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Is hair dye safe in pregnancy?",
+      "url": "https://www.nhs.uk/start-for-life/pregnancy/using-hair-dye-in-pregnancy-is-it-safe/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

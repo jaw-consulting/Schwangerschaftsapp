@@ -1,7 +1,7 @@
 {
   "frage": "Darf ich joggen?",
   "kurzantwort": "vorsicht",
-  "erklaerung": "Wenn du schon vorher regelmässig gejoggt bist und deine Schwangerschaft ohne Komplikationen verläuft, meist ja, in ruhigem Tempo. Du solltest dich dabei noch unterhalten können. Sprich am besten mit deiner Ärztin oder Hebamme.",
+  "erklaerung": "Wenn du schon vorher regelmässig gejoggt bist und deine Schwangerschaft ohne Komplikationen verläuft, meist ja, in ruhigem Tempo. Du solltest dich dabei noch unterhalten können. Zum Neueinstieg eignen sich Walken oder Schwimmen besser.",
   "kategorie": "bewegung",
   "stichworte": [
     "Sport",
@@ -11,9 +11,9 @@
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

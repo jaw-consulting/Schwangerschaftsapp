@@ -12,27 +12,40 @@ describe("Suche 'Darf ich …?' (F-05)", () => {
   });
   test("findet über Frage, Stichwort, Umlaute und ganze Sätze", () => {
     expect(fragen("Sushi")).toEqual(["Darf ich Sushi essen?"]);
-    expect(fragen("koffein")).toEqual(["Darf ich Kaffee trinken?"]);
+    expect(fragen("koffein")).toEqual(["Darf ich Energydrinks trinken?", "Darf ich Kaffee trinken?"]);
     expect(fragen("Räucherlachs")).toEqual(["Darf ich Räucherlachs essen?"]);
     expect(fragen("raeucherlachs")).toEqual(["Darf ich Räucherlachs essen?"]);
     expect(fragen("darf ich in der schwangerschaft kaffee trinken")).toEqual(["Darf ich Kaffee trinken?"]);
     expect(fragen("käse").length).toBeGreaterThanOrEqual(2);
   });
   test("Q-14: Wortanfang statt Teilstring, einfache Mehrzahl", () => {
-    expect(fragen("Ei")).toEqual(["Darf ich Tiramisu essen?"]);
-    expect(fragen("Eier")).toEqual(["Darf ich Tiramisu essen?"]);
+    for (const wort of ["Ei", "Eier"]) {
+      expect(fragen(wort)).toEqual(expect.arrayContaining(["Darf ich Tiramisu essen?", "Darf ich weich gekochte Eier essen?"]));
+      expect(fragen(wort)).not.toContain("Darf ich Alkohol trinken?");
+      expect(fragen(wort)).not.toContain("Darf ich Camembert oder Brie essen?");
+    }
     expect(fragen("Wei")).toContain("Darf ich Camembert oder Brie essen?");
     expect(fragen("Katzen")).toEqual(["Darf ich mit der Katze kuscheln?"]);
     expect(wortformen("eier")).toContain("ei");
   });
   test("leere Suche zeigt alles, unbekanntes Wort nichts", () => {
-    expect(fragen("")).toHaveLength(alle.length);
+    expect(fragen("")).toHaveLength(new Set(alle.map((e) => e.frage)).size);
     expect(fragen("Fallschirmspringen")).toEqual([]);
   });
   test("Länder-Eintrag ersetzt den allgemeinen", () => {
     const at: DarfIch = { ...alle[0], id: "at", land: "AT", erklaerung: "Nur Österreich" };
     expect(suchen([...alle, at], alle[0].frage, "AT")[0].erklaerung).toBe("Nur Österreich");
     expect(suchen([...alle, at], alle[0].frage, "DE")[0].erklaerung).not.toBe("Nur Österreich");
+  });
+  test("Käse-Einträge richten sich nach dem Land", () => {
+    const antwort = (land: "CH" | "DE" | "AT", frage: string) => suchen(alle, "", land).find((e) => e.frage === frage)?.kurzantwort;
+    expect(antwort("CH", "Darf ich Feta essen?")).toBe("nein");
+    expect(antwort("DE", "Darf ich Feta essen?")).toBe("vorsicht");
+    expect(antwort("AT", "Darf ich Hartkäse essen?")).toBe("vorsicht");
+    expect(antwort("CH", "Darf ich Hartkäse essen?")).toBe("ja");
+  });
+  test("Medikamente verweisen immer an Fachleute", () => {
+    for (const e of alle.filter((e) => e.kategorie === "medikament")) expect(e.erklaerung).toMatch(/Frag (vorher )?deine Ärztin, Hebamme oder Apotheke|frag deine Ärztin, Hebamme oder Apotheke/);
   });
   test("Prüfung: keine Dosierungen bei Medikamenten, max. 60 Wörter", () => {
     const med: DarfIch = { ...alle[0], id: "med", kategorie: "medikament", erklaerung: "Höchstens 500 mg am Tag." };

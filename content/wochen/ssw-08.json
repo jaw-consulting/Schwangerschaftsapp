@@ -4,8 +4,25 @@
   "vergleich": "eine Himbeere",
   "laengeCm": 1.6,
   "gewichtG": 1,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 8 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 8 folgt.",
+  "ueberblick": "Die Finger beginnen sich zu formen, Oberlippe und Nase sind angelegt. Deine Brüste können grösser und empfindlicher sein, und das Zahnfleisch reagiert leichter. Eine weiche Zahnbürste kann angenehm sein.",
+  "sammelkarte": "So gross wie eine Himbeere, und die Finger kündigen sich an.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 1st trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 5. bis 8. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/5-bis-8-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

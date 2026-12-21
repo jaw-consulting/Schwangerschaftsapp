@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Softeis essen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Softeis besser meiden, weil sich in der Maschine Keime vermehren können. Abgepackte Glace aus dem Tiefkühler ist okay.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Glace",
+    "Eiscreme",
+    "Eisdiele",
+    "Dessert"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

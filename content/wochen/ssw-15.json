@@ -4,8 +4,20 @@
   "vergleich": "ein Apfel",
   "laengeCm": 10.1,
   "gewichtG": 70,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 15 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 15 folgt.",
+  "ueberblick": "Die Knochen deines Babys werden weiter fester. Wenn deine Brüste spannen, kann ein gut sitzender BH mit breiten Trägern angenehm sein. Kurze Pausen am Tag tun jetzt vielen gut.",
+  "sammelkarte": "Rund wie ein Apfel und Tag für Tag etwas fester.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 2nd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 13. bis 16. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

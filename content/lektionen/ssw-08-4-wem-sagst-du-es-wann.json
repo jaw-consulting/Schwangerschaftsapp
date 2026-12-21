@@ -1,0 +1,61 @@
+{
+  "ssw": 8,
+  "reihenfolge": 4,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wem sagst du es wann?",
+  "lernziel": "Ich weiss, dass ich selbst entscheide, wer es wann erfährt.",
+  "karten": [
+    {
+      "text": "Manche erzählen es sofort, andere warten bis nach der 12. Woche. Es gibt keinen richtigen Zeitpunkt, nur deinen."
+    },
+    {
+      "text": "Überleg dir: Wen möchtest du an deiner Seite haben, auch wenn es einmal schwierig wird? Diese Menschen dürfen es früh wissen."
+    },
+    {
+      "text": "Bei der Arbeit kann es sinnvoll sein, es früh zu sagen, wenn du schwer hebst, nachts arbeitest oder mit Chemikalien zu tun hast."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich muss bis zur 12. Woche warten, bevor ich jemandem davon erzähle.",
+      "wahr": false,
+      "erklaerung": "Das entscheidest du selbst. Viele sind froh, wenn eine vertraute Person früh Bescheid weiss."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer entscheidet, wann du es erzählst?",
+      "antworten": [
+        "Du",
+        "Deine Familie",
+        "Deine Ärztin"
+      ],
+      "richtig": 1,
+      "erklaerung": "Es ist deine Nachricht, und du bestimmst das Tempo."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei schwerer Arbeit lohnt es sich, es im Betrieb früh zu sagen.",
+      "wahr": true,
+      "erklaerung": "Dann kann deine Arbeit angepasst werden."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "SECO: Mutterschutz",
+      "url": "https://www.seco.admin.ch/de/mutterschutz",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

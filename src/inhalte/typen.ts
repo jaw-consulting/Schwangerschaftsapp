@@ -18,6 +18,7 @@ export type Wocheninhalt = Pruefstatus & {
   ueberblick: string;
   /** Ein Satz für die Sammelkarte im Album (F-11). */
   sammelkarte: string;
+  quellen: Quelle[];
 };
 
 export type Hilfsangebot = { name: string; beschreibung: string; telefon: string | null; url: string | null };

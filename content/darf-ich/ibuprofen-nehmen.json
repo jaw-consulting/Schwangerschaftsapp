@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich Ibuprofen nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Nur nach Rücksprache. Im letzten Drittel, ab SSW 28, darf Ibuprofen nicht mehr genommen werden, und schon davor ist Vorsicht nötig. Das gilt auch für ähnliche Schmerzmittel. Frag deine Ärztin, Hebamme oder Apotheke.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Medikament",
+    "Schmerzen",
+    "Tablette",
+    "Diclofenac",
+    "Kopfschmerzen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Embryotox (Charité): Schmerztherapie",
+      "url": "https://www.embryotox.de/erkrankungen/details/ansicht/erkrankung/schmerztherapie",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

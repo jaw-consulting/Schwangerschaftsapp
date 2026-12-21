@@ -11,7 +11,7 @@
       "text": "Bei der Vorsorge schauen deine Ärztin oder Hebamme regelmässig, wie es dir und deinem Baby geht."
     },
     {
-      "text": "Wie oft und bei wem du hingehst, ist je nach Land etwas anders. Dazu kommt bald eine eigene Lektion für dein Land."
+      "text": "Wie oft und bei wem du hingehst, ist je nach Land etwas anders. Mehr dazu findest du in der Lektion „Vorsorge in deinem Land“ in SSW 7."
     },
     {
       "text": "Tipp: Schreib dir Fragen vorher auf. Keine Frage ist zu klein."
@@ -38,9 +38,19 @@
   ],
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "familienplanung.de: Vorsorgeuntersuchungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BAG: Krankenversicherung, Leistungen bei Mutterschaft",
+      "url": "https://bag.admin.ch/bag/de/home/versicherungen/krankenversicherung/krankenversicherung-leistungen-tarife/Leistungen-bei-Mutterschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "warnzeichen": false,

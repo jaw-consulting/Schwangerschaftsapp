@@ -1,0 +1,32 @@
+{
+  "frage": "Darf ich Tonic Water trinken?",
+  "kurzantwort": "nein",
+  "erklaerung": "Tonic Water und Bitter Lemon besser meiden, weil sie Chinin enthalten. Mineralwasser mit Zitrone schmeckt ähnlich frisch.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Chinin",
+    "Bitter Lemon",
+    "Limonade"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Ernährungsweise und Getränke",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/ernaehrung/ernaehrungsweise-und-getraenke-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Richtig essen von Anfang an (AT): Was meiden oder einschränken",
+      "url": "https://www.richtigessenvonanfangan.at/en/was-sollten-sie-in-der-schwangerschaft-meiden-oder-einschraenken/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

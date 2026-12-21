@@ -1,0 +1,26 @@
+{
+  "frage": "Darf ich Hartkäse essen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Hartkäse wie Sbrinz, Parmesan, Emmentaler oder Gruyère ist okay, auch aus Rohmilch. Schneide die Rinde vorher weg. Halbhartkäse wie Tilsiter oder Tête de Moine gehört nicht dazu: diesen besser nur erhitzt essen.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Käse",
+    "Sbrinz",
+    "Parmesan",
+    "Gruyère",
+    "Emmentaler",
+    "Halbhartkäse",
+    "Tilsiter"
+  ],
+  "land": "CH",
+  "quellen": [
+    {
+      "titel": "BLV: Listeria monocytogenes, Milch und Milchprodukte in der Schwangerschaft",
+      "url": "https://www.blv.admin.ch/dam/de/sd-web/Blo5VgJjLvnH/empfehlungen-milchkonsum-schwangerschaft-de.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
