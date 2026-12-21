@@ -309,6 +309,24 @@ collections:
                   - { label: Beschreibung, name: beschreibung, widget: string }
                   - { label: Telefon, name: telefon, widget: string, required: false }
                   - { label: Link, name: url, widget: string, required: false }
+              - label: "Anlaufstellen für Eltern von Frühgeborenen"
+                name: fruehgeborene
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Beschreibung, name: beschreibung, widget: string }
+                  - { label: Telefon, name: telefon, widget: string, required: false }
+                  - { label: Link, name: url, widget: string, required: false }
+                  - label: Quellen
+                    name: quellen
+                    widget: list
+                    label_singular: Quelle
+                    summary: "{{fields.titel}}"
+                    fields:
+                      - { label: Titel, name: titel, widget: string }
+                      - { label: Link, name: url, widget: string, required: false }
+                      - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
               - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
               - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
               - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }

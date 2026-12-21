@@ -29,6 +29,21 @@
           "telefon": "031 333 33 60",
           "url": "https://www.kindsverlust.ch"
         }
+      ],
+      "fruehgeborene": [
+        {
+          "name": "Frühchen & Neokinder Schweiz",
+          "beschreibung": "Nationale Anlaufstelle für Familien mit früh oder krank geborenen Kindern. Eltern unterstützen Eltern. Montag bis Freitag, 9 bis 16 Uhr.",
+          "telefon": "031 515 65 25",
+          "url": "https://www.fruehchenschweiz.ch",
+          "quellen": [
+            {
+              "titel": "Frühchen & Neokinder Schweiz: Startseite",
+              "url": "https://www.fruehchenschweiz.ch/",
+              "abgerufenAm": "2026-12-21"
+            }
+          ]
+        }
       ]
     },
     {
@@ -65,6 +80,21 @@
           "telefon": null,
           "url": "https://www.fehlgeburt.info"
         }
+      ],
+      "fruehgeborene": [
+        {
+          "name": "Hotline «Das frühgeborene Kind»",
+          "beschreibung": "Kostenlose Beratung für Eltern von Frühgeborenen. Montag, Dienstag, Donnerstag und Freitag 9 bis 12 Uhr, Mittwoch 16 bis 19 Uhr.",
+          "telefon": "0800 875 877 0",
+          "url": "https://www.fruehgeborene.de/kontakt/hotline",
+          "quellen": [
+            {
+              "titel": "Familienportal des Bundes: Frühgeborene",
+              "url": "https://familienportal.de/familienportal/lebenslagen/schwangerschaft-geburt/fruehgeborene",
+              "abgerufenAm": "2026-12-21"
+            }
+          ]
+        }
       ]
     },
     {
@@ -94,6 +124,21 @@
           "beschreibung": "Kostenlose und anonyme Beratung in ganz Österreich, auch bei Trauer und Verlust.",
           "telefon": null,
           "url": "https://www.familienberatung.gv.at"
+        }
+      ],
+      "fruehgeborene": [
+        {
+          "name": "Frühe Hilfen",
+          "beschreibung": "Kostenlose Unterstützung für Schwangere und Familien mit kleinen Kindern in belastenden Zeiten. Die Netzwerke gibt es in ganz Österreich.",
+          "telefon": null,
+          "url": "https://www.fruehehilfen.at",
+          "quellen": [
+            {
+              "titel": "gesundheit.gv.at: Frühe Hilfen",
+              "url": "https://www.gesundheit.gv.at/leben/eltern/kleinkind/fruehe-hilfen-kindheit.html",
+              "abgerufenAm": "2026-12-21"
+            }
+          ]
         }
       ]
     }

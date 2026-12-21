@@ -32,6 +32,8 @@ export type Landinfo = Pruefstatus & {
   notrufAlternativ: string | null;
   /** Hilfsangebote, wenn eine Schwangerschaft endet (S-1). */
   hilfsangebote: Hilfsangebot[];
+  /** Anlaufstellen für Eltern von Frühgeborenen (S-2, F18.4). */
+  fruehgeborene: (Hilfsangebot & { quellen: Quelle[] })[];
 };
 
 export type Zielgruppe = "schwanger" | "partner";
