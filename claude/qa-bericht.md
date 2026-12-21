@@ -208,3 +208,27 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 | Q-24 | behoben: Auftrag 4 (b592e4b) ist eingemergt. Der Einstieg hat die Schritte "vaterfakt" und "erinnerung", und Einwilligung und Datenschutz nennen beide Angaben. Q-16, Q-17 und Q-19 sind weiterhin vorhanden. |
 | Q-25 | behoben. |
 | Q-26 | teilweise: Die Vater-Fakten wechseln jetzt besser ab. In SSW 24–33 stehen aber weiterhin mehrere Fakten zu Prostata und Hoden. Das bleibt ein Hinweis für die Redaktion beim Überarbeiten der Inhalte, ein Korrekturauftrag ist nicht nötig. |
+
+---
+
+## Prüfung 10 (21.12.2026): Gesamttest main im Browser
+
+**Geprüfter Stand:** main da9b5bc (PR 3 mit PR 2, Aufträgen 1, 2, 4, Babybildern, Wochenfakten). Web-Export, automatisierte Durchläufe mit Playwright bei 360×640 und 320×568 (iPhone SE). Durchgespielt: Einstieg SSW 6 DE ohne Vater-Fakten; später Einstieg SSW 30 CH als Partner:in mit Vater-Fakten; SSW 13 AT mit allen 5 Lektionen inkl. Warnzeichen-Lektion, Wochenpaket, Karte und Abzeichen; Erinnerungen ein; S-1 in DE mit Direktaufrufen aller Seiten; Termin ändern; vor SSW 4; über SSW 42 (Uhr vorgestellt); Notfallseite je Land. Barrierefreiheit: Kontraste aus `farben.ts` nachgerechnet (alle Textfarben ≥ 4,78:1), axe-Prüfung WCAG 2 AA auf den Hauptseiten. Keine Konsolenfehler.
+
+**Gesamturteil:** Die bestätigten Abläufe funktionieren von Anfang bis Ende. S-1 ist dicht: Nach "beendet" führen alle Seiten ausser Notfall und Datenschutz auf die Ruheseite, die geplanten Erinnerungen fallen von 27 auf 0. Die Notrufnummern stimmen für alle drei Länder, und die Ansprache "dein/euer" passt je Rolle. 2 Befunde mittel (beide Umfang/Inhalt, nicht Code), 6 niedrig.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-27 | A-6 Geburt (bestätigt, noch nicht beauftragt) | Nach dem Termin läuft die App unverändert weiter: "Der Geburtstermin war vor 27 Tagen", "Dein Baby ist etwa so gross wie eine grosse Wassermelone", Vater-Fakten über Neugeborene. Es gibt weder "Baby ist da" noch die sanfte Nachfrage. Für Testerinnen im 3. Trimester fehlt so das Ende. Empfehlung: mindestens "Baby ist da" und die Nachfrage nach Ablauf des Termins vor einem Test mit Schwangeren beauftragen. | mittel |
+| Q-28 | A-3 "pro Woche ein Paket mit 5–7 Lektionen", P-1 "die ersten 2 Wochenpakete gratis" | Lektionen gibt es nur für SSW 12–14. Wer früher oder später einsteigt, sieht überall "Für diese Woche entstehen die Lektionen gerade", und der Lernpfad ist leer. Das betrifft die Inhalte, nicht den Code: Für einen Test braucht es mindestens die Wochen der Testerinnen. | mittel |
+| Q-29 | F-03, F17.4 | Ohne Lektionen in der Woche sagt die Wochenseite "Schau im Lernpfad, was du schon machen kannst". Für die Partner-Rolle und für Wochen ohne frühere Pakete ist der Lernpfad aber leer, man läuft also ins Leere. Soll: Text nur zeigen, wenn es frühere Lektionen gibt. | niedrig |
+| Q-30 | F-01 Begrüssung (Nutzen) | Auf 320×568 liegt der Begrüssungstext unter dem angehefteten Knopf "Los geht's". Wer nicht scrollt, sieht nur Maskottchen, Titel und Knopf. Soll: Bild auf kleinen Bildschirmen verkleinern. | niedrig |
+| Q-31 | Einstellungen | Auf 320 px Breite läuft "Meine Schwangerschaft hat geendet" über den rechten Kartenrand hinaus (kein Umbruch, Pfeil fehlt). | niedrig |
+| Q-32 | F-08, Q-6 "kurz feiern" | Die Trimester-Gratulation steht auf der Wochenseite erst nach Babybild und Wochenfakten, weit unten. Viele sehen sie nie. Soll: direkt unter dem Wochenpaket. | niedrig |
+| Q-33 | F15.3 "vor SSW 4 Inhalt von SSW 4 mit Hinweis" | Bei SSW 2 steht oben "Dein Baby ist etwa so gross wie ein Mohnsamen" und das Bild "SSW 4". Der Hinweis "Die Wocheninhalte beginnen mit SSW 4" steht erst weit unten. Soll: Hinweis direkt unter der SSW-Anzeige. | niedrig |
+| Q-34 | Barrierefreiheit (grosse Schrift) | Die untere Leiste hat eine feste Höhe (60 pt). Bei grosser Systemschrift können die Beschriftungen abgeschnitten werden. Im Browser nicht prüfbar, beim Gerätetest ansehen. Knöpfe und Zeilen nutzen sonst Mindesthöhen, das ist gut. | niedrig |
+
+### Hinweise
+- **Im Browser nicht prüfbar:** "Alle Daten löschen" und "Neue Schwangerschaft beginnen" nutzen den System-Dialog, der im Web nichts anzeigt. Auf dem Gerät prüfen.
+- **axe (nur Web):** `aria-label` an Fortschrittspunkten ohne Rolle und scrollbare Bereiche ohne Fokus. Auf iOS/Android lesen VoiceOver und TalkBack die Labels korrekt vor. Für die App ist nichts zu tun.
+- **Vorlesen:** Alle Symbolknöpfe haben Beschriftungen, Antworten sind als Auswahl ausgezeichnet, und es gibt Knöpfe als Alternative zum Wischen. Auf dem Gerät mit VoiceOver/TalkBack gegenprüfen.
