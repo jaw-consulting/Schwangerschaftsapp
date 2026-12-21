@@ -46,6 +46,8 @@ function Wochenseite() {
   const masse = masseText(inhalt);
   const baby = p.rolle === "partner" ? "Euer Baby" : "Dein Baby";
   const paket = wochenpaket(inhalte, woche, p.land, p.rolle);
+  // Q-29: Nur auf den Lernpfad verweisen, wenn dort schon etwas offen ist.
+  const frueheres = inhalte.lektionen().some((l) => l.ssw < woche && wochenpaket(inhalte, l.ssw, p.land, p.rolle).length > 0);
   const erledigt = paket.filter((l) => istAbgeschlossen(fortschritt, l.id)).length;
   const naechste = paket.find((l) => !istAbgeschlossen(fortschritt, l.id));
   const feld = wochenbild(woche).feld;
@@ -65,6 +67,7 @@ function Wochenseite() {
             <Text style={s.unter}>
               {stand.trimester}. Trimester · {terminText(stand.tageBisTermin)}
             </Text>
+            {stand.woche < ERSTE_WOCHE && <Text style={s.vorab}>Die Wocheninhalte beginnen mit SSW {ERSTE_WOCHE}. Bis dahin siehst du schon einmal, was als Nächstes kommt.</Text>}
             <Fruchtbild woche={woche} groesse={Math.min(196, Math.round(height * 0.23))} />
             <Text style={s.vergleich}>
               {baby} ist etwa so gross wie {inhalt.vergleich}
@@ -77,8 +80,8 @@ function Wochenseite() {
               {paket.length === 0 ? (
                 <>
                   <Zwischentitel>Dein Wochenpaket</Zwischentitel>
-                  <Absatz leise>Für diese Woche entstehen die Lektionen gerade. Schau im Lernpfad, was du schon machen kannst.</Absatz>
-                  <Knopf titel="Lernpfad ansehen" art="neben" onPress={() => router.navigate("/pfad")} />
+                  <Absatz leise>Für diese Woche entstehen die Lektionen gerade.{frueheres && " Schau im Lernpfad, was du schon machen kannst."}</Absatz>
+                  {frueheres && <Knopf titel="Lernpfad ansehen" art="neben" onPress={() => router.navigate("/pfad")} />}
                 </>
               ) : naechste ? (
                 <>
@@ -102,10 +105,6 @@ function Wochenseite() {
               )}
             </Karte>
 
-            <SoSiehtEsAus woche={woche} rolle={p.rolle} />
-
-            <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} />
-
             {gefeiert.length > 0 && (
               <Karte style={s.feier}>
                 <View style={s.feierZeile}>
@@ -123,9 +122,12 @@ function Wochenseite() {
               </Karte>
             )}
 
+            <SoSiehtEsAus woche={woche} rolle={p.rolle} />
+
+            <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} />
+
             <Karte>
               <Zwischentitel>Diese Woche</Zwischentitel>
-              {stand.woche < ERSTE_WOCHE && <Absatz leise>Die Wocheninhalte beginnen mit SSW {ERSTE_WOCHE}. Bis dahin siehst du schon einmal, was als Nächstes kommt.</Absatz>}
               <Absatz>{inhalt.ueberblick}</Absatz>
               {inhalt.status === "entwurf" ? (
                 <EntwurfHinweis />
@@ -158,6 +160,7 @@ const s = StyleSheet.create({
   rolle: { flexGrow: 1 },
   held: { alignItems: "center", paddingHorizontal: abstand.xl, paddingBottom: abstand.xl },
   unter: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center" },
+  vorab: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: abstand.s, maxWidth: 320 },
   vergleich: { ...text.abschnitt, fontSize: 23, lineHeight: 28, textAlign: "center", maxWidth: 310 },
   masse: { ...text.normal, fontSize: 15, lineHeight: 21, marginTop: abstand.xs },
   blatt: { flexGrow: 1, backgroundColor: farben.hintergrund, borderTopLeftRadius: 32, borderTopRightRadius: 32, borderCurve: "continuous", padding: abstand.l, paddingBottom: abstand.xxl, gap: abstand.l },

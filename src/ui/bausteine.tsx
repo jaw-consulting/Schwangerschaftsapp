@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Pressable, ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Pressable, ScrollView, StyleProp, StyleSheet, Switch, Text, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { APP_NAME } from "../marke";
 import { Zeichen, Symbolname } from "./Bild";
@@ -97,12 +97,32 @@ export function SymbolKnopf({ name, titel, onPress, farbe = farben.text }: { nam
 export function Listenzeile({ titel, wert, onPress, farbe = farben.text }: { titel: string; wert?: string; onPress?: () => void; farbe?: string }) {
   return (
     <Pressable disabled={!onPress} accessibilityRole={onPress ? "button" : undefined} onPress={onPress} style={({ pressed }) => [s.zeile, pressed && s.gedrueckt]}>
-      <Text style={[text.normal, { color: farbe, flexShrink: 0 }]}>{titel}</Text>
+      <Text style={[text.normal, s.zeileTitel, !wert && s.zeileAllein, { color: farbe }]}>{titel}</Text>
       <View style={s.zeileRechts}>
         {wert && <Text style={s.zeileWert}>{wert}</Text>}
         {onPress && <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />}
       </View>
     </Pressable>
+  );
+}
+
+/** Zeile mit Schalter, auf Wunsch mit kurzer Erklärung darunter. */
+export function Schalter({ titel, beschreibung, an, onAenderung }: { titel: string; beschreibung?: string; an: boolean; onAenderung: (an: boolean) => void }) {
+  return (
+    <View style={s.zeile}>
+      <View style={s.schalterText}>
+        <Text style={beschreibung ? text.betont : text.normal}>{titel}</Text>
+        {beschreibung && <Text style={text.klein}>{beschreibung}</Text>}
+      </View>
+      <Switch
+        accessibilityLabel={titel}
+        value={an}
+        onValueChange={onAenderung}
+        trackColor={{ false: farben.rahmen, true: farben.spross }}
+        thumbColor={farben.flaeche}
+        ios_backgroundColor={farben.rahmen}
+      />
+    </View>
   );
 }
 
@@ -184,8 +204,11 @@ const s = StyleSheet.create({
   knopfText: { fontFamily: schrift.titel, fontSize: 18, lineHeight: 23, textAlign: "center", flexShrink: 1 },
   symbolKnopf: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   zeile: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m, paddingVertical: abstand.s },
+  zeileTitel: { flexShrink: 0, maxWidth: "75%" },
+  zeileAllein: { flex: 1, maxWidth: "100%" },
   zeileRechts: { flexDirection: "row", alignItems: "center", gap: abstand.xs, flexShrink: 1 },
   zeileWert: { ...text.normal, color: farben.textLeise, textAlign: "right", flexShrink: 1 },
+  schalterText: { flex: 1, gap: 2 },
   auswahl: { gap: 10 },
   option: {
     minHeight: 60,

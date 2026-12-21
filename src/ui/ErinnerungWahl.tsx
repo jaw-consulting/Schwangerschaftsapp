@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Erinnerung, uhrzeitText, uhrzeitVerschieben } from "../logik/erinnerung";
-import { Karte } from "./bausteine";
+import { Karte, Schalter } from "./bausteine";
 import { farben } from "./farben";
 import { abstand, radius, text } from "./stil";
 
@@ -11,9 +11,9 @@ export function ErinnerungWahl({ wert, onAenderung }: { wert: Erinnerung; onAend
 
   return (
     <Karte style={s.karte}>
-      <Schalter titel="Tägliche Erinnerung" text="Ein kurzer Gruss, wenn du Zeit für eine Lektion hast." an={wert.taeglich} onAenderung={(an) => onAenderung({ ...wert, taeglich: an })} />
+      <Schalter titel="Tägliche Erinnerung" beschreibung="Ein kurzer Gruss, wenn du Zeit für eine Lektion hast." an={wert.taeglich} onAenderung={(an) => onAenderung({ ...wert, taeglich: an })} />
       <View style={s.linie} />
-      <Schalter titel="Neue Woche" text="Ein Hinweis, wenn deine nächste Schwangerschaftswoche beginnt." an={wert.neueWoche} onAenderung={(an) => onAenderung({ ...wert, neueWoche: an })} />
+      <Schalter titel="Neue Woche" beschreibung="Ein Hinweis, wenn deine nächste Schwangerschaftswoche beginnt." an={wert.neueWoche} onAenderung={(an) => onAenderung({ ...wert, neueWoche: an })} />
       {(wert.taeglich || wert.neueWoche) && (
         <>
           <View style={s.linie} />
@@ -28,25 +28,6 @@ export function ErinnerungWahl({ wert, onAenderung }: { wert: Erinnerung; onAend
         </>
       )}
     </Karte>
-  );
-}
-
-function Schalter({ titel, text: beschreibung, an, onAenderung }: { titel: string; text: string; an: boolean; onAenderung: (an: boolean) => void }) {
-  return (
-    <View style={s.zeile}>
-      <View style={s.dehnen}>
-        <Text style={text.betont}>{titel}</Text>
-        <Text style={text.klein}>{beschreibung}</Text>
-      </View>
-      <Switch
-        accessibilityLabel={titel}
-        value={an}
-        onValueChange={onAenderung}
-        trackColor={{ false: farben.rahmen, true: farben.spross }}
-        thumbColor={farben.flaeche}
-        ios_backgroundColor={farben.rahmen}
-      />
-    </View>
   );
 }
 

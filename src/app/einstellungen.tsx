@@ -1,14 +1,14 @@
 import { useRouter } from "expo-router";
-import { Alert, StyleSheet, Switch, Text, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
 import { uhrzeitText } from "../logik/erinnerung";
 import { endeEintrag } from "../logik/texte";
 import { APP_NAME } from "../marke";
-import { Absatz, Karte, Knopf, Listenzeile, Seite } from "../ui/bausteine";
+import { Absatz, Karte, Knopf, Listenzeile, Schalter, Seite } from "../ui/bausteine";
 import { farben } from "../ui/farben";
-import { abstand, text } from "../ui/stil";
+import { abstand } from "../ui/stil";
 import { useDatenExport } from "../ui/datenExport";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
@@ -54,20 +54,13 @@ export default function Einstellungen() {
         <View style={s.linie} />
         <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} />
         <View style={s.linie} />
-        <View style={s.schalter}>
-          <Text style={s.schalterText}>Wochenfakten auch zum Vater</Text>
-          <Switch accessibilityLabel="Wochenfakten auch zum Vater" value={profil.vaterFakten} onValueChange={vaterFaktenUmschalten} trackColor={{ true: farben.akzent }} />
-        </View>
+        <Schalter titel="Wochenfakten auch zum Vater" an={profil.vaterFakten} onAenderung={vaterFaktenUmschalten} />
         <View style={s.linie} />
-        <View style={s.schalter}>
-          <Text style={s.schalterText}>Zwillinge oder mehr</Text>
-          <Switch
-            accessibilityLabel="Zwillinge oder mehr"
-            value={profil.mehrlinge}
-            onValueChange={(ja) => mehrlingeAendern(ja).catch(() => Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal."))}
-            trackColor={{ true: farben.akzent }}
-          />
-        </View>
+        <Schalter
+          titel="Zwillinge oder mehr"
+          an={profil.mehrlinge}
+          onAenderung={(ja) => mehrlingeAendern(ja).catch(() => Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal."))}
+        />
       </Karte>
 
       <Karte style={s.liste}>
@@ -99,7 +92,5 @@ export default function Einstellungen() {
 const s = StyleSheet.create({
   liste: { paddingVertical: abstand.xs, gap: 0 },
   linie: { height: 1, backgroundColor: farben.rahmen },
-  schalter: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m },
-  schalterText: { ...text.normal, flex: 1 },
   loeschen: { gap: abstand.m, marginTop: abstand.s },
 });

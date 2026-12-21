@@ -1,4 +1,5 @@
 import { Tabs } from "expo-router/js-tabs";
+import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { Zeichen } from "../../ui/Bild";
@@ -9,6 +10,8 @@ import { schrift } from "../../ui/stil";
 export default function Leiste() {
   const { profil } = useProfil();
   const { bottom } = useSafeAreaInsets();
+  // Q-34: Bei grosser Schrift wächst die Leiste mit, sonst wären die Namen abgeschnitten.
+  const { fontScale: schriftfaktor } = useWindowDimensions();
   const sichtbar = !!profil && !profil.beendetAm;
 
   return (
@@ -19,7 +22,8 @@ export default function Leiste() {
         tabBarActiveTintColor: farben.akzent,
         tabBarInactiveTintColor: farben.textLeise,
         tabBarLabelStyle: { fontFamily: schrift.textFett, fontSize: 12, lineHeight: 16 },
-        tabBarStyle: sichtbar ? { backgroundColor: farben.flaeche, borderTopColor: farben.rahmen, height: 60 + bottom, paddingTop: 4 } : { display: "none" },
+        tabBarAllowFontScaling: true,
+        tabBarStyle: sichtbar ? { backgroundColor: farben.flaeche, borderTopColor: farben.rahmen, height: 60 + 16 * Math.max(0, schriftfaktor - 1) + bottom, paddingTop: 4 } : { display: "none" },
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Woche", tabBarIcon: ({ color }) => <Zeichen name="woche" farbe={color as string} /> }} />
