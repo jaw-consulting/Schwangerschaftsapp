@@ -1,5 +1,5 @@
 import { Profil } from "../daten/profil";
-import { alsIso, alsText } from "./datum";
+import { alsIso, alsText, heute } from "./datum";
 import { Erinnerung, uhrzeitText } from "./erinnerung";
 import { ABZEICHEN, AbzeichenId, Fortschritt, punkte } from "./fortschritt";
 
@@ -14,7 +14,8 @@ export function datenExport(
   namen: { land: string; lektion: (id: string) => string | undefined; app: string },
   erstelltAm: Date,
 ): string {
-  const datum = (iso: string) => alsText({ jahr: +iso.slice(0, 4), monat: +iso.slice(5, 7), tag: +iso.slice(8, 10) });
+  // Ortszeit des Geräts, nicht UTC (QA Q-35).
+  const datum = (iso: string) => alsText(heute(new Date(iso)));
   const zeilen: string[] = [];
   zeilen.push(`${namen.app}: deine Daten`, `Erstellt am ${datum(erstelltAm.toISOString())}`, "");
   zeilen.push("Angaben");

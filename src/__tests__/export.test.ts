@@ -22,3 +22,10 @@ describe("D-5 Datenexport", () => {
     expect(text).toContain("Noch keine Lektion abgeschlossen");
   });
 });
+
+test("Q-35: Daten in Ortszeit, nicht UTC", () => {
+  const spaet = new Date(2026, 11, 22, 0, 30); // 22.12. 00:30 Ortszeit
+  const text = datenExport({ ...profil, einwilligungAm: spaet.toISOString() }, LEER, ERINNERUNG_AUS, namen, spaet);
+  expect(text).toContain("Erstellt am 22.12.2026");
+  expect(text).toContain("Einwilligung am: 22.12.2026");
+});
