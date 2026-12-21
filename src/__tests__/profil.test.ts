@@ -45,3 +45,10 @@ test("kaputte oder fremde Daten gelten als kein Profil", () => {
   expect(deserialisiere(JSON.stringify({ version: 1, land: "FR", rolle: "schwanger", termin: "2027-06-08", einwilligungAm: "x" }))).toBeNull();
   expect(deserialisiere(JSON.stringify({ version: 2 }))).toBeNull();
 });
+
+test("Alle Daten löschen entfernt auch die Erinnerungs-Einstellung", async () => {
+  const daten = new Map<string, string>([["app.erinnerung", "{}"], ["app.profil", "{}"]]);
+  const s: Speicher = { lesen: async (k) => daten.get(k) ?? null, schreiben: async (k, v) => void daten.set(k, v), loeschen: async (k) => void daten.delete(k) };
+  await allesLoeschen(s, s);
+  expect(daten.size).toBe(0);
+});

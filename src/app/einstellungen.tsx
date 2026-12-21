@@ -3,6 +3,7 @@ import { Alert, StyleSheet, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
+import { uhrzeitText } from "../logik/erinnerung";
 import { endeEintrag } from "../logik/texte";
 import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Seite } from "../ui/bausteine";
@@ -11,7 +12,7 @@ import { abstand } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 export default function Einstellungen() {
-  const { profil, datenLoeschen } = useProfil();
+  const { profil, erinnerung, datenLoeschen } = useProfil();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -19,7 +20,7 @@ export default function Einstellungen() {
   const loeschenFragen = () =>
     Alert.alert(
       "Alle Daten löschen?",
-      "Land, Rolle, Geburtstermin und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
+      "Land, Rolle, Geburtstermin, Erinnerungen und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
       [
         { text: "Abbrechen", style: "cancel" },
         {
@@ -46,6 +47,14 @@ export default function Einstellungen() {
         <Listenzeile titel="Land" wert={landinfo(inhalte, profil.land).name} />
         <View style={s.linie} />
         <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} />
+      </Karte>
+
+      <Karte style={s.liste}>
+        <Listenzeile
+          titel="Erinnerungen"
+          wert={erinnerung.taeglich || erinnerung.neueWoche ? uhrzeitText(erinnerung.stunde, erinnerung.minute) : "Aus"}
+          onPress={() => router.push("/erinnerungen")}
+        />
       </Karte>
 
       <Karte style={s.liste}>

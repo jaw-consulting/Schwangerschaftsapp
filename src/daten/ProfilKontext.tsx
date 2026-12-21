@@ -1,6 +1,8 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Lektion } from "../inhalte/typen";
-import { Kalenderdatum } from "../logik/datum";
+import { inhalte, wocheninhalt } from "../inhalte";
+import { Kalenderdatum, heute } from "../logik/datum";
+import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import {
   AbzeichenId,
   Ereignisse,
@@ -13,17 +15,21 @@ import {
   schrittMerken,
   serialisiereFortschritt,
 } from "../logik/fortschritt";
+import { benachrichtigungen } from "./benachrichtigungen";
 import { geraeteSpeicher } from "./geraetespeicher";
 import { geteilterSpeicher } from "./geteilterSpeicher";
 import { installationsMarker } from "./installation";
 import { beiNeuinstallationAufraeumen } from "./neuinstallation";
-import { FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
+import { ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
 
 type ProfilWert = {
   geladen: boolean;
   profil: Profil | null;
   fortschritt: Fortschritt;
-  einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
+  erinnerung: Erinnerung;
+  /** F-09: speichert die Wahl und plant neu. Gibt false zurück, wenn das System keine Benachrichtigungen erlaubt. */
+  erinnerungSetzen(e: Erinnerung): Promise<boolean>;
+  einrichten(p: Omit<Profil, "beendetAm">, erinnerung?: Erinnerung): Promise<void>;
   terminAendern(t: Kalenderdatum): Promise<void>;
   datenLoeschen(): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
@@ -43,14 +49,22 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [geladen, setGeladen] = useState(false);
   const [profil, setProfil] = useState<Profil | null>(null);
   const [fortschritt, setFortschritt] = useState<Fortschritt>(LEER);
+  const [erinnerung, setErinnerung] = useState<Erinnerung>(ERINNERUNG_AUS);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
   useEffect(() => {
     beiNeuinstallationAufraeumen(installationsMarker, geraeteSpeicher, fortschrittSpeicher)
-      .then(() => Promise.all([profilLaden(geraeteSpeicher), fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt)]))
-      .then(([p, f]) => {
+      .then(() =>
+        Promise.all([
+          profilLaden(geraeteSpeicher),
+          fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt),
+          geraeteSpeicher.lesen(ERINNERUNG_SCHLUESSEL).then(deserialisiereErinnerung),
+        ]),
+      )
+      .then(([p, f, e]) => {
         setProfil(p);
+        setErinnerung(e);
         aktuell.current = f;
         setFortschritt(f);
       })
@@ -65,11 +79,47 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await fortschrittSpeicher.schreiben(FORTSCHRITT_SCHLUESSEL, serialisiereFortschritt(f));
   }, []);
 
-  const einrichten = useCallback(async (p: Omit<Profil, "beendetAm">) => {
-    const neu = { ...p, beendetAm: null };
-    await profilSpeichern(geraeteSpeicher, neu);
-    setProfil(neu);
+  // Bei jedem Start und jeder Änderung neu einplanen (Fenster von 28 Tagen, S-1 und S-3 inklusive).
+  useEffect(() => {
+    if (!geladen) return;
+    const jetztDatum = new Date();
+    const plan = profil
+      ? erinnerungsplan({
+          einstellung: erinnerung,
+          termin: profil.termin,
+          beendet: profil.beendetAm !== null,
+          heute: heute(jetztDatum),
+          stunde: jetztDatum.getHours(),
+          minute: jetztDatum.getMinutes(),
+          vergleich: (w) => {
+            try {
+              return wocheninhalt(inhalte, w, profil.land).vergleich || null;
+            } catch {
+              return null;
+            }
+          },
+        })
+      : [];
+    (plan.length ? benachrichtigungen.einplanen(plan) : benachrichtigungen.allesAbsagen()).catch(() => {});
+  }, [geladen, profil, erinnerung]);
+
+  const erinnerungSetzen = useCallback(async (e: Erinnerung) => {
+    const ein = e.taeglich || e.neueWoche;
+    const erlaubt = ein ? await benachrichtigungen.erlaubnisAnfragen() : true;
+    await geraeteSpeicher.schreiben(ERINNERUNG_SCHLUESSEL, serialisiereErinnerung(e));
+    setErinnerung(e);
+    return erlaubt;
   }, []);
+
+  const einrichten = useCallback(
+    async (p: Omit<Profil, "beendetAm">, e?: Erinnerung) => {
+      const neu = { ...p, beendetAm: null };
+      if (e) await erinnerungSetzen(e);
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [erinnerungSetzen],
+  );
 
   const terminAendern = useCallback(
     async (termin: Kalenderdatum) => {
@@ -84,12 +134,16 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const schwangerschaftBeenden = useCallback(async () => {
     if (!profil) return;
     const neu = { ...profil, beendetAm: jetzt() };
+    // S-1: sofort keine Erinnerungen mehr, nicht erst beim nächsten Neuberechnen.
+    await benachrichtigungen.allesAbsagen().catch(() => {});
     await profilSpeichern(geraeteSpeicher, neu);
     setProfil(neu);
   }, [profil]);
 
   const datenLoeschen = useCallback(async () => {
+    await benachrichtigungen.allesAbsagen().catch(() => {});
     await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
+    setErinnerung(ERINNERUNG_AUS);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -125,8 +179,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
-    [geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

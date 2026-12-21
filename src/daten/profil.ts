@@ -26,6 +26,7 @@ export interface Speicher {
 
 export const PROFIL_SCHLUESSEL = "app.profil";
 export const FORTSCHRITT_SCHLUESSEL = "app.fortschritt";
+export const ERINNERUNG_SCHLUESSEL = "app.erinnerung";
 
 export function serialisiere(p: Profil): string {
   const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm };
@@ -59,5 +60,6 @@ export async function profilSpeichern(s: Speicher, p: Profil): Promise<void> {
 
 export async function allesLoeschen(profilSpeicher: Speicher, fortschrittSpeicher: Speicher): Promise<void> {
   await fortschrittSpeicher.loeschen(FORTSCHRITT_SCHLUESSEL);
+  await profilSpeicher.loeschen(ERINNERUNG_SCHLUESSEL);
   await profilSpeicher.loeschen(PROFIL_SCHLUESSEL);
 }
