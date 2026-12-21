@@ -6,6 +6,7 @@ import { Absatz, Karte, Knopf, Seite, Titel } from "./bausteine";
 import { farben } from "./farben";
 import { schrift, text as textstil } from "./stil";
 import { NotfallHinweis } from "./NotfallHinweis";
+import { useDatenExport } from "./datenExport";
 import { APP_NAME } from "../marke";
 
 /**
@@ -15,6 +16,7 @@ import { APP_NAME } from "../marke";
 export function Ruheseite() {
   const { profil, datenLoeschen } = useProfil();
   const router = useRouter();
+  const exportieren = useDatenExport();
   if (!profil) return null;
   const land = landinfo(inhalte, profil.land);
 
@@ -63,6 +65,7 @@ export function Ruheseite() {
           art="neben"
           onPress={() => loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.`)}
         />
+        {exportieren && <Knopf titel="Daten exportieren" art="neben" onPress={exportieren} />}
         <Knopf
           titel="Alle Daten löschen"
           art="gefahr"

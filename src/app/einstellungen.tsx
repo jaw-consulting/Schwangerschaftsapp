@@ -9,10 +9,12 @@ import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Seite } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { abstand, text } from "../ui/stil";
+import { useDatenExport } from "../ui/datenExport";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 export default function Einstellungen() {
   const { profil, erinnerung, datenLoeschen, vaterFaktenAendern } = useProfil();
+  const exportieren = useDatenExport();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -70,6 +72,8 @@ export default function Einstellungen() {
         <Listenzeile titel="Warnzeichen & Notfall" farbe={farben.notfall} onPress={() => router.push("/notfall")} />
         <View style={s.linie} />
         <Listenzeile titel="Datenschutz" onPress={() => router.push("/datenschutz")} />
+        <View style={s.linie} />
+        <Listenzeile titel="Meine Daten exportieren" onPress={exportieren ?? undefined} />
         <View style={s.linie} />
         <Listenzeile titel={endeEintrag(profil.rolle)} onPress={() => router.push("/beenden")} />
       </Karte>
