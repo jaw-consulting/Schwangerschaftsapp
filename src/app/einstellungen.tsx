@@ -4,7 +4,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
 import { uhrzeitText } from "../logik/erinnerung";
-import { endeEintrag, geburtTexte } from "../logik/texte";
+import { endeEintrag, geburtTexte, verlustTexte } from "../logik/texte";
 import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Schalter, Seite } from "../ui/bausteine";
 import { abstand } from "../ui/stil";
@@ -86,7 +86,7 @@ export default function Einstellungen() {
           <Listenzeile titel={geburtTexte(profil.mehrlinge).eintrag} onPress={() => router.push("/geburt")} />
         )}
         <View style={s.linie} />
-        <Listenzeile titel={endeEintrag(profil.rolle)} onPress={() => router.push("/beenden")} />
+        <Listenzeile titel={profil.geburt ? verlustTexte(profil.mehrlinge).eintrag : endeEintrag(profil.rolle)} onPress={() => router.push("/beenden")} />
       </Karte>
 
       <View style={s.loeschen}>

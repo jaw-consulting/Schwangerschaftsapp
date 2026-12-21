@@ -1,10 +1,10 @@
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { stile } from "./thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { alsText } from "../logik/datum";
 import { istFruehgeburt } from "../logik/geburt";
-import { geburtTexte } from "../logik/texte";
+import { geburtTexte, verlustTexte } from "../logik/texte";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Titel } from "./bausteine";
 import { Sproessling } from "./Bild";
 import { Kopf } from "./GeburtNachfrage";
@@ -43,6 +43,9 @@ export function NachGeburt() {
         <Knopf titel="Zum Lernpfad" art="neben" onPress={() => router.push("/pfad")} />
       </Karte>
       <KeinErsatzHinweis />
+      <Link href="/beenden" style={s.leise}>
+        {verlustTexte(profil.mehrlinge).eintrag}
+      </Link>
     </Seite>
   );
 }
@@ -50,4 +53,5 @@ export function NachGeburt() {
 const useStile = stile(({ farben, text }) => ({
   kopf: { alignItems: "center", gap: abstand.s },
   datum: { ...text.betont, textAlign: "center" },
+  leise: { ...text.kleinBetont, color: farben.textLeise, textAlign: "center", paddingVertical: abstand.s },
 }));

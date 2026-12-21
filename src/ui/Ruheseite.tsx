@@ -4,6 +4,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { Absatz, Karte, Knopf, Seite, Titel } from "./bausteine";
 import { schrift } from "./stil";
+import { verlustTexte } from "../logik/texte";
 import { NotfallHinweis } from "./NotfallHinweis";
 import { useDatenExport } from "./datenExport";
 import { APP_NAME } from "../marke";
@@ -41,7 +42,9 @@ export function Ruheseite() {
   return (
     <Seite kopf={<View />}>
       <Titel>Wir sind für dich da</Titel>
-      <Absatz>Es tut uns sehr leid. Nimm dir alle Zeit, die du brauchst. Hier findest du Menschen, die dich jetzt begleiten können.</Absatz>
+      <Absatz>
+        {profil.geburt ? verlustTexte(profil.mehrlinge).ruhe : "Es tut uns sehr leid. Nimm dir alle Zeit, die du brauchst. Hier findest du Menschen, die dich jetzt begleiten können."}
+      </Absatz>
 
       {land.hilfsangebote.map((h) => (
         <Karte key={h.name}>

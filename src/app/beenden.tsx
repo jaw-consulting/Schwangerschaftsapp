@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
-import { endeTitel } from "../logik/texte";
+import { endeTitel, verlustTexte } from "../logik/texte";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { APP_NAME } from "../marke";
@@ -29,8 +29,17 @@ export default function Beenden() {
 
   return (
     <Seite>
-      <Titel>{endeTitel(profil.rolle)}</Titel>
-      <Absatz>Wenn du das bestätigst, zeigt {APP_NAME} keine Wochen- und Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
+      {profil.geburt ? (
+        <>
+          <Titel>{verlustTexte(profil.mehrlinge).titel}</Titel>
+          <Absatz>Wenn du das bestätigst, zeigt {APP_NAME} keine Glückwünsche, keine Urkunde und keine Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
+        </>
+      ) : (
+        <>
+          <Titel>{endeTitel(profil.rolle)}</Titel>
+          <Absatz>Wenn du das bestätigst, zeigt {APP_NAME} keine Wochen- und Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
+        </>
+      )}
       <Absatz leise>Deine Daten werden dabei nicht gelöscht. Was mit ihnen passiert, entscheidest du danach in Ruhe.</Absatz>
       <Knopf titel="Ja, bestätigen" onPress={bestaetigen} />
       <Knopf titel="Abbrechen" art="neben" onPress={() => router.back()} />

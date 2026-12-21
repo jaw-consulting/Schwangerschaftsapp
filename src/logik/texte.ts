@@ -34,3 +34,15 @@ export function geburtTexte(mehrlinge: boolean) {
           "Dein Baby ist früher gekommen als erwartet. Frag im Spital oder bei deiner Hebamme nach Begleitung und Informationen für Frühgeborene. Du musst das nicht allein schaffen.",
       };
 }
+
+/**
+ * Tod eines Babys nach der Geburt (CPO-Entscheid, dev-fragen F19). Gleiche Ruhe wie S-1, eigene Worte.
+ * ENTWURF: Autorin und Hebamme lesen gegen. Klare Worte statt Umschreibungen.
+ */
+export function verlustTexte(mehrlinge: boolean) {
+  return {
+    eintrag: mehrlinge ? "Mein Baby oder meine Babys sind gestorben" : "Mein Baby ist gestorben",
+    titel: "Es tut uns unendlich leid",
+    ruhe: "Es tut uns unendlich leid. Nimm dir alle Zeit, die du brauchst. Hier findest du Menschen, die dich jetzt begleiten können.",
+  };
+}
