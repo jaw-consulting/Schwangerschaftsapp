@@ -23,12 +23,13 @@ export function GeburtNachfrage({ ueberfaellig }: { ueberfaellig: boolean }) {
       <Absatz>
         Der errechnete Termin war am {alsText(profil.termin)}. Wenn sich etwas verändert hat, kannst du es hier eintragen. Nur wenn du magst.
       </Absatz>
+      {ueberfaellig && <Absatz>Bei Fragen oder Sorgen kannst du dich jederzeit an deine Hebamme oder ans Spital wenden.</Absatz>}
       <Knopf titel={t.eintrag} art="neben" onPress={() => router.push("/geburt")} />
       {ueberfaellig ? (
         <Knopf titel="Termin korrigieren" art="neben" onPress={() => router.push("/termin")} />
       ) : (
         <Knopf
-          titel="Wir warten noch"
+          titel="Noch schwanger"
           art="neben"
           onPress={() => nochSchwanger().catch(() => Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal."))}
         />

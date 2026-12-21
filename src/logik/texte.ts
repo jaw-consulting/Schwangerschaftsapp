@@ -17,6 +17,7 @@ export function geburtTexte(mehrlinge: boolean) {
   return mehrlinge
     ? {
         eintrag: "Die Babys sind da",
+        datumFrage: "Wann sind deine Babys geboren?",
         gratulation: "Deine Babys sind da. Wir freuen uns von Herzen mit dir.",
         nameFrage: "Wie heissen deine Babys?",
         nameHinweis: "Freiwillig. Die Namen stehen nur auf der Urkunde.",
@@ -25,6 +26,7 @@ export function geburtTexte(mehrlinge: boolean) {
       }
     : {
         eintrag: "Das Baby ist da",
+        datumFrage: "Wann ist dein Baby geboren?",
         gratulation: "Dein Baby ist da. Wir freuen uns von Herzen mit dir.",
         nameFrage: "Wie heisst dein Baby?",
         nameHinweis: "Freiwillig. Der Name steht nur auf der Urkunde.",

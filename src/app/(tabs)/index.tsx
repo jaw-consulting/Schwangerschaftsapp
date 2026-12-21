@@ -21,7 +21,7 @@ import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
 import { GeburtNachfrage, NachfrageSeite } from "../../ui/GeburtNachfrage";
 import { NachGeburt } from "../../ui/NachGeburt";
-import { phase } from "../../logik/geburt";
+import { AB_WOCHE_GEBURT_EINTRAG, phase } from "../../logik/geburt";
 import { stile, useThema } from "../../ui/thema";
 
 export default function Start() {
@@ -85,6 +85,8 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
           </View>
 
           <View style={s.blatt}>
+            {nachfrage && <GeburtNachfrage ueberfaellig={false} />}
+
             <Karte>
               {paket.length === 0 ? (
                 <>
@@ -113,8 +115,6 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
                 </>
               )}
             </Karte>
-
-            {nachfrage && <GeburtNachfrage ueberfaellig={false} />}
 
             {gefeiert.length > 0 && (
               <Karte style={s.feier}>
@@ -153,9 +153,12 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
 
             <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
             <KeinErsatzHinweis />
-            <Link href="/geburt" style={s.beenden}>
-              {geburtTexte(p.mehrlinge).eintrag}
-            </Link>
+            {/* QA Q-45: vor 22+0 wäre eine Geburt ein Verlust; dort nur über die Einstellungen (dev-fragen F18). */}
+            {stand.woche >= AB_WOCHE_GEBURT_EINTRAG && (
+              <Link href="/geburt" style={s.beenden}>
+                {geburtTexte(p.mehrlinge).eintrag}
+              </Link>
+            )}
             <Link href="/beenden" style={s.beenden}>
               {endeEintrag(p.rolle)}
             </Link>

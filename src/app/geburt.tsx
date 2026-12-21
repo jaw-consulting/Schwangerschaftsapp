@@ -52,7 +52,7 @@ export default function GeburtEintragen() {
 
   return (
     <Seite>
-      <Titel>Wann ist es so weit gewesen?</Titel>
+      <Titel>{t.datumFrage}</Titel>
       <Text style={s.label}>Geburtsdatum</Text>
       <TextInput
         value={datum}

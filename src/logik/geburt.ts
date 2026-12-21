@@ -12,6 +12,8 @@ export const WIEDER_FRAGEN_NACH_TAGEN = 3;
 /** Frühgeburt: vor 37+0 (S-2, F18.4). */
 export const FRUEHGEBURT_VOR_WOCHE = 37;
 export const NAME_MAX = 40;
+/** "Das Baby ist da" auf der Wochenseite erst ab 22+0 (QA Q-45), in den Einstellungen immer. */
+export const AB_WOCHE_GEBURT_EINTRAG = 22;
 
 export type Geburt = { am: Kalenderdatum; name: string | null };
 

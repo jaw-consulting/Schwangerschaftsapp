@@ -5,6 +5,8 @@ import { datenExport } from "../logik/export";
 import { LEER } from "../logik/fortschritt";
 import { istFruehgeburt, nameBereinigen, phase, pruefeGeburtsdatum, spaeterFragen } from "../logik/geburt";
 
+import { urkundeHtml } from "../logik/urkunde";
+
 const termin = { jahr: 2027, monat: 6, tag: 26 };
 const nach = (tage: number) => plusTage(termin, tage);
 
@@ -60,5 +62,16 @@ describe("A-6 Geburt", () => {
 
   test("Erinnerungsplan ist leer, wenn als beendet übergeben (gilt nach der Geburt)", () => {
     expect(erinnerungsplan({ einstellung: { taeglich: true, neueWoche: true, stunde: 19, minute: 0 }, termin, beendet: true, heute: nach(-30), stunde: 8, minute: 0 })).toEqual([]);
+  });
+});
+describe("Urkunde als PDF (F18.5)", () => {
+  const d = { name: "Lia", am: { jahr: 2027, monat: 6, tag: 29 }, mehrlinge: false, lektionen: 3, punkte: 30, kurs: "Kugelzeit", app: "Sprössling" };
+  test("enthält Name, Datum und Lektionen", () => {
+    const h = urkundeHtml(d);
+    for (const t of ["Lia", "geboren am 29.06.2027", "3 Lektionen, 30 Punkte"]) expect(h).toContain(t);
+  });
+  test("Name wird maskiert, ohne Name ein neutraler Titel", () => {
+    expect(urkundeHtml({ ...d, name: "<b>x</b>" })).toContain("&lt;b&gt;x&lt;/b&gt;");
+    expect(urkundeHtml({ ...d, name: null, mehrlinge: true })).toContain("Willkommen, ihr Kleinen");
   });
 });
