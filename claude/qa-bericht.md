@@ -38,3 +38,33 @@ Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlun
 ### Produktfragen an Jamal (beide mit Ja beantwortet 21.12., in spec.md F-11 und S-5 eingetragen)
 1. **Album:** Sollen Karten von Wochen vor dem Einstieg ausgeblendet werden (Empfehlung QA: ja, Album startet bei der Einstiegswoche; frühere Karten erscheinen, sobald man ein früheres Paket freiwillig macht)?
 2. **Notruf Österreich** (neu als Q-10, niedrig: AT zeigt heute nur 112): In AT ist 144 die Rettung, 112 der Euro-Notruf. Wie bei CH "144, oder 112" anzeigen (Empfehlung QA: ja)?
+
+---
+
+## Prüfung 2 (21.12.2026): Korrekturen Q-1 bis Q-10
+
+**Geprüfter Stand:** Branch `auftrag-2-lernpfad`, Commits 62576c6 und 0261d74. Änderungen gelesen, 52 Tests, Typprüfung und Lint selbst ausgeführt: alle grün. Bilder unter `sproessling/bilder-qa-befunde/` angesehen.
+
+**Gesamturteil:** Alle 10 Befunde sind behoben. 1 neuer Befund mittel (aus der Korrektur Q-3), 1 neuer niedrig.
+
+| # | Ergebnis |
+|---|---|
+| Q-1 | behoben: Lektion SSW 13 nur noch Karten; Inhaltsprüfung und Redaktionsoberfläche lehnen Fragen bei Warnzeichen ab. |
+| Q-2 | behoben: Einwilligung und Datenschutz nennen Lernfortschritt und "Schwangerschaft beendet". |
+| Q-3 | behoben: Lernfortschritt im Schlüsselbund (nur dieses Gerät), Android-Backup aus. Siehe Q-11. |
+| Q-4 | behoben: ab 42+1 "über SSW 42", keine Wochen über 42 im Pfad. |
+| Q-5 | behoben: Album beginnt bei der Einstiegswoche (bestätigt 21.12.). |
+| Q-6 | behoben: Trimester-Gratulation auf der Wochenseite, mit "Schön" wegtippbar. |
+| Q-7 | behoben: Partner:in liest "Die Schwangerschaft hat geendet". |
+| Q-8 | behoben: Datenschutz-Link auf der Ruheseite. |
+| Q-9 | behoben: Zifferntastatur, Punkte werden automatisch gesetzt. |
+| Q-10 | behoben: AT Rettung 144, darunter "oder 112" (bestätigt 21.12.). |
+
+### Neue Befunde
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-11 | F-08 "nichts kann verloren gehen", S-3 "abgeschlossene Lektionen bleiben" | Der Lernfortschritt wird in mehreren Teilen nacheinander gespeichert (nach jedem Lektionsschritt). Bricht die App mitten im Speichern ab (Akku leer, System beendet die App), passen die Teile nicht mehr zusammen; beim nächsten Start ist der ganze Fortschritt weg (Punkte, Abzeichen, Karten), ohne Hinweis. Selten, aber genau die Verlust-Erfahrung, die die App vermeiden will. Soll: so speichern, dass immer entweder der alte oder der neue Stand vollständig lesbar ist. | mittel |
+| Q-12 | F-08 Trimester-Meilensteine | Wer spät einsteigt (z. B. SSW 30), sieht beim ersten Öffnen gleichzeitig "Willkommen im zweiten Trimester" und "Willkommen im dritten Trimester". Soll: nur das aktuelle Trimester feiern, das frühere Abzeichen still vergeben. | niedrig |
+
+**Hinweis:** Lernfortschritt aus der alten Speicherdatei wird nicht übernommen. Betrifft nur bisherige Testgeräte, kein Handlungsbedarf.
