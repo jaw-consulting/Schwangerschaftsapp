@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich in die Sauna gehen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Mit Mass ist es meist möglich. Geh kürzer als sonst, bleib bei höchstens etwa 70 Grad und hör auf, sobald dir unwohl ist. Bei Gefässkrankheiten oder drohender Frühgeburt lass es sein. Frag vorher deine Ärztin oder Hebamme.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Dampfbad",
+    "Wellness",
+    "Hitze",
+    "Therme"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich rauchen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Rauch schadet dir und deinem Baby, auch Passivrauch. Aufhören lohnt sich zu jedem Zeitpunkt. Es ist nicht leicht, also hol dir Hilfe: Deine Ärztin oder Hebamme unterstützt dich, ohne Vorwürfe.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Zigarette",
+    "Tabak",
+    "Nikotin",
+    "Passivrauch",
+    "aufhören"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Das Baby vor Gefahren schützen",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

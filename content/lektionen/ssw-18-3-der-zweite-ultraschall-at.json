@@ -1,0 +1,61 @@
+{
+  "ssw": 18,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Der zweite grosse Ultraschall",
+  "lernziel": "Ich weiss, wann er stattfindet und was man anschaut.",
+  "karten": [
+    {
+      "text": "Beim zweiten grossen Ultraschall schaut man, wie dein Baby wächst, wie viel Fruchtwasser da ist und wo der Mutterkuchen liegt."
+    },
+    {
+      "text": "In Österreich ist die zweite Untersuchung im Eltern-Kind-Pass zwischen der 18. und 20. Woche vorgesehen. Oft wird dabei auch der zweite Ultraschall gemacht."
+    },
+    {
+      "text": "Zwischen der 14. und 20. Woche ist auch das erste Gespräch mit einer Hebamme möglich. Frag bei deinem Termin nach, was für dich gilt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf bei der Untersuchung nachfragen und jemanden mitnehmen.",
+      "wahr": true,
+      "erklaerung": "Vier Ohren hören mehr als zwei. Frag nach, bis du alles verstanden hast."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was schaut man beim zweiten Ultraschall an?",
+      "antworten": [
+        "Die Haarfarbe",
+        "Wachstum, Fruchtwasser und Mutterkuchen",
+        "Den Charakter"
+      ],
+      "richtig": 2,
+      "erklaerung": "Man sieht viel, aber nicht alles. Ein unauffälliger Ultraschall ist ein gutes Zeichen, keine Garantie."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der zweite Ultraschall findet oft bei der zweiten Untersuchung im Eltern-Kind-Pass statt.",
+      "wahr": true,
+      "erklaerung": "Nimm den Pass zu jedem Termin mit."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Ultraschall",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge/ultraschall/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

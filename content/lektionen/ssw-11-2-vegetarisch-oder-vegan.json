@@ -1,0 +1,61 @@
+{
+  "ssw": 11,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Vegetarisch oder vegan",
+  "lernziel": "Ich weiss, worauf ich bei pflanzlichem Essen achte.",
+  "karten": [
+    {
+      "text": "Vegetarisch zu essen geht in der Schwangerschaft gut, wenn du abwechslungsreich isst: Hülsenfrüchte, Vollkorn, Gemüse, Milchprodukte, Nüsse und Eier."
+    },
+    {
+      "text": "Bei veganem Essen fehlen leichter wichtige Stoffe, vor allem Vitamin B12. Dann brauchst du Präparate und eine gute Begleitung."
+    },
+    {
+      "text": "Sag deiner Ärztin oder Hebamme früh, wie du isst. So kann man gezielt nachschauen, ob dir etwas fehlt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Linseneintopf mit Vollkornbrot",
+      "okay": true,
+      "erklaerung": "Eine gute Kombination, und durchgekocht ist sie sicher."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was fehlt bei veganem Essen besonders leicht?",
+      "antworten": [
+        "Zucker",
+        "Vitamin B12",
+        "Wasser"
+      ],
+      "richtig": 2,
+      "erklaerung": "Vitamin B12 steckt fast nur in tierischen Lebensmitteln."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wenn ich vegan esse, spreche ich das früh an.",
+      "wahr": true,
+      "erklaerung": "Dann lässt sich rechtzeitig prüfen, was du brauchst."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Essen und Trinken in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/essen-und-trinken-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

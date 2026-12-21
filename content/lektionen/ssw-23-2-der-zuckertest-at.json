@@ -1,0 +1,56 @@
+{
+  "ssw": 23,
+  "reihenfolge": 2,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Der Zuckertest",
+  "lernziel": "Ich weiss, wozu der Zuckertest dient und wie er abläuft.",
+  "karten": [
+    {
+      "text": "Manche entwickeln in der Schwangerschaft einen Diabetes, meist ohne etwas zu merken. Der Zuckertest findet ihn. Behandelt verläuft die Schwangerschaft meist gut."
+    },
+    {
+      "text": "In Österreich gehört er zur Untersuchung im Eltern-Kind-Pass zwischen der 24. und 28. Woche. Du trinkst eine Zuckerlösung, danach misst man den Blutzucker."
+    },
+    {
+      "text": "Frag beim Abmachen, ob du nüchtern kommen sollst und wie lange es dauert. Nimm etwas zu lesen mit und eine Jause für danach."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Einen Schwangerschaftsdiabetes merke ich immer selbst.",
+      "wahr": false,
+      "erklaerung": "Meist spürt man nichts. Darum gibt es den Test."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer einen Schwangerschaftsdiabetes hat, ist selbst schuld.",
+      "wahr": false,
+      "erklaerung": "Hormone spielen eine grosse Rolle. Es kann jede treffen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann ist der Zuckertest in Österreich vorgesehen?",
+      "antworten": [
+        "In der 8. Woche",
+        "Zwischen der 24. und 28. Woche",
+        "Nach der Geburt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Er gehört zu einer Untersuchung im Eltern-Kind-Pass."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

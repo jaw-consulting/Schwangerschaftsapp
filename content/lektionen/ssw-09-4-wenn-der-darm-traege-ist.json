@@ -1,0 +1,61 @@
+{
+  "ssw": 9,
+  "reihenfolge": 4,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn der Darm träge ist",
+  "lernziel": "Ich weiss, was bei Verstopfung helfen kann.",
+  "karten": [
+    {
+      "text": "Das Hormon Progesteron entspannt die Muskeln, auch im Darm. Darum arbeitet er langsamer. Verstopfung und Blähungen sind häufig."
+    },
+    {
+      "text": "Vollkorn, Gemüse, Obst und Hülsenfrüchte helfen, wenn du genug dazu trinkst. Auch Bewegung bringt den Darm in Schwung."
+    },
+    {
+      "text": "Nimm Abführmittel nicht ohne Rücksprache. Viele sind jetzt nicht geeignet. Frag deine Ärztin, Hebamme oder Apotheke."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Warum ist der Darm jetzt oft träger?",
+      "antworten": [
+        "Weil das Baby darauf drückt",
+        "Weil ein Hormon die Muskeln entspannt",
+        "Weil du zu viel trinkst"
+      ],
+      "richtig": 2,
+      "erklaerung": "Das Hormon Progesteron entspannt auch die Muskeln im Darm."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Haferflocken mit Obst und dazu ein Glas Wasser",
+      "okay": true,
+      "erklaerung": "Ballaststoffe wirken am besten, wenn du genug trinkst."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Abführmittel kann ich ohne Nachfragen nehmen.",
+      "wahr": false,
+      "erklaerung": "Viele sind in der Schwangerschaft nicht geeignet. Frag vorher nach."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 4,
+  "reihenfolge": 3,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Alkohol und Rauch weglassen",
+  "lernziel": "Ich weiss, warum ich jetzt auf Alkohol und Rauch verzichte.",
+  "karten": [
+    {
+      "text": "Alkohol gelangt über dein Blut auch zu deinem Baby. Es gibt keine Menge, die sicher ist. Darum am besten ganz darauf verzichten."
+    },
+    {
+      "text": "Auch Tabakrauch, E-Zigaretten und Cannabis sind nicht harmlos. Aufhören lohnt sich zu jedem Zeitpunkt."
+    },
+    {
+      "text": "Vielleicht hast du etwas getrunken, bevor du es wusstest. Das geht vielen so. Sprich es bei deinem ersten Termin offen an, dort macht dir niemand Vorwürfe."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Alkoholfreier Cocktail zum Anstossen",
+      "okay": true,
+      "erklaerung": "Ohne Alkohol anstossen ist genauso festlich."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein kleines Glas Wein zum Essen",
+      "okay": false,
+      "erklaerung": "Es gibt keine sichere Menge, deshalb besser ganz verzichten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Aufhören mit Rauchen lohnt sich nur ganz am Anfang.",
+      "wahr": false,
+      "erklaerung": "Es lohnt sich in jeder Woche. Hol dir Unterstützung, dann ist es leichter."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Das Baby vor Gefahren schützen",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Richtig essen von Anfang an (AT): Was meiden oder einschränken",
+      "url": "https://www.richtigessenvonanfangan.at/en/was-sollten-sie-in-der-schwangerschaft-meiden-oder-einschraenken/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

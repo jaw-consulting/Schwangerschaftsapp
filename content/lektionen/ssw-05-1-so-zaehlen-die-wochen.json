@@ -1,0 +1,66 @@
+{
+  "ssw": 5,
+  "reihenfolge": 1,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "So zählen die Wochen",
+  "lernziel": "Ich verstehe, was SSW 5+0 bedeutet.",
+  "karten": [
+    {
+      "text": "Gezählt wird ab dem ersten Tag deiner letzten Periode. Die Befruchtung war meist erst rund zwei Wochen später. Dein Baby ist also jünger als deine Schwangerschaftswoche."
+    },
+    {
+      "text": "SSW 5+3 heisst: fünf volle Wochen und drei Tage. Eine Schwangerschaft dauert so gerechnet etwa 40 Wochen."
+    },
+    {
+      "text": "Beim ersten Ultraschall wird dein Baby gemessen. Danach kann sich der Termin noch verschieben. In der App kannst du ihn jederzeit ändern."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Ab wann zählt man die Schwangerschaftswochen?",
+      "antworten": [
+        "Ab dem positiven Test",
+        "Ab der Befruchtung",
+        "Ab dem ersten Tag der letzten Periode"
+      ],
+      "richtig": 3,
+      "erklaerung": "Diesen Tag kennen viele genau, darum nimmt man ihn als Start."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was bedeutet SSW 5+3?",
+      "antworten": [
+        "Fünf Wochen und drei Tage",
+        "Acht Wochen",
+        "Drei Wochen und fünf Tage"
+      ],
+      "richtig": 1,
+      "erklaerung": "Vorne stehen die vollen Wochen, hinten die Tage."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Geburtstermin kann sich nach dem Ultraschall noch ändern.",
+      "wahr": true,
+      "erklaerung": "Das kommt oft vor. Der Termin ist immer eine Schätzung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Schwangerschaftswochen zählen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/schwangerschaftswochen-zaehlen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,20 +1,21 @@
 {
   "frage": "Darf ich Hartkäse essen?",
   "kurzantwort": "ja",
-  "erklaerung": "Hartkäse wie Gruyère, Emmentaler oder Parmesan ist in der Regel okay, auch aus Rohmilch, wenn er lange gereift ist. Die Rinde besser wegschneiden.",
+  "erklaerung": "Lange gereifter Hartkäse wie Parmesan ist okay, auch aus Rohmilch. Schneide die Rinde vorher weg. Reibkäse am besten frisch vom Stück reiben.",
   "kategorie": "essen",
   "stichworte": [
     "Käse",
+    "Parmesan",
     "Gruyère",
     "Emmentaler",
-    "Parmesan"
+    "Reibkäse"
   ],
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

@@ -4,8 +4,15 @@
   "vergleich": "eine Grapefruit",
   "laengeCm": 28.9,
   "gewichtG": 500,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 23 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 23 folgt.",
+  "ueberblick": "Dein Baby ballt die Fäuste und spielt manchmal mit der Nabelschnur. Du hast viel um die Ohren? Kleine Pausen einzuplanen und auch einmal Nein zu sagen, ist völlig in Ordnung.",
+  "sammelkarte": "Eine Grapefruit, die mit der Nabelschnur spielt.",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 21. bis 24. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

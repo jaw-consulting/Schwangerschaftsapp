@@ -1,0 +1,33 @@
+{
+  "frage": "Darf ich Energydrinks trinken?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser meiden. Sie enthalten viel Koffein und weitere Stoffe, die für die Schwangerschaft zu wenig untersucht sind. Wasser oder ungesüsster Früchtetee sind gute Alternativen.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Koffein",
+    "Taurin",
+    "Red Bull",
+    "Guarana"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Richtig essen von Anfang an (AT): Was meiden oder einschränken",
+      "url": "https://www.richtigessenvonanfangan.at/en/was-sollten-sie-in-der-schwangerschaft-meiden-oder-einschraenken/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Kaffee und Koffein in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/kaffee-und-koffein-in-der-schwangerschaft-wie-viel-darf-es-sein/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

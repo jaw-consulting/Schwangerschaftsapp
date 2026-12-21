@@ -1,0 +1,56 @@
+{
+  "ssw": 17,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Kleine Mahlzeiten und Süsses",
+  "lernziel": "Ich weiss, wie ich über den Tag gut esse.",
+  "karten": [
+    {
+      "text": "Drei kleine Hauptmahlzeiten und zwei Zwischenmahlzeiten tun vielen gut. So hast du gleichmässig Energie, und der Magen ist weniger voll."
+    },
+    {
+      "text": "Gute Zwischenmahlzeiten sind Joghurt, gewaschenes Obst, Gemüsestängel, Nüsse oder ein Stück Vollkornbrot."
+    },
+    {
+      "text": "Lust auf Süsses oder Salziges? Eine kleine Portion am Tag hat gut Platz, zum Beispiel eine Reihe Schokolade. Geniess sie in Ruhe."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Joghurt mit gewaschenen Beeren",
+      "okay": true,
+      "erklaerung": "Das liefert Kalzium und Vitamine und hält eine Weile satt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Süsses ist in der Schwangerschaft ganz tabu.",
+      "wahr": false,
+      "erklaerung": "Eine kleine Portion am Tag passt gut in eine ausgewogene Ernährung."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Welcher Rhythmus tut vielen gut?",
+      "antworten": [
+        "Eine grosse Mahlzeit am Abend",
+        "Den ganzen Tag fasten",
+        "Drei kleine Hauptmahlzeiten und zwei Zwischenmahlzeiten"
+      ],
+      "richtig": 3,
+      "erklaerung": "Finde heraus, was für dich passt. Das ist ein Vorschlag, keine Regel."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

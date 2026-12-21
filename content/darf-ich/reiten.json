@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich reiten?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser meiden, weil ein Sturz oder ein Tritt gefährlich sein kann. Zeit mit dem Pferd am Boden ist eine schöne Alternative. Wasch dir danach gründlich die Hände.",
+  "kategorie": "bewegung",
+  "stichworte": [
+    "Pferd",
+    "Sport",
+    "Sturz"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

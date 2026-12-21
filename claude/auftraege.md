@@ -104,3 +104,19 @@ Erteilt vom Koordinator am 21.12.2026 direkt an die Entwicklung; hier nachgetrag
 **Nicht in diesem Auftrag:** Push vom Server, Erinnerungen für Partner:in (folgt mit F-07).
 
 **Fertig, wenn:** Einstieg, Einstellungen und S-1 verhalten sich wie oben, Tests grün, iOS-/Android-Bundle baut. Gerätetest der Benachrichtigungen selbst braucht einen Testbuild (F13/F14).
+
+## Auftrag 5 (21.12.2026): Geburt – "Baby ist da" und sanfte Nachfrage nach dem Termin
+
+**Warum:** Gesamttest Q-27: Nach dem Termin zeigt die App wochenlang "Termin war vor x Tagen" und die Baby-Grösse. Auftrag der Koordination vom 21.12.
+
+**Umfang (spec.md):** A-6, S-2, D-1 (Babyname nur für die Urkunde), dazu S-1 (gleich gut erreichbar), A-5 (keine Erinnerungen mehr nach der Geburt).
+
+1. **"Baby ist da" (A-6):** jederzeit erreichbar (Wochenseite und Einstellungen), gleichwertig neben "Schwangerschaft hat geendet". Ablauf: Gratulation → Geburtsdatum und, freiwillig, Babyname → Urkunde → (Folgekurs-Angebot, siehe "nicht in diesem Auftrag").
+2. **Sanfte Nachfrage (A-6):** Ist der Termin "einige Tage" vorbei ohne Meldung, fragt die App neutral nach. Nie gratulieren, bevor jemand "Baby ist da" gewählt hat. Die Antworten "Baby ist da", "Noch schwanger" und "Schwangerschaft hat anders geendet" (S-1) sind gleich gut erreichbar.
+3. **Frühgeburt (S-2):** "Baby ist da" vor dem Termin → Gratulation, Urkunde, Hinweis auf Infos zu Frühchen; restliche Lektionen bleiben freiwillig lesbar.
+4. **Urkunde:** mit Babyname und Geburtsdatum, auf diesem Gerät. Der Teil "für beide Eltern" folgt mit der Partner-Verknüpfung (F-07).
+5. **Datenschutz (D-1):** Babyname nur für die Urkunde; erscheint in Einwilligung, Datenschutz, Export; wird mit "Alle Daten löschen" gelöscht.
+
+**Nicht in diesem Auftrag:** Urkunde für die Partner:in (braucht F-07), Folgekurs-Angebot mit Rabatt (braucht Bezahlung, Rabatthöhe offen). Offene Punkte in dev-fragen F18.
+
+**Fertig, wenn:** Ablauf, Nachfrage, S-2 und Übergang zu S-1 laufen, Tests grün, Bundles bauen, Bilder im Projektordner, Meldung an "Qualität und Test".

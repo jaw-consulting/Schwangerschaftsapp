@@ -4,8 +4,15 @@
   "vergleich": "eine Honigmelone",
   "laengeCm": 45.0,
   "gewichtG": 2100,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 34 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 34 folgt.",
+  "ueberblick": "Dein Baby schluckt Fruchtwasser und scheidet es wieder aus. So üben Magen, Nieren und Blase. Du darfst jetzt mehr ausruhen und Hilfe annehmen, zum Beispiel beim Einkaufen oder Tragen.",
+  "sammelkarte": "Eine Honigmelone, die fleissig übt.",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 33. bis 36. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/33-bis-36-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

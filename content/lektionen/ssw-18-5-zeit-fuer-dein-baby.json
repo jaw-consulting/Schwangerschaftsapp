@@ -1,0 +1,56 @@
+{
+  "ssw": 18,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Ein Moment mit deinem Baby",
+  "lernziel": "Ich weiss, wie ich in Kontakt mit meinem Baby komme.",
+  "karten": [
+    {
+      "text": "Setz oder leg dich bequem hin und leg eine Hand auf den Bauch. Atme ruhig. Mehr braucht es nicht, um kurz bei deinem Baby zu sein."
+    },
+    {
+      "text": "Ab etwa der 20. Woche kann auch eine andere Person die Bewegungen von aussen fühlen. Manchmal folgt das Baby sogar der warmen Hand."
+    },
+    {
+      "text": "Du spürst noch keine grosse Nähe? Das ist kein schlechtes Zeichen. Bei manchen wächst die Verbindung langsam, auch erst nach der Geburt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Von aussen lassen sich Bewegungen etwa ab der 20. Woche fühlen.",
+      "wahr": true,
+      "erklaerung": "Manchmal braucht es etwas Geduld und eine ruhige Hand."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine gute Mutter spürt sofort eine enge Bindung.",
+      "wahr": false,
+      "erklaerung": "Die Bindung darf wachsen. Bei jeder verläuft das anders."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Den Bauch sanft streicheln",
+      "okay": true,
+      "erklaerung": "Das entspannt, und vielleicht spürst du eine Antwort."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 21. bis 24. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

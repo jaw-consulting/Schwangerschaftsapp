@@ -1,0 +1,61 @@
+{
+  "ssw": 22,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Was bei jedem Termin passiert",
+  "lernziel": "Ich weiss, was bei der Vorsorge gemessen wird.",
+  "karten": [
+    {
+      "text": "Bei der Vorsorge misst man regelmässig deinen Blutdruck. Dein Urin wird auf Zucker und Eiweiss geprüft."
+    },
+    {
+      "text": "Auch dein Blut wird kontrolliert, zum Beispiel der Wert für den roten Blutfarbstoff. Er zeigt, ob dir Eisen fehlen könnte."
+    },
+    {
+      "text": "Lass dir die Ergebnisse erklären. Alles steht in deinen Unterlagen. Nimm sie immer mit, auch auf Reisen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Warum wird der Urin geprüft?",
+      "antworten": [
+        "Um das Geschlecht zu erkennen",
+        "Auf Zucker und Eiweiss",
+        "Um das Alter des Babys zu messen"
+      ],
+      "richtig": 2,
+      "erklaerung": "So lassen sich manche Krankheiten früh erkennen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf nach meinen Werten fragen.",
+      "wahr": true,
+      "erklaerung": "Es sind deine Werte. Lass sie dir in Ruhe erklären."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Die Schwangerschaftsunterlagen auf Reisen mitnehmen",
+      "okay": true,
+      "erklaerung": "Dann haben Fachleute überall die wichtigsten Angaben."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 13. bis 16. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Vorsorgeuntersuchungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

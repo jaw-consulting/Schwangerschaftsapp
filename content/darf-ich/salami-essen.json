@@ -1,7 +1,7 @@
 {
   "frage": "Darf ich Salami essen?",
   "kurzantwort": "nein",
-  "erklaerung": "Rohe Wurst wie Salami, Landjäger oder Rohschinken besser meiden, weil sie Erreger wie Toxoplasmen enthalten kann. Auf einer heissen Pizza mitgebacken ist sie okay.",
+  "erklaerung": "Rohe Wurst wie Salami, Landjäger oder Rohschinken besser meiden, weil sie Erreger wie Toxoplasmen oder Listerien enthalten kann. Auf einer heissen Pizza mitgebacken ist sie okay.",
   "kategorie": "essen",
   "stichworte": [
     "Wurst",
@@ -12,9 +12,19 @@
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

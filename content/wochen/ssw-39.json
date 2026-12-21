@@ -4,8 +4,20 @@
   "vergleich": "eine kleine Wassermelone",
   "laengeCm": 50.7,
   "gewichtG": 3300,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 39 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 39 folgt.",
+  "ueberblick": "Dein Baby ist jetzt reif für die Geburt, aber wann es losgeht, weiss niemand genau. Besprich mit deiner Begleitperson noch einmal, was dir wichtig ist. Pläne dürfen sich dann auch ändern.",
+  "sammelkarte": "Eine kleine Wassermelone voller Vorfreude.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

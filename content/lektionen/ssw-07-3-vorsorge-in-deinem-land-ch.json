@@ -1,0 +1,64 @@
+{
+  "ssw": 7,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Vorsorge in deinem Land",
+  "lernziel": "Ich weiss, welche Kontrollen mich erwarten und wer sie bezahlt.",
+  "karten": [
+    {
+      "text": "Bei einer normalen Schwangerschaft sind sieben Kontrollen vorgesehen. Du kannst sie bei der Ärztin, bei der Hebamme oder im Wechsel machen."
+    },
+    {
+      "text": "Zwei Ultraschalle gehören dazu: einer in Woche 12 bis 14, einer in Woche 20 bis 23. Sind mehr nötig, entscheidet das deine Ärztin mit dir."
+    },
+    {
+      "text": "Die Grundversicherung bezahlt. Ab 1. Januar 2027 fallen ab dem ersten Tag der Schwangerschaft keine Franchise und kein Selbstbehalt mehr an."
+    },
+    {
+      "text": "An einen Kurs zur Geburtsvorbereitung zahlt die Grundversicherung 150 Franken."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie viele Ultraschalle sind normalerweise vorgesehen?",
+      "antworten": [
+        "Zwei",
+        "Fünf",
+        "Bei jeder Kontrolle einer"
+      ],
+      "richtig": 1,
+      "erklaerung": "Bei Bedarf können es mehr sein. Das bespricht deine Ärztin mit dir."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Kontrollen darf nur eine Ärztin machen.",
+      "wahr": false,
+      "erklaerung": "Auch Hebammen machen Kontrollen. Viele wechseln zwischen beiden ab."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "An einen Geburtsvorbereitungskurs zahlt die Grundversicherung etwas dazu.",
+      "wahr": true,
+      "erklaerung": "Es sind 150 Franken. Frag im Kurs nach einer Bestätigung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BAG: Krankenversicherung, Leistungen bei Mutterschaft",
+      "url": "https://bag.admin.ch/bag/de/home/versicherungen/krankenversicherung/krankenversicherung-leistungen-tarife/Leistungen-bei-Mutterschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Schweizerischer Hebammenverband: Themen einer Schwangerschaftskontrolle",
+      "url": "https://www.hebammensuche.ch/hebammenleistung/moegliche-themen-einer-schwangerschaftskontrolle/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

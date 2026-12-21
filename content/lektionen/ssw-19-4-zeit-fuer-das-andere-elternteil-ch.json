@@ -1,0 +1,61 @@
+{
+  "ssw": 19,
+  "reihenfolge": 4,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Zeit für das andere Elternteil",
+  "lernziel": "Ich weiss, welche freie Zeit es nach der Geburt gibt.",
+  "karten": [
+    {
+      "text": "In der Schweiz hat auch der Vater oder die Ehefrau der Mutter Anspruch auf zwei Wochen bezahlten Urlaub, wenn sie arbeiten und die Voraussetzungen erfüllen."
+    },
+    {
+      "text": "Die Zeit lässt sich am Stück oder tageweise nehmen, innerhalb von sechs Monaten nach der Geburt. Bezahlt werden 80 Prozent des Lohns, bis zu einem Höchstbetrag."
+    },
+    {
+      "text": "Das Geld kommt nicht automatisch. Es muss bei der Ausgleichskasse beantragt werden. Sprecht früh mit dem Betrieb, wann die freien Tage gut passen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Bis wann müssen die zwei Wochen bezogen sein?",
+      "antworten": [
+        "Am Tag der Geburt",
+        "Innerhalb von sechs Monaten",
+        "Bis zum Schuleintritt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Danach verfällt, was nicht bezogen wurde."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die zwei Wochen werden von den Ferien abgezogen.",
+      "wahr": false,
+      "erklaerung": "Sie kommen zu den Ferien dazu."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Man kann die Tage auch einzeln nehmen.",
+      "wahr": true,
+      "erklaerung": "Sprecht mit dem Betrieb ab, was gut passt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BSV: Urlaube für Eltern",
+      "url": "https://www.bsv.admin.ch/de/urlaube-fuer-eltern",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BSV: EO bei Vaterschaft und für den andern Elternteil",
+      "url": "https://www.bsv.admin.ch/de/eo-bei-vaterschaft",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

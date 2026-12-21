@@ -1,0 +1,56 @@
+{
+  "ssw": 16,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Fisch und gute Fette",
+  "lernziel": "Ich weiss, woher ich Omega-3-Fette bekomme.",
+  "karten": [
+    {
+      "text": "Omega-3-Fette sind wichtig für dich und dein Baby. Sie stecken in fettem Fisch wie Lachs oder Sardinen, gut durchgegart."
+    },
+    {
+      "text": "Du isst keinen Fisch? Rapsöl, Leinöl, Baumnussöl und Baumnüsse liefern ebenfalls Omega-3-Fette. Baumnüsse heissen in Deutschland und Österreich Walnüsse."
+    },
+    {
+      "text": "Schwertfisch, Hai und Marlin lass besser weg, sie können viel Quecksilber enthalten. Kapseln mit Fisch- oder Algenöl nimmst du nur nach Rücksprache."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Lachs, gut durchgebraten",
+      "okay": true,
+      "erklaerung": "Fetter Fisch liefert Omega-3-Fette. Durchgegart ist er okay."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Schwertfisch",
+      "okay": false,
+      "erklaerung": "Er kann viel Quecksilber enthalten. Andere Fische sind die bessere Wahl."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was liefert Omega-3-Fette ohne Fisch?",
+      "antworten": [
+        "Reis",
+        "Gurken",
+        "Rapsöl und Baumnüsse"
+      ],
+      "richtig": 3,
+      "erklaerung": "Schon etwas Rapsöl im Salat und eine Handvoll Nüsse helfen mit."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

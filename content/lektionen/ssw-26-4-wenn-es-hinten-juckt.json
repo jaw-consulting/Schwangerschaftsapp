@@ -1,0 +1,66 @@
+{
+  "ssw": 26,
+  "reihenfolge": 4,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn es hinten juckt",
+  "lernziel": "Ich weiss, was bei Hämorrhoiden hilft.",
+  "karten": [
+    {
+      "text": "Darüber redet kaum jemand, dabei haben es viele: Hämorrhoiden. Drei bis vier von zehn Schwangeren kennen das Jucken oder Brennen, meist im letzten Drittel."
+    },
+    {
+      "text": "Mit weichem Stuhlgang geht es besser. Iss Vollkorn, Gemüse und Hülsenfrüchte, trink genug und press nicht auf der Toilette."
+    },
+    {
+      "text": "Wasch dich mit klarem Wasser und tupf trocken. Salben nimmst du nur nach Rücksprache. Blut solltest du immer zeigen, auch wenn es wenig ist."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Viel trinken und Vollkorn essen",
+      "okay": true,
+      "erklaerung": "So bleibt der Stuhl weich, und du musst weniger pressen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hämorrhoiden sind in der Schwangerschaft selten.",
+      "wahr": false,
+      "erklaerung": "Sehr viele haben sie. Du musst dich nicht schämen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Womit reinigst du die Stelle am besten?",
+      "antworten": [
+        "Mit klarem Wasser",
+        "Mit Parfüm",
+        "Mit Desinfektionsmittel"
+      ],
+      "richtig": 1,
+      "erklaerung": "Alles, was reizt, macht das Jucken eher stärker."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 29. bis 32. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/29-bis-32-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
