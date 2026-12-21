@@ -250,3 +250,27 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 - **Für A-6 (Q-27):** "Baby ist da" muss bei "Zwillinge oder mehr" in der Mehrzahl sprechen ("Eure Babys sind da").
 - **Hell/dunkel:** `app.json` hat `userInterfaceStyle: "light"`. Wenn die Gestaltung einen dunklen Modus baut, muss das auf `"automatic"` stehen, sonst bleibt die App auf dem Handy hell.
 - **Gerät:** Teilen-Menü und Speichern des Exports (z. B. in Notizen oder per Mail) auf iOS und Android prüfen, sobald es Testbuilds gibt.
+
+---
+
+## Prüfung 12 (22.12.2026): Kurs-Entwürfe (PR 6)
+
+**Geprüfter Stand:** Branch `claude/project-thread-u02uy8` 896cdb8 (Thread "Kurs Kugelzeit mit Inhalten füllen"): Wochentexte SSW 4–42, 61 Lektionsdateien SSW 4–14 (5 pro Woche, Länderfassungen für Vorsorge, Job, Geld), 72 "Darf ich …?"-Einträge, Hilfsangebote der Ruheseite. Inhalte bündeln ok, 89 Tests grün. Alle Dateien per Skript gegen den Redaktionsleitfaden geprüft (Titel ≤ 6 Wörter, 2–4 Karten à ≤ 40 Wörter, 3–5 Fragen, Erklärung 1–2 Sätze, "Darf ich" ≤ 60 Wörter, Quellen, Dosierungen, Warnwörter ausserhalb von Warnzeichen-Lektionen). Bei jeder Quizfrage die richtige Antwort nachgelesen, Ton nach "darfst nicht", "musst", "verboten" durchsucht.
+
+**Gesamturteil:** Sehr gute Grundlage. Die Warnzeichen-Lektionen 5-5, 13-3 und 14-5 haben keine Fragen, decken die Warnzeichen aus Leitfaden 5 ab und sind als `warnzeichen` markiert, damit erscheint der Notfall-Hinweis mit der Nummer des Landes. Kein Medikamenten-Eintrag nennt eine Dosierung, und alle verweisen auf Ärztin, Hebamme oder Apotheke. Alle Quizlösungen stimmen. Der Ton ist ruhig, ohne Drohungen, und Verbote stehen nur dort, wo es um Recht oder Medikamente geht. Die Länderfassungen bei Käse, Vorsorge, Job und Geld greifen über die Suche bzw. den Lernpfad richtig. 2 Befunde mittel, 6 niedrig. Alles bleibt "Entwurf" bis zum Gegenlesen durch die Hebamme (D-7).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-36 | F-05, D-6 (Sicherheit) | "Darf ich Ibuprofen nehmen?" hat die Kurzantwort "Mit Vorsicht" für die ganze Schwangerschaft. Ab SSW 28 ist Ibuprofen laut Text aber nicht erlaubt. Die Suche kennt die Woche nicht, wer in SSW 30 nur die Kurzantwort liest, wird falsch beruhigt. Soll: Kurzantwort "Nein" mit dem ersten Satz "Bis SSW 27 nur nach Rücksprache", oder die Kurzantwort nach Woche (dann Auftrag an die Entwicklung). | mittel |
+| Q-37 | S-1, Leitfaden 7 (offizielle Quellen) | Hilfsangebot DE "fehlgeburt.info" ist keine amtliche oder Verbands-Stelle, und "per Telefon, Chat oder E-Mail" ist ohne Nummer und Quelle angegeben. Gerade auf der Ruheseite muss jede Angabe stimmen. Soll: belegen oder eine offizielle Stelle nehmen (z. B. Schwangerschaftsberatungsstellen über familienplanung.de, die auch nach einem Verlust beraten). Telefonzeiten CH (Fachstelle Kindsverlust) vor dem Test gegenprüfen. | mittel |
+| Q-38 | Leitfaden 2 (3–5 Fragen) | Sechs Lektionen haben nur 2 Fragen: 12-4, 12-5, 13-4, 14-1, 14-2, 14-4. | niedrig |
+| Q-39 | Leitfaden 2/4 (Erklärung gilt für richtig und falsch) | Drei Erklärungen beginnen mit "Genau" und passen so nur zur richtigen Antwort: 7-4, 12-1, 13-4. | niedrig |
+| Q-40 | Leitfaden 5 (Warnzeichen immer mit Notfall-Hinweis) | Lektion 6-5 (Bewegung) schreibt "Bei Schmerzen oder Blutungen hör auf und ruf deine Ärztin oder Hebamme an", aber ohne Notfall-Hinweis, weil die Lektion kein Warnzeichen-Inhalt ist. Soll: z. B. "Bei starker Blutung oder starken Schmerzen ruf den Notruf" ergänzen oder auf "Warnzeichen & Notfall" verweisen. | niedrig |
+| Q-41 | Aktualität | Lektion 7-3 CH: "Bis Ende 2026 gilt das erst ab der 13. Woche" ist in 10 Tagen veraltet. Der Satz sollte vor dem ersten Test raus. Die Regel ab 1.1.2027 vorher an der Quelle (BAG) bestätigen. | niedrig |
+| Q-42 | Leitfaden 1 (Wochenüberblick 2–3 Sätze) | SSW 13, 38 und 39 haben je 4 Sätze. | niedrig |
+| Q-43 | Leitfaden 7 (bevorzugte Quellen DACH) | 45 Belege von Mayo Clinic (USA), dazu NHS und die Websites von Swiss und Lufthansa (Fliegen). Für Grösse und Gewicht ist das vertretbar, für Ratschläge sollten es CH/DE/AT-Stellen sein. Bitte beim Überarbeiten wo möglich ersetzen. | niedrig |
+
+### Hinweise
+- **Partner-Lektionen fehlen ganz** (alle 61 für Schwangere). Wer als Partner:in einsteigt, hat keinen Lernpfad (siehe Q-29). Leitfaden 9 plant sie erst später. Ob das vor einem Test mit Paaren nötig ist, ist eine Produktfrage an Jamal.
+- **Leber ("alle")** begründet mit Vitamin A und nennt Österreich im Text. Der Grund ist laut Entwurfsliste unbelegt: entweder belegen oder Länderfassungen.
+- Die Widersprüche zwischen den Quellen sind vorne in `/mnt/project-files/sproessling/kurs-inhalte-entwurf.md` offen aufgelistet. Das ist gut für die Hebamme, bitte so beibehalten.
