@@ -37,7 +37,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | # | Funktion | Status |
 |---|----------|--------|
 | F-01 | Einstieg: Land (CH/DE/AT), Rolle (Schwangere / Partner:in), Geburtstermin oder letzte Periode | beauftragt (Auftrag 1, 05.12.) |
-| F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | beauftragt (Auftrag 1, 05.12.) |
+| F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick. Neu (Wunsch Jamal 21.12.): pro Woche ein Bild, wie das Baby in dieser Entwicklungsstufe ungefähr aussieht (Embryo bis Fötus), zusätzlich zur Frucht-Figur. Umsetzungsvorschlag Gestaltung, noch nicht bestätigt: eigene anatomisch stimmige Zeichnungen, keine Fotos; in der App als "ungefähre Darstellung" bezeichnet; bis zum Hebammen-Gegenlesen als Entwurf markiert; nie auf Notfallseite und Ruheseite (S-1); Quellen je Stufe im Repo. | beauftragt (Auftrag 1, 05.12.) |
 | F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | beauftragt (Auftrag 2, 05.12.) |
 | F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | beauftragt (Auftrag 2, 05.12.) |
 | F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | bestätigt, gebaut, in Prüfung (Auftrag 3, 21.12.) |
