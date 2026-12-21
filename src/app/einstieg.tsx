@@ -1,6 +1,6 @@
 import { Link, Redirect, useRouter } from "expo-router";
 import { ReactNode, useState } from "react";
-import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Linking, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
@@ -10,10 +10,10 @@ import { ERINNERUNG_AUS, Erinnerung } from "../logik/erinnerung";
 import { ErinnerungWahl } from "../ui/ErinnerungWahl";
 import { Absatz, Auswahl, Fuss, Karte, KeinErsatzHinweis, Knopf, Schalter, Seite, SymbolKnopf, Titel } from "../ui/bausteine";
 import { Sproessling, Zeichen } from "../ui/Bild";
-import { farben } from "../ui/farben";
-import { abstand, radius, text } from "../ui/stil";
+import { abstand, radius } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 import { APP_NAME } from "../marke";
+import { stile, useThema } from "../ui/thema";
 
 type Schritt = "willkommen" | "einwilligung" | "person" | "termin" | "erinnerung";
 const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "person", "termin", "erinnerung"];
@@ -21,6 +21,8 @@ const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "person", "termin"
 const VORSCHLAG: Erinnerung = { taeglich: true, stunde: 19, minute: 0, neueWoche: true };
 
 export default function Einstieg() {
+  const { text } = useThema();
+  const s = useStile();
   const { profil, einrichten, erinnerungSetzen } = useProfil();
   const router = useRouter();
   const { height } = useWindowDimensions();
@@ -211,6 +213,8 @@ export default function Einstieg() {
 }
 
 function Punkt({ children }: { children: ReactNode }) {
+  const { farben } = useThema();
+  const s = useStile();
   return (
     <View style={s.punkt}>
       <Zeichen name="haken" farbe={farben.akzent} groesse={22} stark />
@@ -219,7 +223,7 @@ function Punkt({ children }: { children: ReactNode }) {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   gruppe: { gap: abstand.m },
   laender: { flexDirection: "row", flexWrap: "wrap", gap: abstand.s },
   land: { flexGrow: 1, minHeight: 48, justifyContent: "center", alignItems: "center", paddingHorizontal: abstand.m, borderRadius: radius.m, borderCurve: "continuous", borderWidth: 2, borderColor: farben.rahmen, backgroundColor: farben.flaeche },
@@ -231,7 +235,7 @@ const s = StyleSheet.create({
   schritt: { width: 28, height: 8, borderRadius: 4, backgroundColor: farben.rahmen },
   schrittDa: { backgroundColor: farben.spross },
   willkommen: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
-  buehne: { borderRadius: radius.voll, backgroundColor: "#CBE6F5", alignItems: "center", justifyContent: "center" },
+  buehne: { borderRadius: radius.voll, backgroundColor: farben.felder.himmel, alignItems: "center", justifyContent: "center" },
   mittig: { ...text.normal, textAlign: "center" },
   zentriert: { textAlign: "center" },
   punkt: { flexDirection: "row", gap: abstand.m },
@@ -240,4 +244,4 @@ const s = StyleSheet.create({
   info: { backgroundColor: farben.akzentFlaeche },
   fehler: { ...text.betont, color: farben.notfall },
   notfall: { ...text.kleinBetont, color: farben.notfall, textAlign: "center", paddingVertical: abstand.xs },
-});
+}));

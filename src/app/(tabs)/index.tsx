@@ -1,6 +1,6 @@
 import { Link, useRouter } from "expo-router";
 import { useEffect } from "react";
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, wocheninhalt, wochenpaket } from "../../inhalte";
@@ -13,13 +13,13 @@ import { KURS_NAME } from "../../marke";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
-import { farben } from "../../ui/farben";
 import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { Ruheseite } from "../../ui/Ruheseite";
-import { abstand, radius, schrift, text } from "../../ui/stil";
+import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
 import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
+import { stile, useThema } from "../../ui/thema";
 
 export default function Start() {
   const { profil } = useProfil();
@@ -29,6 +29,8 @@ export default function Start() {
 }
 
 function Wochenseite() {
+  const { farben, text } = useThema();
+  const s = useStile();
   const { profil, fortschritt, meilensteine, meilensteineGesehen } = useProfil();
   const router = useRouter();
   const { height } = useWindowDimensions();
@@ -50,7 +52,7 @@ function Wochenseite() {
   const frueheres = inhalte.lektionen().some((l) => l.ssw < woche && wochenpaket(inhalte, l.ssw, p.land, p.rolle).length > 0);
   const erledigt = paket.filter((l) => istAbgeschlossen(fortschritt, l.id)).length;
   const naechste = paket.find((l) => !istAbgeschlossen(fortschritt, l.id));
-  const feld = wochenbild(woche).feld;
+  const feld = farben.felder[wochenbild(woche).feld];
 
   return (
     <View style={[s.seite, { backgroundColor: feld }]}>
@@ -152,7 +154,7 @@ function Wochenseite() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   seite: { flex: 1 },
   voll: { flex: 1 },
   leiste: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: abstand.xl, paddingRight: abstand.m, minHeight: 48 },
@@ -164,7 +166,7 @@ const s = StyleSheet.create({
   vergleich: { ...text.abschnitt, fontSize: 23, lineHeight: 28, textAlign: "center", maxWidth: 310 },
   masse: { ...text.normal, fontSize: 15, lineHeight: 21, marginTop: abstand.xs },
   blatt: { flexGrow: 1, backgroundColor: farben.hintergrund, borderTopLeftRadius: 32, borderTopRightRadius: 32, borderCurve: "continuous", padding: abstand.l, paddingBottom: abstand.xxl, gap: abstand.l },
-  feier: { backgroundColor: "#FFE6A6" },
+  feier: { backgroundColor: farben.felder.butter },
   feierZeile: { flexDirection: "row", alignItems: "center", gap: abstand.m },
   feierText: { ...text.normal, fontSize: 15, lineHeight: 21 },
   paketKopf: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: abstand.s },
@@ -172,4 +174,4 @@ const s = StyleSheet.create({
   schritt: { width: 16, height: 8, borderRadius: radius.voll, backgroundColor: farben.rahmen },
   schrittFertig: { backgroundColor: farben.spross },
   beenden: { ...text.klein, textAlign: "center", paddingVertical: abstand.m },
-});
+}));

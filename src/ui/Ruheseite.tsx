@@ -1,19 +1,20 @@
 import { Link, useRouter } from "expo-router";
-import { Alert, Linking, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { Absatz, Karte, Knopf, Seite, Titel } from "./bausteine";
-import { farben } from "./farben";
-import { schrift, text as textstil } from "./stil";
+import { schrift } from "./stil";
 import { NotfallHinweis } from "./NotfallHinweis";
 import { useDatenExport } from "./datenExport";
 import { APP_NAME } from "../marke";
+import { stile } from "./thema";
 
 /**
  * S-1: Ruhige Seite nach dem Ende einer Schwangerschaft.
  * Keine Baby-Inhalte, keine Punkte oder Abzeichen, keine Erinnerungen, keine Angebote.
  */
 export function Ruheseite() {
+  const s = useStile();
   const { profil, datenLoeschen } = useProfil();
   const router = useRouter();
   const exportieren = useDatenExport();
@@ -79,9 +80,9 @@ export function Ruheseite() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text: textstil }) => ({
   name: textstil.betont,
   link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, paddingVertical: 6 },
   wahl: { gap: 10, marginTop: 12 },
   wahlTitel: textstil.betont,
-});
+}));

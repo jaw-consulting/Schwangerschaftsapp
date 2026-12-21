@@ -3,11 +3,12 @@ import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { Zeichen } from "../../ui/Bild";
-import { farben } from "../../ui/farben";
 import { schrift } from "../../ui/stil";
+import { useThema } from "../../ui/thema";
 
 /** Untere Leiste: Woche, Lernpfad, Suche "Darf ich …?", Album. Auf der Ruheseite (S-1) und ohne Profil ausgeblendet. */
 export default function Leiste() {
+  const { farben } = useThema();
   const { profil } = useProfil();
   const { bottom } = useSafeAreaInsets();
   // Q-34: Bei grosser Schrift wächst die Leiste mit, sonst wären die Namen abgeschnitten.

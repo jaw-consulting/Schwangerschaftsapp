@@ -4,12 +4,14 @@ import { Rolle } from "../daten/profil";
 import { entwicklungsstufe, ERSTE_WOCHE, inhalte } from "../inhalte";
 import { EntwurfHinweis, Karte, Knopf, Zwischentitel } from "./bausteine";
 import { Babybild } from "./Bild";
-import { abstand, text } from "./stil";
+import { abstand } from "./stil";
+import { useThema } from "./thema";
 
 export const UNGEFAEHR = "Eine ungefähre Zeichnung, nicht in echter Grösse. Jedes Baby sieht anders aus und wächst in seinem Tempo.";
 
 /** F-02: Wie das Baby in dieser Woche ungefähr aussieht. */
 export function SoSiehtEsAus({ woche, rolle }: { woche: number; rolle: Rolle }) {
+  const { text } = useThema();
   const router = useRouter();
   const stufe = entwicklungsstufe(inhalte, woche);
   return (

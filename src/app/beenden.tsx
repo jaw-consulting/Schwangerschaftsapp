@@ -4,13 +4,13 @@ import { Text } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { endeTitel } from "../logik/texte";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
-import { farben } from "../ui/farben";
-import { text } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { APP_NAME } from "../marke";
+import { useThema } from "../ui/thema";
 
 /** S-1: Bestätigung ohne Begründungspflicht. */
 export default function Beenden() {
+  const { farben, text } = useThema();
   const { profil, schwangerschaftBeenden } = useProfil();
   const router = useRouter();
   const [fehler, setFehler] = useState(false);

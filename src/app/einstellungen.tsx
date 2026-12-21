@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { Alert, StyleSheet, View } from "react-native";
+import { Alert, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
@@ -7,12 +7,14 @@ import { uhrzeitText } from "../logik/erinnerung";
 import { endeEintrag } from "../logik/texte";
 import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Schalter, Seite } from "../ui/bausteine";
-import { farben } from "../ui/farben";
 import { abstand } from "../ui/stil";
 import { useDatenExport } from "../ui/datenExport";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+import { stile, useThema } from "../ui/thema";
 
 export default function Einstellungen() {
+  const { farben } = useThema();
+  const s = useStile();
   const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern } = useProfil();
   const exportieren = useDatenExport();
   const router = useRouter();
@@ -89,8 +91,8 @@ export default function Einstellungen() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben }) => ({
   liste: { paddingVertical: abstand.xs, gap: 0 },
   linie: { height: 1, backgroundColor: farben.rahmen },
   loeschen: { gap: abstand.m, marginTop: abstand.s },
-});
+}));
