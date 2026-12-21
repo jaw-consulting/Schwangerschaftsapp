@@ -107,3 +107,12 @@ export function deserialisiereFortschritt(text: string | null): Fortschritt {
     return LEER;
   }
 }
+
+/**
+ * Wochen, die das Album zeigt (F-11): ab der Einstiegswoche bis SSW 42.
+ * Frühere Karten erscheinen nur, wenn ein früheres Wochenpaket freiwillig gemacht wurde.
+ */
+export function albumWochen(einstiegswoche: number, karten: number[], erste: number, letzte: number): number[] {
+  const start = Math.max(erste, Math.min(einstiegswoche, ...karten));
+  return Array.from({ length: Math.max(0, letzte - start + 1) }, (_, i) => start + i);
+}

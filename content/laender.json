@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Länderdaten: Notrufnummern (spec S-5, dev-fragen F15) und Hilfsangebote bei beendeter Schwangerschaft (S-1). Status entwurf.",
+  "_hinweis": "Länderdaten: Notrufnummern (spec S-5: CH und AT 144, darunter oder 112; DE 112) und Hilfsangebote bei beendeter Schwangerschaft (S-1). Status entwurf.",
   "laender": [
     {
       "code": "CH",
@@ -64,12 +64,12 @@
     {
       "code": "AT",
       "name": "Österreich",
-      "notruf": "112",
-      "notrufName": "Euro-Notruf",
+      "notruf": "144",
+      "notrufName": "Rettung",
       "status": "entwurf",
       "geprueftVon": null,
       "geprueftAm": null,
-      "notrufAlternativ": null,
+      "notrufAlternativ": "112",
       "hilfsangebote": [
         {
           "name": "Deine Hebamme oder Frauenärztin",

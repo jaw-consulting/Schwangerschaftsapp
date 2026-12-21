@@ -33,7 +33,8 @@ describe("Inhaltsquelle", () => {
     expect(landinfo(dateiQuelle, "CH").notruf).toBe("144");
     expect(landinfo(dateiQuelle, "CH").notrufAlternativ).toBe("112");
     expect(landinfo(dateiQuelle, "DE").notruf).toBe("112");
-    expect(landinfo(dateiQuelle, "AT").notruf).toBe("112");
+    expect(landinfo(dateiQuelle, "AT").notruf).toBe("144");
+    expect(landinfo(dateiQuelle, "AT").notrufAlternativ).toBe("112");
     for (const land of ["CH", "DE", "AT"] as const) expect(landinfo(dateiQuelle, land).hilfsangebote.length).toBeGreaterThan(0);
   });
 });

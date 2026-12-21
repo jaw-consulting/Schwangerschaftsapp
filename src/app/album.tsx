@@ -1,17 +1,18 @@
 import { StyleSheet, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wocheninhalt } from "../inhalte";
-import { ABZEICHEN, AbzeichenId, punkte } from "../logik/fortschritt";
+import { ABZEICHEN, AbzeichenId, albumWochen, punkte } from "../logik/fortschritt";
+import { einstiegswoche } from "../logik/schwangerschaft";
 import { Absatz, Seite } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
-/** F-11 Wachstumskarten-Album und F-08 Abzeichen. Offene Karten neutral, nie "verpasst". */
+/** F-11 Wachstumskarten-Album und F-08 Abzeichen. Offene Karten neutral, nie "verpasst". Start bei der Einstiegswoche. */
 export default function Album() {
   const { profil, fortschritt } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
-  const wochen = Array.from({ length: LETZTE_WOCHE - ERSTE_WOCHE + 1 }, (_, i) => ERSTE_WOCHE + i);
+  const wochen = albumWochen(einstiegswoche(profil.termin, profil.einwilligungAm), fortschritt.karten, ERSTE_WOCHE, LETZTE_WOCHE);
   const abzeichen = (Object.keys(ABZEICHEN) as AbzeichenId[]).filter((a) => fortschritt.abzeichen[a]);
 
   return (

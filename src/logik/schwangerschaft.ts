@@ -1,4 +1,4 @@
-import { Kalenderdatum, plusTage, tagesnummer } from "./datum";
+import { Kalenderdatum, heute, plusTage, tagesnummer } from "./datum";
 
 /** Naegele-Regel: Geburtstermin = erster Tag der letzten Periode + 280 Tage. */
 export const TRAGZEIT_TAGE = 280;
@@ -55,4 +55,14 @@ export function pruefeTermin(termin: Kalenderdatum, datum: Kalenderdatum): Pruef
     return { ok: false, grund: "Dieser Termin liegt mehr als zwei Wochen zurück. Magst du ihn noch einmal prüfen?" };
   }
   return { ok: true };
+}
+
+/**
+ * Woche, in der die Person eingestiegen ist: aus dem Zeitpunkt der Einwilligung und dem aktuellen Termin.
+ * Wird nicht gespeichert, sondern berechnet; eine Terminänderung (S-3) verschiebt sie mit.
+ */
+export function einstiegswoche(termin: Kalenderdatum, einwilligungAm: string): number {
+  const zeitpunkt = new Date(einwilligungAm);
+  if (Number.isNaN(zeitpunkt.getTime())) return 0;
+  return standAm(termin, heute(zeitpunkt)).woche;
 }

@@ -1,6 +1,7 @@
 import { dateiQuelle, wochenpaket } from "../inhalte/quelle";
 import {
   LEER,
+  albumWochen,
   deserialisiereFortschritt,
   lektionAbschliessen,
   meilensteine,
@@ -9,6 +10,7 @@ import {
   serialisiereFortschritt,
 } from "../logik/fortschritt";
 import { istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../logik/lektion";
+import { einstiegswoche } from "../logik/schwangerschaft";
 
 const paket = wochenpaket(dateiQuelle, 13, "CH", "schwanger");
 const am = "2026-12-05T10:00:00.000Z";
@@ -85,5 +87,26 @@ describe("Lektionsablauf", () => {
   });
   test("Rückmeldung bei falscher Antwort ist freundlich", () => {
     expect(rueckmeldung(false)).toBe("Gute Frage, viele denken das.");
+  });
+});
+
+describe("Album (F-11)", () => {
+  test("beginnt bei der Einstiegswoche", () => {
+    const w = albumWochen(20, [], 4, 42);
+    expect(w[0]).toBe(20);
+    expect(w.at(-1)).toBe(42);
+    expect(w).toHaveLength(23);
+  });
+  test("frühere Karten erscheinen, wenn ein früheres Paket gemacht wurde", () => {
+    expect(albumWochen(20, [13, 21], 4, 42)[0]).toBe(13);
+  });
+  test("Einstieg vor SSW 4 beginnt bei SSW 4", () => {
+    expect(albumWochen(2, [], 4, 42)[0]).toBe(4);
+  });
+  test("Einstiegswoche aus Einwilligung und Termin, verschiebt sich mit dem Termin", () => {
+    // Termin 08.06.2027 → am 11.12.2026 ist SSW 14+3
+    expect(einstiegswoche({ jahr: 2027, monat: 6, tag: 8 }, "2026-12-11T12:00:00")).toBe(14);
+    expect(einstiegswoche({ jahr: 2027, monat: 6, tag: 1 }, "2026-12-11T12:00:00")).toBe(15);
+    expect(einstiegswoche({ jahr: 2027, monat: 6, tag: 8 }, "kaputt")).toBe(0);
   });
 });
