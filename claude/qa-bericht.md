@@ -143,3 +143,18 @@ Keine neuen Befunde. Offen sind nur noch Q-16 und Q-17 (Gestaltung).
 | Q-17 | behoben: Die Einwilligungsknöpfe stehen am Textende nach dem Link "Mehr zum Datenschutz". |
 
 **Stand nach Prüfung 6:** Alle Befunde Q-1 bis Q-17 sind behoben. Offen ist nur noch der Gerätetest auf echten Handys (F13/F14).
+
+---
+
+## Prüfung 7 (21.12.2026): Auftrag 4 Sanfte Erinnerungen (F-09, A-5)
+
+**Geprüfter Stand:** Branch `auftrag-4-erinnerungen`, Commit 0c3bcc9. Code gelesen, 77 Tests, Typprüfung und Lint selbst ausgeführt: alle grün. Ob die Benachrichtigungen auf dem Gerät wirklich ankommen, lässt sich erst mit einem Testbuild prüfen (F13/F14).
+
+**Gesamturteil:** A-5 ist sauber umgesetzt: Standard aus, Angebot beim Einstieg überspringbar, Uhrzeit wählbar, Wochenhinweis getrennt schaltbar, jederzeit abschaltbar. Die Texte sind ohne Vorwurf und ohne Serie. Nach S-1 und nach "Alle Daten löschen" wird sofort alles abgesagt, nach SSW 42 kommt nichts mehr, eine Terminänderung plant neu. Einwilligung und Datenschutz nennen die Uhrzeit. 1 Befund hoch, 1 mittel, 2 niedrig.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-18 | Q-16 (S-5), Q-17 (D-2) | Der Branch baut auf dem Stand vor 05fefd3 auf. Die Korrekturen Q-16 und Q-17 fehlen deshalb: In Warnzeichen-Lektionen steht der Notfall-Hinweis wieder unten, und die Einwilligungsknöpfe sind wieder unten angeheftet. Soll: 05fefd3 übernehmen, bevor gemergt wird. | hoch |
+| Q-19 | D-2 Gesundheitsdaten, D-1 Datensparsamkeit | Benachrichtigungen erscheinen auf dem Sperrbildschirm mit "SSW 6 beginnt" und "Euer Baby ist jetzt etwa so gross wie …". Wer die Schwangerschaft (oft bis SSW 12) noch nicht öffentlich gemacht hat, wird so auf dem Sperrbildschirm sichtbar. Soll: neutrale Texte ohne SSW und ohne Baby (z. B. Titel "Kugelzeit", Text "Neues für dich ist da"). | mittel |
+| Q-20 | F15.5 Ansprache, F17.4 Partner-Rolle | Der Wochenhinweis sagt immer "Euer Baby" (die Schwangere liest sonst "Dein Baby") und "Dein neues Wochenpaket ist da", auch für die Partner-Rolle, die noch keine Lektionen hat. Löst sich mit Q-19 weitgehend; sonst Text je Rolle. | niedrig |
+| Q-21 | A-5 | Lehnt das System beim Einstieg die Mitteilungen ab, geht der Einstieg ohne Hinweis weiter. Die Person glaubt, die Erinnerung sei eingeschaltet. Der Hinweis erscheint erst auf der Einstellungsseite. Soll: kurzer Hinweis direkt im Einstieg. | niedrig |
