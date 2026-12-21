@@ -25,8 +25,13 @@ export function geteilterSpeicher(basis: Speicher, teilgroesse = TEILGROESSE): S
     return Number.isInteger(n) && n > 0 ? { slot: null, anzahl: n } : { slot: null, anzahl: 0 };
   };
 
-  const teileLoeschen = async (k: string, z: Zeiger) => {
-    for (let i = 0; i < z.anzahl; i++) await basis.loeschen(teilSchluessel(k, z.slot, i));
+  /** Leert eine Ablage bis zur ersten Lücke, auch Reste abgebrochener längerer Schreibvorgänge (QA Q-15). */
+  const ablageLeeren = async (k: string, slot: Slot | null) => {
+    for (let i = 0; ; i++) {
+      const key = teilSchluessel(k, slot, i);
+      if ((await basis.lesen(key)) == null) break;
+      await basis.loeschen(key);
+    }
   };
 
   return {
@@ -50,18 +55,12 @@ export function geteilterSpeicher(basis: Speicher, teilgroesse = TEILGROESSE): S
       // Reste eines früher abgebrochenen Schreibvorgangs in der Zielablage stören nicht: der Zeiger bestimmt die Anzahl.
       for (let i = 0; i < teile.length; i++) await basis.schreiben(teilSchluessel(k, neuSlot, i), teile[i]);
       await basis.schreiben(k, `${neuSlot}:${teile.length}`);
-      await teileLoeschen(k, alt);
+      if (alt.anzahl) await ablageLeeren(k, alt.slot);
     },
     async loeschen(k) {
-      const z = await zeigerLesen(k);
-      await teileLoeschen(k, z);
-      // Auch die andere Ablage leeren, falls dort Reste eines abgebrochenen Schreibvorgangs liegen.
-      const andere: Slot = z.slot === "A" ? "B" : "A";
-      for (let i = 0; ; i++) {
-        const key = teilSchluessel(k, andere, i);
-        if ((await basis.lesen(key)) == null) break;
-        await basis.loeschen(key);
-      }
+      await ablageLeeren(k, "A");
+      await ablageLeeren(k, "B");
+      await ablageLeeren(k, null);
       await basis.loeschen(k);
     },
   };
