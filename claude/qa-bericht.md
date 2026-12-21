@@ -274,3 +274,20 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 - **Partner-Lektionen fehlen ganz** (alle 61 für Schwangere). Wer als Partner:in einsteigt, hat keinen Lernpfad (siehe Q-29). Leitfaden 9 plant sie erst später. Ob das vor einem Test mit Paaren nötig ist, ist eine Produktfrage an Jamal.
 - **Leber ("alle")** begründet mit Vitamin A und nennt Österreich im Text. Der Grund ist laut Entwurfsliste unbelegt: entweder belegen oder Länderfassungen.
 - Die Widersprüche zwischen den Quellen sind vorne in `/mnt/project-files/sproessling/kurs-inhalte-entwurf.md` offen aufgelistet. Das ist gut für die Hebamme, bitte so beibehalten.
+
+---
+
+## Prüfung 13 (22.12.2026): Neuer Einstieg, dunkle Fassung, Q-29 bis Q-34 (PR 7)
+
+**Geprüfter Stand:** Branch `claude/project-thread-92llna` 5d3b515 (Thread "App hübsch und einfach machen", enthält `mehrlinge` bis af00a1a). 91 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser bei 320×568 hell und dunkel durchgespielt: Einstieg als Partner:in mit Zeitzone Wien, SSW 30, Wochenseite, Einstellungen, Notfall. axe (WCAG 2 AA, inkl. Kontrast) auf Wochenseite, Einstellungen und Notfall in beiden Fassungen: keine Verstösse. Keine Konsolenfehler.
+
+**Gesamturteil:** Bestanden, keine neuen Befunde.
+- **D-1/D-2:** Die Einwilligung nennt in vier Punkten weiterhin alle gespeicherten Angaben (Land, Rolle, Termin; Vater-Fakten, Mehrlinge, Erinnerungszeit; Lektionen; Ende der Schwangerschaft) und dass es Gesundheitsdaten sind. Die Knöpfe stehen am Textende (Q-17 bleibt behoben).
+- **F-02/S-7:** Vater-Fakten als Schalter "Wochenfakten auch zum Vater", aus voreingestellt, mit dem Satz "Fakten zu Mutter und Kind siehst du immer". Das entspricht dem Entscheid "Vater nur bei Bedarf".
+- **Land aus Zeitzone:** Es wird nur ein Vorschlag berechnet, nichts gespeichert und kein Standort abgefragt. Der Vorschlag wird erst nach der Einwilligung angezeigt und lässt sich ändern. Wien schlägt Österreich vor, die Notfallseite zeigt dann 144 und 112.
+- **Q-29** behoben (der Satz zum Lernpfad und der Knopf erscheinen nur, wenn es frühere Lektionen gibt). **Q-30** behoben (Text endet bei y=375 über dem Knopf bei 474). **Q-31** behoben. **Q-32** behoben (Gratulation direkt nach dem Wochenpaket). **Q-33** behoben (Hinweis direkt unter der SSW-Anzeige). **Q-34** im Code behoben: Die Leiste wächst mit der Schriftgrösse. Auf dem Gerät noch ansehen.
+- **Dunkle Fassung:** `userInterfaceStyle: "automatic"` ist gesetzt (Hinweis aus Prüfung 11 erledigt), die Kontraste sind per Test und axe geprüft.
+
+### Hinweise
+- **Nur Web:** Die Auswahl-Knöpfe geben im Browser kein `aria-checked` aus. Auf iOS/Android liest VoiceOver bzw. TalkBack den Zustand über `accessibilityState` vor. Beim Gerätetest gegenprüfen.
+- **Gerät:** dunkles Startbild, grosse Schrift (Q-34) und Wechsel hell/dunkel bei offener App.
