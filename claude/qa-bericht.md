@@ -68,3 +68,29 @@ Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlun
 | Q-12 | F-08 Trimester-Meilensteine | Wer spät einsteigt (z. B. SSW 30), sieht beim ersten Öffnen gleichzeitig "Willkommen im zweiten Trimester" und "Willkommen im dritten Trimester". Soll: nur das aktuelle Trimester feiern, das frühere Abzeichen still vergeben. | niedrig |
 
 **Hinweis:** Lernfortschritt aus der alten Speicherdatei wird nicht übernommen. Betrifft nur bisherige Testgeräte, kein Handlungsbedarf.
+
+---
+
+## Prüfung 3 (21.12.2026): Q-11, Q-12 und Suche "Darf ich …?" (F-05)
+
+**Geprüfter Stand:** Branch `auftrag-2-lernpfad`, Commit 79d77cb (CI grün, 60 Tests laut Entwicklung). Code und alle 13 Einträge in `content/darf-ich/` gelesen.
+
+**Gesamturteil:** Q-11 und Q-12 behoben. Die Suche erfüllt F-05 und Redaktionsleitfaden Abschnitt 3 (Ja / Mit Vorsicht / Besser meiden, max. 60 Wörter, bei Medikamenten keine Dosierung und immer "Frag deine Ärztin, Hebamme oder Apotheke", nach S-1 gesperrt, Entwurf-Vermerk). 1 neuer Befund mittel, 2 niedrig.
+
+| # | Ergebnis |
+|---|---|
+| Q-11 | behoben: zwei Ablagen im Wechsel, Zeiger erst nach allen Teilen; Absturz-Test vorhanden; altes Format wird gelesen. |
+| Q-12 | behoben: nur das aktuelle Trimester wird gefeiert. |
+
+### Neue Befunde
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-13 | D-5 Kontrolle, Einwilligungstext "Du kannst alles löschen" | Profil und Lernfortschritt liegen im iOS-Schlüsselbund. Dieser bleibt erhalten, wenn man die App vom iPhone löscht. Wer die App neu installiert (oder das Handy weitergibt, ohne es zurückzusetzen), sieht wieder die alte Schwangerschaft bzw. nach S-1 wieder die Ruheseite, ohne neue Einwilligung. Betrifft seit Auftrag 1 auch das Profil; in Prüfung 1 übersehen. Soll: Beim ersten Start nach einer Neuinstallation alte Einträge löschen. | mittel |
+| Q-14 | F-05 Suche | Die Suche vergleicht Wortteile. Kurze Wörter treffen Unpassendes ("Ei" findet Alkohol wegen "Wein" und Camembert wegen "Weichkäse"), die Mehrzahl "Eier" findet dagegen nichts. Soll: Suchwort am Wortanfang vergleichen und einfache Mehrzahl erkennen (oder "Eier" als Stichwort ergänzen). | niedrig |
+| Q-15 | D-5 Löschen | Bricht ein Speichervorgang ab, können in der Ablage einzelne alte Teile liegen bleiben, die "Alle Daten löschen" nicht entfernt (nur Teile über der aktuellen Anzahl). Sehr selten. Soll: beim Löschen beide Ablagen vollständig leeren. | niedrig |
+
+### Hinweise
+- **Ablauf:** F-05 steht in spec.md noch als "bestätigt (Umfang)", in claude/auftraege.md gibt es keinen Auftrag 3. Bitte Auftrag und Status nachtragen, damit die Prüfgrundlage feststeht.
+- **Inhalte (Entwurf):** alle 13 Einträge ungeprüft. Fürs Hebammen-Gegenlesen: Kaffee "bis zu zwei Tassen" und Hartkäse aus Rohmilch "in der Regel okay" sind länderabhängig empfohlen (CH/DE/AT) und sollten gezielt geprüft werden.
+- Gratis-Grenze (P-1) ist noch nicht gebaut; laut Spec ist die Suche gratis, also kein Konflikt.
