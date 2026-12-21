@@ -168,3 +168,7 @@ Gebaut wurde jeweils die zurückhaltendste Fassung. Bitte bestätigen oder korri
 5. Ja, PDF zum Teilen und Drucken, nur auf dem Gerät erzeugt und nur auf Knopfdruck (umgesetzt mit expo-print und expo-sharing).
 6. Nichts anzeigen, auch kein "bald verfügbar". Rabatt und erster Folgekurs bleiben offen in offene-punkte.md.
 7. (aus QA Q-45) "Das Baby ist da" erscheint auf der Wochenseite erst ab SSW 22+0, in den Einstellungen immer. Vorher wäre eine Geburt ein Verlust, und der Eintrag würde zu einer Gratulation führen.
+
+### F19 – Tod eines Babys nach der Geburt — CPO-Entscheid 21.12.2026, Jamal kann ihn umstossen
+Nach "Das Baby ist da" passt "Schwangerschaft hat geendet" nicht mehr. Entscheid: eigener, leicht erreichbarer Weg zur Ruheseite (Startseite nach der Geburt unten und Einstellungen), mit eigener Bezeichnung und eigenem kurzem Text. Verhalten wie S-1: keine Erinnerungen, keine Figuren, keine Gratulation, keine Urkunde, nichts ungefragt löschen.
+Umgesetzt (Branch auftrag-5-geburt): Eintrag "Mein Baby ist gestorben" (bei Mehrlingen "Mein Baby oder meine Babys sind gestorben"), Bestätigung "Es tut uns unendlich leid" ohne Begründungspflicht, danach Ruheseite mit eigenem ersten Satz. **Alle Texte sind Entwurf**, bis Autorin und Hebamme sie gelesen haben. Offen für die Redaktion: Formulierung bei Mehrlingen, wenn nur eines der Babys gestorben ist.
