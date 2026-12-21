@@ -33,17 +33,21 @@ export type PlanEingabe = {
   heute: Kalenderdatum;
   stunde: number;
   minute: number;
-  /** Baby-Grösse der Woche ("ein Apfel"), falls vorhanden. */
-  vergleich?: (woche: number) => string | null;
 };
 
-/** Tägliche Texte im Wechsel. Einladend, ohne Vorwurf, ohne Serie oder "verpasst". */
+/**
+ * Tägliche Texte im Wechsel. Einladend, ohne Vorwurf, ohne Serie oder "verpasst".
+ * Sie stehen auf dem Sperrbildschirm: kein Hinweis auf Schwangerschaft, Baby oder SSW (QA Q-19),
+ * und sie passen für beide Rollen (Q-20).
+ */
+export const ERINNERUNG_TITEL = "Hallo";
 export const TAGESTEXTE = [
-  "Lust auf ein paar Minuten Kugelzeit? Deine Woche hat Neues für dich.",
-  "Wenn du magst: Eine kurze Lektion passend zu deiner Woche ist bereit.",
-  "Fünf ruhige Minuten für dich und dein Baby, wann immer es dir passt.",
-  "Neugierig, was diese Woche bei euch passiert? Schau gern vorbei.",
+  "Lust auf ein paar ruhige Minuten? Schau gern vorbei.",
+  "Wenn du magst: Etwas Neues zum Lesen ist bereit.",
+  "Ein kurzer Gruss. Wann immer es dir passt, ist etwas für dich da.",
+  "Neugierig? Eine kleine Lektion wartet, ganz ohne Eile.",
 ];
+export const WOCHEN_TEXT = "Neues für dich ist da.";
 
 const istSpaeter = (st: number, mi: number, jetztSt: number, jetztMi: number) => st * 60 + mi > jetztSt * 60 + jetztMi;
 
@@ -67,15 +71,7 @@ export function erinnerungsplan(e: PlanEingabe): Geplant[] {
       const n = tagesnummer(d);
       if (n < start || n >= ende) continue;
       if (n === start && !istSpaeter(s.stunde, s.minute, e.stunde, e.minute)) continue;
-      const vergleich = e.vergleich?.(w);
-      plan.push({
-        art: "woche",
-        datum: d,
-        stunde: s.stunde,
-        minute: s.minute,
-        titel: `SSW ${w} beginnt`,
-        text: vergleich ? `Euer Baby ist jetzt etwa so gross wie ${vergleich}. Dein neues Wochenpaket ist da.` : "Dein neues Wochenpaket ist da.",
-      });
+      plan.push({ art: "woche", datum: d, stunde: s.stunde, minute: s.minute, titel: ERINNERUNG_TITEL, text: WOCHEN_TEXT });
       wochenTage.add(n);
     }
   }
@@ -85,7 +81,7 @@ export function erinnerungsplan(e: PlanEingabe): Geplant[] {
       // Am Tag eines Wochenhinweises nur eine Nachricht.
       if (wochenTage.has(n)) continue;
       if (n === start && !istSpaeter(s.stunde, s.minute, e.stunde, e.minute)) continue;
-      plan.push({ art: "taeglich", datum: plusTage(e.heute, n - start), stunde: s.stunde, minute: s.minute, titel: "Kugelzeit", text: TAGESTEXTE[n % TAGESTEXTE.length] });
+      plan.push({ art: "taeglich", datum: plusTage(e.heute, n - start), stunde: s.stunde, minute: s.minute, titel: ERINNERUNG_TITEL, text: TAGESTEXTE[n % TAGESTEXTE.length] });
     }
   }
 

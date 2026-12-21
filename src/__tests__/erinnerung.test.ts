@@ -14,7 +14,7 @@ import { standAm } from "../logik/schwangerschaft";
 const heute = { jahr: 2027, monat: 1, tag: 10 };
 // Heute = SSW 13+2: Termin so wählen, dass 13*7+2 = 93 Tage vergangen sind.
 const termin = plusTage(heute, 280 - 93);
-const basis = { termin, beendet: false, heute, stunde: 12, minute: 0, vergleich: (w: number) => (w === 14 ? "eine Zitrone" : null) };
+const basis = { termin, beendet: false, heute, stunde: 12, minute: 0 };
 const beides = { taeglich: true, stunde: 19, minute: 0, neueWoche: true };
 
 describe("Erinnerungen (F-09, A-5)", () => {
@@ -34,11 +34,10 @@ describe("Erinnerungen (F-09, A-5)", () => {
     expect(alsIso(abends[0].datum)).toBe(alsIso(plusTage(heute, 1)));
   });
 
-  test("Wochenhinweis am ersten Tag der Woche, mit Baby-Grösse, ersetzt an dem Tag die tägliche", () => {
+  test("Wochenhinweis am ersten Tag der Woche, ersetzt an dem Tag die tägliche", () => {
     const plan = erinnerungsplan({ ...basis, einstellung: beides });
     const wochen = plan.filter((g) => g.art === "woche");
-    expect(wochen.map((g) => g.titel)).toEqual(["SSW 14 beginnt", "SSW 15 beginnt", "SSW 16 beginnt", "SSW 17 beginnt"]);
-    expect(wochen[0].text).toContain("eine Zitrone");
+    expect(wochen).toHaveLength(4);
     expect(standAm(termin, wochen[0].datum)).toMatchObject({ woche: 14, tag: 0 });
     const proTag = new Map<string, number>();
     for (const g of plan) proTag.set(alsIso(g.datum), (proTag.get(alsIso(g.datum)) ?? 0) + 1);
@@ -48,7 +47,7 @@ describe("Erinnerungen (F-09, A-5)", () => {
   test("S-3: Terminkorrektur verschiebt die Wochenhinweise", () => {
     const spaeter = erinnerungsplan({ ...basis, termin: plusTage(termin, 3), einstellung: { ...beides, taeglich: false } });
     expect(alsIso(spaeter[0].datum)).toBe(alsIso(wochenbeginn(plusTage(termin, 3), 13)));
-    expect(spaeter[0].titel).toBe("SSW 13 beginnt");
+    expect(standAm(plusTage(termin, 3), spaeter[0].datum)).toMatchObject({ woche: 13, tag: 0 });
   });
 
   test("nach SSW 42 keine Erinnerungen mehr", () => {
@@ -57,6 +56,12 @@ describe("Erinnerungen (F-09, A-5)", () => {
     expect(plan.every((g) => standAm(termin, g.datum).woche <= 42)).toBe(true);
     expect(plan.length).toBeLessThanOrEqual(8);
     expect(erinnerungsplan({ ...basis, heute: plusTage(termin, 30), einstellung: beides })).toEqual([]);
+  });
+
+  test("Q-19/Q-20: Sperrbildschirm verrät keine Schwangerschaft und passt für beide Rollen", () => {
+    const plan = erinnerungsplan({ ...basis, einstellung: beides });
+    const alle = plan.map((g) => `${g.titel} ${g.text}`).join(" ").toLowerCase();
+    for (const wort of ["ssw", "baby", "schwanger", "kugel", "bauch", "woche", "geburt", "euer", "wochenpaket"]) expect(alle).not.toContain(wort);
   });
 
   test("Ton: nie vorwurfsvoll, keine Serie", () => {

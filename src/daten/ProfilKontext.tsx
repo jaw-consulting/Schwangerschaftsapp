@@ -1,6 +1,6 @@
+import { AppState } from "react-native";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Lektion } from "../inhalte/typen";
-import { inhalte, wocheninhalt } from "../inhalte";
 import { Kalenderdatum, heute } from "../logik/datum";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import {
@@ -29,7 +29,7 @@ type ProfilWert = {
   erinnerung: Erinnerung;
   /** F-09: speichert die Wahl und plant neu. Gibt false zurück, wenn das System keine Benachrichtigungen erlaubt. */
   erinnerungSetzen(e: Erinnerung): Promise<boolean>;
-  einrichten(p: Omit<Profil, "beendetAm">, erinnerung?: Erinnerung): Promise<void>;
+  einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
   terminAendern(t: Kalenderdatum): Promise<void>;
   datenLoeschen(): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
@@ -79,6 +79,13 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await fortschrittSpeicher.schreiben(FORTSCHRITT_SCHLUESSEL, serialisiereFortschritt(f));
   }, []);
 
+  // Zurück in der App (z. B. nach dem Erlauben von Mitteilungen in den Handy-Einstellungen): neu einplanen.
+  const [aktiviert, setAktiviert] = useState(0);
+  useEffect(() => {
+    const abo = AppState.addEventListener("change", (z) => z === "active" && setAktiviert((n) => n + 1));
+    return () => abo.remove();
+  }, []);
+
   // Bei jedem Start und jeder Änderung neu einplanen (Fenster von 28 Tagen, S-1 und S-3 inklusive).
   useEffect(() => {
     if (!geladen) return;
@@ -91,17 +98,10 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           heute: heute(jetztDatum),
           stunde: jetztDatum.getHours(),
           minute: jetztDatum.getMinutes(),
-          vergleich: (w) => {
-            try {
-              return wocheninhalt(inhalte, w, profil.land).vergleich || null;
-            } catch {
-              return null;
-            }
-          },
         })
       : [];
     (plan.length ? benachrichtigungen.einplanen(plan) : benachrichtigungen.allesAbsagen()).catch(() => {});
-  }, [geladen, profil, erinnerung]);
+  }, [geladen, profil, erinnerung, aktiviert]);
 
   const erinnerungSetzen = useCallback(async (e: Erinnerung) => {
     const ein = e.taeglich || e.neueWoche;
@@ -111,15 +111,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     return erlaubt;
   }, []);
 
-  const einrichten = useCallback(
-    async (p: Omit<Profil, "beendetAm">, e?: Erinnerung) => {
-      const neu = { ...p, beendetAm: null };
-      if (e) await erinnerungSetzen(e);
-      await profilSpeichern(geraeteSpeicher, neu);
-      setProfil(neu);
-    },
-    [erinnerungSetzen],
-  );
+  const einrichten = useCallback(async (p: Omit<Profil, "beendetAm">) => {
+    const neu = { ...p, beendetAm: null };
+    await profilSpeichern(geraeteSpeicher, neu);
+    setProfil(neu);
+  }, []);
 
   const terminAendern = useCallback(
     async (termin: Kalenderdatum) => {

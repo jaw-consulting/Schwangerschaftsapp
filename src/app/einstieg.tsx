@@ -1,6 +1,6 @@
 import { Link, Redirect, useRouter } from "expo-router";
 import { ReactNode, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
@@ -20,7 +20,7 @@ const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "
 const VORSCHLAG: Erinnerung = { taeglich: true, stunde: 19, minute: 0, neueWoche: true };
 
 export default function Einstieg() {
-  const { profil, einrichten } = useProfil();
+  const { profil, einrichten, erinnerungSetzen } = useProfil();
   const router = useRouter();
   const [schritt, setSchritt] = useState<Schritt>("willkommen");
   const [einwilligungAm, setEinwilligungAm] = useState<string | null>(null);
@@ -30,6 +30,8 @@ export default function Einstieg() {
   const [termin, setTermin] = useState<Kalenderdatum | null>(null);
   const [erinnerung, setErinnerung] = useState<Erinnerung>(VORSCHLAG);
   const [fehler, setFehler] = useState<string | null>(null);
+  // QA Q-21: Mitteilungen vom System abgelehnt. Die Wahl bleibt gespeichert, der Hinweis erklärt, wie man sie erlaubt.
+  const [abgelehnt, setAbgelehnt] = useState(false);
 
   const nr = REIHENFOLGE.indexOf(schritt);
   if (profil) return <Redirect href="/" />;
@@ -39,7 +41,14 @@ export default function Einstieg() {
   const fertig = async (wahl: Erinnerung) => {
     if (!land || !rolle || !einwilligungAm || !termin) return;
     try {
-      await einrichten({ land, rolle, termin, einwilligungAm }, wahl);
+      if (!abgelehnt) {
+        const erlaubt = await erinnerungSetzen(wahl);
+        if (!erlaubt) {
+          setAbgelehnt(true);
+          return;
+        }
+      }
+      await einrichten({ land, rolle, termin, einwilligungAm });
       router.replace("/");
     } catch {
       setFehler("Das Speichern hat nicht geklappt. Bitte versuch es noch einmal.");
@@ -66,8 +75,17 @@ export default function Einstieg() {
           {schritt === "rolle" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />}
           {schritt === "erinnerung" && (
             <>
-              <Knopf titel={erinnerung.taeglich || erinnerung.neueWoche ? "Erinnerung einschalten" : "Weiter"} onPress={() => fertig(erinnerung)} />
-              <Knopf titel="Nicht jetzt" art="neben" onPress={() => fertig(ERINNERUNG_AUS)} />
+              {abgelehnt ? (
+                <>
+                  <Knopf titel="Weiter" onPress={() => fertig(erinnerung)} />
+                  <Knopf titel="Handy-Einstellungen öffnen" art="neben" onPress={() => Linking.openSettings()} />
+                </>
+              ) : (
+                <>
+                  <Knopf titel={erinnerung.taeglich || erinnerung.neueWoche ? "Erinnerung einschalten" : "Weiter"} onPress={() => fertig(erinnerung)} />
+                  <Knopf titel="Nicht jetzt" art="neben" onPress={() => fertig(ERINNERUNG_AUS)} />
+                </>
+              )}
             </>
           )}
           <Link href="/notfall" style={s.notfall}>
@@ -159,7 +177,13 @@ export default function Einstieg() {
         <>
           <Titel>Magst du eine sanfte Erinnerung?</Titel>
           <Absatz leise>Ein kurzer Gruss zur Uhrzeit, die dir passt. Ohne Druck: Pausen sind jederzeit in Ordnung. Du kannst das in den Einstellungen jederzeit ändern oder ausschalten.</Absatz>
-          <ErinnerungWahl wert={erinnerung} onAenderung={setErinnerung} />
+          {abgelehnt ? (
+            <Karte style={s.info}>
+              <Absatz>Mitteilungen sind für {APP_NAME} gerade ausgeschaltet. Deine Wahl ist gespeichert. Sobald du Mitteilungen in den Einstellungen deines Handys erlaubst, kommen die Erinnerungen.</Absatz>
+            </Karte>
+          ) : (
+            <ErinnerungWahl wert={erinnerung} onAenderung={setErinnerung} />
+          )}
           {fehler && <Text style={s.fehler}>{fehler}</Text>}
         </>
       )}

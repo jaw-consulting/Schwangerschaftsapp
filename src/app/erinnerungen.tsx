@@ -1,5 +1,6 @@
 import { Linking, StyleSheet, View } from "react-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { benachrichtigungen } from "../daten/benachrichtigungen";
 import { useProfil } from "../daten/ProfilKontext";
 import { Erinnerung } from "../logik/erinnerung";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
@@ -12,6 +13,12 @@ import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 export default function Erinnerungen() {
   const { profil, erinnerung, erinnerungSetzen } = useProfil();
   const [gesperrt, setGesperrt] = useState(false);
+  useEffect(() => {
+    benachrichtigungen
+      .erlaubt()
+      .then((ja) => setGesperrt(!ja))
+      .catch(() => {});
+  }, []);
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
