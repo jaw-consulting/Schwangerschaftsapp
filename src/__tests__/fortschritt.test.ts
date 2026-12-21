@@ -2,6 +2,7 @@ import { dateiQuelle, wochenpaket } from "../inhalte/quelle";
 import {
   LEER,
   albumWochen,
+  gesehen,
   deserialisiereFortschritt,
   lektionAbschliessen,
   meilensteine,
@@ -37,7 +38,7 @@ describe("Fortschritt", () => {
     expect(punkte(f)).toBe(10 * paket.length);
   });
   test("keine Serie, kein Verlust: Fortschritt kennt nur Hinzufügen", () => {
-    expect(Object.keys(LEER).sort()).toEqual(["abzeichen", "angefangen", "karten", "lektionen", "version"]);
+    expect(Object.keys(LEER).sort()).toEqual(["abzeichen", "angefangen", "karten", "lektionen", "ungesehen", "version"]);
   });
   test("angefangene Lektion merkt sich den Schritt und vergisst ihn nach Abschluss", () => {
     const f = schrittMerken(LEER, paket[0].id, 3);
@@ -51,6 +52,8 @@ describe("Fortschritt", () => {
     const a = meilensteine(LEER, 30, am);
     expect(a.neu).toEqual(["trimester-2", "trimester-3"]);
     expect(meilensteine(a.fortschritt, 31, am).neu).toEqual([]);
+    expect(a.fortschritt.ungesehen).toEqual(["trimester-2", "trimester-3"]);
+    expect(gesehen(a.fortschritt).ungesehen).toEqual([]);
   });
   test("Terminänderung (S-3): Fortschritt hängt an Lektionen und Wochen, nicht am Termin", () => {
     let f = LEER;

@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Alert, Linking, StyleSheet, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
@@ -67,6 +67,9 @@ export function Ruheseite() {
           art="gefahr"
           onPress={() => loeschen("Alle Daten löschen?", "Alle Angaben und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.")}
         />
+        <Link href="/datenschutz" style={s.link}>
+          Datenschutz
+        </Link>
       </View>
     </Seite>
   );

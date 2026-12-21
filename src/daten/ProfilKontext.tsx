@@ -6,14 +6,15 @@ import {
   Ereignisse,
   Fortschritt,
   LEER,
+  gesehen,
   deserialisiereFortschritt,
   lektionAbschliessen as abschliessen,
   meilensteine as meilensteinePruefen,
   schrittMerken,
   serialisiereFortschritt,
 } from "../logik/fortschritt";
-import { dateiSpeicher } from "./dateispeicher";
 import { geraeteSpeicher } from "./geraetespeicher";
+import { geteilterSpeicher } from "./geteilterSpeicher";
 import { FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
 
 type ProfilWert = {
@@ -28,9 +29,12 @@ type ProfilWert = {
   lektionSchritt(id: string, schritt: number): void;
   lektionAbschliessen(l: Lektion, paket: Lektion[]): Promise<Ereignisse>;
   meilensteine(woche: number): Promise<AbzeichenId[]>;
+  meilensteineGesehen(): void;
 };
 
 const Kontext = createContext<ProfilWert | null>(null);
+// Lernfortschritt ebenfalls im Schlüsselbund: nur auf diesem Gerät, nicht in iCloud- oder Google-Backups (QA Q-3).
+const fortschrittSpeicher = geteilterSpeicher(geraeteSpeicher);
 const jetzt = () => new Date().toISOString();
 
 export function ProfilAnbieter({ children }: { children: ReactNode }) {
@@ -41,7 +45,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const aktuell = useRef<Fortschritt>(LEER);
 
   useEffect(() => {
-    Promise.all([profilLaden(geraeteSpeicher), dateiSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt)])
+    Promise.all([profilLaden(geraeteSpeicher), fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt)])
       .then(([p, f]) => {
         setProfil(p);
         aktuell.current = f;
@@ -55,7 +59,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     if (f === aktuell.current) return;
     aktuell.current = f;
     setFortschritt(f);
-    await dateiSpeicher.schreiben(FORTSCHRITT_SCHLUESSEL, serialisiereFortschritt(f));
+    await fortschrittSpeicher.schreiben(FORTSCHRITT_SCHLUESSEL, serialisiereFortschritt(f));
   }, []);
 
   const einrichten = useCallback(async (p: Omit<Profil, "beendetAm">) => {
@@ -82,7 +86,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [profil]);
 
   const datenLoeschen = useCallback(async () => {
-    await allesLoeschen(geraeteSpeicher, dateiSpeicher);
+    await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -113,9 +117,13 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [fortschrittSetzen],
   );
 
+  const meilensteineGesehen = useCallback(() => {
+    fortschrittSetzen(gesehen(aktuell.current)).catch(() => {});
+  }, [fortschrittSetzen]);
+
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine }),
-    [geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine],
+    () => ({ geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

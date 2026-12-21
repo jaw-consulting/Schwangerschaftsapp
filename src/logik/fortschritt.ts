@@ -21,9 +21,11 @@ export type Fortschritt = {
   /** Gesammelte Wachstumskarten (Schwangerschaftswochen). */
   karten: number[];
   abzeichen: Partial<Record<AbzeichenId, string>>;
+  /** Meilensteine, die noch kurz gefeiert werden (Wochenseite), bis die Person sie wegtippt. */
+  ungesehen: AbzeichenId[];
 };
 
-export const LEER: Fortschritt = { version: 1, lektionen: {}, angefangen: {}, karten: [], abzeichen: {} };
+export const LEER: Fortschritt = { version: 1, lektionen: {}, angefangen: {}, karten: [], abzeichen: {}, ungesehen: [] };
 
 export type Ereignisse = { punkte: number; karte: number | null; abzeichen: AbzeichenId[] };
 
@@ -84,7 +86,11 @@ export function meilensteine(f: Fortschritt, woche: number, am: string): { forts
   };
   pruefe("trimester-2", 13);
   pruefe("trimester-3", 28);
-  return { fortschritt: neu.length ? { ...f, abzeichen } : f, neu };
+  return { fortschritt: neu.length ? { ...f, abzeichen, ungesehen: [...f.ungesehen, ...neu] } : f, neu };
+}
+
+export function gesehen(f: Fortschritt): Fortschritt {
+  return f.ungesehen.length ? { ...f, ungesehen: [] } : f;
 }
 
 export function serialisiereFortschritt(f: Fortschritt): string {
@@ -102,6 +108,7 @@ export function deserialisiereFortschritt(text: string | null): Fortschritt {
       angefangen: f.angefangen && typeof f.angefangen === "object" ? f.angefangen : {},
       karten: Array.isArray(f.karten) ? f.karten.filter((k) => Number.isInteger(k)) : [],
       abzeichen: f.abzeichen && typeof f.abzeichen === "object" ? f.abzeichen : {},
+      ungesehen: Array.isArray(f.ungesehen) ? f.ungesehen.filter((a): a is AbzeichenId => a in ABZEICHEN) : [],
     };
   } catch {
     return LEER;

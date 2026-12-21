@@ -41,7 +41,8 @@ function pruefeLektion(l: Lektion, fehler: string[]) {
   if (l.land !== "alle" && !LAENDER.includes(l.land)) fehler.push(`${wo}: Land ungültig`);
   if (!l.titel || !l.lernziel) fehler.push(`${wo}: Titel oder Lernziel fehlt`);
   if (!l.karten?.length || l.karten.length > 4 || l.karten.some((k) => !k.text)) fehler.push(`${wo}: 1 bis 4 Erklärkarten nötig`);
-  // Warnzeichen-Lektionen dürfen ohne Fragen auskommen (nie "falsch" bei Warnzeichen).
+  // Warnzeichen-Lektionen haben nur Karten: nie "falsch" bei Warnzeichen (S-5, Leitfaden 5, F17.6).
+  if (l.warnzeichen && l.fragen?.length) fehler.push(`${wo}: Warnzeichen-Lektionen dürfen keine Fragen haben, nur Erklärkarten`);
   if (!l.warnzeichen && !l.fragen?.length) fehler.push(`${wo}: mindestens eine Frage nötig`);
   (l.fragen ?? []).forEach((f, i) => pruefeFrage(f, `${wo}, Frage ${i + 1}`, fehler));
   if (typeof l.warnzeichen !== "boolean") fehler.push(`${wo}: Warnzeichen ja/nein fehlt`);

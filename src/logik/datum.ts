@@ -54,3 +54,11 @@ export function ausIso(text: string): Kalenderdatum | null {
   const d = { jahr: Number(m[1]), monat: Number(m[2]), tag: Number(m[3]) };
   return istGueltig(d) ? d : null;
 }
+
+/** Formatiert Ziffern beim Tippen zu "TT.MM.JJJJ" (Punkte kommen von selbst, QA Q-9). */
+export function eingabeFormatieren(text: string): string {
+  const ziffern = text.replace(/\D/g, "").slice(0, 8);
+  if (ziffern.length <= 2) return ziffern;
+  if (ziffern.length <= 4) return `${ziffern.slice(0, 2)}.${ziffern.slice(2)}`;
+  return `${ziffern.slice(0, 2)}.${ziffern.slice(2, 4)}.${ziffern.slice(4)}`;
+}

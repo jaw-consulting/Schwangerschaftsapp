@@ -5,7 +5,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, Lektion, wochenpaket } from "../inhalte";
 import { heute } from "../logik/datum";
 import { Fortschritt, istAbgeschlossen } from "../logik/fortschritt";
-import { standAm } from "../logik/schwangerschaft";
+import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../logik/schwangerschaft";
 import { Absatz, Seite } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
@@ -20,11 +20,11 @@ export default function Pfad() {
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
-  const woche = standAm(profil.termin, heute()).woche;
+  const woche = anzeigewoche(standAm(profil.termin, heute()));
   const paket = (w: number) => wochenpaket(inhalte, w, profil.land, profil.rolle);
   const frueher: number[] = [];
   for (let w = woche - 1; w >= ERSTE_WOCHE; w--) if (paket(w).length) frueher.push(w);
-  const kommend = Array.from({ length: VORSCHAU_WOCHEN }, (_, i) => woche + i + 1);
+  const kommend = Array.from({ length: VORSCHAU_WOCHEN }, (_, i) => woche + i + 1).filter((w) => w <= LETZTE_ANZEIGEWOCHE);
 
   return (
     <Seite>

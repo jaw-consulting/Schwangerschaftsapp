@@ -11,28 +11,13 @@
       "text": "Die Gebärmutter wächst. Die Bänder, die sie halten, dehnen sich. Das kann als leichtes Ziehen im Unterbauch zu spüren sein."
     },
     {
+      "text": "Leichtes, kurzes Ziehen beim Aufstehen oder Umdrehen kann deshalb normal sein. Langsame Bewegungen und kurzes Ausruhen helfen vielen."
+    },
+    {
       "text": "Bei starken oder anhaltenden Schmerzen oder bei Blutungen: Melde dich sofort bei deiner Ärztin, deiner Hebamme oder ruf den Notruf."
     }
   ],
-  "fragen": [
-    {
-      "typ": "wahrfalsch",
-      "aussage": "Leichtes Ziehen im Unterbauch kann normal sein, weil sich die Mutterbänder dehnen.",
-      "wahr": true,
-      "erklaerung": "Ja. Bei starken Schmerzen oder Blutungen melde dich aber sofort bei Ärztin, Hebamme oder Notruf."
-    },
-    {
-      "typ": "quiz",
-      "frage": "Was dehnt sich, wenn die Gebärmutter wächst?",
-      "antworten": [
-        "Die Mutterbänder",
-        "Die Rippen",
-        "Die Knie"
-      ],
-      "richtig": 1,
-      "erklaerung": "Die Mutterbänder halten die Gebärmutter und dehnen sich mit."
-    }
-  ],
+  "fragen": [],
   "quellen": [
     {
       "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",

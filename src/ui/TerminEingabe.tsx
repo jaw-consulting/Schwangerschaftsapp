@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import { Kalenderdatum, alsText, ausEingabe, heute } from "../logik/datum";
+import { Kalenderdatum, alsText, ausEingabe, eingabeFormatieren, heute } from "../logik/datum";
 import { pruefeTermin, terminAusPeriode } from "../logik/schwangerschaft";
 import { Absatz, Auswahl, Knopf } from "./bausteine";
 import { farben } from "./farben";
@@ -25,7 +25,7 @@ export function TerminEingabe({
   const weiter = () => {
     const datum = ausEingabe(text);
     if (!datum) {
-      setFehler("Bitte gib das Datum so ein: TT.MM.JJJJ, zum Beispiel 14.06.2027.");
+      setFehler("Bitte gib das Datum als Tag, Monat und Jahr ein, zum Beispiel 14062027 für den 14.06.2027.");
       return;
     }
     const termin = art === "termin" ? datum : terminAusPeriode(datum);
@@ -54,9 +54,9 @@ export function TerminEingabe({
       <Text style={s.label}>{art === "termin" ? "Errechneter Geburtstermin" : "Erster Tag der letzten Periode"}</Text>
       <TextInput
         value={text}
-        onChangeText={setText}
+        onChangeText={(t) => setText(eingabeFormatieren(t))}
         placeholder="TT.MM.JJJJ"
-        keyboardType="numbers-and-punctuation"
+        keyboardType="number-pad"
         autoCorrect={false}
         maxLength={10}
         accessibilityLabel={art === "termin" ? "Geburtstermin" : "Erster Tag der letzten Periode"}

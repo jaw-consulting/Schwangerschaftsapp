@@ -36,8 +36,17 @@ export function standAm(termin: Kalenderdatum, datum: Kalenderdatum): Stand {
   return { woche, tag: tage % 7, trimester: trimesterFuer(woche), tageBisTermin };
 }
 
+/** Höchste Woche, die die App anzeigt (bis "Baby ist da" gebaut ist, QA Q-4). */
+export const LETZTE_ANZEIGEWOCHE = 42;
+
 export function standAlsText(s: Stand): string {
+  if (s.woche > LETZTE_ANZEIGEWOCHE || (s.woche === LETZTE_ANZEIGEWOCHE && s.tag > 0)) return `über SSW ${LETZTE_ANZEIGEWOCHE}`;
   return `SSW ${s.woche}+${s.tag}`;
+}
+
+/** Woche für Inhalte, Pfad und Sperren: nie über SSW 42. */
+export function anzeigewoche(s: Stand): number {
+  return Math.min(s.woche, LETZTE_ANZEIGEWOCHE);
 }
 
 export type Pruefergebnis = { ok: true } | { ok: false; grund: string };

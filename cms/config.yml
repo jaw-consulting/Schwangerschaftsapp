@@ -67,7 +67,7 @@ collections:
         required: false
         max: 5
         label_singular: Frage
-        hint: "3 bis 5 Fragen. Bei Warnzeichen-Lektionen keine Fragen, nur Karten."
+        hint: "3 bis 5 Fragen. Warnzeichen-Lektionen haben KEINE Fragen, nur Karten (sonst wird die Lektion abgelehnt)."
         typeKey: typ
         types:
           - label: "Quiz (1 richtig aus 3)"
@@ -101,7 +101,7 @@ collections:
           - { label: Titel, name: titel, widget: string }
           - { label: Link, name: url, widget: string, required: false }
           - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
-      - { label: "Warnzeichen-Inhalt (Notfall-Hinweis wird angezeigt)", name: warnzeichen, widget: boolean, default: false }
+      - { label: "Warnzeichen-Inhalt (Notfall-Hinweis wird angezeigt, keine Fragen erlaubt)", name: warnzeichen, widget: boolean, default: false }
       - label: Status
         name: status
         widget: select

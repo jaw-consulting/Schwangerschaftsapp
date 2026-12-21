@@ -65,8 +65,8 @@ export default function Einstieg() {
       {schritt === "einwilligung" && (
         <>
           <Titel>Deine Daten</Titel>
-          <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir drei Dinge: dein Land, deine Rolle und den Geburtstermin. Weil es um eine Schwangerschaft geht, gelten das als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
-          <Absatz>Die Daten bleiben verschlüsselt auf diesem Gerät. Es gibt keine Werbung und kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
+          <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir dein Land, deine Rolle und den Geburtstermin. Wenn du lernst, kommt dein Lernfortschritt dazu, also welche Lektionen du gemacht hast. Und falls du uns mitteilst, dass deine Schwangerschaft geendet hat, auch das, mit Datum. Weil es um eine Schwangerschaft geht, gelten diese Angaben als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
+          <Absatz>Alles bleibt verschlüsselt auf diesem Gerät und landet nicht in Backups. Es gibt keine Werbung und kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
           <Link href="/datenschutz" style={s.link}>
             Mehr zum Datenschutz
           </Link>

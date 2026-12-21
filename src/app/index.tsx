@@ -5,8 +5,9 @@ import { useProfil } from "../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, wocheninhalt, wochenpaket } from "../inhalte";
 import { masseText, terminText } from "../logik/anzeige";
 import { heute } from "../logik/datum";
-import { istAbgeschlossen, punkte } from "../logik/fortschritt";
-import { standAlsText, standAm } from "../logik/schwangerschaft";
+import { ABZEICHEN, istAbgeschlossen, punkte } from "../logik/fortschritt";
+import { endeEintrag } from "../logik/texte";
+import { anzeigewoche, standAlsText, standAm } from "../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Seite } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { Ruheseite } from "../ui/Ruheseite";
@@ -28,19 +29,21 @@ export default function Start() {
 }
 
 function Wochenseite() {
-  const { profil, fortschritt, meilensteine } = useProfil();
+  const { profil, fortschritt, meilensteine, meilensteineGesehen } = useProfil();
   const router = useRouter();
   const stand = standAm(profil!.termin, heute());
 
   useEffect(() => {
     meilensteine(stand.woche).catch(() => {});
   }, [stand.woche, meilensteine]);
+  // Neue Trimester-Meilensteine kurz feiern statt still zu vergeben (QA Q-6).
+  const gefeiert = fortschritt.ungesehen;
 
   const p = profil!;
   const inhalt = wocheninhalt(inhalte, stand.woche, p.land);
   const masse = masseText(inhalt);
   const baby = p.rolle === "partner" ? "Euer Baby" : "Dein Baby";
-  const paket = wochenpaket(inhalte, stand.woche, p.land, p.rolle);
+  const paket = wochenpaket(inhalte, anzeigewoche(stand), p.land, p.rolle);
   const erledigt = paket.filter((l) => istAbgeschlossen(fortschritt, l.id)).length;
   const naechste = paket.find((l) => !istAbgeschlossen(fortschritt, l.id));
 
@@ -54,6 +57,19 @@ function Wochenseite() {
           {stand.trimester}. Trimester · {terminText(stand.tageBisTermin)}
         </Text>
       </View>
+
+      {gefeiert.length > 0 && (
+        <Karte>
+          <Text style={s.feier}>★</Text>
+          {gefeiert.map((a) => (
+            <Text key={a} style={s.kartenTitel}>
+              {ABZEICHEN[a].text}
+            </Text>
+          ))}
+          <Absatz leise>Das Abzeichen liegt in deinem Album.</Absatz>
+          <Knopf titel="Schön" art="neben" onPress={meilensteineGesehen} />
+        </Karte>
+      )}
 
       <Karte>
         <Text style={s.kartenTitel}>
@@ -101,7 +117,7 @@ function Wochenseite() {
       </Link>
       <KeinErsatzHinweis />
       <Link href="/beenden" style={s.beenden}>
-        Meine Schwangerschaft hat geendet
+        {endeEintrag(p.rolle)}
       </Link>
     </Seite>
   );
@@ -124,5 +140,6 @@ const s = StyleSheet.create({
     borderRadius: 14,
     overflow: "hidden",
   },
+  feier: { fontSize: 28, color: farben.akzent },
   beenden: { color: farben.textLeise, fontSize: 13, textAlign: "center", paddingVertical: 8 },
 });

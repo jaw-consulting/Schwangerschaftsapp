@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
+import { endeTitel } from "../logik/texte";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
 import { farben } from "../ui/farben";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
@@ -27,7 +28,7 @@ export default function Beenden() {
 
   return (
     <Seite>
-      <Titel>Deine Schwangerschaft hat geendet</Titel>
+      <Titel>{endeTitel(profil.rolle)}</Titel>
       <Absatz>Wenn du das bestätigst, zeigt {APP_NAME} keine Wochen- und Baby-Inhalte mehr und schickt dir nichts mehr. Du musst nichts erklären.</Absatz>
       <Absatz leise>Deine Daten werden dabei nicht gelöscht. Was mit ihnen passiert, entscheidest du danach in Ruhe.</Absatz>
       <Knopf titel="Ja, bestätigen" onPress={bestaetigen} />

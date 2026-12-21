@@ -3,6 +3,7 @@ import { Alert, StyleSheet, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
+import { endeEintrag } from "../logik/texte";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { farben } from "../ui/farben";
@@ -55,7 +56,7 @@ export default function Einstellungen() {
       </Link>
 
       <Link href="/beenden" style={s.leiseLink}>
-        Meine Schwangerschaft hat geendet
+        {endeEintrag(profil.rolle)}
       </Link>
 
       <View style={s.loeschen}>

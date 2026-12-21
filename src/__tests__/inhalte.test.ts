@@ -68,6 +68,12 @@ describe("Lektionen", () => {
     expect(fehler).toMatch(/1, 2 oder 3/);
     expect(fehler).toMatch(/Erklärung fehlt/);
   });
+  test("Warnzeichen-Lektionen dürfen keine Fragen haben (QA Q-1)", () => {
+    const l = { ...ersteLektion(), warnzeichen: true };
+    expect(l.fragen.length).toBeGreaterThan(0);
+    expect(inhaltsfehler(mit({ lektionen: () => [l] })).join()).toMatch(/keine Fragen/);
+    for (const x of dateiQuelle.lektionen().filter((x) => x.warnzeichen)) expect(x.fragen).toEqual([]);
+  });
   test("Fragen sind Pflicht, ausser bei Warnzeichen-Lektionen", () => {
     const l = { ...ersteLektion(), fragen: [] };
     expect(inhaltsfehler(mit({ lektionen: () => [{ ...l, warnzeichen: false }] })).join()).toMatch(/mindestens eine Frage/);
