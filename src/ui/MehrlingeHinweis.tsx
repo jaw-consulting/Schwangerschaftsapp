@@ -1,6 +1,5 @@
 import { StyleSheet } from "react-native";
 import { Absatz, Karte, Zwischentitel } from "./bausteine";
-import { farben } from "./farben";
 import { abstand } from "./stil";
 
 /**
@@ -20,5 +19,5 @@ export function MehrlingeHinweis() {
 }
 
 const s = StyleSheet.create({
-  karte: { backgroundColor: farben.akzentFlaeche, gap: abstand.s },
+  karte: { gap: abstand.s },
 });
