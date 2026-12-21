@@ -309,3 +309,28 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 - **Tod nach der Geburt:** Nach der Geburt bleibt in den Einstellungen nur "Die/Meine Schwangerschaft hat geendet". Stirbt ein Baby nach der Geburt, passt diese Bezeichnung nicht. Der Weg zur Ruheseite funktioniert aber. Bezeichnung und Ruheseiten-Text für diesen Fall sollten Autorin und Hebamme formulieren (Frage an Jamal gesammelt).
 - **Termin ändern nach der Geburt** ist weiter möglich und verschiebt die Frühchen-Einordnung. Das ist harmlos, wäre aber nach der Geburt verzichtbar.
 - **Gerät:** Abbestellen der geplanten Erinnerungen nach "Baby ist da" auf iOS/Android prüfen.
+
+---
+
+## Prüfung 15 (22.12.2026): Kurs-Nachprüfung und Lektionen SSW 15–20 (PR 6)
+
+**Geprüfter Stand:** `claude/project-thread-u02uy8` 6d835df. 97 Lektionsdateien (SSW 4–20, je 5), 89 Tests grün. Gleiches Prüfskript wie in Prüfung 12, dazu die vom Kurs-Thread genannten Stellen von Hand gelesen.
+
+**Nachprüfung:** Q-36 behoben (Ibuprofen "Nein", erster Satz "Bis SSW 27 nur nach Rücksprache, ab SSW 28 gar nicht mehr"). Q-37 behoben: Die Beratungsstellensuche von familienplanung.de steht jetzt vorne. fehlgeburt.info bleibt, weil das Familienportal des Bundes es empfiehlt, und die Angaben der Fachstelle Kindsverlust CH sind an deren Seite geprüft. Q-38 bis Q-42 behoben. Q-43 bleibt bewusst offen (Mayo Clinic für die Entwicklung je Woche, bis eine gleich genaue DACH-Quelle da ist). Das ist ok, solange die Hebamme die Zahlen gegenliest.
+
+**Neue Lektionen:** Die Warnzeichen-Lektionen 17-4 (Ausfluss, Fruchtwasser, Niere) und 20-3 (Präeklampsie, alle Warnzeichen, "Du störst niemanden") sind ohne Quiz und gut. 16-4 (Juckreiz) nennt starkes Jucken an Händen und Füssen mit "noch am selben Tag anrufen" richtig als Abklärung, nicht als Notfall. Die Länderfassungen 16-3 (Kurskosten), 18-3 (zweiter Ultraschall) und 19-4 (Papamonat AT, Vaterschaftsurlaub CH, Elternzeit DE) sind je Land stimmig und belegt.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-46 | Leitfaden 5 (wie Q-40) | Lektion 15-3 (Rücken): "Starke Rückenschmerzen, Fieber, Blutungen … Ruf dann deine Ärztin oder Hebamme an", ohne Notruf. Soll wie in 6-5: "Bei starken Beschwerden ruf den Notruf." | niedrig |
+
+---
+
+## Prüfung 16 (22.12.2026): Wochenfakten am Original geprüft, Q-26 (PR 8)
+
+**Geprüfter Stand:** PR 8, 4843f02, nur `content/fakten/`. 85 Tests grün, alle 117 Fakten haben eine Quelle.
+
+**Ergebnis:** Bestanden, **Q-26 behoben**. Bei den Vater-Fakten geht es nur noch fünfmal um Fortpflanzung (Erbanlagen, Samenzelle, Geschlecht, Hormone). Der Rest sind Körperfakten (Knochen, Lunge, Darm, Nieren, Blut, Muskeln) und Studien zu werdenden Vätern (Schlaf, Gehirn, Haut an Haut). Der Ton ist sachlich und freundlich. Nichts wertet, und nichts setzt eine bestimmte Familienform voraus (S-7). Studien sind als "in einer Studie" eingeordnet. S-5 ist nicht betroffen (keine Warnzeichen in den Fakten).
+
+### Hinweis
+- Der Vater-Fakt SSW 41 spricht von "frisch gewordenen Vätern". Mit Auftrag 5 erscheint ab 41+0 die Nachfrage, die Fakten laufen aber weiter. Das ist vertretbar, könnte aber "werdende Väter" heissen.
