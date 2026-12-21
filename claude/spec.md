@@ -40,7 +40,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | F-02 | Wochen-Startseite: aktuelle SSW, Baby-Grösse mit Vergleich, Wochenüberblick | beauftragt (Auftrag 1, 05.12.) |
 | F-03 | Lernpfad: pro Woche kurze Lektionen (ca. 5 Min) zu Ernährung, Bewegung, Körper, Vorsorge, Geburtsvorbereitung, Recht/Finanzen je Land | beauftragt (Auftrag 2, 05.12.) |
 | F-04 | Lektionstypen: Quiz, Wahr/Falsch, "Essen: okay oder meiden?" zum Wischen, kurze Erklärkarten | beauftragt (Auftrag 2, 05.12.) |
-| F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | bestätigt (Umfang) |
+| F-05 | Nachschlagen: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt") | bestätigt, gebaut, in Prüfung (Auftrag 3, 21.12.) |
 | F-06 | Ratgeber-PDFs passend zur Woche | bestätigt (Umfang) |
 | F-07 | Partner-Pfad mit eigenen Lektionen + Verknüpfung per Einladung, gemeinsamer Fortschritt | bestätigt (Umfang) |
 | F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation; Preis = persönliche Urkunde für beide Eltern (Babyname, Geburtsdatum) + Rabatt auf Folgekurs | beauftragt (Auftrag 2, 05.12.) |

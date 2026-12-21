@@ -72,3 +72,18 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 - **Platzhalter:** 15 Lektionen SSW 12–14 (Käse-Beispiel aus dem Leitfaden dabei), alle "Entwurf, ungeprüft", Quellen als Platzhalter. Hilfsangebote: Die Dargebotene Hand 143 (CH), TelefonSeelsorge 0800 111 0 111 (DE) und 142 (AT) plus Platzhalter Fachstelle Kindsverlust.
 - **Geprüft:** 40 automatische Tests, Typprüfung, Lint; iOS- und Android-Build; kompletter Ablauf im Browser (Einstieg → 5 Lektionen → Karte/Abzeichen → S-1 → Sperre).
 - **Bitte fachlich prüfen lassen:** alle Lektionstexte und der Notfall-Satz auf der Ruheseite ("Bei starken Blutungen, starken Schmerzen oder Fieber: sofort Ärztin, Hebamme oder Notruf").
+
+## Auftrag 3 (21.12.2026): "Darf ich ...?"-Suche (F-05)
+
+Erteilt vom Koordinator am 21.12.2026 direkt an die Entwicklung; hier nachgetragen.
+
+**Umfang:** genau, was spec.md festhält, nichts darüber hinaus:
+- F-05: Suche "Darf ich ...?" (Lebensmittel, Sport, Medikamenten-Hinweis "frag Arzt").
+- P-1: Suche gehört zum Gratis-Teil.
+- S-1: nach "Schwangerschaft beendet" keine Baby-Inhalte, also auch keine Suche.
+- S-5: Warnzeichen immer mit Hinweis "sofort Ärztin/Hebamme oder Notruf".
+- S-8, D-6: nur allgemeine Information, keine individuellen Empfehlungen; Hinweis "ersetzt keine Beratung".
+- D-7: jeder Eintrag mit Status und "geprüft von/am".
+- Redaktionsleitfaden Abschnitt 3 (Vorlage "Darf ich ...?": Frage, Kurzantwort Ja/Nein/Mit Vorsicht, Erklärung max. 60 Wörter, Land, Quellen, geprüft von/am; Medikamente nie Dosierungen, immer "Frag deine Ärztin, Hebamme oder Apotheke").
+
+**Stand:** gebaut auf Branch `auftrag-2-lernpfad` (Commit 79d77cb), Prüfung siehe claude/qa-bericht.md, Prüfung 3.

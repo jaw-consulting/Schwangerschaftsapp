@@ -94,3 +94,5 @@ Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlun
 - **Ablauf:** F-05 steht in spec.md noch als "bestätigt (Umfang)", in claude/auftraege.md gibt es keinen Auftrag 3. Bitte Auftrag und Status nachtragen, damit die Prüfgrundlage feststeht.
 - **Inhalte (Entwurf):** alle 13 Einträge ungeprüft. Fürs Hebammen-Gegenlesen: Kaffee "bis zu zwei Tassen" und Hartkäse aus Rohmilch "in der Regel okay" sind länderabhängig empfohlen (CH/DE/AT) und sollten gezielt geprüft werden.
 - Gratis-Grenze (P-1) ist noch nicht gebaut; laut Spec ist die Suche gratis, also kein Konflikt.
+
+**Nachtrag Prüfung 3 (Abgleich mit Auftrag 3):** Über Spec und Leitfaden hinaus gebaut: Kategorie "Alltag" (z. B. Fliegen, Katze) neben Essen, Bewegung, Medikamente, sowie Zusatz-Suchwörter je Eintrag. Beides ist eine naheliegende Auslegung von "Darf ich ...?", widerspricht nichts, ist aber nicht ausdrücklich bestätigt. Schweregrad: Hinweis, keine Korrektur nötig, ausser der CPO will die Suche auf die drei genannten Bereiche begrenzen.
