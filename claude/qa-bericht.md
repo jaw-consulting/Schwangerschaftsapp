@@ -291,3 +291,21 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 ### Hinweise
 - **Nur Web:** Die Auswahl-Knöpfe geben im Browser kein `aria-checked` aus. Auf iOS/Android liest VoiceOver bzw. TalkBack den Zustand über `accessibilityState` vor. Beim Gerätetest gegenprüfen.
 - **Gerät:** dunkles Startbild, grosse Schrift (Q-34) und Wechsel hell/dunkel bei offener App.
+
+---
+
+## Prüfung 14 (22.12.2026): Auftrag 5 Geburt (A-6, S-2) und Q-35
+
+**Geprüfter Stand:** Branch `auftrag-5-geburt` f3c3f2a (auf PR 7 und mehrlinge). 100 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser mit gestellter Uhr (Zeitzone Zürich) durchgespielt: Termin vor 8 Tagen → Nachfrage, "Wir warten noch" → 3 Tage Ruhe → wieder Nachfrage → ab 42+0 nur noch die Nachfrage; Partner:in mit Zwillingen in SSW 30 → "Die Babys sind da", Namen, Urkunde, Startseite nach der Geburt, Einstellungen, Erinnerungsplan; Datumsprüfung (Zukunft, vor Beginn) und Geburt kurz vor dem Termin. Keine Konsolenfehler.
+
+**Gesamturteil:** Bestanden. Der Ton ist ruhig. Die Nachfrage gratuliert nicht, sagt "Nur wenn du magst" und bietet "Das Baby ist da", "Wir warten noch" und den S-1-Eintrag gleichwertig an. Ab 42+0 verschwinden die Baby-Grösse und die Wocheninhalte, Notfall und Terminkorrektur bleiben. Gratuliert wird erst nach "Das Baby ist da". Bei Zwillingen spricht alles in der Mehrzahl, und die Frühgeburt (SSW 30) zeigt auf Urkunde und Startseite den Frühchen-Hinweis, eine Geburt bei 39+5 nicht. Nach der Geburt fällt der Erinnerungsplan auf 0. Der Babyname steht in Einwilligung, Datenschutz und Export und wird mit "Alle Daten löschen" gelöscht. Eine S-1-Meldung nach der Geburt blendet die Urkunde aus. **Q-35 behoben** (Export in Ortszeit, mit Test).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-44 | S-7, A-6 (Auftrag 5: "Noch schwanger") | Der Knopf heisst "Wir warten noch", obwohl sonst bewusst "du" gilt, damit es auch für Alleinerziehende passt. Soll: "Noch schwanger" (für beide Rollen passend). | niedrig |
+| Q-45 | A-6, S-1/S-2 (Ton) | "Das Baby ist da" steht ab SSW 4 unten auf der Wochenseite. Vor etwa SSW 22 ist eine Geburt medizinisch ein Verlust, nicht eine Frühgeburt. Wer dann tippt, landet bei "Herzlichen Glückwunsch!". Empfehlung: Auf der Wochenseite erst ab SSW 22+0 zeigen, in den Einstellungen wie bisher immer. Die genaue Grenze bitte mit F18 bestätigen lassen. | niedrig |
+
+### Hinweise
+- **Tod nach der Geburt:** Nach der Geburt bleibt in den Einstellungen nur "Die/Meine Schwangerschaft hat geendet". Stirbt ein Baby nach der Geburt, passt diese Bezeichnung nicht. Der Weg zur Ruheseite funktioniert aber. Bezeichnung und Ruheseiten-Text für diesen Fall sollten Autorin und Hebamme formulieren (Frage an Jamal gesammelt).
+- **Termin ändern nach der Geburt** ist weiter möglich und verschiebt die Frühchen-Einordnung. Das ist harmlos, wäre aber nach der Geburt verzichtbar.
+- **Gerät:** Abbestellen der geplanten Erinnerungen nach "Baby ist da" auf iOS/Android prüfen.
