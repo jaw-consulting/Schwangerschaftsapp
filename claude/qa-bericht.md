@@ -173,3 +173,14 @@ Keine neuen Befunde. Offen sind nur noch Q-16 und Q-17 (Gestaltung).
 | Q-23 | F-02 "ungefähr aussieht" | Die Zeichnungen für SSW 9 und 10 sehen schon fast wie ein fertiges Baby aus (wie ab SSW 11). Text und Bezeichnung sagen "Embryo". Im Bild ist der Übergang kaum zu sehen. Beim Gegenlesen klären, ob die Proportionen für SSW 9–10 stimmen. | niedrig |
 
 **Nachprüfung (Commit 6fb0d1d):** Q-22 ist behoben ("Das Herz schlägt schon."). Q-23 ist umgesetzt: Laut Code und Beschreibung haben SSW 9 und 10 jetzt einen grösseren Kopf und kürzere Gliedmassen. Auf dem neuen Übersichtsbild ist der Übergang jetzt sichtbar (grosser Kopf, kurze Gliedmassen, kein Wangenrot bis SSW 10). Behoben.
+
+**Nachprüfung Auftrag 4 (Commit b592e4b):**
+
+| # | Ergebnis |
+|---|---|
+| Q-18 | behoben: Der Branch enthält 05fefd3 und 91393a5. Der Notfall-Hinweis steht wieder oben, die Einwilligungsknöpfe stehen am Textende. |
+| Q-19 | behoben: Der Titel lautet immer "Hallo", die Texte sind neutral und enthalten weder SSW noch Baby, Schwangerschaft oder Wochenpaket. Ein Test prüft das. |
+| Q-20 | behoben: entfällt mit Q-19. |
+| Q-21 | behoben: Lehnt das System ab, erscheint im Einstieg ein Hinweis mit Link zu den Handy-Einstellungen. |
+
+Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
