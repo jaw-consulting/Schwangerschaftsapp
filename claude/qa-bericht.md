@@ -232,3 +232,21 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 - **Im Browser nicht prüfbar:** "Alle Daten löschen" und "Neue Schwangerschaft beginnen" nutzen den System-Dialog, der im Web nichts anzeigt. Auf dem Gerät prüfen.
 - **axe (nur Web):** `aria-label` an Fortschrittspunkten ohne Rolle und scrollbare Bereiche ohne Fokus. Auf iOS/Android lesen VoiceOver und TalkBack die Labels korrekt vor. Für die App ist nichts zu tun.
 - **Vorlesen:** Alle Symbolknöpfe haben Beschriftungen, Antworten sind als Auswahl ausgezeichnet, und es gibt Knöpfe als Alternative zum Wischen. Auf dem Gerät mit VoiceOver/TalkBack gegenprüfen.
+
+---
+
+## Prüfung 11 (22.12.2026): Datenexport, Mehrlinge, Testbuild-Vorbereitung
+
+**Geprüfter Stand:** Branch `mehrlinge` af00a1a (enthält `datenexport` 4670256) und Branch `testbuilds-vorbereiten` 24d2203, beide von main da9b5bc. 88 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser bei 320×568 durchgespielt: Einstieg mit "Zwillinge oder mehr", Wochenseite, Einstellungen, Export über das Teilen-Menü (abgefangen und gelesen).
+
+**Gesamturteil:** Bestanden. D-5 und S-4 sind wie in der Spec umgesetzt. Der Export enthält alles, was die App speichert (Profil, Erinnerungen, Lernfortschritt), lesbar und darunter als JSON, und er läuft ohne Server über das Teilen-Menü. Er steht in den Einstellungen und auf der Ruheseite (S-1). Die Mehrlinge-Angabe ist freiwillig, mit "nein" voreingestellt und lässt sich in den Einstellungen ändern. Einwilligungstext und Datenschutzseite nennen sie. Die Hinweiskarte steht auf der Wochenseite vor Notfall, und ihr Text deckt S-4 ab: Es weicht einiges ab, und eine enge ärztliche Begleitung wird empfohlen. Die Testbuild-Vorbereitung behält `allowBackup: false`, sperrt unnötige Berechtigungen und erzeugt die Inhalte vor dem Build (`eas-build-post-install`).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-35 | D-5 (Export richtig und verständlich) | Alle Daten im Export (Erstellt am, Einwilligung, Lektionen, Abzeichen) werden aus der UTC-Zeit abgeschnitten (`toISOString().slice`). In der Schweiz steht zwischen Mitternacht und 1 Uhr (Sommer 2 Uhr) der Vortag. Soll: das Datum in Ortszeit. | niedrig |
+
+### Hinweise
+- **Redaktion:** Den Text der Mehrlinge-Karte zur Liste "Hebamme liest gegen" nehmen (steht so im Code).
+- **Für A-6 (Q-27):** "Baby ist da" muss bei "Zwillinge oder mehr" in der Mehrzahl sprechen ("Eure Babys sind da").
+- **Hell/dunkel:** `app.json` hat `userInterfaceStyle: "light"`. Wenn die Gestaltung einen dunklen Modus baut, muss das auf `"automatic"` stehen, sonst bleibt die App auf dem Handy hell.
+- **Gerät:** Teilen-Menü und Speichern des Exports (z. B. in Notizen oder per Mail) auf iOS und Android prüfen, sobald es Testbuilds gibt.
