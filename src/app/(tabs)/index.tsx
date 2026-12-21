@@ -8,7 +8,7 @@ import { masseText, terminText } from "../../logik/anzeige";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { anzeigewoche, standAlsText, standAm } from "../../logik/schwangerschaft";
-import { endeEintrag } from "../../logik/texte";
+import { endeEintrag, geburtTexte } from "../../logik/texte";
 import { KURS_NAME } from "../../marke";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
@@ -20,15 +20,22 @@ import { abstand, radius, schrift, text } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
 import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
+import { GeburtNachfrage, NachfrageSeite } from "../../ui/GeburtNachfrage";
+import { NachGeburt } from "../../ui/NachGeburt";
+import { phase } from "../../logik/geburt";
 
 export default function Start() {
   const { profil } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <Ruheseite />;
-  return <Wochenseite />;
+  // A-6: nach der Geburt eigene Seite, nach dem Termin sanfte Nachfrage, ab 42+0 keine Wocheninhalte mehr.
+  const ph = phase(profil.termin, heute(), profil.geburt, profil.nachfrageAb);
+  if (ph === "geboren") return <NachGeburt />;
+  if (ph === "ohneInhalte") return <NachfrageSeite />;
+  return <Wochenseite nachfrage={ph === "nachfrage"} />;
 }
 
-function Wochenseite() {
+function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   const { profil, fortschritt, meilensteine, meilensteineGesehen } = useProfil();
   const router = useRouter();
   const { height } = useWindowDimensions();
@@ -48,6 +55,9 @@ function Wochenseite() {
   const paket = wochenpaket(inhalte, woche, p.land, p.rolle);
   const erledigt = paket.filter((l) => istAbgeschlossen(fortschritt, l.id)).length;
   const naechste = paket.find((l) => !istAbgeschlossen(fortschritt, l.id));
+  // QA Q-29: auf den Lernpfad nur verweisen, wenn es dort frühere Lektionen gibt.
+  let fruehereLektionen = false;
+  for (let w = woche - 1; w >= ERSTE_WOCHE && !fruehereLektionen; w--) fruehereLektionen = wochenpaket(inhalte, w, p.land, p.rolle).length > 0;
   const feld = wochenbild(woche).feld;
 
   return (
@@ -77,7 +87,7 @@ function Wochenseite() {
               {paket.length === 0 ? (
                 <>
                   <Zwischentitel>Dein Wochenpaket</Zwischentitel>
-                  <Absatz leise>Für diese Woche entstehen die Lektionen gerade. Schau im Lernpfad, was du schon machen kannst.</Absatz>
+                  <Absatz leise>Für diese Woche entstehen die Lektionen gerade.{fruehereLektionen ? " Schau im Lernpfad, was du schon machen kannst." : ""}</Absatz>
                   <Knopf titel="Lernpfad ansehen" art="neben" onPress={() => router.navigate("/pfad")} />
                 </>
               ) : naechste ? (
@@ -101,6 +111,8 @@ function Wochenseite() {
                 </>
               )}
             </Karte>
+
+            {nachfrage && <GeburtNachfrage ueberfaellig={false} />}
 
             <SoSiehtEsAus woche={woche} rolle={p.rolle} />
 
@@ -140,6 +152,9 @@ function Wochenseite() {
 
             <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
             <KeinErsatzHinweis />
+            <Link href="/geburt" style={s.beenden}>
+              {geburtTexte(p.mehrlinge).eintrag}
+            </Link>
             <Link href="/beenden" style={s.beenden}>
               {endeEintrag(p.rolle)}
             </Link>

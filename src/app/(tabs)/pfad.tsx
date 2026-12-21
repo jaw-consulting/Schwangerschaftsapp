@@ -26,7 +26,9 @@ export default function Pfad() {
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
-  const woche = anzeigewoche(standAm(profil.termin, heute()));
+  // Nach der Geburt bleiben alle Lektionen offen (S-2, dev-fragen F18.3).
+  const nachGeburt = profil.geburt !== null;
+  const woche = nachGeburt ? LETZTE_ANZEIGEWOCHE : anzeigewoche(standAm(profil.termin, heute()));
   const paket = (w: number) => wochenpaket(inhalte, w, profil.land, profil.rolle);
   const frueher: number[] = [];
   for (let w = woche - 1; w >= ERSTE_WOCHE; w--) if (paket(w).length) frueher.push(w);
@@ -43,7 +45,7 @@ export default function Pfad() {
         </View>
       }
     >
-      <Zwischentitel>SSW {woche} · diese Woche</Zwischentitel>
+      <Zwischentitel>{nachGeburt ? `SSW ${woche}` : `SSW ${woche} · diese Woche`}</Zwischentitel>
       {paket(woche).length ? (
         <Weg woche={woche} vergleich={vergleich(woche)} lektionen={paket(woche)} fortschritt={fortschritt} onOeffnen={oeffnen} fuehrt />
       ) : (

@@ -1,0 +1,51 @@
+import { useRouter } from "expo-router";
+import { StyleSheet, Text, View } from "react-native";
+import { useProfil } from "../daten/ProfilKontext";
+import { alsText } from "../logik/datum";
+import { istFruehgeburt } from "../logik/geburt";
+import { geburtTexte } from "../logik/texte";
+import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Titel } from "./bausteine";
+import { Sproessling } from "./Bild";
+import { Kopf } from "./GeburtNachfrage";
+import { abstand, text } from "./stil";
+
+/**
+ * A-6: Startseite nach der Geburt (dev-fragen F18.3). Keine Wocheninhalte, keine Erinnerungen,
+ * Urkunde und Album, alle Lektionen bleiben freiwillig lesbar (S-2). Kein Verkaufsangebot, solange keins bestätigt ist.
+ */
+export function NachGeburt() {
+  const { profil } = useProfil();
+  const router = useRouter();
+  if (!profil?.geburt) return null;
+  const { am, name } = profil.geburt;
+  const t = geburtTexte(profil.mehrlinge);
+
+  return (
+    <Seite inTabs kopf={<Kopf />}>
+      <View style={s.kopf}>
+        <Sproessling stufe={3} laune="froh" groesse={120} />
+        <Titel>{name ? `Willkommen, ${name}` : "Herzlichen Glückwunsch"}</Titel>
+        <Text style={s.datum}>geboren am {alsText(am)}</Text>
+      </View>
+
+      {istFruehgeburt(profil.termin, am) && (
+        <Karte>
+          <Absatz>{t.fruehchen}</Absatz>
+        </Karte>
+      )}
+
+      <Knopf titel="Urkunde ansehen" onPress={() => router.push("/urkunde")} />
+      <Knopf titel="Album ansehen" art="neben" onPress={() => router.push("/album")} />
+      <Karte>
+        <Absatz>Alle Lektionen bleiben für dich offen. Lies gern nach, wann immer du Zeit und Lust hast.</Absatz>
+        <Knopf titel="Zum Lernpfad" art="neben" onPress={() => router.push("/pfad")} />
+      </Karte>
+      <KeinErsatzHinweis />
+    </Seite>
+  );
+}
+
+const s = StyleSheet.create({
+  kopf: { alignItems: "center", gap: abstand.s },
+  datum: { ...text.betont, textAlign: "center" },
+});
