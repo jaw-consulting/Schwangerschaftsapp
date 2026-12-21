@@ -1,10 +1,12 @@
 import { Link, Redirect, useRouter } from "expo-router";
 import { ReactNode, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
 import { Kalenderdatum } from "../logik/datum";
+import { ERINNERUNG_AUS, Erinnerung } from "../logik/erinnerung";
+import { ErinnerungWahl } from "../ui/ErinnerungWahl";
 import { Absatz, Auswahl, Fuss, Karte, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel } from "../ui/bausteine";
 import { Sproessling, Zeichen } from "../ui/Bild";
 import { farben } from "../ui/farben";
@@ -12,11 +14,13 @@ import { abstand, text } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 import { APP_NAME } from "../marke";
 
-type Schritt = "willkommen" | "einwilligung" | "land" | "rolle" | "vaterfakt" | "termin";
-const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "vaterfakt", "termin"];
+type Schritt = "willkommen" | "einwilligung" | "land" | "rolle" | "vaterfakt" | "termin" | "erinnerung";
+const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "vaterfakt", "termin", "erinnerung"];
+/** Vorschlag im Angebot beim Einstieg. Eingeschaltet wird erst auf Knopfdruck (A-5: Standard aus). */
+const VORSCHLAG: Erinnerung = { taeglich: true, stunde: 19, minute: 0, neueWoche: true };
 
 export default function Einstieg() {
-  const { profil, einrichten } = useProfil();
+  const { profil, einrichten, erinnerungSetzen } = useProfil();
   const router = useRouter();
   const [schritt, setSchritt] = useState<Schritt>("willkommen");
   const [einwilligungAm, setEinwilligungAm] = useState<string | null>(null);
@@ -25,16 +29,27 @@ export default function Einstieg() {
   const [rolle, setRolle] = useState<Rolle | null>(null);
   /** null = übersprungen, dann erscheinen keine Fakten zum Vater. */
   const [vaterFakten, setVaterFakten] = useState<"ja" | "nein" | null>(null);
+  const [termin, setTermin] = useState<Kalenderdatum | null>(null);
+  const [erinnerung, setErinnerung] = useState<Erinnerung>(VORSCHLAG);
   const [fehler, setFehler] = useState<string | null>(null);
+  // QA Q-21: Mitteilungen vom System abgelehnt. Die Wahl bleibt gespeichert, der Hinweis erklärt, wie man sie erlaubt.
+  const [abgelehnt, setAbgelehnt] = useState(false);
 
   const nr = REIHENFOLGE.indexOf(schritt);
   if (profil) return <Redirect href="/" />;
   const weiter = () => setSchritt(REIHENFOLGE[nr + 1]);
   const zurueck = () => setSchritt(REIHENFOLGE[nr - 1]);
 
-  const fertig = async (termin: Kalenderdatum) => {
-    if (!land || !rolle || !einwilligungAm) return;
+  const fertig = async (wahl: Erinnerung) => {
+    if (!land || !rolle || !einwilligungAm || !termin) return;
     try {
+      if (!abgelehnt) {
+        const erlaubt = await erinnerungSetzen(wahl);
+        if (!erlaubt) {
+          setAbgelehnt(true);
+          return;
+        }
+      }
       await einrichten({ land, rolle, termin, einwilligungAm, vaterFakten: vaterFakten === "ja" });
       router.replace("/");
     } catch {
@@ -61,6 +76,21 @@ export default function Einstieg() {
           {schritt === "land" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land} />}
           {schritt === "rolle" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />}
           {schritt === "vaterfakt" && <Knopf titel={vaterFakten ? "Weiter" : "Überspringen"} art={vaterFakten ? "haupt" : "neben"} onPress={weiter} />}
+          {schritt === "erinnerung" && (
+            <>
+              {abgelehnt ? (
+                <>
+                  <Knopf titel="Weiter" onPress={() => fertig(erinnerung)} />
+                  <Knopf titel="Handy-Einstellungen öffnen" art="neben" onPress={() => Linking.openSettings()} />
+                </>
+              ) : (
+                <>
+                  <Knopf titel={erinnerung.taeglich || erinnerung.neueWoche ? "Erinnerung einschalten" : "Weiter"} onPress={() => fertig(erinnerung)} />
+                  <Knopf titel="Nicht jetzt" art="neben" onPress={() => fertig(ERINNERUNG_AUS)} />
+                </>
+              )}
+            </>
+          )}
           <Link href="/notfall" style={s.notfall}>
             Warnzeichen & Notfall
           </Link>
@@ -87,6 +117,7 @@ export default function Einstieg() {
             <Punkt>ob du auch Fakten zum Vater sehen möchtest</Punkt>
             <Punkt>wenn du lernst: deinen Lernfortschritt, also welche Lektionen du gemacht hast</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
+            <Punkt>falls du sie einschaltest: die Uhrzeit deiner Erinnerungen</Punkt>
           </Karte>
           <Absatz>Weil es um eine Schwangerschaft geht, gelten diese Angaben als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
           <Absatz>Alles bleibt verschlüsselt auf diesem Gerät und landet nicht in Backups. Es gibt keine Werbung und kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
@@ -150,9 +181,29 @@ export default function Einstieg() {
       {schritt === "termin" && (
         <>
           <Titel>Wann ist es so weit?</Titel>
-          <TerminEingabe knopfTitel="Meine Woche anzeigen" onFertig={fertig} />
-          {fehler && <Text style={s.fehler}>{fehler}</Text>}
+          <TerminEingabe
+            knopfTitel="Weiter"
+            onFertig={(t) => {
+              setTermin(t);
+              weiter();
+            }}
+          />
           <KeinErsatzHinweis />
+        </>
+      )}
+
+      {schritt === "erinnerung" && (
+        <>
+          <Titel>Magst du eine sanfte Erinnerung?</Titel>
+          <Absatz leise>Ein kurzer Gruss zur Uhrzeit, die dir passt. Ohne Druck: Pausen sind jederzeit in Ordnung. Du kannst das in den Einstellungen jederzeit ändern oder ausschalten.</Absatz>
+          {abgelehnt ? (
+            <Karte style={s.info}>
+              <Absatz>Mitteilungen sind für {APP_NAME} gerade ausgeschaltet. Deine Wahl ist gespeichert. Sobald du Mitteilungen in den Einstellungen deines Handys erlaubst, kommen die Erinnerungen.</Absatz>
+            </Karte>
+          ) : (
+            <ErinnerungWahl wert={erinnerung} onAenderung={setErinnerung} />
+          )}
+          {fehler && <Text style={s.fehler}>{fehler}</Text>}
         </>
       )}
     </Seite>

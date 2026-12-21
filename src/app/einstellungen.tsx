@@ -3,6 +3,7 @@ import { Alert, StyleSheet, Switch, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
+import { uhrzeitText } from "../logik/erinnerung";
 import { endeEintrag } from "../logik/texte";
 import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Seite } from "../ui/bausteine";
@@ -11,7 +12,7 @@ import { abstand, text } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 export default function Einstellungen() {
-  const { profil, datenLoeschen, vaterFaktenAendern } = useProfil();
+  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern } = useProfil();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -23,7 +24,7 @@ export default function Einstellungen() {
   const loeschenFragen = () =>
     Alert.alert(
       "Alle Daten löschen?",
-      "Land, Rolle, Geburtstermin und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
+      "Land, Rolle, Geburtstermin, Erinnerungen und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
       [
         { text: "Abbrechen", style: "cancel" },
         {
@@ -55,6 +56,14 @@ export default function Einstellungen() {
           <Text style={s.schalterText}>Wochenfakten auch zum Vater</Text>
           <Switch accessibilityLabel="Wochenfakten auch zum Vater" value={profil.vaterFakten} onValueChange={vaterFaktenUmschalten} trackColor={{ true: farben.akzent }} />
         </View>
+      </Karte>
+
+      <Karte style={s.liste}>
+        <Listenzeile
+          titel="Erinnerungen"
+          wert={erinnerung.taeglich || erinnerung.neueWoche ? uhrzeitText(erinnerung.stunde, erinnerung.minute) : "Aus"}
+          onPress={() => router.push("/erinnerungen")}
+        />
       </Karte>
 
       <Karte style={s.liste}>
