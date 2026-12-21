@@ -4,7 +4,7 @@ import { LAENDER, Land } from "../inhalte/typen";
 export type Rolle = "schwanger" | "partner";
 
 /**
- * Alles, was die App über die Person speichert (D-1): Land, Rolle, Geburtstermin.
+ * Alles, was die App über die Person speichert (D-1): Land, Rolle, Geburtstermin und ob Fakten zum Vater erscheinen.
  * Dazu der Zeitpunkt der Einwilligung als Nachweis (D-2). Nur auf dem Gerät, verschlüsselt.
  */
 export type Profil = {
@@ -14,9 +14,11 @@ export type Profil = {
   einwilligungAm: string;
   /** Gesetzt, wenn die Schwangerschaft beendet ist (S-1). Dann keine Baby-Inhalte mehr. */
   beendetAm: string | null;
+  /** Wochenfakten auch zum Vater zeigen. Nur eine Anzeigewahl, keine Angabe zur Familie (S-7). Standard: aus. */
+  vaterFakten: boolean;
 };
 
-type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null };
+type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null; vaterFakten?: boolean };
 
 export interface Speicher {
   lesen(schluessel: string): Promise<string | null>;
@@ -28,7 +30,7 @@ export const PROFIL_SCHLUESSEL = "app.profil";
 export const FORTSCHRITT_SCHLUESSEL = "app.fortschritt";
 
 export function serialisiere(p: Profil): string {
-  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm };
+  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten };
   return JSON.stringify(g);
 }
 
@@ -43,7 +45,7 @@ export function deserialisiere(text: string | null): Profil | null {
     if (g.rolle !== "schwanger" && g.rolle !== "partner") return null;
     if (typeof g.einwilligungAm !== "string") return null;
     const beendetAm = typeof g.beendetAm === "string" ? g.beendetAm : null;
-    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm };
+    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm, vaterFakten: g.vaterFakten === true };
   } catch {
     return null;
   }

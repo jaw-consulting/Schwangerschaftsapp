@@ -1,0 +1,36 @@
+{
+  "woche": 5,
+  "mutter": {
+    "text": "Der Eisprung macht jetzt Pause: Das Hormon hCG meldet den Eierstöcken, dass sie vorerst keine Eizellen mehr freigeben sollen.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Im Körper eines Mannes entstehen jeden Tag etwa 100 bis 300 Millionen Samenzellen.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Drei Schichten von Zellen legen jetzt alles an: Aus einer werden zum Beispiel Haut und Nerven, aus einer Herz und Knochen, aus einer Lunge und Darm.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

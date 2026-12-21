@@ -1,0 +1,41 @@
+{
+  "woche": 32,
+  "mutter": {
+    "text": "Die Bauchspeicheldrüse bildet in der zweiten Hälfte mehr Insulin. Der Körper reagiert jetzt schwächer darauf und gleicht das so aus.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "In einer Studie mit 51 werdenden Vätern stieg das Bindungshormon Oxytocin von der Mitte der Schwangerschaft bis zum 8. Monat um rund 30 Prozent.",
+    "quellen": [
+      {
+        "titel": "Rilling et al. 2025: Hormonal changes in first-time human fathers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12424031",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Der feine Flaum, der den Körper bedeckt hat, beginnt auszufallen. Bei der Geburt ist oft nur noch wenig davon übrig.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

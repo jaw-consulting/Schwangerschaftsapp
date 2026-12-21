@@ -1,0 +1,36 @@
+{
+  "woche": 27,
+  "mutter": {
+    "text": "Haare und Nägel wachsen in der Schwangerschaft schneller, und das Kopfhaar wirkt oft voller.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Spezielle Zellen in den Hoden bilden täglich etwa 6 bis 7 Milligramm Testosteron.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Gehirn wächst jetzt besonders schnell. Das Nervensystem kann schon einzelne Körperfunktionen steuern.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,41 @@
+{
+  "woche": 21,
+  "mutter": {
+    "text": "Das Herz der Mutter pumpt im Lauf der Schwangerschaft 30 bis 50 Prozent mehr Blut pro Minute als vorher.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Männer haben etwas mehr rote Blutkörperchen: rund 5,4 Millionen in einem winzigen Tröpfchen von einem Mikroliter, Frauen rund 4,8 Millionen.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 18.3: Erythrocytes",
+        "url": "https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby lernt zu schlucken. Dabei trinkt es kleine Mengen Fruchtwasser.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MSD Manual: Entwicklungsstadien des Fötus",
+        "url": "https://www.msdmanuals.com/de-de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/entwicklungsstadien-des-f%C3%B6tus",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

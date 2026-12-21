@@ -1,0 +1,36 @@
+{
+  "woche": 8,
+  "mutter": {
+    "text": "In der Brust wächst schon im ersten Drittel das Drüsengewebe. Deshalb kann sie früh grösser werden.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Samenzellen lernen das Schwimmen erst unterwegs: Sie reifen im Schnitt 12 Tage lang im Nebenhoden und werden dort beweglich.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Oberlippe und Nase haben sich gebildet. Vom Scheitel bis zum Po misst der Embryo erst gut einen Zentimeter.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

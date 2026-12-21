@@ -1,6 +1,6 @@
 import { FORTSCHRITT_SCHLUESSEL, Profil, Speicher, allesLoeschen, deserialisiere, profilLaden, profilSpeichern, serialisiere } from "../daten/profil";
 
-const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null };
+const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null, vaterFakten: false };
 
 function speicher(): Speicher & { daten: Map<string, string> } {
   const daten = new Map<string, string>();
@@ -12,8 +12,8 @@ function speicher(): Speicher & { daten: Map<string, string> } {
   };
 }
 
-test("speichert nur Land, Rolle, Termin und Einwilligung (D-1)", () => {
-  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "land", "rolle", "termin", "version"]);
+test("speichert nur Land, Rolle, Termin, Einwilligung und die Wahl der Fakten (D-1)", () => {
+  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "land", "rolle", "termin", "vaterFakten", "version"]);
 });
 
 test("speichern, laden, löschen (Profil und Fortschritt)", async () => {
@@ -38,6 +38,12 @@ test("S-1: beendete Schwangerschaft bleibt gespeichert", async () => {
 test("ältere Profile ohne beendetAm gelten als laufend", () => {
   const alt = JSON.stringify({ version: 1, land: "DE", rolle: "partner", termin: "2027-06-08", einwilligungAm: "x" });
   expect(deserialisiere(alt)?.beendetAm).toBeNull();
+});
+
+test("Fakten zum Vater: nur auf Wunsch, ältere Profile ohne Angabe gelten als aus", async () => {
+  const alt = JSON.stringify({ version: 1, land: "DE", rolle: "partner", termin: "2027-06-08", einwilligungAm: "x" });
+  expect(deserialisiere(alt)?.vaterFakten).toBe(false);
+  expect(deserialisiere(serialisiere({ ...beispiel, vaterFakten: true }))?.vaterFakten).toBe(true);
 });
 
 test("kaputte oder fremde Daten gelten als kein Profil", () => {

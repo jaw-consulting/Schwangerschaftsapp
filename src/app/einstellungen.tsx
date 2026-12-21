@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { Alert, StyleSheet, View } from "react-native";
+import { Alert, StyleSheet, Switch, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
@@ -7,14 +7,18 @@ import { endeEintrag } from "../logik/texte";
 import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Seite } from "../ui/bausteine";
 import { farben } from "../ui/farben";
-import { abstand } from "../ui/stil";
+import { abstand, text } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 export default function Einstellungen() {
-  const { profil, datenLoeschen } = useProfil();
+  const { profil, datenLoeschen, vaterFaktenAendern } = useProfil();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
+
+  const vaterFaktenUmschalten = (an: boolean) => {
+    vaterFaktenAendern(an).catch(() => Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal."));
+  };
 
   const loeschenFragen = () =>
     Alert.alert(
@@ -46,6 +50,11 @@ export default function Einstellungen() {
         <Listenzeile titel="Land" wert={landinfo(inhalte, profil.land).name} />
         <View style={s.linie} />
         <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} />
+        <View style={s.linie} />
+        <View style={s.schalter}>
+          <Text style={s.schalterText}>Wochenfakten auch zum Vater</Text>
+          <Switch accessibilityLabel="Wochenfakten auch zum Vater" value={profil.vaterFakten} onValueChange={vaterFaktenUmschalten} trackColor={{ true: farben.akzent }} />
+        </View>
       </Karte>
 
       <Karte style={s.liste}>
@@ -67,5 +76,7 @@ export default function Einstellungen() {
 const s = StyleSheet.create({
   liste: { paddingVertical: abstand.xs, gap: 0 },
   linie: { height: 1, backgroundColor: farben.rahmen },
+  schalter: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m },
+  schalterText: { ...text.normal, flex: 1 },
   loeschen: { gap: abstand.m, marginTop: abstand.s },
 });

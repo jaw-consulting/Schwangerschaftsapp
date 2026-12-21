@@ -87,6 +87,12 @@ export type Entwicklungsstufe = Pruefstatus & {
   quellen: Quelle[];
 };
 
+export type Person = "mutter" | "vater" | "kind";
+export type Fakt = { text: string; quellen: Quelle[] };
+
+/** Je ein Fakt zum Körper von Mutter, Vater und Kind pro Woche (F-02). Den Vater-Fakt zeigt die App nur auf Wunsch. */
+export type Wochenfakten = Pruefstatus & { id: string; woche: number } & Record<Person, Fakt>;
+
 /** Woher die App ihre Inhalte bekommt. Heute aus content/, später ggf. von einem Server. */
 export interface Inhaltsquelle {
   wochen(): Wocheninhalt[];
@@ -94,4 +100,5 @@ export interface Inhaltsquelle {
   lektionen(): Lektion[];
   darfIch(): DarfIch[];
   entwicklung(): Entwicklungsstufe[];
+  fakten(): Wochenfakten[];
 }

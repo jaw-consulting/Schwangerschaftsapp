@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { load } from "js-yaml";
-import { dateiQuelle, THEMEN } from "../inhalte/quelle";
+import { dateiQuelle, PERSONEN, THEMEN } from "../inhalte/quelle";
 
 type Feld = { name: string; options?: (string | { value: string })[]; types?: { name: string; fields: Feld[] }[]; fields?: Feld[] };
 type Sammlung = { name: string; fields?: Feld[]; files?: { fields: Feld[] }[] };
@@ -45,4 +45,11 @@ test("Darf ich: gleiche Felder wie die Inhaltsdateien", () => {
 
 test("Aussehen des Babys: gleiche Felder wie die Inhaltsdateien", () => {
   expect(namen(sammlung("entwicklung").fields!)).toEqual(ohneId(dateiQuelle.entwicklung()[0]));
+});
+
+test("Wochenfakten: gleiche Felder wie die Inhaltsdateien", () => {
+  const felder = sammlung("fakten").fields!;
+  const beispiel = dateiQuelle.fakten()[0];
+  expect(namen(felder)).toEqual(ohneId(beispiel));
+  for (const person of PERSONEN) expect(namen(felder.find((f) => f.name === person)!.fields!)).toEqual(Object.keys(beispiel[person]).sort());
 });

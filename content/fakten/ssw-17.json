@@ -1,0 +1,41 @@
+{
+  "woche": 17,
+  "mutter": {
+    "text": "Die Harnleiter, also die Verbindung von den Nieren zur Blase, werden weiter. Das Hormon Progesteron entspannt ihre Muskeln.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "In der Pubertät wächst bei Jungen der Kehlkopf, und die Stimmlippen werden länger und dicker. Deshalb wird die Stimme tiefer.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.3: Development of the Reproductive Systems",
+        "url": "https://openstax.org/books/anatomy-and-physiology/pages/27-3-development-of-the-male-and-female-reproductive-systems",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Jetzt beginnen die Zehennägel zu wachsen. Bis sie die Zehenspitzen erreichen, dauert es noch rund 20 Wochen.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

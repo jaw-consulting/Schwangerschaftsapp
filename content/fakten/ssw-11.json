@@ -1,0 +1,41 @@
+{
+  "woche": 11,
+  "mutter": {
+    "text": "Auch die Schleimhäute in der Nase können in der Schwangerschaft anschwellen. Die Nase ist dann öfter zu, und manchmal klingt sogar die Stimme etwas anders.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Der Kopf einer Samenzelle ist nur etwa 5 Tausendstel Millimeter lang. Rund 200 davon passen hintereinander auf einen Millimeter.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Im Kiefer bilden sich schon die Anlagen für die Milchzähne. Zu sehen sind die ersten Zähne erst lange nach der Geburt.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

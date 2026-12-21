@@ -1,0 +1,41 @@
+{
+  "woche": 35,
+  "mutter": {
+    "text": "In den letzten Wochen kann die Brust schon Kolostrum bilden. Diese erste Milch enthält besonders viel Eiweiss und Abwehrstoffe.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.6: Lactation",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-6-lactation",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Väter, die viel Zeit mit ihrem Baby verbringen, erkennen sein Weinen genauso sicher wie Mütter. Entscheidend ist die gemeinsame Zeit.",
+    "quellen": [
+      {
+        "titel": "Smithsonian Magazine zu Gustafsson et al. 2013: Fathers recognize their babies' cries",
+        "url": "https://www.smithsonianmag.com/science-nature/fathers-recognize-their-babies-cries-just-as-well-as-mothers-23500912/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby übt das Atmen. Dabei zieht es Fruchtwasser in die Lunge, denn Luft gibt es erst nach der Geburt.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Entwicklungsstadien des Fötus",
+        "url": "https://www.msdmanuals.com/de-de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/entwicklungsstadien-des-f%C3%B6tus",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

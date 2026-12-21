@@ -1,0 +1,41 @@
+{
+  "woche": 33,
+  "mutter": {
+    "text": "Das Zwerchfell, der wichtigste Atemmuskel, wird vom wachsenden Bauch nach oben geschoben. Der Brustkorb wird dafür etwas grösser.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Der Adamsapfel ist der vordere Teil des Schildknorpels am Kehlkopf. Bei Männern steht er meist weiter vor.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 22.1: Respiratory System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Die Pupillen reagieren jetzt auf Licht: Sie können sich verengen und weiten.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

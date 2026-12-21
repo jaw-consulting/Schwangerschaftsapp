@@ -18,6 +18,7 @@ import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand, radius, schrift, text } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
+import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
 
 export default function Start() {
   const { profil } = useProfil();
@@ -101,6 +102,8 @@ function Wochenseite() {
             </Karte>
 
             <SoSiehtEsAus woche={woche} rolle={p.rolle} />
+
+            <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} />
 
             {gefeiert.length > 0 && (
               <Karte style={s.feier}>

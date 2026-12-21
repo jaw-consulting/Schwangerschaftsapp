@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { DarfIch, Entwicklungsstufe, Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Pruefstatus, Wocheninhalt, Zielgruppe } from "./typen";
+import { DarfIch, Entwicklungsstufe, Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -83,6 +83,31 @@ function pruefeEntwicklung(stufen: Entwicklungsstufe[], fehler: string[]) {
   }
 }
 
+export const PERSONEN: readonly Person[] = ["mutter", "vater", "kind"];
+
+function pruefeFakten(fakten: Wochenfakten[], fehler: string[]) {
+  const texte = new Set<string>();
+  for (const f of fakten) {
+    const wo = `Fakten SSW ${f.woche}`;
+    for (const person of PERSONEN) {
+      const { text, quellen } = f[person] ?? {};
+      if (!text) {
+        fehler.push(`${wo}, ${person}: Text fehlt`);
+        continue;
+      }
+      if (woerter(text) > 35) fehler.push(`${wo}, ${person}: Text hat mehr als 35 Wörter`);
+      if (texte.has(text)) fehler.push(`${wo}, ${person}: Fakt kommt schon in einer anderen Woche vor`);
+      texte.add(text);
+      if (!quellen?.some((q) => q.url)) fehler.push(`${wo}, ${person}: Quelle mit Link fehlt`);
+    }
+    pruefePruefstatus(f, wo, fehler);
+  }
+  for (let w = ERSTE_WOCHE; w <= LETZTE_WOCHE; w++) {
+    const n = fakten.filter((f) => f.woche === w).length;
+    if (n !== 1) fehler.push(`Fakten SSW ${w}: genau ein Eintrag nötig, gefunden: ${n}`);
+  }
+}
+
 /** Prüft alle Inhalte und liefert verständliche Fehlermeldungen (für Redaktion und Tests). */
 export function inhaltsfehler(q: Inhaltsquelle): string[] {
   const fehler: string[] = [];
@@ -115,6 +140,7 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
   }
   for (const d of q.darfIch()) pruefeDarfIch(d, fehler);
   pruefeEntwicklung(q.entwicklung(), fehler);
+  pruefeFakten(q.fakten(), fehler);
   return fehler;
 }
 
@@ -129,6 +155,7 @@ export const dateiQuelle: Inhaltsquelle = {
   lektionen: () => gebuendelt.lektionen as Lektion[],
   darfIch: () => gebuendelt.darfIch as DarfIch[],
   entwicklung: () => gebuendelt.entwicklung as Entwicklungsstufe[],
+  fakten: () => gebuendelt.fakten as Wochenfakten[],
 };
 
 /** Inhalt für eine Woche und ein Land. Länderspezifische Einträge gehen vor "alle". */
@@ -138,6 +165,14 @@ export function wocheninhalt(quelle: Inhaltsquelle, woche: number, land: Land): 
   const treffer = alle.find((x) => x.land === land) ?? alle.find((x) => x.land === "alle");
   if (!treffer) throw new Error(`Kein Inhalt für Woche ${w}`);
   return treffer;
+}
+
+/** Fakten zur Woche; vor SSW 4 die ersten, nach SSW 42 die letzten. */
+export function wochenfakten(quelle: Inhaltsquelle, woche: number): Wochenfakten {
+  const w = Math.min(LETZTE_WOCHE, Math.max(ERSTE_WOCHE, woche));
+  const f = quelle.fakten().find((x) => x.woche === w);
+  if (!f) throw new Error(`Keine Fakten für Woche ${w}`);
+  return f;
 }
 
 /** Entwicklungsstufe zur Woche; vor SSW 4 die erste, nach SSW 42 die letzte. */

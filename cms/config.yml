@@ -209,6 +209,69 @@ collections:
       - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
       - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
 
+  - name: fakten
+    label: Wochenfakten
+    label_singular: Woche
+    description: "Je ein Fakt zum Körper von Mutter, Vater und Kind pro SSW. Kein Fakt darf sich wiederholen. Den Vater-Fakt sehen nur Personen, die ihn gewählt haben."
+    folder: content/fakten
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: woche
+    summary: "SSW {{woche}} ({{status}})"
+    sortable_fields: [woche, status]
+    fields:
+      - { label: SSW, name: woche, widget: number, value_type: int, min: 4, max: 42, hint: "Nicht ändern" }
+      - label: Mutter
+        name: mutter
+        widget: object
+        fields:
+          - { label: Fakt, name: text, widget: text, hint: "Höchstens 35 Wörter, in der dritten Person", pattern: ['^\s*(\S+\s+){0,34}\S+\s*$', "Bitte höchstens 35 Wörter"] }
+          - label: Quellen
+            name: quellen
+            widget: list
+            min: 1
+            label_singular: Quelle
+            summary: "{{fields.titel}}"
+            fields:
+              - { label: Titel, name: titel, widget: string }
+              - { label: Link, name: url, widget: string }
+              - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+      - label: Vater
+        name: vater
+        widget: object
+        fields:
+          - { label: Fakt, name: text, widget: text, hint: "Höchstens 35 Wörter, Körper und Biologie allgemein", pattern: ['^\s*(\S+\s+){0,34}\S+\s*$', "Bitte höchstens 35 Wörter"] }
+          - label: Quellen
+            name: quellen
+            widget: list
+            min: 1
+            label_singular: Quelle
+            summary: "{{fields.titel}}"
+            fields:
+              - { label: Titel, name: titel, widget: string }
+              - { label: Link, name: url, widget: string }
+              - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+      - label: Kind
+        name: kind
+        widget: object
+        fields:
+          - { label: Fakt, name: text, widget: text, hint: "Höchstens 35 Wörter, passend zur Woche", pattern: ['^\s*(\S+\s+){0,34}\S+\s*$', "Bitte höchstens 35 Wörter"] }
+          - label: Quellen
+            name: quellen
+            widget: list
+            min: 1
+            label_singular: Quelle
+            summary: "{{fields.titel}}"
+            fields:
+              - { label: Titel, name: titel, widget: string }
+              - { label: Link, name: url, widget: string }
+              - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+      - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
+      - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
+      - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+
   - name: laender
     label: Länder
     description: "Notrufnummern und Hilfsangebote je Land."

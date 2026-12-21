@@ -1,0 +1,41 @@
+{
+  "woche": 38,
+  "mutter": {
+    "text": "Seit Beginn der Schwangerschaft verschliesst ein Pfropf aus Schleim den Gebärmutterhals. Er schützt das Baby bis kurz vor der Geburt.",
+    "quellen": [
+      {
+        "titel": "Pregnancy, Birth and Baby: Anatomy of pregnancy and birth, cervix",
+        "url": "https://www.pregnancybirthbaby.org.au/amp/article/anatomy-of-pregnancy-and-birth-cervix",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Haut an Haut klappt auch mit dem Vater: In einer Studie weinten Neugeborene dabei weniger, und ihr Herz schlug gleichmässiger.",
+    "quellen": [
+      {
+        "titel": "Skin-to-Skin Care and Spontaneous Touch by Fathers (Übersichtsarbeit 2024)",
+        "url": "https://mdpi.com/2076-328X/14/1/60",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Kopf und Bauch haben jetzt ungefähr den gleichen Umfang. Um die 12. Woche machte der Kopf noch etwa die Hälfte der Körpergrösse aus.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,36 @@
+{
+  "woche": 22,
+  "mutter": {
+    "text": "Bei manchen Müttern zeigt sich eine dunkle Linie vom Nabel abwärts, die Linea nigra. Einige Wochen nach der Geburt verblasst sie wieder.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.4: Changes During Pregnancy",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Im Knochenmark des Vaters entstehen wie bei allen Erwachsenen mehr als 2 Millionen rote Blutkörperchen pro Sekunde.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 18.3: Erythrocytes",
+        "url": "https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Im Darm sammelt sich das Kindspech. Das wird nach der Geburt der erste Stuhlgang, dunkel und zäh.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

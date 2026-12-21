@@ -27,6 +27,7 @@ npm test
 Alle Inhalte liegen in `content/`, nicht im Code:
 - `content/wochen/ssw-XX.json` – Wochenseite und Sammelkarte je SSW
 - `content/lektionen/*.json` – eine Datei pro Lektion (Redaktionsleitfaden Abschnitt 2)
+- `content/fakten/ssw-XX.json` – je ein Fakt zu Mutter, Vater und Kind pro SSW, mit Quellen (Vater nur auf Wunsch sichtbar)
 - `content/laender.json` – Notrufnummern und Hilfsangebote je Land
 
 Die Autorin bearbeitet sie über die Redaktionsoberfläche (`cms/`, Decap CMS): Formulare im Browser, jede Änderung wird ein Commit.
@@ -34,4 +35,4 @@ Die Autorin bearbeitet sie über die Redaktionsoberfläche (`cms/`, Decap CMS): 
 `npm test` prüft alle Inhalte und meldet verständlich, was fehlt (z. B. Prüfvermerk, Erklärung, 3 Antworten).
 
 ## Daten
-Ohne Konto speichert die App nur Land, Rolle, Geburtstermin, Zeitpunkt der Einwilligung und ggf. "Schwangerschaft beendet" verschlüsselt im Schlüsselbund (`expo-secure-store`), dazu den Lernfortschritt als Datei im privaten App-Ordner (`expo-file-system`). Nichts geht an einen Server.
+Ohne Konto speichert die App nur Land, Rolle, Geburtstermin, Zeitpunkt der Einwilligung, ob Fakten zum Vater erscheinen und ggf. "Schwangerschaft beendet" verschlüsselt im Schlüsselbund (`expo-secure-store`), dazu den Lernfortschritt als Datei im privaten App-Ordner (`expo-file-system`). Nichts geht an einen Server.

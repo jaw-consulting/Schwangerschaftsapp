@@ -1,0 +1,36 @@
+{
+  "woche": 14,
+  "mutter": {
+    "text": "Mütter atmen in der Schwangerschaft tiefer: Mit jedem Atemzug strömt etwa ein Drittel mehr Luft in die Lunge als sonst.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Samenzellen sind geduldig: Im Eileiter können sie 3 bis 5 Tage überleben und dort auf die Eizelle warten.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.1: Fertilization",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby kann schon eine Faust machen. Seine Arme und Beine sind noch lang und dünn.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

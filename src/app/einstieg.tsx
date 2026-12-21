@@ -12,8 +12,8 @@ import { abstand, text } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 import { APP_NAME } from "../marke";
 
-type Schritt = "willkommen" | "einwilligung" | "land" | "rolle" | "termin";
-const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "termin"];
+type Schritt = "willkommen" | "einwilligung" | "land" | "rolle" | "vaterfakt" | "termin";
+const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "vaterfakt", "termin"];
 
 export default function Einstieg() {
   const { profil, einrichten } = useProfil();
@@ -23,6 +23,8 @@ export default function Einstieg() {
   const [nachgefragt, setNachgefragt] = useState(false);
   const [land, setLand] = useState<Land | null>(null);
   const [rolle, setRolle] = useState<Rolle | null>(null);
+  /** null = übersprungen, dann erscheinen keine Fakten zum Vater. */
+  const [vaterFakten, setVaterFakten] = useState<"ja" | "nein" | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
   const nr = REIHENFOLGE.indexOf(schritt);
@@ -33,7 +35,7 @@ export default function Einstieg() {
   const fertig = async (termin: Kalenderdatum) => {
     if (!land || !rolle || !einwilligungAm) return;
     try {
-      await einrichten({ land, rolle, termin, einwilligungAm });
+      await einrichten({ land, rolle, termin, einwilligungAm, vaterFakten: vaterFakten === "ja" });
       router.replace("/");
     } catch {
       setFehler("Das Speichern hat nicht geklappt. Bitte versuch es noch einmal.");
@@ -58,6 +60,7 @@ export default function Einstieg() {
           {schritt === "willkommen" && <Knopf titel="Los geht's" onPress={weiter} />}
           {schritt === "land" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land} />}
           {schritt === "rolle" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />}
+          {schritt === "vaterfakt" && <Knopf titel={vaterFakten ? "Weiter" : "Überspringen"} art={vaterFakten ? "haupt" : "neben"} onPress={weiter} />}
           <Link href="/notfall" style={s.notfall}>
             Warnzeichen & Notfall
           </Link>
@@ -81,6 +84,7 @@ export default function Einstieg() {
           <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir:</Absatz>
           <Karte>
             <Punkt>dein Land, deine Rolle und den Geburtstermin</Punkt>
+            <Punkt>ob du auch Fakten zum Vater sehen möchtest</Punkt>
             <Punkt>wenn du lernst: deinen Lernfortschritt, also welche Lektionen du gemacht hast</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
           </Karte>
@@ -124,6 +128,21 @@ export default function Einstieg() {
             ]}
             wert={rolle}
             onWahl={setRolle}
+          />
+        </>
+      )}
+
+      {schritt === "vaterfakt" && (
+        <>
+          <Titel>Welche Wochenfakten magst du?</Titel>
+          <Absatz leise>Jede Woche gibt es kleine Fakten zum Körper. Du kannst das jederzeit in den Einstellungen ändern.</Absatz>
+          <Auswahl
+            optionen={[
+              { wert: "nein", titel: "Zu Mutter und Kind" },
+              { wert: "ja", titel: "Zu Mutter, Vater und Kind" },
+            ]}
+            wert={vaterFakten}
+            onWahl={setVaterFakten}
           />
         </>
       )}

@@ -1,0 +1,36 @@
+{
+  "woche": 23,
+  "mutter": {
+    "text": "Zwischen der 20. und 32. Woche streckt sich die Gebärmutter am schnellsten. Ihre Wände werden dabei dünner.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Bei Männern machen Muskeln im Schnitt etwa 38 Prozent des Körpergewichts aus, bei Frauen etwa 31 Prozent.",
+    "quellen": [
+      {
+        "titel": "Übersichtsarbeit zu Körperbau und Leistung (PMC10795902)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10795902/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "An Handflächen und Fusssohlen bilden sich feine Rillen. Sie sind die Grundlage für den Finger- und Fussabdruck.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

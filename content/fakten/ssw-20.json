@@ -1,0 +1,36 @@
+{
+  "woche": 20,
+  "mutter": {
+    "text": "Nach 20 Wochen reicht die Gebärmutter ungefähr bis auf die Höhe des Bauchnabels.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Bei 75 Schlägen pro Minute schlägt das Herz des Vaters rund 108 000 Mal am Tag.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology: Heart Anatomy",
+        "url": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/04%3A_Fluids_and_Transport/19%3A_The_Cardiovascular_System_-_The_Heart/19.02%3A_Heart_Anatomy",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby hat schon regelmässige Schlaf- und Wachzeiten. Geräusche oder Bewegungen der Mutter können es wecken.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,36 @@
+{
+  "woche": 31,
+  "mutter": {
+    "text": "Die Muskelschicht der Gebärmutter wächst im Lauf der Schwangerschaft ungefähr auf das Zwanzigfache.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "In Ruhe pumpt das Herz des Vaters gut 5 Liter Blut pro Minute in den Körper.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology: Heart Anatomy",
+        "url": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/04%3A_Fluids_and_Transport/19%3A_The_Cardiovascular_System_-_The_Heart/19.02%3A_Heart_Anatomy",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Der Körper legt Vorräte an: Er speichert jetzt Eisen, Kalzium und Phosphor. Die Knochen sind fertig geformt, aber noch weich.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

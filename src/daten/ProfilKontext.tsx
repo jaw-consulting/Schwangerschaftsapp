@@ -25,6 +25,7 @@ type ProfilWert = {
   fortschritt: Fortschritt;
   einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
   terminAendern(t: Kalenderdatum): Promise<void>;
+  vaterFaktenAendern(an: boolean): Promise<void>;
   datenLoeschen(): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
   schwangerschaftBeenden(): Promise<void>;
@@ -81,6 +82,16 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [profil],
   );
 
+  const vaterFaktenAendern = useCallback(
+    async (vaterFakten: boolean) => {
+      if (!profil) return;
+      const neu = { ...profil, vaterFakten };
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [profil],
+  );
+
   const schwangerschaftBeenden = useCallback(async () => {
     if (!profil) return;
     const neu = { ...profil, beendetAm: jetzt() };
@@ -125,8 +136,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
-    [geladen, profil, fortschritt, einrichten, terminAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+    () => ({ geladen, profil, fortschritt, einrichten, terminAendern, vaterFaktenAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, einrichten, terminAendern, vaterFaktenAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }
