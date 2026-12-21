@@ -1,0 +1,56 @@
+{
+  "ssw": 21,
+  "reihenfolge": 4,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Stillen: jetzt schon ein Thema?",
+  "lernziel": "Ich weiss, wo ich mich zum Stillen beraten lassen kann.",
+  "karten": [
+    {
+      "text": "Deine Brust bereitet sich längst vor. Etwa ab der 16. Woche kann sie Milch bilden. Du musst dafür nichts tun."
+    },
+    {
+      "text": "Fragen zum Stillen darfst du schon in der Schwangerschaft stellen. Hebammen und Stillberaterinnen nehmen sich dafür Zeit."
+    },
+    {
+      "text": "Ob, wie und wie lange du stillst, entscheidest du. Auch teilweises Stillen zählt. Wenn du nicht stillen kannst oder willst, wirst du genauso gut begleitet."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich kann mich schon vor der Geburt zum Stillen beraten lassen.",
+      "wahr": true,
+      "erklaerung": "Viele finden das hilfreich, weil danach weniger Ruhe zum Nachlesen ist."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich muss meine Brust jetzt abhärten.",
+      "wahr": false,
+      "erklaerung": "Sie bereitet sich von selbst vor. Du musst nichts tun."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer entscheidet, ob du stillst?",
+      "antworten": [
+        "Die Klinik",
+        "Du",
+        "Die Verwandtschaft"
+      ],
+      "richtig": 2,
+      "erklaerung": "Es ist deine Entscheidung, und sie darf sich auch ändern."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Schon übers Stillen nachgedacht?",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/schon-uebers-stillen-nachgedacht/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

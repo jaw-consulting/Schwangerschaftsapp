@@ -1,0 +1,56 @@
+{
+  "ssw": 22,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Eiweiss zu jeder Mahlzeit",
+  "lernziel": "Ich weiss, welche Lebensmittel mir Eiweiss liefern.",
+  "karten": [
+    {
+      "text": "Dein Baby wächst, und auch dein Körper baut viel Neues auf. Dafür braucht er Eiweiss. Am besten gehört zu jeder Hauptmahlzeit etwas Eiweissreiches."
+    },
+    {
+      "text": "Gute Quellen sind Hülsenfrüchte, Tofu, Milchprodukte, durchgegarte Eier, Fisch und Fleisch. Wechsle ab, dann bekommst du von allem etwas."
+    },
+    {
+      "text": "Eiweisspulver und Riegel brauchst du in der Regel nicht."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Linsensuppe mit Brot",
+      "okay": true,
+      "erklaerung": "Linsen und Getreide ergänzen sich gut."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was liefert viel Eiweiss?",
+      "antworten": [
+        "Tofu",
+        "Gurke",
+        "Apfelsaft"
+      ],
+      "richtig": 1,
+      "erklaerung": "Tofu ist aus Soja und passt zu vielen Gerichten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ohne Fleisch bekomme ich kein Eiweiss.",
+      "wahr": false,
+      "erklaerung": "Hülsenfrüchte, Tofu, Eier und Milchprodukte liefern ebenfalls viel."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

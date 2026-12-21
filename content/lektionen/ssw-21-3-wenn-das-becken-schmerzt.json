@@ -1,0 +1,61 @@
+{
+  "ssw": 21,
+  "reihenfolge": 3,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn das Becken schmerzt",
+  "lernziel": "Ich weiss, was bei Schmerzen am Schambein hilft.",
+  "karten": [
+    {
+      "text": "Vorne am Becken verbindet Knorpel die beiden Schambeine. Hormone machen diese Stelle weicher. Das kann beim Gehen, Treppensteigen oder Umdrehen schmerzen."
+    },
+    {
+      "text": "Schonen und entlasten hilft am besten: kleine Schritte, zum Anziehen hinsetzen, nichts Schweres tragen."
+    },
+    {
+      "text": "Sag es deiner Hebamme oder Ärztin. Sie können dir Physiotherapie oder einen stützenden Gurt empfehlen. Aushalten musst du das nicht."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was hilft bei Schmerzen am Schambein zuerst?",
+      "antworten": [
+        "Mehr Treppen steigen",
+        "Schonen und entlasten",
+        "Schwer heben"
+      ],
+      "richtig": 2,
+      "erklaerung": "Hilft das nicht genug, gibt es Unterstützung von Fachleuten."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sich zum Anziehen hinsetzen",
+      "okay": true,
+      "erklaerung": "So stehst du nicht auf einem Bein und entlastest das Becken."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schmerzen am Becken muss ich bis zur Geburt aushalten.",
+      "wahr": false,
+      "erklaerung": "Es gibt Hilfe. Sprich es bei deinem nächsten Termin an."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 17. bis 20. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
