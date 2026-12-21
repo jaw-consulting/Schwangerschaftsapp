@@ -65,3 +65,11 @@ describe("Geteilter Speicher (Lernfortschritt im Schlüsselbund, QA Q-3/Q-11)", 
     expect([...b.daten.keys()].sort()).toEqual(["f", "f.A.0"]);
   });
 });
+
+test("Q-15: löschen leert beide Ablagen bis zur ersten Lücke", async () => {
+  const b = basis();
+  // Rest eines abgebrochenen längeren Schreibvorgangs in B, gültiger Stand in A
+  b.daten.set("f", "A:1").set("f.A.0", "ok").set("f.B.0", "r").set("f.B.1", "r").set("f.B.2", "r");
+  await geteilterSpeicher(b, 10).loeschen("f");
+  expect(b.daten.size).toBe(0);
+});
