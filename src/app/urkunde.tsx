@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { stile } from "../ui/thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { alsText } from "../logik/datum";
 import { punkte } from "../logik/fortschritt";
@@ -8,8 +9,7 @@ import { geburtTexte } from "../logik/texte";
 import { KURS_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
 import { Sproessling } from "../ui/Bild";
-import { farben } from "../ui/farben";
-import { abstand, radius, text } from "../ui/stil";
+import { abstand, radius } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 /**
@@ -17,6 +17,7 @@ import { ZumEinstieg, ZumStart } from "../ui/umleitung";
  * Die Fassung "für beide Eltern" folgt mit der Partner-Verknüpfung (F-07). PDF offen (dev-fragen F18.5).
  */
 export default function Urkunde() {
+  const s = useStile();
   const { profil, fortschritt } = useProfil();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
@@ -52,7 +53,7 @@ export default function Urkunde() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   urkunde: {
     alignItems: "center",
     gap: abstand.s,
@@ -67,4 +68,4 @@ const s = StyleSheet.create({
   datum: { ...text.betont, textAlign: "center" },
   linie: { alignSelf: "stretch", height: 1, backgroundColor: farben.rahmen, marginVertical: abstand.s },
   text: { ...text.normal, textAlign: "center" },
-});
+}));

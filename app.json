@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sproessling",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#A8DCF3",
@@ -27,7 +27,11 @@
         {
           "backgroundColor": "#A8DCF3",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 180
+          "imageWidth": 180,
+          "dark": {
+            "backgroundColor": "#24404F",
+            "image": "./assets/images/splash-icon.png"
+          }
         }
       ]
     ],

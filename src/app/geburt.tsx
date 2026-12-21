@@ -1,17 +1,19 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Text, TextInput, View } from "react-native";
+import { stile, useThema } from "../ui/thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { alsText, ausEingabe, eingabeFormatieren, heute } from "../logik/datum";
 import { NAME_MAX, nameBereinigen, pruefeGeburtsdatum } from "../logik/geburt";
 import { geburtTexte } from "../logik/texte";
 import { Absatz, Karte, Knopf, Seite, Titel } from "../ui/bausteine";
-import { farben } from "../ui/farben";
-import { radius, schrift, text } from "../ui/stil";
+import { radius, schrift } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 /** A-6: "Baby ist da" → Gratulation → Geburtsdatum und freiwillig Name → Urkunde. */
 export default function GeburtEintragen() {
+  const s = useStile();
+  const { farben } = useThema();
   const { profil, babyIstDa } = useProfil();
   const router = useRouter();
   const [schritt, setSchritt] = useState<"gratulation" | "angaben">("gratulation");
@@ -59,6 +61,7 @@ export default function GeburtEintragen() {
           setFehler(null);
         }}
         placeholder="TT.MM.JJJJ"
+        placeholderTextColor={farben.textLeise}
         keyboardType="number-pad"
         maxLength={10}
         accessibilityLabel="Geburtsdatum"
@@ -81,9 +84,9 @@ export default function GeburtEintragen() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   label: { ...text.betont, marginTop: 6 },
   feld: { borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.m, padding: 14, fontFamily: schrift.titel, fontSize: 22, backgroundColor: farben.flaeche, color: farben.text },
   fehler: { ...text.betont, color: farben.notfall },
   knoepfe: { marginTop: 8 },
-});
+}));

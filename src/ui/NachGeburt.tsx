@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { stile } from "./thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { alsText } from "../logik/datum";
 import { istFruehgeburt } from "../logik/geburt";
@@ -7,13 +8,14 @@ import { geburtTexte } from "../logik/texte";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Titel } from "./bausteine";
 import { Sproessling } from "./Bild";
 import { Kopf } from "./GeburtNachfrage";
-import { abstand, text } from "./stil";
+import { abstand } from "./stil";
 
 /**
  * A-6: Startseite nach der Geburt (dev-fragen F18.3). Keine Wocheninhalte, keine Erinnerungen,
  * Urkunde und Album, alle Lektionen bleiben freiwillig lesbar (S-2). Kein Verkaufsangebot, solange keins bestätigt ist.
  */
 export function NachGeburt() {
+  const s = useStile();
   const { profil } = useProfil();
   const router = useRouter();
   if (!profil?.geburt) return null;
@@ -45,7 +47,7 @@ export function NachGeburt() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   kopf: { alignItems: "center", gap: abstand.s },
   datum: { ...text.betont, textAlign: "center" },
-});
+}));

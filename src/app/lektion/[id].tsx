@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedStyle, withTiming, ZoomIn } from "react-native-reanimated";
 import { useProfil } from "../../daten/ProfilKontext";
 import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
@@ -11,11 +11,11 @@ import { standAm, trimesterFuer } from "../../logik/schwangerschaft";
 import { Absatz, Auswahl, EntwurfHinweis, Fuss, Knopf, Seite, SymbolKnopf, Titel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
-import { farben } from "../../ui/farben";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
-import { abstand, radius, schrift, text } from "../../ui/stil";
+import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
 import { WischKarte } from "../../ui/WischKarte";
+import { stile, useThema } from "../../ui/thema";
 
 export default function LektionSeite() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -43,6 +43,7 @@ export default function LektionSeite() {
 
 /** Schliessen und Fortschritt. Eine Lektion läuft im Vollbild, damit nichts ablenkt. */
 function Kopf({ anteil, beschreibung }: { anteil?: number; beschreibung?: string }) {
+  const s = useStile();
   const router = useRouter();
   const breite = useAnimatedStyle(() => ({ width: withTiming(`${Math.round((anteil ?? 0) * 100)}%`, { duration: 300 }) }));
   return (
@@ -58,6 +59,8 @@ function Kopf({ anteil, beschreibung }: { anteil?: number; beschreibung?: string
 }
 
 function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
+  const { farben, text } = useThema();
+  const s = useStile();
   const { profil, fortschritt, lektionSchritt, lektionAbschliessen } = useProfil();
   const router = useRouter();
   const l = findeLektion(inhalte, lektionId)!;
@@ -107,7 +110,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
       >
         <View style={s.ende}>
           {karte != null ? (
-            <Animated.View entering={ZoomIn.springify().damping(14)} style={[s.neueKarte, { backgroundColor: wochenbild(karte).feld }]}>
+            <Animated.View entering={ZoomIn.springify().damping(14)} style={[s.neueKarte, { backgroundColor: farben.felder[wochenbild(karte).feld] }]}>
               <Text style={text.kleinBetont}>SSW {karte}</Text>
               <Fruchtbild woche={karte} groesse={170} />
               <Text style={s.neueKarteName}>{wocheninhalt(inhalte, karte, p.land).vergleich}</Text>
@@ -227,7 +230,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   kopf: { flexDirection: "row", alignItems: "center", gap: abstand.xs, paddingLeft: abstand.s, paddingRight: abstand.xl, minHeight: 52 },
   balken: { flex: 1, height: 12, borderRadius: 6, backgroundColor: farben.rahmen, overflow: "hidden" },
   fuellung: { height: 12, borderRadius: 6, backgroundColor: farben.spross },
@@ -241,9 +244,9 @@ const s = StyleSheet.create({
   antwortText: { ...text.normal, fontSize: 16, lineHeight: 23 },
   ende: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
   jubel: { width: 250, height: 250, borderRadius: 125, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
-  neueKarte: { alignItems: "center", borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.xl, paddingHorizontal: abstand.xxl, boxShadow: "0 12px 32px rgba(29, 46, 37, 0.16)" },
+  neueKarte: { alignItems: "center", borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.xl, paddingHorizontal: abstand.xxl, boxShadow: "0 12px 32px " + farben.schatten },
   neueKarteName: { ...text.abschnitt, textAlign: "center" },
   endeText: { ...text.normal, textAlign: "center" },
   lohn: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: abstand.s },
-  lohnMarke: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.text, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 7, paddingHorizontal: 14 },
-});
+  lohnMarke: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.tinte, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 7, paddingHorizontal: 14 },
+}));

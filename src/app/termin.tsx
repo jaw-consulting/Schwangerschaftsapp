@@ -5,11 +5,11 @@ import { useProfil } from "../daten/ProfilKontext";
 import { Kalenderdatum } from "../logik/datum";
 import { Absatz, Seite } from "../ui/bausteine";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
-import { farben } from "../ui/farben";
-import { text } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
+import { useThema } from "../ui/thema";
 
 export default function TerminAendern() {
+  const { farben, text } = useThema();
   const { profil, terminAendern } = useProfil();
   const router = useRouter();
   const [fehler, setFehler] = useState<string | null>(null);

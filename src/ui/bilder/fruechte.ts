@@ -4,6 +4,8 @@
  * "ID" wird beim Anzeigen durch eine eindeutige Kennung ersetzt (siehe Bild.tsx).
  */
 
+import { Farben } from "../farben";
+
 const TINTE = "#3A2A24";
 
 /** Schlafendes Gesicht mit roten Backen. */
@@ -192,18 +194,10 @@ export function svg(name: Bildname): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${BILDER[name]}</svg>`;
 }
 
-/** Farbfelder hinter den Bildern. Hell genug für dunklen Text darauf. */
-export const FELDER = {
-  butter: "#FFE6A6",
-  pfirsich: "#FFD5C2",
-  rosa: "#FBD3E0",
-  mint: "#CDEBC8",
-  himmel: "#CBE6F5",
-  flieder: "#E0D6F6",
-} as const;
+export type Feldname = keyof Farben["felder"];
 
 /** Bild und Feld je Schwangerschaftswoche. Das Feld wechselt jede Woche und setzt die Frucht gut ab. */
-const WOCHEN: Record<number, [Bildname, keyof typeof FELDER]> = {
+const WOCHEN: Record<number, [Bildname, Feldname]> = {
   4: ["mohnsamen", "butter"],
   5: ["sesamkorn", "mint"],
   6: ["linse", "himmel"],
@@ -245,7 +239,7 @@ const WOCHEN: Record<number, [Bildname, keyof typeof FELDER]> = {
   42: ["grosse-wassermelone", "flieder"],
 };
 
-export function wochenbild(woche: number): { bild: Bildname; feld: string } {
+export function wochenbild(woche: number): { bild: Bildname; feld: Feldname } {
   const [bild, feld] = WOCHEN[Math.min(42, Math.max(4, woche))];
-  return { bild, feld: FELDER[feld] };
+  return { bild, feld };
 }

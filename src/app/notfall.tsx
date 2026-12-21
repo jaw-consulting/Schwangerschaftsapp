@@ -1,11 +1,12 @@
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte } from "../inhalte";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
-import { farben } from "../ui/farben";
-import { radius, text } from "../ui/stil";
+import { radius } from "../ui/stil";
+import { stile } from "../ui/thema";
 
 export default function Notfall() {
+  const s = useStile();
   const { profil } = useProfil();
   const laender = inhalte.laender();
   // Eigenes Land zuerst; vor dem Einstieg alle Länder.
@@ -34,8 +35,8 @@ export default function Notfall() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   box: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 20, gap: 10 },
   wichtig: text.betont,
   land: { gap: 8 },
-});
+}));

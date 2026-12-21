@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wocheninhalt } from "../../inhalte";
 import { ABZEICHEN, AbzeichenId, albumWochen, punkte } from "../../logik/fortschritt";
@@ -6,14 +6,16 @@ import { einstiegswoche } from "../../logik/schwangerschaft";
 import { Absatz, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
-import { farben } from "../../ui/farben";
-import { abstand, radius, schrift, text } from "../../ui/stil";
+import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
+import { stile, useThema } from "../../ui/thema";
 
 const STUFE: Record<AbzeichenId, 1 | 2 | 3> = { "erste-lektion": 1, "erstes-wochenpaket": 1, "trimester-2": 2, "trimester-3": 3 };
 
 /** F-11 Wachstumskarten-Album und F-08 Abzeichen. Offene Karten neutral, nie "verpasst". Start bei der Einstiegswoche. */
 export default function Album() {
+  const { farben, text } = useThema();
+  const s = useStile();
   const { profil, fortschritt } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -45,7 +47,7 @@ export default function Album() {
           return (
             <View
               key={w}
-              style={[s.karte, { backgroundColor: wochenbild(w).feld }]}
+              style={[s.karte, { backgroundColor: farben.felder[wochenbild(w).feld] }]}
               accessible
               accessibilityLabel={`Wachstumskarte SSW ${w}: so gross wie ${inhalt.vergleich}. ${inhalt.sammelkarte}`}
             >
@@ -80,12 +82,12 @@ export default function Album() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   kopf: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: abstand.xl, minHeight: 60 },
-  punkte: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.text, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 6, paddingHorizontal: 13 },
+  punkte: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.tinte, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 6, paddingHorizontal: 13 },
   raster: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   karte: { width: "31%", minHeight: 142, flexGrow: 1, borderRadius: 20, borderCurve: "continuous", padding: 10, justifyContent: "center", alignItems: "center", gap: 2 },
-  offen: { backgroundColor: "#E9F0E4" },
+  offen: { backgroundColor: farben.leer },
   offenZahl: { fontFamily: schrift.titel, fontSize: 26, lineHeight: 32, color: farben.textLeise },
   kartenWoche: { ...text.kleinBetont, fontSize: 13 },
   kartenName: { ...text.kleinBetont, fontSize: 13, lineHeight: 16, textAlign: "center" },
@@ -93,4 +95,4 @@ const s = StyleSheet.create({
   abzeichen: { flexDirection: "row", alignItems: "center", gap: abstand.l },
   medaille: { width: 68, height: 68, borderRadius: 34, backgroundColor: farben.sonne, alignItems: "center", justifyContent: "center" },
   abzeichenText: { flex: 1 },
-});
+}));

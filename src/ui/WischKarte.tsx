@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
-import { Animated, PanResponder, StyleSheet, Text, View } from "react-native";
+import { Animated, PanResponder, Text, View } from "react-native";
 import { Knopf } from "./bausteine";
-import { farben } from "./farben";
-import { abstand, radius, schrift, text } from "./stil";
+import { abstand, radius, schrift } from "./stil";
+import { stile } from "./thema";
 
 const SCHWELLE = 90;
 
 /** "Okay oder meiden?": nach rechts wischen = okay, nach links = meiden. Knöpfe für alle, die nicht wischen wollen. */
 export function WischKarte({ aussage, onWahl, gesperrt }: { aussage: string; onWahl: (okay: boolean) => void; gesperrt: boolean }) {
+  const s = useStile();
   const [x] = useState(() => new Animated.Value(0));
   const pan = useMemo(
     () =>
@@ -53,13 +54,13 @@ export function WischKarte({ aussage, onWahl, gesperrt }: { aussage: string; onW
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   box: { gap: abstand.xl },
   karte: {
     backgroundColor: farben.flaeche,
     borderRadius: radius.l,
     borderCurve: "continuous",
-    boxShadow: "0 10px 30px rgba(29, 46, 37, 0.12)",
+    boxShadow: "0 10px 30px " + farben.schatten,
     minHeight: 230,
     alignItems: "center",
     justifyContent: "center",
@@ -72,4 +73,4 @@ const s = StyleSheet.create({
   markeRechts: { right: 18, backgroundColor: farben.akzentFlaeche, color: farben.akzent },
   knoepfe: { flexDirection: "row", gap: 10 },
   haelfte: { flex: 1 },
-});
+}));
