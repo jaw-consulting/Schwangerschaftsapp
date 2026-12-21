@@ -35,6 +35,6 @@ Schweregrad: **hoch** = verletzt eine bestätigte Regel zu Sicherheit, Recht ode
 ### Nicht geprüft, weil nicht beauftragt
 Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlung (P-1 bis P-5), Suche (F-05), PDFs (F-06), Geburt/Urkunde (A-6, S-2), Mehrlinge (S-4), Risiko-Hinweis (S-8), Daten-Export (D-5), Brief ans Baby (F-13).
 
-### Produktfragen an Jamal
+### Produktfragen an Jamal (beide mit Ja beantwortet 21.12., in spec.md F-11 und S-5 eingetragen)
 1. **Album:** Sollen Karten von Wochen vor dem Einstieg ausgeblendet werden (Empfehlung QA: ja, Album startet bei der Einstiegswoche; frühere Karten erscheinen, sobald man ein früheres Paket freiwillig macht)?
-2. **Notruf Österreich:** In AT ist 144 die Rettung, 112 der Euro-Notruf. Wie bei CH "144, oder 112" anzeigen (Empfehlung QA: ja)?
+2. **Notruf Österreich** (neu als Q-10, niedrig: AT zeigt heute nur 112): In AT ist 144 die Rettung, 112 der Euro-Notruf. Wie bei CH "144, oder 112" anzeigen (Empfehlung QA: ja)?

@@ -46,7 +46,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | F-08 | Belohnungen ohne Druck: Abzeichen, Trimester-Meilensteine, Abschluss mit Gratulation; Preis = persönliche Urkunde für beide Eltern (Babyname, Geburtsdatum) + Rabatt auf Folgekurs | beauftragt (Auftrag 2, 05.12.) |
 | F-09 | Sanfte Erinnerungen (Uhrzeit wählbar, abschaltbar, kein Vorwurf) | bestätigt (Umfang) |
 | F-10 | Kurs-Übersicht: mehrere Kurse in einer App, Folgekurs-Angebot nach Abschluss | bestätigt (Umfang) |
-| F-11 | Wachstumskarten-Album: pro abgeschlossenem Wochenpaket eine Sammelkarte (Baby-Grösse der Woche); am Ende vollständiges Erinnerungsalbum zusammen mit der Urkunde | beauftragt (Auftrag 2, 05.12.) |
+| F-11 | Wachstumskarten-Album: pro abgeschlossenem Wochenpaket eine Sammelkarte (Baby-Grösse der Woche); am Ende vollständiges Erinnerungsalbum zusammen mit der Urkunde. Album beginnt bei der Einstiegswoche; Karten früherer Wochen erscheinen erst, wenn ein früheres Paket freiwillig gemacht wird (bestätigt 21.12.) | beauftragt (Auftrag 2, 05.12.) |
 | F-12 | Kurs verschenken: Schwangerschaftskurs als Geschenk kaufen und per Link/Code weitergeben (z. B. Babyparty, Grosseltern) | bestätigt (Umfang, 04.12.) |
 | F-13 | Brief ans Baby: pro Woche eine freiwillige Frage; Antworten nur auf dem Gerät gespeichert; fliessen ins Album; Export als PDF, Hinweis vor Löschen; verschlüsselte Sicherung erst Phase 2 | bestätigt (Umfang, 04.12.) |
 | — | Phase 2: Atemübungen und Klänge zur Geburtsvorbereitung | bestätigt |
@@ -66,7 +66,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **S-2 Frühgeburt:** "Baby ist da" vor dem Termin → Gratulation, Urkunde, Hinweis auf Infos zu Frühchen; restliche Lektionen bleiben freiwillig lesbar.
 - **S-3 Terminkorrektur:** Termin jederzeit änderbar (Ärztin korrigiert oft). Wochen verschieben sich, abgeschlossene Lektionen bleiben erhalten.
 - **S-4 Mehrlinge:** MVP-Inhalte für Einlinge. Bei Angabe "Mehrlinge" klarer Hinweis, dass einiges abweicht, und Empfehlung zur engen ärztlichen Begleitung.
-- **S-5 Warnzeichen und Notfall:** Inhalte zu Warnzeichen (Blutung, starke Schmerzen, weniger Kindsbewegungen, Fruchtwasser) immer mit klarem Hinweis "sofort Ärztin/Hebamme oder Notruf" und Nummer je Land (CH 144, DE/AT 112). Nie als Quiz mit "falscher Antwort".
+- **S-5 Warnzeichen und Notfall:** Inhalte zu Warnzeichen (Blutung, starke Schmerzen, weniger Kindsbewegungen, Fruchtwasser) immer mit klarem Hinweis "sofort Ärztin/Hebamme oder Notruf" und Nummer je Land (CH und AT: 144, darunter "oder 112 (europäischer Notruf)"; DE: 112; AT bestätigt 21.12.). Nie als Quiz mit "falscher Antwort".
 - **S-6 Trennung der Partner-Verknüpfung:** Beide können jederzeit trennen; danach sieht niemand mehr etwas vom anderen. Nur Hinweis "Verknüpfung beendet".
 - **S-7 Alleinerziehende und alle Familienformen:** Voll nutzbar ohne Partner:in; Rolle "Partner:in" unabhängig vom Geschlecht. Ansprache "du", schlicht und respektvoll.
 - **S-8 Risikoschwangerschaft/Vorerkrankung:** Inhalte bleiben allgemein, mit Hinweis "bei dir kann es anders sein, frag deine Ärztin/Hebamme". Keine individuellen Empfehlungen.
