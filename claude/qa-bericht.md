@@ -96,3 +96,23 @@ Erinnerungen (A-5, F-09), Konto (A-1), Partner-Verknüpfung (A-4, S-6), Bezahlun
 - Gratis-Grenze (P-1) ist noch nicht gebaut; laut Spec ist die Suche gratis, also kein Konflikt.
 
 **Nachtrag Prüfung 3 (Abgleich mit Auftrag 3):** Über Spec und Leitfaden hinaus gebaut: Kategorie "Alltag" (z. B. Fliegen, Katze) neben Essen, Bewegung, Medikamente, sowie Zusatz-Suchwörter je Eintrag. Beides ist eine naheliegende Auslegung von "Darf ich ...?", widerspricht nichts, ist aber nicht ausdrücklich bestätigt. Schweregrad: Hinweis, keine Korrektur nötig, ausser der CPO will die Suche auf die drei genannten Bereiche begrenzen.
+
+---
+
+## Prüfung 4 (21.12.2026): neue Gestaltung (PR 2)
+
+**Geprüfter Stand:** Branch `claude/project-thread-92llna`, Commit 0047477 (baut auf 79d77cb auf). Code gelesen, 63 Tests, Typprüfung und Lint selbst ausgeführt: alle grün. Bilder unter `sproessling/gestaltung-2026-12-21/` angesehen. Nur im Browser bzw. auf Bildern, nicht auf dem Gerät.
+
+**Gesamturteil:** Die Gestaltung hält die bestätigten Regeln ein. Gezielt geprüft:
+- **S-1 Ruheseite:** ohne untere Leiste, ohne Maskottchen, ohne Punkte oder Angebote. Lernpfad, Suche, Album, Lektion, Einstellungen und Termin leiten nach "beendet" weiterhin auf die Ruheseite um. In Ordnung.
+- **D-2 Einwilligung:** Liste enthält dieselben drei Punkte wie vorher, "Nicht jetzt" bleibt, Notfall-Link auf jedem Einstiegsschritt. In Ordnung, siehe Q-17.
+- **Notfallseite "Sofort Hilfe holen":** Satz nach S-5 unverändert, Nummer je Land mit Anruf-Knopf, 112 darunter. In Ordnung.
+- **S-5 in Warnzeichen-Lektionen:** Hinweis steht jetzt unter dem Text, siehe Q-16.
+- Schriften sind in der App enthalten (keine Abfrage bei Google zur Laufzeit), keine neuen Tracking-Bausteine (D-4).
+
+### Neue Befunde
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-16 | S-5 "immer mit klarem Hinweis", Leitfaden 5 | In Warnzeichen-Lektionen steht der Notfall-Hinweis am Ende des scrollbaren Bereichs, "Weiter" ist fest unten angeheftet. Bei längerem Kartentext, kleinem Handy oder grosser Schrift kann man durch die ganze Lektion tippen, ohne den Hinweis je zu sehen. Soll: Hinweis über dem Kartentext oder fest im unteren Bereich über "Weiter". | mittel |
+| Q-17 | D-2 "verständlich erklärt" | Einwilligung: Die Knöpfe sind fest unten angeheftet und verdecken den Rest des Textes ("Du kannst alles jederzeit … löschen") und den Link "Mehr zum Datenschutz". Man kann einwilligen, ohne beides gesehen zu haben. Soll: Text so kürzen, dass alles sichtbar ist, oder Knöpfe ans Textende setzen. | niedrig |
