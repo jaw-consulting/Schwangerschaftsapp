@@ -151,7 +151,7 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 
 **Name (05.12.):** Umgestellt auf "Sprössling" (Code, Texte, Doku; Name zentral in src/marke.ts). Projektordner heisst jetzt sproessling/. Ich lege nichts weiter darauf fest, bis Jamal neu entschieden hat.
 
-### F18 – Lücken in A-6 "Geburt" (Auftrag 5) — ans Produkt, bis dahin zurückhaltend gebaut
+### F18 – Lücken in A-6 "Geburt" (Auftrag 5) — beantwortet (CPO-Entscheid 21.12., nicht Jamal; Punkt 6 bleibt offen in offene-punkte.md)
 Gebaut wurde jeweils die zurückhaltendste Fassung. Bitte bestätigen oder korrigieren:
 1. **"Einige Tage" nach dem Termin:** Die Nachfrage erscheint ab 7 Tagen nach dem Termin (SSW 41+0). Wer "Noch schwanger" wählt, wird 3 Tage später wieder gefragt.
 2. **Ab 42+0 ohne Meldung:** keine Wocheninhalte mehr (keine Baby-Grösse), nur noch die neutrale Nachfrage mit der Möglichkeit, den Termin zu korrigieren.
@@ -159,3 +159,12 @@ Gebaut wurde jeweils die zurückhaltendste Fassung. Bitte bestätigen oder korri
 4. **Frühgeburt:** gilt bei Geburt vor 37+0. Der Hinweis empfiehlt, im Spital oder bei der Hebamme nach Begleitung für Frühgeborene zu fragen. Konkrete Anlaufstellen je Land (z. B. Elternvereine) gehören in die Länderinhalte und sollten von der Autorin ergänzt werden.
 5. **Urkunde:** im Moment eine Seite in der App (Name, Datum, abgeschlossene Lektionen). Soll sie als PDF zum Drucken/Teilen kommen? Das braucht eine zusätzliche Bibliothek, aber keinen Server.
 6. **Folgekurs-Angebot:** fehlt, bis Bezahlung und Rabatthöhe stehen.
+
+**CPO-Entscheid 21.12.2026 zu F18:**
+1. So lassen. Die Nachfrage erscheint nur in der App, nie als Mitteilung.
+2. So lassen, dazu ein ruhiger Satz, dass sie sich bei Fragen an Hebamme oder Spital wendet (umgesetzt).
+3. So lassen.
+4. 37+0 passt. Kein eigener Adresseintrag, bevor er an einer offiziellen Quelle geprüft ist; die Anlaufstellen für Frühgeborene je Land trägt "Kurs Kugelzeit mit Inhalten füllen" mit Quelle als Entwurf ein.
+5. Ja, PDF zum Teilen und Drucken, nur auf dem Gerät erzeugt und nur auf Knopfdruck (umgesetzt mit expo-print und expo-sharing).
+6. Nichts anzeigen, auch kein "bald verfügbar". Rabatt und erster Folgekurs bleiben offen in offene-punkte.md.
+7. (aus QA Q-45) "Das Baby ist da" erscheint auf der Wochenseite erst ab SSW 22+0, in den Einstellungen immer. Vorher wäre eine Geburt ein Verlust, und der Eintrag würde zu einer Gratulation führen.
