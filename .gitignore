@@ -44,3 +44,6 @@ example
 
 # generierte Inhalte (scripts/inhalte-buendeln.mjs)
 src/inhalte/generiert/
+
+# Zwischenbilder der Store-Bilder
+marketing/store/roh/
