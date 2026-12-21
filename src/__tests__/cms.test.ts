@@ -42,3 +42,7 @@ describe("Redaktionsoberfläche (cms/config.yml)", () => {
 test("Darf ich: gleiche Felder wie die Inhaltsdateien", () => {
   expect(namen(sammlung("darfich").fields!)).toEqual(ohneId(dateiQuelle.darfIch()[0]));
 });
+
+test("Aussehen des Babys: gleiche Felder wie die Inhaltsdateien", () => {
+  expect(namen(sammlung("entwicklung").fields!)).toEqual(ohneId(dateiQuelle.entwicklung()[0]));
+});

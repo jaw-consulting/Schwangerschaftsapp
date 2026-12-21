@@ -1,0 +1,21 @@
+{
+  "von": 36,
+  "bis": 42,
+  "bezeichnung": "Fötus, bald Neugeborenes",
+  "text": "Rund, kräftig und bereit für die Geburt. Die meisten Babys liegen jetzt mit dem Kopf nach unten.",
+  "quellen": [
+    {
+      "titel": "MedlinePlus: Fetal development",
+      "url": "https://medlineplus.gov/ency/article/002398.htm",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "MSD Manual: Pregnancy week by week",
+      "url": "https://www.merckmanuals.com/home/multimedia/table/pregnancy-week-by-week",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

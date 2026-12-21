@@ -76,10 +76,22 @@ export type DarfIch = Pruefstatus & {
   quellen: Quelle[];
 };
 
+/** Aussehen des Babys in einem Abschnitt der Schwangerschaft (F-02). Das Bild dazu zeichnet ui/bilder/baby.ts. */
+export type Entwicklungsstufe = Pruefstatus & {
+  id: string;
+  /** Erste und letzte SSW dieser Stufe. */
+  von: number;
+  bis: number;
+  bezeichnung: string;
+  text: string;
+  quellen: Quelle[];
+};
+
 /** Woher die App ihre Inhalte bekommt. Heute aus content/, später ggf. von einem Server. */
 export interface Inhaltsquelle {
   wochen(): Wocheninhalt[];
   laender(): Landinfo[];
   lektionen(): Lektion[];
   darfIch(): DarfIch[];
+  entwicklung(): Entwicklungsstufe[];
 }

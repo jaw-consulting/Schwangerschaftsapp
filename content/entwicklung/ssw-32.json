@@ -1,0 +1,21 @@
+{
+  "von": 32,
+  "bis": 35,
+  "bezeichnung": "Fötus",
+  "text": "Das Baby nimmt jetzt deutlich zu. Die Haut wird glatter, und es wird enger.",
+  "quellen": [
+    {
+      "titel": "MedlinePlus: Fetal development",
+      "url": "https://medlineplus.gov/ency/article/002398.htm",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "MSD Manual: Pregnancy week by week",
+      "url": "https://www.merckmanuals.com/home/multimedia/table/pregnancy-week-by-week",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

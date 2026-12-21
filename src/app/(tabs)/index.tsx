@@ -14,6 +14,7 @@ import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Z
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { farben } from "../../ui/farben";
+import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand, radius, schrift, text } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
@@ -98,6 +99,8 @@ function Wochenseite() {
                 </>
               )}
             </Karte>
+
+            <SoSiehtEsAus woche={woche} rolle={p.rolle} />
 
             {gefeiert.length > 0 && (
               <Karte style={s.feier}>

@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { DarfIch, Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Pruefstatus, Wocheninhalt, Zielgruppe } from "./typen";
+import { DarfIch, Entwicklungsstufe, Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Pruefstatus, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -70,6 +70,19 @@ function pruefeDarfIch(d: DarfIch, fehler: string[]) {
   pruefePruefstatus(d, wo, fehler);
 }
 
+function pruefeEntwicklung(stufen: Entwicklungsstufe[], fehler: string[]) {
+  for (const e of stufen) {
+    const wo = `Entwicklung ${e.id}`;
+    if (!e.bezeichnung || !e.text) fehler.push(`${wo}: Bezeichnung oder Text fehlt`);
+    if (!e.quellen?.some((q) => q.url)) fehler.push(`${wo}: Quelle mit Link fehlt`);
+    pruefePruefstatus(e, wo, fehler);
+  }
+  for (let w = ERSTE_WOCHE; w <= LETZTE_WOCHE; w++) {
+    const n = stufen.filter((e) => e.von <= w && w <= e.bis).length;
+    if (n !== 1) fehler.push(`Entwicklung SSW ${w}: genau eine Stufe nötig, gefunden: ${n}`);
+  }
+}
+
 /** Prüft alle Inhalte und liefert verständliche Fehlermeldungen (für Redaktion und Tests). */
 export function inhaltsfehler(q: Inhaltsquelle): string[] {
   const fehler: string[] = [];
@@ -101,6 +114,7 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
     pruefeLektion(l, fehler);
   }
   for (const d of q.darfIch()) pruefeDarfIch(d, fehler);
+  pruefeEntwicklung(q.entwicklung(), fehler);
   return fehler;
 }
 
@@ -114,6 +128,7 @@ export const dateiQuelle: Inhaltsquelle = {
   laender: () => gebuendelt.laender as Landinfo[],
   lektionen: () => gebuendelt.lektionen as Lektion[],
   darfIch: () => gebuendelt.darfIch as DarfIch[],
+  entwicklung: () => gebuendelt.entwicklung as Entwicklungsstufe[],
 };
 
 /** Inhalt für eine Woche und ein Land. Länderspezifische Einträge gehen vor "alle". */
@@ -123,6 +138,14 @@ export function wocheninhalt(quelle: Inhaltsquelle, woche: number, land: Land): 
   const treffer = alle.find((x) => x.land === land) ?? alle.find((x) => x.land === "alle");
   if (!treffer) throw new Error(`Kein Inhalt für Woche ${w}`);
   return treffer;
+}
+
+/** Entwicklungsstufe zur Woche; vor SSW 4 die erste, nach SSW 42 die letzte. */
+export function entwicklungsstufe(quelle: Inhaltsquelle, woche: number): Entwicklungsstufe {
+  const w = Math.min(LETZTE_WOCHE, Math.max(ERSTE_WOCHE, woche));
+  const e = quelle.entwicklung().find((x) => x.von <= w && w <= x.bis);
+  if (!e) throw new Error(`Keine Entwicklungsstufe für Woche ${w}`);
+  return e;
 }
 
 export function landinfo(quelle: Inhaltsquelle, land: Land): Landinfo {

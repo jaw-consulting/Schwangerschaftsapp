@@ -179,6 +179,36 @@ collections:
       - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
       - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
 
+  - name: entwicklung
+    label: Aussehen des Babys
+    label_singular: Stufe
+    description: "Text und Quellen zum Bild 'So sieht dein Baby ungefähr aus'. Die Bilder selbst zeichnet die App. Bitte Bild und Text zusammen gegenlesen."
+    folder: content/entwicklung
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: bezeichnung
+    summary: "SSW {{von}} bis {{bis}}: {{bezeichnung}} ({{status}})"
+    sortable_fields: [von, status]
+    fields:
+      - { label: Von SSW, name: von, widget: number, value_type: int, min: 4, max: 42, hint: "Nicht ändern" }
+      - { label: Bis SSW, name: bis, widget: number, value_type: int, min: 4, max: 42, hint: "Nicht ändern" }
+      - { label: Bezeichnung, name: bezeichnung, widget: string, hint: "Neutral, z. B. 'Embryo'" }
+      - { label: Text, name: text, widget: text, hint: "Was man auf dem Bild sieht, höchstens 40 Wörter", pattern: ['^\s*(\S+\s+){0,39}\S+\s*$', "Bitte höchstens 40 Wörter"] }
+      - label: Quellen
+        name: quellen
+        widget: list
+        label_singular: Quelle
+        summary: "{{fields.titel}}"
+        fields:
+          - { label: Titel, name: titel, widget: string }
+          - { label: Link, name: url, widget: string, required: false }
+          - { label: Abgerufen am, name: abgerufenAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+      - { label: Status, name: status, widget: select, default: entwurf, options: [{ label: Entwurf, value: entwurf }, { label: Geprüft, value: geprueft }] }
+      - { label: Geprüft von, name: geprueftVon, widget: string, required: false }
+      - { label: Geprüft am, name: geprueftAm, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false, required: false }
+
   - name: laender
     label: Länder
     description: "Notrufnummern und Hilfsangebote je Land."

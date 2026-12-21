@@ -1,4 +1,5 @@
-import { ERSTE_WOCHE, LETZTE_WOCHE } from "../inhalte";
+import { entwicklungsstufe, ERSTE_WOCHE, inhalte, LETZTE_WOCHE } from "../inhalte";
+import { babySvg } from "../ui/bilder/baby";
 import { svg, wochenbild } from "../ui/bilder/fruechte";
 import { sproesslingSvg } from "../ui/bilder/sproessling";
 import { farben } from "../ui/farben";
@@ -41,4 +42,12 @@ test("Texte sind auf allen Flächen gut lesbar (mindestens 4,5:1)", () => {
     [farben.text, farben.spross],
   ];
   for (const [a, b] of paare) expect(kontrast(a, b)).toBeGreaterThanOrEqual(4.5);
+});
+
+test("jede Woche bis SSW 40 hat ein eigenes Babybild und eine Entwicklungsstufe", () => {
+  const bilder = wochen.map(babySvg);
+  for (const b of bilder) expect(b).not.toMatch(/undefined|NaN/);
+  // Ab SSW 40 ist das Baby ausgewachsen, das Bild bleibt gleich.
+  expect(new Set(bilder).size).toBe(40 - ERSTE_WOCHE + 1);
+  for (const w of wochen) expect(entwicklungsstufe(inhalte, w).text).toBeTruthy();
 });

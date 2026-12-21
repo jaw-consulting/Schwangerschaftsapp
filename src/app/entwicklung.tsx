@@ -1,0 +1,47 @@
+import { StyleSheet, Text, View } from "react-native";
+import { useProfil } from "../daten/ProfilKontext";
+import { entwicklungsstufe, inhalte } from "../inhalte";
+import { heute } from "../logik/datum";
+import { anzeigewoche, standAm } from "../logik/schwangerschaft";
+import { EntwurfHinweis, Karte, Seite } from "../ui/bausteine";
+import { Babybild } from "../ui/Bild";
+import { farben } from "../ui/farben";
+import { UNGEFAEHR } from "../ui/SoSiehtEsAus";
+import { abstand, radius, schrift, text } from "../ui/stil";
+import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+
+/** F-02: Alle Entwicklungsstufen in Bildern. Nach dem Ende einer Schwangerschaft nicht erreichbar (S-1). */
+export default function Entwicklung() {
+  const { profil } = useProfil();
+  if (!profil) return <ZumEinstieg />;
+  if (profil.beendetAm) return <ZumStart />;
+  const woche = anzeigewoche(standAm(profil.termin, heute()));
+  const jetzt = entwicklungsstufe(inhalte, woche).id;
+  const stufen = inhalte.entwicklung();
+
+  return (
+    <Seite>
+      <Text style={text.klein}>{UNGEFAEHR}</Text>
+      {stufen.some((e) => e.status === "entwurf") && <EntwurfHinweis text="Entwurf: Bilder und Texte noch nicht geprüft" />}
+      {stufen.map((e) => (
+        <Karte key={e.id} style={[s.stufe, e.id === jetzt && s.jetzt]}>
+          <Babybild woche={e.id === jetzt ? woche : e.von} groesse={200} />
+          <View style={s.kopf}>
+            <Text style={text.abschnitt}>{e.von === e.bis ? `SSW ${e.von}` : `SSW ${e.von} bis ${e.bis}`}</Text>
+            {e.id === jetzt && <Text style={s.marke}>Jetzt</Text>}
+          </View>
+          <Text style={text.betont}>{e.bezeichnung}</Text>
+          <Text style={s.text}>{e.text}</Text>
+        </Karte>
+      ))}
+    </Seite>
+  );
+}
+
+const s = StyleSheet.create({
+  stufe: { alignItems: "center", gap: abstand.s },
+  jetzt: { borderWidth: 3, borderColor: farben.spross },
+  kopf: { flexDirection: "row", alignItems: "center", gap: abstand.s },
+  marke: { fontFamily: schrift.titel, fontSize: 14, lineHeight: 19, color: farben.text, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 3 },
+  text: { ...text.normal, textAlign: "center" },
+});
