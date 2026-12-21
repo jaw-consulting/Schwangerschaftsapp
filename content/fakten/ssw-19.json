@@ -1,0 +1,36 @@
+{
+  "woche": 19,
+  "mutter": {
+    "text": "Das Blut wird mehr und dabei dünner: Der flüssige Teil nimmt um rund die Hälfte zu, die roten Blutkörperchen nur um etwa ein Viertel.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Der Adamsapfel ist der vordere Teil des Schildknorpels am Kehlkopf. Bei Männern steht er meist weiter vor.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 22.1: Respiratory System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby gibt jetzt Urin ab. Daraus besteht bald der grösste Teil des Fruchtwassers, und das ist ganz normal.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

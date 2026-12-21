@@ -1,0 +1,41 @@
+{
+  "woche": 26,
+  "mutter": {
+    "text": "Das Herz schlägt in der Schwangerschaft auch in Ruhe schneller, meist um etwa 10 bis 20 Schläge pro Minute.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "In Ruhe pumpt das Herz des Vaters gut 5 Liter Blut pro Minute in den Körper.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology: Heart Anatomy",
+        "url": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/04%3A_Fluids_and_Transport/19%3A_The_Cardiovascular_System_-_The_Heart/19.02%3A_Heart_Anatomy",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Alle Teile der Augen sind jetzt angelegt. Bei lauten Geräuschen kann das Baby zusammenzucken.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

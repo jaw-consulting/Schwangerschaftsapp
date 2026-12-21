@@ -1,0 +1,48 @@
+{
+  "ssw": 14,
+  "reihenfolge": 3,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Rohe Eier",
+  "lernziel": "Ich weiss, welche Eierspeisen ich besser meide.",
+  "karten": [
+    {
+      "text": "Rohe Eier können Salmonellen enthalten. Besser meiden: Tiramisu, Mousse au Chocolat oder hausgemachte Mayonnaise mit rohem Ei."
+    },
+    {
+      "text": "Gut durchgegarte Eier sind okay, zum Beispiel hart gekocht oder als durchgebratenes Rührei."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Hart gekochtes Ei",
+      "okay": true,
+      "erklaerung": "Durchgegart ist okay."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Hausgemachtes Tiramisu mit rohem Ei",
+      "okay": false,
+      "erklaerung": "Besser meiden wegen Salmonellen. Es gibt Rezepte ohne rohes Ei."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein weich gekochtes Frühstücksei ist jetzt die beste Wahl.",
+      "wahr": false,
+      "erklaerung": "Gute Frage. Besser ist ein hart gekochtes Ei, weil das Eigelb dann ganz durchgegart ist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

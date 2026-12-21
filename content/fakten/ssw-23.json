@@ -1,0 +1,36 @@
+{
+  "woche": 23,
+  "mutter": {
+    "text": "Zwischen der 20. und 32. Woche streckt sich die Gebärmutter am schnellsten. Ihre Wände werden dabei dünner.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Samenzellen sind geduldig: Im Eileiter können sie 3 bis 5 Tage überleben und dort auf die Eizelle warten.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.1: Fertilization",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "An Handflächen und Fusssohlen bilden sich feine Rillen. Sie sind die Grundlage für den Finger- und Fussabdruck.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

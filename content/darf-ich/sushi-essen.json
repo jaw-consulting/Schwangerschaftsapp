@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Sushi essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Sushi mit rohem Fisch besser meiden, weil roher Fisch Keime enthalten kann. Vegetarisches Sushi oder Sushi mit gegartem Fisch, zum Beispiel mit gebratenem Lachs oder Garnelen, ist okay.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Fisch",
+    "roh",
+    "Japanisch"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

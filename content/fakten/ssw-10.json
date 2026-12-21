@@ -1,0 +1,41 @@
+{
+  "woche": 10,
+  "mutter": {
+    "text": "Etwa ab jetzt bildet der Mutterkuchen selbst grosse Mengen Östrogen und Progesteron. Er ist damit auch eine Hormondrüse.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Samenzellen lernen das Schwimmen erst unterwegs: Sie reifen im Schnitt 12 Tage lang im Nebenhoden und werden dort beweglich.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Die Nabelschnur ist fertig ausgebildet. In ihr laufen drei Blutgefässe: eines bringt Sauerstoff und Nährstoffe, zwei führen das Blut zurück.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Entwicklungsstadien des Fötus",
+        "url": "https://www.msdmanuals.com/de-de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/entwicklungsstadien-des-f%C3%B6tus",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.2: Embryonic Development",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

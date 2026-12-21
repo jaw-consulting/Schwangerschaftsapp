@@ -1,0 +1,21 @@
+{
+  "von": 11,
+  "bis": 13,
+  "bezeichnung": "Fötus",
+  "text": "Alles sieht jetzt nach Baby aus. Der Kopf macht etwa die Hälfte der Grösse aus, Arme und Beine sind lang und dünn. Die Augen sind geschlossen.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, first trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "MedlinePlus: Fetal development",
+      "url": "https://medlineplus.gov/ency/article/002398.htm",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

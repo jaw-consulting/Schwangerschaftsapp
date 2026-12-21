@@ -1,0 +1,36 @@
+{
+  "woche": 40,
+  "mutter": {
+    "text": "Für die Geburt öffnet sich der Muttermund auf etwa 10 Zentimeter. Dabei wird der Gebärmutterhals kürzer und dünner.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Geburtswehen",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/wehen-und-entbindung/geburtswehen",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Ein Neugeborenes im Arm kann Väter beruhigen: In einer Studie sank dabei das Stresshormon Cortisol.",
+    "quellen": [
+      {
+        "titel": "Bakermans-Kranenburg et al. 2019: Birth of a Father",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6919930",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Neugeborene sehen auf 20 bis 30 Zentimeter am besten. Das ist etwa der Abstand zum Gesicht, wenn man sie im Arm hält.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Infant, newborn development",
+        "url": "https://medlineplus.gov/ency/article/002004.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

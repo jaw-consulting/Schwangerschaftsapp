@@ -1,0 +1,41 @@
+{
+  "woche": 30,
+  "mutter": {
+    "text": "Füsse können sich durch eine Schwangerschaft verändern. In einer Studie waren sie danach bei 30 von 49 Müttern etwas länger, meist um wenige Millimeter.",
+    "quellen": [
+      {
+        "titel": "Segal et al. 2013: Pregnancy leads to lasting changes in foot structure",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596423",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "In einer Studie mit 51 werdenden Vätern stieg das Bindungshormon Oxytocin von der Mitte der Schwangerschaft bis zum 8. Monat um rund 30 Prozent.",
+    "quellen": [
+      {
+        "titel": "Rilling et al. 2025: Hormonal changes in first-time human fathers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12424031",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Die roten Blutkörperchen entstehen jetzt im Knochenmark, so wie bei Erwachsenen. Vorher haben Leber und Milz mitgeholfen.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,48 @@
+{
+  "ssw": 13,
+  "reihenfolge": 5,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Alkohol und Rauchen",
+  "lernziel": "Ich weiss, warum ich auf Alkohol und Rauch verzichte.",
+  "karten": [
+    {
+      "text": "Für Alkohol in der Schwangerschaft gibt es keine Menge, die als sicher gilt. Deshalb: ganz darauf verzichten."
+    },
+    {
+      "text": "Auch Rauch schadet dem Baby, auch Passivrauch. Wenn du Hilfe beim Aufhören möchtest, sprich mit deiner Ärztin oder Hebamme."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Ein Glas Sekt zum Anstossen",
+      "okay": false,
+      "erklaerung": "Besser meiden. Alkoholfreie Alternativen machen das Anstossen genauso schön."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Alkoholfreier Punsch",
+      "okay": true,
+      "erklaerung": "Okay, solange er wirklich keinen Alkohol enthält."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein kleines Glas Wein ab und zu ist unbedenklich.",
+      "wahr": false,
+      "erklaerung": "Viele denken das. Es gibt aber keine sichere Menge, deshalb ganz verzichten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

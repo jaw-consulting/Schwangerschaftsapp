@@ -1,0 +1,18 @@
+import { Absatz, EntwurfHinweis, Seite, Titel } from "../ui/bausteine";
+import { APP_NAME } from "../marke";
+
+// Kurzfassung nach spec.md D-1 bis D-5. Die vollständige Datenschutzerklärung folgt nach rechtlicher Prüfung.
+export default function Datenschutz() {
+  return (
+    <Seite>
+      <EntwurfHinweis text="Entwurf: rechtlich noch nicht geprüft" />
+      <Titel>Datenschutz in Kürze</Titel>
+      <Absatz>{APP_NAME} speichert nur, was die App braucht:</Absatz>
+      <Absatz>• dein Land, deine Rolle und den Geburtstermin{"\n"}• ob du auch Fakten zum Vater sehen möchtest{"\n"}• deinen Lernfortschritt: welche Lektionen du gemacht hast, deine Punkte, Abzeichen und Wachstumskarten{"\n"}• falls du es angibst: dass deine Schwangerschaft geendet hat, mit Datum{"\n"}• falls du sie einschaltest: Uhrzeit und Art deiner Erinnerungen. Sie werden nur auf diesem Gerät eingeplant, ohne Server{"\n"}• den Zeitpunkt deiner Einwilligung</Absatz>
+      <Absatz>Weil es um eine Schwangerschaft geht, sind das Gesundheitsdaten. Sie liegen verschlüsselt im geschützten Speicher deines Geräts und werden nicht in iCloud- oder Google-Backups gesichert. Ohne Konto wird nichts an einen Server geschickt.</Absatz>
+      <Absatz>Keine Werbung, kein Tracking, kein Verkauf von Daten.</Absatz>
+      <Absatz>Du kannst deine Daten jederzeit in den Einstellungen löschen. Deine Einwilligung kannst du damit auch widerrufen.</Absatz>
+      <Absatz leise>Die vollständige Datenschutzerklärung folgt vor dem Start.</Absatz>
+    </Seite>
+  );
+}

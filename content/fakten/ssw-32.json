@@ -1,0 +1,41 @@
+{
+  "woche": 32,
+  "mutter": {
+    "text": "Die Bauchspeicheldrüse bildet in der zweiten Hälfte mehr Insulin. Der Körper reagiert jetzt schwächer darauf und gleicht das so aus.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Jeder Hoden ist innen in 300 bis 400 kleine Kammern aufgeteilt. Darin liegen die feinen Kanälchen, in denen Samenzellen entstehen.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Der feine Flaum, der den Körper bedeckt hat, beginnt auszufallen. Bei der Geburt ist oft nur noch wenig davon übrig.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

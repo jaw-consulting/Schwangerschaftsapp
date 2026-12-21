@@ -1,0 +1,36 @@
+{
+  "woche": 15,
+  "mutter": {
+    "text": "Im zweiten Drittel stellen sich die Drüsenzellen der Brust auf die Milchbildung um, lange bevor das Baby trinkt.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Jede Samenzelle hat einen eigenen Motor: Im Mittelstück sitzen dicht gepackt kleine Kraftwerke, die Mitochondrien, die den Schwanz antreiben.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Auf der Kopfhaut entsteht jetzt das Muster, nach dem später die Haare wachsen.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

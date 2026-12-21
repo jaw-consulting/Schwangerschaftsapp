@@ -1,0 +1,36 @@
+{
+  "woche": 31,
+  "mutter": {
+    "text": "Die Muskelschicht der Gebärmutter wächst im Lauf der Schwangerschaft ungefähr auf das Zwanzigfache.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Spezielle Zellen in den Hoden bilden täglich etwa 6 bis 7 Milligramm Testosteron.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Der Körper legt Vorräte an: Er speichert jetzt Eisen, Kalzium und Phosphor. Die Knochen sind fertig geformt, aber noch weich.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

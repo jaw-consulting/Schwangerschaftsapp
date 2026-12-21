@@ -1,0 +1,36 @@
+{
+  "woche": 42,
+  "mutter": {
+    "text": "Ein bisschen Kind bleibt: Zellen des Babys gelangen in den Körper der Mutter und lassen sich dort manchmal noch nach Jahrzehnten nachweisen.",
+    "quellen": [
+      {
+        "titel": "Fetal microchimerism (Übersichtsarbeit, PMC4712643)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4712643",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Sanftes Streicheln beruhigt das Herz eines Babys. In einer Studie wirkte es bei Vätern genauso gut wie bei Müttern.",
+    "quellen": [
+      {
+        "titel": "Studie zu sanftem Streicheln durch Mütter und Väter (2019, PMC6724449)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6724449",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Zwischen den Schädelknochen liegen bei der Geburt meist zwei weiche Stellen, die Fontanellen. Sie geben dem Gehirn Platz zum Wachsen.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Cranial sutures",
+        "url": "https://medlineplus.gov/ency/article/002320.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

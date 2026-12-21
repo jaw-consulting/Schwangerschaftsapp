@@ -1,0 +1,67 @@
+import { Kalenderdatum, ausIso, alsIso } from "../logik/datum";
+import { LAENDER, Land } from "../inhalte/typen";
+
+export type Rolle = "schwanger" | "partner";
+
+/**
+ * Alles, was die App über die Person speichert (D-1): Land, Rolle, Geburtstermin und ob Fakten zum Vater erscheinen.
+ * Dazu der Zeitpunkt der Einwilligung als Nachweis (D-2). Nur auf dem Gerät, verschlüsselt.
+ */
+export type Profil = {
+  land: Land;
+  rolle: Rolle;
+  termin: Kalenderdatum;
+  einwilligungAm: string;
+  /** Gesetzt, wenn die Schwangerschaft beendet ist (S-1). Dann keine Baby-Inhalte mehr. */
+  beendetAm: string | null;
+  /** Wochenfakten auch zum Vater zeigen. Nur eine Anzeigewahl, keine Angabe zur Familie (S-7). Standard: aus. */
+  vaterFakten: boolean;
+};
+
+type Gespeichert = { version: 1; land: string; rolle: string; termin: string; einwilligungAm: string; beendetAm?: string | null; vaterFakten?: boolean };
+
+export interface Speicher {
+  lesen(schluessel: string): Promise<string | null>;
+  schreiben(schluessel: string, wert: string): Promise<void>;
+  loeschen(schluessel: string): Promise<void>;
+}
+
+export const PROFIL_SCHLUESSEL = "app.profil";
+export const FORTSCHRITT_SCHLUESSEL = "app.fortschritt";
+export const ERINNERUNG_SCHLUESSEL = "app.erinnerung";
+
+export function serialisiere(p: Profil): string {
+  const g: Gespeichert = { version: 1, land: p.land, rolle: p.rolle, termin: alsIso(p.termin), einwilligungAm: p.einwilligungAm, beendetAm: p.beendetAm, vaterFakten: p.vaterFakten };
+  return JSON.stringify(g);
+}
+
+/** Liest ein gespeichertes Profil. Unlesbare Daten gelten als "kein Profil". */
+export function deserialisiere(text: string | null): Profil | null {
+  if (!text) return null;
+  try {
+    const g = JSON.parse(text) as Partial<Gespeichert>;
+    const termin = typeof g.termin === "string" ? ausIso(g.termin) : null;
+    if (g.version !== 1 || !termin) return null;
+    if (!LAENDER.includes(g.land as Land)) return null;
+    if (g.rolle !== "schwanger" && g.rolle !== "partner") return null;
+    if (typeof g.einwilligungAm !== "string") return null;
+    const beendetAm = typeof g.beendetAm === "string" ? g.beendetAm : null;
+    return { land: g.land as Land, rolle: g.rolle, termin, einwilligungAm: g.einwilligungAm, beendetAm, vaterFakten: g.vaterFakten === true };
+  } catch {
+    return null;
+  }
+}
+
+export async function profilLaden(s: Speicher): Promise<Profil | null> {
+  return deserialisiere(await s.lesen(PROFIL_SCHLUESSEL));
+}
+
+export async function profilSpeichern(s: Speicher, p: Profil): Promise<void> {
+  await s.schreiben(PROFIL_SCHLUESSEL, serialisiere(p));
+}
+
+export async function allesLoeschen(profilSpeicher: Speicher, fortschrittSpeicher: Speicher): Promise<void> {
+  await fortschrittSpeicher.loeschen(FORTSCHRITT_SCHLUESSEL);
+  await profilSpeicher.loeschen(ERINNERUNG_SCHLUESSEL);
+  await profilSpeicher.loeschen(PROFIL_SCHLUESSEL);
+}

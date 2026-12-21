@@ -1,0 +1,95 @@
+{
+  "_hinweis": "Länderdaten: Notrufnummern (spec S-5: CH und AT 144, darunter oder 112; DE 112) und Hilfsangebote bei beendeter Schwangerschaft (S-1). Status entwurf.",
+  "laender": [
+    {
+      "code": "CH",
+      "name": "Schweiz",
+      "notruf": "144",
+      "notrufName": "Sanitätsnotruf",
+      "status": "entwurf",
+      "geprueftVon": null,
+      "geprueftAm": null,
+      "notrufAlternativ": "112",
+      "hilfsangebote": [
+        {
+          "name": "Deine Hebamme oder Frauenärztin",
+          "beschreibung": "Sie begleiten dich auch jetzt, körperlich und mit Gesprächen.",
+          "telefon": null,
+          "url": null
+        },
+        {
+          "name": "Die Dargebotene Hand",
+          "beschreibung": "Rund um die Uhr jemand zum Reden, anonym.",
+          "telefon": "143",
+          "url": "https://www.143.ch"
+        },
+        {
+          "name": "Platzhalter: Fachstelle Kindsverlust",
+          "beschreibung": "Wird von der Redaktion ergänzt.",
+          "telefon": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Deutschland",
+      "notruf": "112",
+      "notrufName": "Notruf",
+      "status": "entwurf",
+      "geprueftVon": null,
+      "geprueftAm": null,
+      "notrufAlternativ": null,
+      "hilfsangebote": [
+        {
+          "name": "Deine Hebamme oder Frauenärztin",
+          "beschreibung": "Sie begleiten dich auch jetzt, körperlich und mit Gesprächen.",
+          "telefon": null,
+          "url": null
+        },
+        {
+          "name": "TelefonSeelsorge",
+          "beschreibung": "Rund um die Uhr jemand zum Reden, anonym und kostenlos.",
+          "telefon": "0800 111 0 111",
+          "url": "https://www.telefonseelsorge.de"
+        },
+        {
+          "name": "Platzhalter: Beratungsstelle Kindsverlust",
+          "beschreibung": "Wird von der Redaktion ergänzt.",
+          "telefon": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "code": "AT",
+      "name": "Österreich",
+      "notruf": "144",
+      "notrufName": "Rettung",
+      "status": "entwurf",
+      "geprueftVon": null,
+      "geprueftAm": null,
+      "notrufAlternativ": "112",
+      "hilfsangebote": [
+        {
+          "name": "Deine Hebamme oder Frauenärztin",
+          "beschreibung": "Sie begleiten dich auch jetzt, körperlich und mit Gesprächen.",
+          "telefon": null,
+          "url": null
+        },
+        {
+          "name": "TelefonSeelsorge",
+          "beschreibung": "Rund um die Uhr jemand zum Reden, anonym und kostenlos.",
+          "telefon": "142",
+          "url": "https://www.telefonseelsorge.at"
+        },
+        {
+          "name": "Platzhalter: Beratungsstelle Kindsverlust",
+          "beschreibung": "Wird von der Redaktion ergänzt.",
+          "telefon": null,
+          "url": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "ssw": 14,
+  "reihenfolge": 5,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wann sofort anrufen?",
+  "lernziel": "Ich kenne die Warnzeichen, bei denen ich sofort Hilfe hole.",
+  "karten": [
+    {
+      "text": "Melde dich sofort bei deiner Ärztin, deiner Hebamme oder ruf den Notruf, wenn du Blutungen hast, starke Schmerzen, Fruchtwasser verlierst oder starke Kopfschmerzen oder Sehstörungen bekommst."
+    },
+    {
+      "text": "Später in der Schwangerschaft gehört auch dazu: wenn du dein Baby deutlich weniger spürst."
+    },
+    {
+      "text": "Lieber einmal zu viel anrufen als zu wenig. Dafür sind Ärztinnen, Ärzte und Hebammen da."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,48 @@
+{
+  "ssw": 13,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Fleisch und Fisch",
+  "lernziel": "Ich weiss, welches Fleisch und welchen Fisch ich besser meide.",
+  "karten": [
+    {
+      "text": "Rohes oder nicht ganz durchgegartes Fleisch kann Erreger wie Toxoplasmen oder Listerien enthalten. Besser meiden: Tatar, rohe Rohwurst und rosa gebratenes Fleisch."
+    },
+    {
+      "text": "Auch roher Fisch und kalt geräucherter Fisch sind jetzt besser nicht auf dem Teller. Gut durchgegart ist Fisch eine gute Wahl."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Tatar",
+      "okay": false,
+      "erklaerung": "Rohes Fleisch kann Erreger enthalten. Besser meiden."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Gut durchgebratenes Steak",
+      "okay": true,
+      "erklaerung": "Durchgegartes Fleisch ist okay."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sushi mit rohem Fisch",
+      "okay": false,
+      "erklaerung": "Roher Fisch kann Keime enthalten. Vegetarisches oder gegartes Sushi ist eine Alternative."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

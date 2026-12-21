@@ -1,0 +1,41 @@
+{
+  "woche": 37,
+  "mutter": {
+    "text": "In den letzten Wochen rutscht das Baby tiefer ins Becken. Viele Mütter können dann wieder leichter durchatmen.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.4: Changes During Pregnancy",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Je mehr Zeit Väter mit der Pflege ihres Babys verbrachten, desto enger arbeiteten in einer Studie Hirnbereiche für Gefühle und für das Verstehen anderer zusammen.",
+    "quellen": [
+      {
+        "titel": "Bakermans-Kranenburg et al. 2019: Birth of a Father",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6919930",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby kann schon richtig fest zugreifen. Diesen Griff spürt man nach der Geburt, wenn es einen Finger umfasst.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, third trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MedlinePlus: Infant, newborn development",
+        "url": "https://medlineplus.gov/ency/article/002004.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,36 @@
+{
+  "woche": 24,
+  "mutter": {
+    "text": "Um die 24. Woche ist der Blutdruck meist am niedrigsten, weil die Blutgefässe entspannter sind. Danach steigt er langsam auf den früheren Wert.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Im Knochenmark des Vaters entstehen wie bei allen Erwachsenen mehr als 2 Millionen rote Blutkörperchen pro Sekunde.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 18.3: Erythrocytes",
+        "url": "https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Die Lunge hat begonnen, einen besonderen Stoff zu bilden. Er sorgt später dafür, dass die Lungenbläschen beim Atmen nicht zusammenkleben.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

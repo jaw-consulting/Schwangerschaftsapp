@@ -1,0 +1,199 @@
+import { AppState } from "react-native";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Lektion } from "../inhalte/typen";
+import { Kalenderdatum, heute } from "../logik/datum";
+import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
+import {
+  AbzeichenId,
+  Ereignisse,
+  Fortschritt,
+  LEER,
+  gesehen,
+  deserialisiereFortschritt,
+  lektionAbschliessen as abschliessen,
+  meilensteine as meilensteinePruefen,
+  schrittMerken,
+  serialisiereFortschritt,
+} from "../logik/fortschritt";
+import { benachrichtigungen } from "./benachrichtigungen";
+import { geraeteSpeicher } from "./geraetespeicher";
+import { geteilterSpeicher } from "./geteilterSpeicher";
+import { installationsMarker } from "./installation";
+import { beiNeuinstallationAufraeumen } from "./neuinstallation";
+import { ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
+
+type ProfilWert = {
+  geladen: boolean;
+  profil: Profil | null;
+  fortschritt: Fortschritt;
+  erinnerung: Erinnerung;
+  /** F-09: speichert die Wahl und plant neu. Gibt false zurück, wenn das System keine Benachrichtigungen erlaubt. */
+  erinnerungSetzen(e: Erinnerung): Promise<boolean>;
+  einrichten(p: Omit<Profil, "beendetAm">): Promise<void>;
+  terminAendern(t: Kalenderdatum): Promise<void>;
+  vaterFaktenAendern(an: boolean): Promise<void>;
+  datenLoeschen(): Promise<void>;
+  /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
+  schwangerschaftBeenden(): Promise<void>;
+  lektionSchritt(id: string, schritt: number): void;
+  lektionAbschliessen(l: Lektion, paket: Lektion[]): Promise<Ereignisse>;
+  meilensteine(woche: number): Promise<AbzeichenId[]>;
+  meilensteineGesehen(): void;
+};
+
+const Kontext = createContext<ProfilWert | null>(null);
+// Lernfortschritt ebenfalls im Schlüsselbund: nur auf diesem Gerät, nicht in iCloud- oder Google-Backups (QA Q-3).
+const fortschrittSpeicher = geteilterSpeicher(geraeteSpeicher);
+const jetzt = () => new Date().toISOString();
+
+export function ProfilAnbieter({ children }: { children: ReactNode }) {
+  const [geladen, setGeladen] = useState(false);
+  const [profil, setProfil] = useState<Profil | null>(null);
+  const [fortschritt, setFortschritt] = useState<Fortschritt>(LEER);
+  const [erinnerung, setErinnerung] = useState<Erinnerung>(ERINNERUNG_AUS);
+  // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
+  const aktuell = useRef<Fortschritt>(LEER);
+
+  useEffect(() => {
+    beiNeuinstallationAufraeumen(installationsMarker, geraeteSpeicher, fortschrittSpeicher)
+      .then(() =>
+        Promise.all([
+          profilLaden(geraeteSpeicher),
+          fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt),
+          geraeteSpeicher.lesen(ERINNERUNG_SCHLUESSEL).then(deserialisiereErinnerung),
+        ]),
+      )
+      .then(([p, f, e]) => {
+        setProfil(p);
+        setErinnerung(e);
+        aktuell.current = f;
+        setFortschritt(f);
+      })
+      .catch(() => setProfil(null))
+      .finally(() => setGeladen(true));
+  }, []);
+
+  const fortschrittSetzen = useCallback(async (f: Fortschritt) => {
+    if (f === aktuell.current) return;
+    aktuell.current = f;
+    setFortschritt(f);
+    await fortschrittSpeicher.schreiben(FORTSCHRITT_SCHLUESSEL, serialisiereFortschritt(f));
+  }, []);
+
+  // Zurück in der App (z. B. nach dem Erlauben von Mitteilungen in den Handy-Einstellungen): neu einplanen.
+  const [aktiviert, setAktiviert] = useState(0);
+  useEffect(() => {
+    const abo = AppState.addEventListener("change", (z) => z === "active" && setAktiviert((n) => n + 1));
+    return () => abo.remove();
+  }, []);
+
+  // Bei jedem Start und jeder Änderung neu einplanen (Fenster von 28 Tagen, S-1 und S-3 inklusive).
+  useEffect(() => {
+    if (!geladen) return;
+    const jetztDatum = new Date();
+    const plan = profil
+      ? erinnerungsplan({
+          einstellung: erinnerung,
+          termin: profil.termin,
+          beendet: profil.beendetAm !== null,
+          heute: heute(jetztDatum),
+          stunde: jetztDatum.getHours(),
+          minute: jetztDatum.getMinutes(),
+        })
+      : [];
+    (plan.length ? benachrichtigungen.einplanen(plan) : benachrichtigungen.allesAbsagen()).catch(() => {});
+  }, [geladen, profil, erinnerung, aktiviert]);
+
+  const erinnerungSetzen = useCallback(async (e: Erinnerung) => {
+    const ein = e.taeglich || e.neueWoche;
+    const erlaubt = ein ? await benachrichtigungen.erlaubnisAnfragen() : true;
+    await geraeteSpeicher.schreiben(ERINNERUNG_SCHLUESSEL, serialisiereErinnerung(e));
+    setErinnerung(e);
+    return erlaubt;
+  }, []);
+
+  const einrichten = useCallback(async (p: Omit<Profil, "beendetAm">) => {
+    const neu = { ...p, beendetAm: null };
+    await profilSpeichern(geraeteSpeicher, neu);
+    setProfil(neu);
+  }, []);
+
+  const terminAendern = useCallback(
+    async (termin: Kalenderdatum) => {
+      if (!profil) return;
+      const neu = { ...profil, termin };
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [profil],
+  );
+
+  const vaterFaktenAendern = useCallback(
+    async (vaterFakten: boolean) => {
+      if (!profil) return;
+      const neu = { ...profil, vaterFakten };
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [profil],
+  );
+
+  const schwangerschaftBeenden = useCallback(async () => {
+    if (!profil) return;
+    const neu = { ...profil, beendetAm: jetzt() };
+    // S-1: sofort keine Erinnerungen mehr, nicht erst beim nächsten Neuberechnen.
+    await benachrichtigungen.allesAbsagen().catch(() => {});
+    await profilSpeichern(geraeteSpeicher, neu);
+    setProfil(neu);
+  }, [profil]);
+
+  const datenLoeschen = useCallback(async () => {
+    await benachrichtigungen.allesAbsagen().catch(() => {});
+    await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
+    setErinnerung(ERINNERUNG_AUS);
+    aktuell.current = LEER;
+    setFortschritt(LEER);
+    setProfil(null);
+  }, []);
+
+  const lektionSchritt = useCallback(
+    (id: string, schritt: number) => {
+      fortschrittSetzen(schrittMerken(aktuell.current, id, schritt)).catch(() => {});
+    },
+    [fortschrittSetzen],
+  );
+
+  const lektionAbschliessen = useCallback(
+    async (l: Lektion, paket: Lektion[]) => {
+      const { fortschritt: neu, ereignisse } = abschliessen(aktuell.current, l, paket, jetzt());
+      await fortschrittSetzen(neu);
+      return ereignisse;
+    },
+    [fortschrittSetzen],
+  );
+
+  const meilensteine = useCallback(
+    async (woche: number) => {
+      const { fortschritt: neu, neu: ids } = meilensteinePruefen(aktuell.current, woche, jetzt());
+      await fortschrittSetzen(neu);
+      return ids;
+    },
+    [fortschrittSetzen],
+  );
+
+  const meilensteineGesehen = useCallback(() => {
+    fortschrittSetzen(gesehen(aktuell.current)).catch(() => {});
+  }, [fortschrittSetzen]);
+
+  const wert = useMemo(
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+  );
+  return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
+}
+
+export function useProfil(): ProfilWert {
+  const w = useContext(Kontext);
+  if (!w) throw new Error("useProfil ausserhalb von ProfilAnbieter");
+  return w;
+}

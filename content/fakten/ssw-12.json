@@ -1,0 +1,41 @@
+{
+  "woche": 12,
+  "mutter": {
+    "text": "Ab etwa der 12. Woche kann sich der Bauch leicht wölben. Wann man etwas sieht, ist von Körper zu Körper verschieden.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Auch bei werdenden Vätern ändern sich Hormone. In einer Studie mit 29 Paaren sank bei den Männern im Lauf der Schwangerschaft das Testosteron.",
+    "quellen": [
+      {
+        "titel": "University of Michigan: Expectant fathers experience prenatal hormone changes",
+        "url": "https://news.umich.edu/expectant-fathers-experience-prenatal-hormone-changes",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Ein Teil des Darms lag einige Wochen lang in der Nabelschnur. Jetzt ist er in den Bauch umgezogen.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.2: Embryonic Development",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

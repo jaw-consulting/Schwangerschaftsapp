@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Camembert oder Brie essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Weichkäse aus Rohmilch besser meiden, weil sich dort Listerien vermehren können. Gut durcherhitzt, zum Beispiel überbacken, ist er okay.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Käse",
+    "Weichkäse",
+    "Rohmilch",
+    "Listerien"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

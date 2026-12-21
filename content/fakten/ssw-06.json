@@ -1,0 +1,36 @@
+{
+  "woche": 6,
+  "mutter": {
+    "text": "Vor einer Schwangerschaft ist die Gebärmutter etwa so gross wie eine Faust. In den nächsten Monaten wächst sie weit darüber hinaus.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.4: Changes During Pregnancy",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Eine Samenzelle braucht rund 64 Tage, bis sie fertig gebildet ist. Ihre Geschichte begann also gut zwei Monate vor der Befruchtung.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Am Rücken schliesst sich gerade eine feine Röhre, das Neuralrohr. Daraus entwickeln sich Gehirn und Rückenmark.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

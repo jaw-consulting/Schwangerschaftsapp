@@ -1,0 +1,249 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useRef, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import Animated, { FadeInDown, useAnimatedStyle, withTiming, ZoomIn } from "react-native-reanimated";
+import { useProfil } from "../../daten/ProfilKontext";
+import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
+import { heute } from "../../logik/datum";
+import { ABZEICHEN, Ereignisse, istAbgeschlossen } from "../../logik/fortschritt";
+import { Antwort, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../../logik/lektion";
+import { standAm, trimesterFuer } from "../../logik/schwangerschaft";
+import { Absatz, Auswahl, EntwurfHinweis, Fuss, Knopf, Seite, SymbolKnopf, Titel } from "../../ui/bausteine";
+import { Fruchtbild, Sproessling } from "../../ui/Bild";
+import { wochenbild } from "../../ui/bilder/fruechte";
+import { farben } from "../../ui/farben";
+import { NotfallHinweis } from "../../ui/NotfallHinweis";
+import { abstand, radius, schrift, text } from "../../ui/stil";
+import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
+import { WischKarte } from "../../ui/WischKarte";
+
+export default function LektionSeite() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { profil, fortschritt } = useProfil();
+  if (!profil) return <ZumEinstieg />;
+  if (profil.beendetAm) return <ZumStart />;
+  const l = findeLektion(inhalte, id);
+  const woche = standAm(profil.termin, heute()).woche;
+  if (!l) {
+    return (
+      <Seite kopf={<Kopf />}>
+        <Absatz>Diese Lektion gibt es nicht mehr.</Absatz>
+      </Seite>
+    );
+  }
+  if (l.ssw > woche) {
+    return (
+      <Seite kopf={<Kopf />}>
+        <Absatz>Diese Lektion passt zu SSW {l.ssw} und öffnet sich, wenn du so weit bist.</Absatz>
+      </Seite>
+    );
+  }
+  return <Ablauf key={l.id} lektionId={l.id} start={fortschritt.angefangen[l.id] ?? 0} />;
+}
+
+/** Schliessen und Fortschritt. Eine Lektion läuft im Vollbild, damit nichts ablenkt. */
+function Kopf({ anteil, beschreibung }: { anteil?: number; beschreibung?: string }) {
+  const router = useRouter();
+  const breite = useAnimatedStyle(() => ({ width: withTiming(`${Math.round((anteil ?? 0) * 100)}%`, { duration: 300 }) }));
+  return (
+    <View style={s.kopf}>
+      <SymbolKnopf name="kreuz" titel="Lektion schliessen" onPress={() => (router.canGoBack() ? router.back() : router.replace("/pfad"))} />
+      {anteil != null && (
+        <View style={s.balken} accessible accessibilityRole="progressbar" accessibilityLabel={beschreibung}>
+          <Animated.View style={[s.fuellung, breite]} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
+  const { profil, fortschritt, lektionSchritt, lektionAbschliessen } = useProfil();
+  const router = useRouter();
+  const l = findeLektion(inhalte, lektionId)!;
+  const p = profil!;
+  const liste = schritte(l);
+  const [nr, setNr] = useState(Math.min(start, liste.length - 1));
+  const [antwort, setAntwort] = useState<Antwort | null>(null);
+  const [ereignisse, setEreignisse] = useState<Ereignisse | null>(null);
+  const [warBereitsFertig] = useState(() => istAbgeschlossen(fortschritt, l.id));
+  const abgeschlossen = useRef(false);
+  const paket = wochenpaket(inhalte, l.ssw, p.land, p.rolle);
+  const schritt = liste[nr];
+
+  useEffect(() => {
+    if (schritt.art !== "ende" || abgeschlossen.current) return;
+    abgeschlossen.current = true;
+    lektionAbschliessen(l, paket)
+      .then(setEreignisse)
+      .catch(() => setEreignisse({ punkte: 0, karte: null, abzeichen: [] }));
+  }, [schritt.art, l, paket, lektionAbschliessen]);
+
+  const weiter = () => {
+    const neu = nr + 1;
+    setNr(neu);
+    setAntwort(null);
+    if (liste[neu].art !== "ende") lektionSchritt(l.id, neu);
+  };
+
+  const naechste = paket.find((x) => x.id !== l.id && !istAbgeschlossen(fortschritt, x.id));
+  const anteil = nr / (liste.length - 1);
+
+  const frage = schritt.art === "frage" ? schritt.frage : null;
+  const richtig = frage != null && antwort != null && istRichtig(frage, antwort);
+  const kopf = <Kopf anteil={anteil} beschreibung={`Schritt ${nr + 1} von ${liste.length}`} />;
+
+  if (schritt.art === "ende") {
+    const karte = ereignisse?.karte ?? null;
+    return (
+      <Seite
+        kopf={kopf}
+        fuss={
+          <Fuss>
+            {naechste && <Knopf titel="Nächste Lektion" onPress={() => router.replace(`/lektion/${naechste.id}`)} />}
+            <Knopf titel="Zum Lernpfad" art={naechste ? "neben" : "haupt"} onPress={() => router.dismissTo("/pfad")} />
+          </Fuss>
+        }
+      >
+        <View style={s.ende}>
+          {karte != null ? (
+            <Animated.View entering={ZoomIn.springify().damping(14)} style={[s.neueKarte, { backgroundColor: wochenbild(karte).feld }]}>
+              <Text style={text.kleinBetont}>SSW {karte}</Text>
+              <Fruchtbild woche={karte} groesse={170} />
+              <Text style={s.neueKarteName}>{wocheninhalt(inhalte, karte, p.land).vergleich}</Text>
+            </Animated.View>
+          ) : (
+            <Animated.View entering={ZoomIn.springify().damping(14)} style={s.jubel}>
+              <Sproessling laune={l.warnzeichen ? "wach" : "froh"} stufe={trimesterFuer(l.ssw)} groesse={190} />
+            </Animated.View>
+          )}
+          <Titel>{karte != null ? "Wochenpaket geschafft!" : "Geschafft!"}</Titel>
+          {ereignisse && (
+            <>
+              {karte != null && <Text style={s.endeText}>Die Wachstumskarte für SSW {karte} liegt jetzt in deinem Album.</Text>}
+              {ereignisse.punkte === 0 && <Text style={s.endeText}>{warBereitsFertig ? "Schön, dass du das noch einmal angeschaut hast." : "Gespeichert."}</Text>}
+              <View style={s.lohn}>
+                {ereignisse.punkte > 0 && <Text style={s.lohnMarke}>+{ereignisse.punkte} Punkte</Text>}
+                {ereignisse.abzeichen.map((a) => (
+                  <Text key={a} style={s.lohnMarke}>
+                    Abzeichen: {ABZEICHEN[a].titel}
+                  </Text>
+                ))}
+              </View>
+            </>
+          )}
+        </View>
+      </Seite>
+    );
+  }
+
+  return (
+    <Seite
+      kopf={kopf}
+      fuss={
+        schritt.art === "karte" ? (
+          <Fuss>
+            <Knopf titel="Weiter" onPress={weiter} />
+          </Fuss>
+        ) : (
+          frage &&
+          antwort != null && (
+            <Animated.View entering={FadeInDown.duration(220)}>
+              <Fuss farbe={richtig ? farben.akzentFlaeche : farben.entwurfFlaeche}>
+                <View accessibilityRole="alert" style={s.antwort}>
+                  <Text style={text.abschnitt}>{rueckmeldung(richtig)}</Text>
+                  {!richtig && <Text style={text.betont}>Richtig ist: {richtigeAntwortText(frage)}.</Text>}
+                  <Text style={s.antwortText}>{frage.erklaerung}</Text>
+                </View>
+                <Knopf titel="Weiter" onPress={weiter} />
+              </Fuss>
+            </Animated.View>
+          )
+        )
+      }
+    >
+      <View style={s.angaben}>
+        <Text style={text.klein}>
+          SSW {l.ssw} · {l.thema}
+        </Text>
+        {l.status === "entwurf" && <EntwurfHinweis text="Entwurf, ungeprüft" />}
+      </View>
+
+      {/* S-5: immer oben, damit niemand am Hinweis vorbeitippt (QA Q-16). */}
+      {l.warnzeichen && <NotfallHinweis land={p.land} />}
+
+      {schritt.art === "karte" && (
+        <>
+          {nr === 0 && (
+            <View style={s.auftakt}>
+              <Titel>{l.titel}</Titel>
+              <Absatz leise>{l.lernziel}</Absatz>
+            </View>
+          )}
+          <Animated.View key={nr} entering={FadeInDown.duration(260)} style={s.blase}>
+            <Text style={s.blasenText}>{schritt.text}</Text>
+            {!l.warnzeichen && <View style={s.spitze} />}
+          </Animated.View>
+          {!l.warnzeichen && <Sproessling stufe={trimesterFuer(l.ssw)} groesse={120} />}
+        </>
+      )}
+
+      {frage && (
+        <Animated.View key={nr} entering={FadeInDown.duration(260)} style={s.frage}>
+          {frage.typ === "quiz" && (
+            <>
+              <Titel>{frage.frage}</Titel>
+              <Auswahl<string>
+                optionen={frage.antworten.map((a, i) => ({ wert: String(i + 1), titel: a }))}
+                wert={antwort == null ? null : String(antwort)}
+                onWahl={(w) => antwort == null && setAntwort(Number(w))}
+                loesung={antwort == null ? undefined : String(frage.richtig)}
+              />
+            </>
+          )}
+          {frage.typ === "wahrfalsch" && (
+            <>
+              <Titel>{frage.aussage}</Titel>
+              <Auswahl<"wahr" | "falsch">
+                optionen={[
+                  { wert: "wahr", titel: "Wahr" },
+                  { wert: "falsch", titel: "Falsch" },
+                ]}
+                wert={antwort == null ? null : antwort ? "wahr" : "falsch"}
+                onWahl={(w) => antwort == null && setAntwort(w === "wahr")}
+                loesung={antwort == null ? undefined : frage.wahr ? "wahr" : "falsch"}
+              />
+            </>
+          )}
+          {frage.typ === "wischen" && (
+            <>
+              <Titel>Okay oder besser meiden?</Titel>
+              <WischKarte aussage={frage.aussage} gesperrt={antwort != null} onWahl={(okay) => antwort == null && setAntwort(okay)} />
+            </>
+          )}
+        </Animated.View>
+      )}
+    </Seite>
+  );
+}
+
+const s = StyleSheet.create({
+  kopf: { flexDirection: "row", alignItems: "center", gap: abstand.xs, paddingLeft: abstand.s, paddingRight: abstand.xl, minHeight: 52 },
+  balken: { flex: 1, height: 12, borderRadius: 6, backgroundColor: farben.rahmen, overflow: "hidden" },
+  fuellung: { height: 12, borderRadius: 6, backgroundColor: farben.spross },
+  angaben: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: abstand.s },
+  auftakt: { gap: abstand.xs },
+  blase: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 22 },
+  blasenText: { fontFamily: schrift.text, fontSize: 20, lineHeight: 30, color: farben.text },
+  spitze: { position: "absolute", bottom: -9, left: 52, width: 20, height: 20, backgroundColor: farben.flaeche, transform: [{ rotate: "45deg" }], borderRadius: 4 },
+  frage: { gap: abstand.xl },
+  antwort: { gap: abstand.xs, paddingTop: abstand.s },
+  antwortText: { ...text.normal, fontSize: 16, lineHeight: 23 },
+  ende: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
+  jubel: { width: 250, height: 250, borderRadius: 125, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
+  neueKarte: { alignItems: "center", borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.xl, paddingHorizontal: abstand.xxl, boxShadow: "0 12px 32px rgba(29, 46, 37, 0.16)" },
+  neueKarteName: { ...text.abschnitt, textAlign: "center" },
+  endeText: { ...text.normal, textAlign: "center" },
+  lohn: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: abstand.s },
+  lohnMarke: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.text, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 7, paddingHorizontal: 14 },
+});

@@ -1,0 +1,46 @@
+{
+  "woche": 4,
+  "mutter": {
+    "text": "Schon wenige Tage nach der Befruchtung bildet der Körper das Hormon hCG. Genau dieses Hormon misst ein Schwangerschaftstest.",
+    "quellen": [
+      {
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.2: Embryonic Development",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Die Hälfte der Erbanlagen kommt vom Vater: 23 Chromosomen stecken in einer einzigen Samenzelle, 23 weitere in der Eizelle der Mutter.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.7: Patterns of Inheritance",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Wenn sich der Keim in der Gebärmutter einnistet, besteht er aus rund 100 Zellen. Aus ihnen entsteht der ganze Körper.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.2: Embryonic Development",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

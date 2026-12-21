@@ -1,0 +1,47 @@
+{
+  "ssw": 13,
+  "reihenfolge": 4,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Den Beckenboden kennenlernen",
+  "lernziel": "Ich weiss, wo mein Beckenboden ist und warum er wichtig ist.",
+  "karten": [
+    {
+      "text": "Der Beckenboden ist eine Muskelschicht unten im Becken, ähnlich wie eine Hängematte. Er trägt deine Organe und jetzt auch dein Baby."
+    },
+    {
+      "text": "Du kannst ihn schon jetzt sanft kennenlernen und trainieren. Eine Hebamme oder Physiotherapeutin zeigt dir gern, wie."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wo liegt der Beckenboden?",
+      "antworten": [
+        "Unten im Becken, wie eine Hängematte",
+        "Im Rücken",
+        "In den Schultern"
+      ],
+      "richtig": 1,
+      "erklaerung": "Genau, unten im Becken."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Den Beckenboden kann man schon in der Schwangerschaft sanft trainieren.",
+      "wahr": true,
+      "erklaerung": "Ja. Sanftes Training ist gut. Lass dir die Übungen am besten zeigen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

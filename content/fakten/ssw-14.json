@@ -1,0 +1,36 @@
+{
+  "woche": 14,
+  "mutter": {
+    "text": "Mütter atmen in der Schwangerschaft tiefer: Mit jedem Atemzug strömt etwa ein Drittel mehr Luft in die Lunge als sonst.",
+    "quellen": [
+      {
+        "titel": "StatPearls: Physiology, Maternal Changes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Bei 75 Schlägen pro Minute schlägt das Herz des Vaters rund 108 000 Mal am Tag.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology: Heart Anatomy",
+        "url": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/04%3A_Fluids_and_Transport/19%3A_The_Cardiovascular_System_-_The_Heart/19.02%3A_Heart_Anatomy",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby kann schon eine Faust machen. Seine Arme und Beine sind noch lang und dünn.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

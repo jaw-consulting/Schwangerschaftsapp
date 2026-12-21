@@ -1,0 +1,213 @@
+import { ReactNode } from "react";
+import { Pressable, ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { APP_NAME } from "../marke";
+import { Zeichen, Symbolname } from "./Bild";
+import { farben } from "./farben";
+import { abstand, radius, schrift, text } from "./stil";
+
+/** Grundgerüst einer Seite. `fuss` bleibt unten stehen, damit die Hauptaktion ohne Scrollen erreichbar ist. */
+export function Seite({ children, kopf, fuss, inTabs }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean }) {
+  return (
+    <SafeAreaView style={s.seite} edges={[...(kopf ? (["top"] as const) : []), ...(inTabs || fuss ? [] : (["bottom"] as const)), "left", "right"]}>
+      {kopf}
+      <ScrollView style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
+        {children}
+      </ScrollView>
+      {fuss}
+    </SafeAreaView>
+  );
+}
+
+/** Fussleiste mit Hauptaktion. */
+export function Fuss({ children, farbe = farben.hintergrund }: { children: ReactNode; farbe?: string }) {
+  return (
+    <SafeAreaView edges={["bottom"]} style={{ backgroundColor: farbe }}>
+      <View style={s.fuss}>{children}</View>
+    </SafeAreaView>
+  );
+}
+
+export function Titel({ children }: { children: ReactNode }) {
+  return (
+    <Text style={text.titel} accessibilityRole="header">
+      {children}
+    </Text>
+  );
+}
+
+export function Zwischentitel({ children }: { children: ReactNode }) {
+  return (
+    <Text style={text.abschnitt} accessibilityRole="header">
+      {children}
+    </Text>
+  );
+}
+
+export function Absatz({ children, leise }: { children: ReactNode; leise?: boolean }) {
+  return <Text style={[text.normal, leise && s.leise]}>{children}</Text>;
+}
+
+export function Knopf({
+  titel,
+  onPress,
+  art = "haupt",
+  deaktiviert,
+  symbol,
+}: {
+  titel: string;
+  onPress: () => void;
+  /** "notruf" ist nur für den Anruf bei der Notrufnummer. */
+  art?: "haupt" | "neben" | "gefahr" | "notruf";
+  deaktiviert?: boolean;
+  symbol?: Symbolname;
+}) {
+  const farbe = art === "haupt" || art === "notruf" ? farben.akzentText : art === "gefahr" ? farben.notfall : farben.akzent;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!deaktiviert }}
+      disabled={deaktiviert}
+      onPress={onPress}
+      style={({ pressed }) => [
+        s.knopf,
+        art === "neben" && s.knopfNeben,
+        art === "gefahr" && s.knopfGefahr,
+        art === "notruf" && s.knopfNotruf,
+        deaktiviert && s.knopfAus,
+        pressed && (art === "haupt" ? s.hauptGedrueckt : s.gedrueckt),
+      ]}
+    >
+      {symbol && <Zeichen name={symbol} farbe={farbe} groesse={20} />}
+      <Text style={[s.knopfText, { color: farbe }]}>{titel}</Text>
+    </Pressable>
+  );
+}
+
+/** Runder Knopf nur mit Zeichen, 44 Punkte Tippfläche. */
+export function SymbolKnopf({ name, titel, onPress, farbe = farben.text }: { name: Symbolname; titel: string; onPress: () => void; farbe?: string }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={titel} onPress={onPress} hitSlop={4} style={({ pressed }) => [s.symbolKnopf, pressed && s.gedrueckt]}>
+      <Zeichen name={name} farbe={farbe} />
+    </Pressable>
+  );
+}
+
+/** Zeile, die auf eine andere Seite führt. */
+export function Listenzeile({ titel, wert, onPress, farbe = farben.text }: { titel: string; wert?: string; onPress?: () => void; farbe?: string }) {
+  return (
+    <Pressable disabled={!onPress} accessibilityRole={onPress ? "button" : undefined} onPress={onPress} style={({ pressed }) => [s.zeile, pressed && s.gedrueckt]}>
+      <Text style={[text.normal, { color: farbe, flexShrink: 0 }]}>{titel}</Text>
+      <View style={s.zeileRechts}>
+        {wert && <Text style={s.zeileWert}>{wert}</Text>}
+        {onPress && <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />}
+      </View>
+    </Pressable>
+  );
+}
+
+export function Auswahl<T extends string>({
+  optionen,
+  wert,
+  onWahl,
+  loesung,
+}: {
+  optionen: { wert: T; titel: string }[];
+  wert: T | null;
+  onWahl: (w: T) => void;
+  /** Nach der Antwort: die richtige Option wird mit Haken gezeigt. */
+  loesung?: T;
+}) {
+  return (
+    <View style={s.auswahl} accessibilityRole="radiogroup">
+      {optionen.map((o) => {
+        const aktiv = o.wert === wert;
+        const richtig = loesung === o.wert;
+        return (
+          <Pressable
+            key={o.wert}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: aktiv }}
+            onPress={() => onWahl(o.wert)}
+            style={({ pressed }) => [s.option, aktiv && s.optionAktiv, richtig && s.optionRichtig, pressed && s.gedrueckt]}
+          >
+            <Text style={[text.betont, s.optionText]}>{o.titel}</Text>
+            <View style={[s.punkt, aktiv && s.punktAktiv, richtig && s.punktRichtig]}>
+              {richtig ? <Zeichen name="haken" farbe={farben.akzentText} groesse={16} stark /> : aktiv ? <View style={s.punktKern} /> : null}
+            </View>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function Karte({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[s.karte, style]}>{children}</View>;
+}
+
+export function EntwurfHinweis({ text: hinweis = "Entwurf: Inhalt noch nicht fachlich geprüft" }: { text?: string }) {
+  return (
+    <View style={s.entwurf}>
+      <Text style={s.entwurfText}>{hinweis}</Text>
+    </View>
+  );
+}
+
+export function KeinErsatzHinweis() {
+  return <Text style={text.klein}>{APP_NAME} gibt allgemeine Informationen und ersetzt keine Beratung durch deine Ärztin, deinen Arzt oder deine Hebamme.</Text>;
+}
+
+const s = StyleSheet.create({
+  seite: { flex: 1, backgroundColor: farben.hintergrund },
+  rolle: { flex: 1 },
+  inhalt: { padding: abstand.xl, gap: abstand.l, flexGrow: 1 },
+  fuss: { paddingHorizontal: abstand.xl, paddingTop: abstand.m, paddingBottom: abstand.l, gap: abstand.m },
+  leise: { color: farben.textLeise },
+  knopf: {
+    minHeight: 54,
+    flexDirection: "row",
+    gap: abstand.s,
+    backgroundColor: farben.akzent,
+    borderRadius: radius.voll,
+    paddingVertical: 13,
+    paddingHorizontal: 22,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  knopfNeben: { backgroundColor: farben.akzentFlaeche },
+  knopfGefahr: { backgroundColor: farben.notfallFlaeche },
+  knopfNotruf: { backgroundColor: farben.notfall },
+  knopfAus: { opacity: 0.4 },
+  gedrueckt: { opacity: 0.65 },
+  hauptGedrueckt: { backgroundColor: farben.akzentDunkel },
+  knopfText: { fontFamily: schrift.titel, fontSize: 18, lineHeight: 23, textAlign: "center", flexShrink: 1 },
+  symbolKnopf: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  zeile: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m, paddingVertical: abstand.s },
+  zeileRechts: { flexDirection: "row", alignItems: "center", gap: abstand.xs, flexShrink: 1 },
+  zeileWert: { ...text.normal, color: farben.textLeise, textAlign: "right", flexShrink: 1 },
+  auswahl: { gap: 10 },
+  option: {
+    minHeight: 60,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: abstand.m,
+    borderWidth: 2,
+    borderColor: farben.rahmen,
+    borderRadius: radius.m,
+    borderCurve: "continuous",
+    paddingVertical: abstand.m,
+    paddingHorizontal: abstand.l,
+    backgroundColor: farben.flaeche,
+  },
+  optionAktiv: { borderColor: farben.akzent },
+  optionRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzentFlaeche },
+  optionText: { flex: 1 },
+  punkt: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: farben.rahmen, alignItems: "center", justifyContent: "center" },
+  punktAktiv: { borderColor: farben.akzent },
+  punktRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzent },
+  punktKern: { width: 12, height: 12, borderRadius: 6, backgroundColor: farben.akzent },
+  karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.xl, gap: abstand.m },
+  entwurf: { backgroundColor: farben.entwurfFlaeche, borderRadius: radius.voll, paddingVertical: 5, paddingHorizontal: 12, alignSelf: "flex-start" },
+  entwurfText: { fontFamily: schrift.textFett, color: farben.entwurf, fontSize: 13, lineHeight: 18 },
+});

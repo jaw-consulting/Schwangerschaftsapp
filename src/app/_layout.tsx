@@ -1,0 +1,61 @@
+import { Figtree_400Regular } from "@expo-google-fonts/figtree/400Regular";
+import { Figtree_600SemiBold } from "@expo-google-fonts/figtree/600SemiBold";
+import { Gabarito_700Bold } from "@expo-google-fonts/gabarito/700Bold";
+import { useFonts } from "expo-font";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { ProfilAnbieter, useProfil } from "../daten/ProfilKontext";
+import { farben } from "../ui/farben";
+import { schrift } from "../ui/stil";
+
+SplashScreen.preventAutoHideAsync();
+
+function Navigation() {
+  const { geladen } = useProfil();
+  const [schriftDa, schriftFehler] = useFonts({ Gabarito_700Bold, Figtree_400Regular, Figtree_600SemiBold });
+  // Fehlt eine Schrift, läuft die App mit der Systemschrift weiter.
+  const bereit = geladen && (schriftDa || schriftFehler != null);
+
+  useEffect(() => {
+    if (bereit) SplashScreen.hide();
+  }, [bereit]);
+
+  // Ohne Profil leiten die Seiten selbst zum Einstieg um (siehe ui/umleitung.tsx).
+  if (!bereit) return null;
+
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: farben.hintergrund },
+        headerTintColor: farben.text,
+        headerTitleStyle: { fontFamily: schrift.titel, fontSize: 19 },
+        headerTitleAlign: "center",
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: farben.hintergrund },
+        headerBackButtonDisplayMode: "minimal",
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="einstieg" options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen name="einstellungen" options={{ title: "Einstellungen" }} />
+      <Stack.Screen name="termin" options={{ title: "Geburtstermin ändern" }} />
+      <Stack.Screen name="erinnerungen" options={{ title: "Erinnerungen" }} />
+      <Stack.Screen name="entwicklung" options={{ title: "Wie dein Baby wächst" }} />
+      <Stack.Screen name="lektion/[id]" options={{ headerShown: false }} />
+      <Stack.Screen name="beenden" options={{ title: "" }} />
+      <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
+      <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />
+    </Stack>
+  );
+}
+
+export default function Wurzel() {
+  return (
+    <ProfilAnbieter>
+      <StatusBar style="dark" />
+      <Navigation />
+    </ProfilAnbieter>
+  );
+}

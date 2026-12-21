@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Räucherlachs essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Kalt geräucherter Fisch wie Räucherlachs besser meiden, weil er Listerien enthalten kann. In einem warmen Gericht gut durcherhitzt ist er okay.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Fisch",
+    "Lachs",
+    "geräuchert",
+    "Listerien"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

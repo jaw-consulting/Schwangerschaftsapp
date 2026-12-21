@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Salami essen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Rohe Wurst wie Salami, Landjäger oder Rohschinken besser meiden, weil sie Erreger wie Toxoplasmen enthalten kann. Auf einer heissen Pizza mitgebacken ist sie okay.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Wurst",
+    "Rohschinken",
+    "Landjäger",
+    "Toxoplasmose"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

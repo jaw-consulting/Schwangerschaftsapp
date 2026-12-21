@@ -1,0 +1,36 @@
+{
+  "woche": 18,
+  "mutter": {
+    "text": "Viele Mütter spüren zwischen der 16. und 20. Woche die ersten Bewegungen. Wer schon einmal schwanger war, merkt sie oft rund zwei Wochen früher.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Entwicklungsstadien des Fötus",
+        "url": "https://www.msdmanuals.com/de-de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/entwicklungsstadien-des-f%C3%B6tus",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Der Kopf einer Samenzelle ist nur etwa 5 Tausendstel Millimeter lang. Rund 200 davon passen hintereinander auf einen Millimeter.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Das Baby beginnt vielleicht schon, Geräusche zu hören. Auch sein Verdauungssystem hat die Arbeit aufgenommen.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, second trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

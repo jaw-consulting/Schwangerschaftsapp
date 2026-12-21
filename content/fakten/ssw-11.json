@@ -1,0 +1,41 @@
+{
+  "woche": 11,
+  "mutter": {
+    "text": "Auch die Schleimhäute in der Nase können in der Schwangerschaft anschwellen. Die Nase ist dann öfter zu, und manchmal klingt sogar die Stimme etwas anders.",
+    "quellen": [
+      {
+        "titel": "MSD Manual: Körperliche Veränderungen während der Schwangerschaft",
+        "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/normale-schwangerschaft/k%C3%B6rperliche-ver%C3%A4nderungen-w%C3%A4hrend-der-schwangerschaft",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "In der Pubertät wächst bei Jungen der Kehlkopf, und die Stimmlippen werden länger und dicker. Deshalb wird die Stimme tiefer.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 27.3: Development of the Reproductive Systems",
+        "url": "https://openstax.org/books/anatomy-and-physiology/pages/27-3-development-of-the-male-and-female-reproductive-systems",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Im Kiefer bilden sich schon die Anlagen für die Milchzähne. Zu sehen sind die ersten Zähne erst lange nach der Geburt.",
+    "quellen": [
+      {
+        "titel": "Mayo Clinic: Fetal development, first trimester",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

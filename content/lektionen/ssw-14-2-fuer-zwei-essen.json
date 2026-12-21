@@ -1,0 +1,47 @@
+{
+  "ssw": 14,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Für zwei essen?",
+  "lernziel": "Ich weiss, worauf es beim Essen jetzt ankommt.",
+  "karten": [
+    {
+      "text": "Du musst nicht für zwei essen. Der Energiebedarf steigt nur leicht und vor allem später in der Schwangerschaft."
+    },
+    {
+      "text": "Wichtiger als die Menge ist die Abwechslung: Gemüse, Obst, Vollkorn, Milchprodukte und genug trinken."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schwangere müssen jetzt doppelt so viel essen.",
+      "wahr": false,
+      "erklaerung": "Viele denken das. Tatsächlich steigt der Bedarf nur leicht."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was zählt beim Essen jetzt besonders?",
+      "antworten": [
+        "Abwechslung",
+        "Möglichst viel",
+        "Möglichst wenig"
+      ],
+      "richtig": 1,
+      "erklaerung": "Abwechslungsreich essen versorgt dich und dein Baby gut."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

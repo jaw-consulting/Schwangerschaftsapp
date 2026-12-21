@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Kaffee trinken?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "In Massen ja, zum Beispiel bis zu zwei Tassen am Tag. Denk daran, dass auch Schwarztee, grüner Tee, Cola und Energydrinks Koffein enthalten. Energydrinks besser ganz meiden.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Koffein",
+    "Tee",
+    "Espresso",
+    "Cola"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
+      "url": null,
+      "abgerufenAm": null
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

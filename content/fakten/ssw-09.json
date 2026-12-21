@@ -1,0 +1,36 @@
+{
+  "woche": 9,
+  "mutter": {
+    "text": "Seit etwa der 5. Woche steigt das Hormon Prolaktin. Es bereitet die Brust aufs Stillen vor und erreicht später das 10- bis 20-Fache des üblichen Werts.",
+    "quellen": [
+      {
+        "titel": "OpenStax Anatomy and Physiology 28.6: Lactation",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-6-lactation",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "vater": {
+    "text": "Manche werdenden Väter spüren die Schwangerschaft mit: Ihnen ist übel, oder der Appetit verändert sich. Fachleute nennen das Couvade.",
+    "quellen": [
+      {
+        "titel": "Bakermans-Kranenburg et al. 2019: Birth of a Father",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6919930",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "kind": {
+    "text": "Jetzt entstehen die Haarwurzeln und die Brustwarzen. Alle lebenswichtigen Organe haben begonnen zu wachsen.",
+    "quellen": [
+      {
+        "titel": "MedlinePlus: Fetal development",
+        "url": "https://medlineplus.gov/ency/article/002398.htm",
+        "abgerufenAm": "2026-12-21"
+      }
+    ]
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
