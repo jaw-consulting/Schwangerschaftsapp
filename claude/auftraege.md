@@ -73,7 +73,6 @@ Vom CPO. Nur für Funktionen mit Status "bestätigt" in spec.md. Rückfragen bit
 - **Geprüft:** 40 automatische Tests, Typprüfung, Lint; iOS- und Android-Build; kompletter Ablauf im Browser (Einstieg → 5 Lektionen → Karte/Abzeichen → S-1 → Sperre).
 - **Bitte fachlich prüfen lassen:** alle Lektionstexte und der Notfall-Satz auf der Ruheseite ("Bei starken Blutungen, starken Schmerzen oder Fieber: sofort Ärztin, Hebamme oder Notruf").
 
-<<<<<<< HEAD
 ## Auftrag 3 (21.12.2026): "Darf ich ...?"-Suche (F-05)
 
 Erteilt vom Koordinator am 21.12.2026 direkt an die Entwicklung; hier nachgetragen.
@@ -88,7 +87,7 @@ Erteilt vom Koordinator am 21.12.2026 direkt an die Entwicklung; hier nachgetrag
 - Redaktionsleitfaden Abschnitt 3 (Vorlage "Darf ich ...?": Frage, Kurzantwort Ja/Nein/Mit Vorsicht, Erklärung max. 60 Wörter, Land, Quellen, geprüft von/am; Medikamente nie Dosierungen, immer "Frag deine Ärztin, Hebamme oder Apotheke").
 
 **Stand:** gebaut auf Branch `auftrag-2-lernpfad` (Commit 79d77cb), Prüfung siehe claude/qa-bericht.md, Prüfung 3.
-=======
+
 ## Auftrag 4 (21.12.2026): Sanfte Erinnerungen
 
 **Warum diese Funktion:** Auftrag der Koordination vom 21.12.: die nächste bestätigte Funktion mit geklärten Abläufen und Sonderfällen, die ohne Store-Konten, Server oder App-Kennung baubar ist. F-09 erfüllt das als einzige vollständig (A-5 bestätigt, lokale Benachrichtigungen brauchen keinen Server). Nicht gewählt, weil etwas fehlt: F-07 Partner und F-12 Verschenken brauchen Konto und Server (A-1), F-10 Kurse und der Folgekurs-Teil von A-6 brauchen Bezahlung, F-06 PDFs und F-13 Brief ans Baby brauchen erst Inhalte (PDFs bzw. Wochenfragen), A-6 Geburt braucht die Urkunde für beide Eltern (Partner) und die offene Rabatthöhe.
@@ -105,4 +104,3 @@ Erteilt vom Koordinator am 21.12.2026 direkt an die Entwicklung; hier nachgetrag
 **Nicht in diesem Auftrag:** Push vom Server, Erinnerungen für Partner:in (folgt mit F-07).
 
 **Fertig, wenn:** Einstieg, Einstellungen und S-1 verhalten sich wie oben, Tests grün, iOS-/Android-Bundle baut. Gerätetest der Benachrichtigungen selbst braucht einen Testbuild (F13/F14).
->>>>>>> origin/main
