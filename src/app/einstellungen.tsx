@@ -1,13 +1,14 @@
-import { Link, useRouter } from "expo-router";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Alert, StyleSheet, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { alsText } from "../logik/datum";
 import { endeEintrag } from "../logik/texte";
-import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
-import { ZumEinstieg, ZumStart } from "../ui/umleitung";
-import { farben } from "../ui/farben";
 import { APP_NAME } from "../marke";
+import { Absatz, Karte, Knopf, Listenzeile, Seite } from "../ui/bausteine";
+import { farben } from "../ui/farben";
+import { abstand } from "../ui/stil";
+import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 export default function Einstellungen() {
   const { profil, datenLoeschen } = useProfil();
@@ -39,25 +40,21 @@ export default function Einstellungen() {
 
   return (
     <Seite>
-      <Karte>
-        <Zeile name="Land" wert={landinfo(inhalte, profil.land).name} />
-        <Zeile name="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} />
-        <Zeile name="Geburtstermin" wert={alsText(profil.termin)} />
-        <Link href="/termin" style={s.link}>
-          Geburtstermin ändern
-        </Link>
+      <Karte style={s.liste}>
+        <Listenzeile titel="Geburtstermin" wert={alsText(profil.termin)} onPress={() => router.push("/termin")} />
+        <View style={s.linie} />
+        <Listenzeile titel="Land" wert={landinfo(inhalte, profil.land).name} />
+        <View style={s.linie} />
+        <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} />
       </Karte>
 
-      <Link href="/notfall" style={[s.link, { color: farben.notfall }]}>
-        Warnzeichen & Notfall
-      </Link>
-      <Link href="/datenschutz" style={s.link}>
-        Datenschutz
-      </Link>
-
-      <Link href="/beenden" style={s.leiseLink}>
-        {endeEintrag(profil.rolle)}
-      </Link>
+      <Karte style={s.liste}>
+        <Listenzeile titel="Warnzeichen & Notfall" farbe={farben.notfall} onPress={() => router.push("/notfall")} />
+        <View style={s.linie} />
+        <Listenzeile titel="Datenschutz" onPress={() => router.push("/datenschutz")} />
+        <View style={s.linie} />
+        <Listenzeile titel={endeEintrag(profil.rolle)} onPress={() => router.push("/beenden")} />
+      </Karte>
 
       <View style={s.loeschen}>
         <Absatz leise>Deine Daten liegen nur auf diesem Gerät. Wenn du sie löschst, startet {APP_NAME} wieder mit dem Einstieg.</Absatz>
@@ -67,20 +64,8 @@ export default function Einstellungen() {
   );
 }
 
-function Zeile({ name, wert }: { name: string; wert: string }) {
-  return (
-    <View style={s.zeile}>
-      <Text style={s.name}>{name}</Text>
-      <Text style={s.wert}>{wert}</Text>
-    </View>
-  );
-}
-
 const s = StyleSheet.create({
-  zeile: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
-  name: { fontSize: 15, color: farben.textLeise },
-  wert: { fontSize: 15, color: farben.text, fontWeight: "600", flexShrink: 1, textAlign: "right" },
-  link: { color: farben.akzent, fontSize: 16 },
-  leiseLink: { color: farben.textLeise, fontSize: 15 },
-  loeschen: { gap: 10, marginTop: 16 },
+  liste: { paddingVertical: abstand.xs, gap: 0 },
+  linie: { height: 1, backgroundColor: farben.rahmen },
+  loeschen: { gap: abstand.m, marginTop: abstand.s },
 });

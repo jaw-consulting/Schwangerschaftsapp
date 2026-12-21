@@ -1,15 +1,19 @@
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import Animated, { FadeInDown, useAnimatedStyle, withTiming, ZoomIn } from "react-native-reanimated";
 import { useProfil } from "../../daten/ProfilKontext";
-import { inhalte, lektion as findeLektion, wochenpaket } from "../../inhalte";
+import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, Ereignisse, istAbgeschlossen } from "../../logik/fortschritt";
 import { Antwort, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../../logik/lektion";
-import { standAm } from "../../logik/schwangerschaft";
-import { Absatz, Auswahl, EntwurfHinweis, Karte, Knopf, Seite } from "../../ui/bausteine";
+import { standAm, trimesterFuer } from "../../logik/schwangerschaft";
+import { Absatz, Auswahl, EntwurfHinweis, Fuss, Knopf, Seite, SymbolKnopf, Titel } from "../../ui/bausteine";
+import { Fruchtbild, Sproessling } from "../../ui/Bild";
+import { wochenbild } from "../../ui/bilder/fruechte";
 import { farben } from "../../ui/farben";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
+import { abstand, radius, schrift, text } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
 import { WischKarte } from "../../ui/WischKarte";
 
@@ -22,19 +26,35 @@ export default function LektionSeite() {
   const woche = standAm(profil.termin, heute()).woche;
   if (!l) {
     return (
-      <Seite>
+      <Seite kopf={<Kopf />}>
         <Absatz>Diese Lektion gibt es nicht mehr.</Absatz>
       </Seite>
     );
   }
   if (l.ssw > woche) {
     return (
-      <Seite>
+      <Seite kopf={<Kopf />}>
         <Absatz>Diese Lektion passt zu SSW {l.ssw} und öffnet sich, wenn du so weit bist.</Absatz>
       </Seite>
     );
   }
   return <Ablauf key={l.id} lektionId={l.id} start={fortschritt.angefangen[l.id] ?? 0} />;
+}
+
+/** Schliessen und Fortschritt. Eine Lektion läuft im Vollbild, damit nichts ablenkt. */
+function Kopf({ anteil, beschreibung }: { anteil?: number; beschreibung?: string }) {
+  const router = useRouter();
+  const breite = useAnimatedStyle(() => ({ width: withTiming(`${Math.round((anteil ?? 0) * 100)}%`, { duration: 300 }) }));
+  return (
+    <View style={s.kopf}>
+      <SymbolKnopf name="kreuz" titel="Lektion schliessen" onPress={() => (router.canGoBack() ? router.back() : router.replace("/pfad"))} />
+      {anteil != null && (
+        <View style={s.balken} accessible accessibilityRole="progressbar" accessibilityLabel={beschreibung}>
+          <Animated.View style={[s.fuellung, breite]} />
+        </View>
+      )}
+    </View>
+  );
 }
 
 function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
@@ -69,40 +89,118 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
   const naechste = paket.find((x) => x.id !== l.id && !istAbgeschlossen(fortschritt, x.id));
   const anteil = nr / (liste.length - 1);
 
+  const frage = schritt.art === "frage" ? schritt.frage : null;
+  const richtig = frage != null && antwort != null && istRichtig(frage, antwort);
+  const kopf = <Kopf anteil={anteil} beschreibung={`Schritt ${nr + 1} von ${liste.length}`} />;
+
+  if (schritt.art === "ende") {
+    const karte = ereignisse?.karte ?? null;
+    return (
+      <Seite
+        kopf={kopf}
+        fuss={
+          <Fuss>
+            {naechste && <Knopf titel="Nächste Lektion" onPress={() => router.replace(`/lektion/${naechste.id}`)} />}
+            <Knopf titel="Zum Lernpfad" art={naechste ? "neben" : "haupt"} onPress={() => router.dismissTo("/pfad")} />
+          </Fuss>
+        }
+      >
+        <View style={s.ende}>
+          {karte != null ? (
+            <Animated.View entering={ZoomIn.springify().damping(14)} style={[s.neueKarte, { backgroundColor: wochenbild(karte).feld }]}>
+              <Text style={text.kleinBetont}>SSW {karte}</Text>
+              <Fruchtbild woche={karte} groesse={170} />
+              <Text style={s.neueKarteName}>{wocheninhalt(inhalte, karte, p.land).vergleich}</Text>
+            </Animated.View>
+          ) : (
+            <Animated.View entering={ZoomIn.springify().damping(14)} style={s.jubel}>
+              <Sproessling laune={l.warnzeichen ? "wach" : "froh"} stufe={trimesterFuer(l.ssw)} groesse={190} />
+            </Animated.View>
+          )}
+          <Titel>{karte != null ? "Wochenpaket geschafft!" : "Geschafft!"}</Titel>
+          {ereignisse && (
+            <>
+              {karte != null && <Text style={s.endeText}>Die Wachstumskarte für SSW {karte} liegt jetzt in deinem Album.</Text>}
+              {ereignisse.punkte === 0 && <Text style={s.endeText}>{warBereitsFertig ? "Schön, dass du das noch einmal angeschaut hast." : "Gespeichert."}</Text>}
+              <View style={s.lohn}>
+                {ereignisse.punkte > 0 && <Text style={s.lohnMarke}>+{ereignisse.punkte} Punkte</Text>}
+                {ereignisse.abzeichen.map((a) => (
+                  <Text key={a} style={s.lohnMarke}>
+                    Abzeichen: {ABZEICHEN[a].titel}
+                  </Text>
+                ))}
+              </View>
+            </>
+          )}
+        </View>
+      </Seite>
+    );
+  }
+
   return (
-    <Seite>
-      <Stack.Screen options={{ title: l.titel, headerBackTitle: "Schliessen" }} />
-      <View style={s.balken} accessibilityLabel={`Schritt ${nr + 1} von ${liste.length}`}>
-        <View style={[s.fuellung, { width: `${Math.round(anteil * 100)}%` }]} />
+    <Seite
+      kopf={kopf}
+      fuss={
+        schritt.art === "karte" ? (
+          <Fuss>
+            <Knopf titel="Weiter" onPress={weiter} />
+          </Fuss>
+        ) : (
+          frage &&
+          antwort != null && (
+            <Animated.View entering={FadeInDown.duration(220)}>
+              <Fuss farbe={richtig ? farben.akzentFlaeche : farben.entwurfFlaeche}>
+                <View accessibilityRole="alert" style={s.antwort}>
+                  <Text style={text.abschnitt}>{rueckmeldung(richtig)}</Text>
+                  {!richtig && <Text style={text.betont}>Richtig ist: {richtigeAntwortText(frage)}.</Text>}
+                  <Text style={s.antwortText}>{frage.erklaerung}</Text>
+                </View>
+                <Knopf titel="Weiter" onPress={weiter} />
+              </Fuss>
+            </Animated.View>
+          )
+        )
+      }
+    >
+      <View style={s.angaben}>
+        <Text style={text.klein}>
+          SSW {l.ssw} · {l.thema}
+        </Text>
+        {l.status === "entwurf" && <EntwurfHinweis text="Entwurf, ungeprüft" />}
       </View>
-      {l.status === "entwurf" && <EntwurfHinweis text="Entwurf, ungeprüft" />}
-      {l.warnzeichen && <NotfallHinweis land={p.land} />}
 
       {schritt.art === "karte" && (
         <>
-          {nr === 0 && <Text style={s.lernziel}>{l.lernziel}</Text>}
-          <Karte>
-            <Text style={s.kartenText}>{schritt.text}</Text>
-          </Karte>
-          <Knopf titel="Weiter" onPress={weiter} />
+          {nr === 0 && (
+            <View style={s.auftakt}>
+              <Titel>{l.titel}</Titel>
+              <Absatz leise>{l.lernziel}</Absatz>
+            </View>
+          )}
+          <Animated.View key={nr} entering={FadeInDown.duration(260)} style={s.blase}>
+            <Text style={s.blasenText}>{schritt.text}</Text>
+            {!l.warnzeichen && <View style={s.spitze} />}
+          </Animated.View>
+          {!l.warnzeichen && <Sproessling stufe={trimesterFuer(l.ssw)} groesse={120} />}
         </>
       )}
 
-      {schritt.art === "frage" && (
-        <>
-          {schritt.frage.typ === "quiz" && (
+      {frage && (
+        <Animated.View key={nr} entering={FadeInDown.duration(260)} style={s.frage}>
+          {frage.typ === "quiz" && (
             <>
-              <Text style={s.frage}>{schritt.frage.frage}</Text>
+              <Titel>{frage.frage}</Titel>
               <Auswahl<string>
-                optionen={schritt.frage.antworten.map((a, i) => ({ wert: String(i + 1), titel: a }))}
+                optionen={frage.antworten.map((a, i) => ({ wert: String(i + 1), titel: a }))}
                 wert={antwort == null ? null : String(antwort)}
                 onWahl={(w) => antwort == null && setAntwort(Number(w))}
+                loesung={antwort == null ? undefined : String(frage.richtig)}
               />
             </>
           )}
-          {schritt.frage.typ === "wahrfalsch" && (
+          {frage.typ === "wahrfalsch" && (
             <>
-              <Text style={s.frage}>{schritt.frage.aussage}</Text>
+              <Titel>{frage.aussage}</Titel>
               <Auswahl<"wahr" | "falsch">
                 optionen={[
                   { wert: "wahr", titel: "Wahr" },
@@ -110,63 +208,41 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
                 ]}
                 wert={antwort == null ? null : antwort ? "wahr" : "falsch"}
                 onWahl={(w) => antwort == null && setAntwort(w === "wahr")}
+                loesung={antwort == null ? undefined : frage.wahr ? "wahr" : "falsch"}
               />
             </>
           )}
-          {schritt.frage.typ === "wischen" && (
+          {frage.typ === "wischen" && (
             <>
-              <Text style={s.frage}>Okay oder besser meiden?</Text>
-              <WischKarte aussage={schritt.frage.aussage} gesperrt={antwort != null} onWahl={(okay) => antwort == null && setAntwort(okay)} />
+              <Titel>Okay oder besser meiden?</Titel>
+              <WischKarte aussage={frage.aussage} gesperrt={antwort != null} onWahl={(okay) => antwort == null && setAntwort(okay)} />
             </>
           )}
-
-          {antwort != null && (
-            <View style={[s.antwort, istRichtig(schritt.frage, antwort) ? s.richtig : s.danebenBox]} accessibilityRole="alert">
-              <Text style={s.antwortTitel}>{rueckmeldung(istRichtig(schritt.frage, antwort))}</Text>
-              {!istRichtig(schritt.frage, antwort) && <Text style={s.antwortText}>Richtig ist: {richtigeAntwortText(schritt.frage)}.</Text>}
-              <Text style={s.antwortText}>{schritt.frage.erklaerung}</Text>
-            </View>
-          )}
-          {antwort != null && <Knopf titel="Weiter" onPress={weiter} />}
-        </>
+        </Animated.View>
       )}
 
-      {schritt.art === "ende" && (
-        <>
-          <Text style={s.geschafft}>Geschafft!</Text>
-          {ereignisse && (
-            <Karte>
-              {ereignisse.punkte > 0 ? (
-                <Text style={s.kartenText}>+{ereignisse.punkte} Punkte</Text>
-              ) : (
-                <Text style={s.kartenText}>{warBereitsFertig ? "Schön, dass du das noch einmal angeschaut hast." : "Gespeichert."}</Text>
-              )}
-              {ereignisse.karte != null && <Text style={s.kartenText}>Neue Wachstumskarte für SSW {ereignisse.karte} in deinem Album.</Text>}
-              {ereignisse.abzeichen.map((a) => (
-                <Text key={a} style={s.kartenText}>
-                  Abzeichen: {ABZEICHEN[a].titel}
-                </Text>
-              ))}
-            </Karte>
-          )}
-          {naechste && <Knopf titel="Nächste Lektion" onPress={() => router.replace(`/lektion/${naechste.id}`)} />}
-          <Knopf titel="Zum Lernpfad" art={naechste ? "neben" : "haupt"} onPress={() => router.replace("/pfad")} />
-        </>
-      )}
+      {l.warnzeichen && <NotfallHinweis land={p.land} />}
     </Seite>
   );
 }
 
 const s = StyleSheet.create({
-  balken: { height: 8, borderRadius: 4, backgroundColor: farben.rahmen, overflow: "hidden" },
-  fuellung: { height: 8, backgroundColor: farben.akzent },
-  lernziel: { fontSize: 15, color: farben.textLeise, fontStyle: "italic" },
-  kartenText: { fontSize: 17, lineHeight: 25, color: farben.text },
-  frage: { fontSize: 20, fontWeight: "700", color: farben.text },
-  antwort: { borderRadius: 14, padding: 14, gap: 6 },
-  richtig: { backgroundColor: "#EAF4EC" },
-  danebenBox: { backgroundColor: farben.entwurfFlaeche },
-  antwortTitel: { fontSize: 16, fontWeight: "700", color: farben.text },
-  antwortText: { fontSize: 15, lineHeight: 21, color: farben.text },
-  geschafft: { fontSize: 28, fontWeight: "700", color: farben.text, textAlign: "center", marginTop: 12 },
+  kopf: { flexDirection: "row", alignItems: "center", gap: abstand.xs, paddingLeft: abstand.s, paddingRight: abstand.xl, minHeight: 52 },
+  balken: { flex: 1, height: 12, borderRadius: 6, backgroundColor: farben.rahmen, overflow: "hidden" },
+  fuellung: { height: 12, borderRadius: 6, backgroundColor: farben.spross },
+  angaben: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: abstand.s },
+  auftakt: { gap: abstand.xs },
+  blase: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 22 },
+  blasenText: { fontFamily: schrift.text, fontSize: 20, lineHeight: 30, color: farben.text },
+  spitze: { position: "absolute", bottom: -9, left: 52, width: 20, height: 20, backgroundColor: farben.flaeche, transform: [{ rotate: "45deg" }], borderRadius: 4 },
+  frage: { gap: abstand.xl },
+  antwort: { gap: abstand.xs, paddingTop: abstand.s },
+  antwortText: { ...text.normal, fontSize: 16, lineHeight: 23 },
+  ende: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
+  jubel: { width: 250, height: 250, borderRadius: 125, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
+  neueKarte: { alignItems: "center", borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.xl, paddingHorizontal: abstand.xxl, boxShadow: "0 12px 32px rgba(29, 46, 37, 0.16)" },
+  neueKarteName: { ...text.abschnitt, textAlign: "center" },
+  endeText: { ...text.normal, textAlign: "center" },
+  lohn: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: abstand.s },
+  lohnMarke: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.text, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 7, paddingHorizontal: 14 },
 });

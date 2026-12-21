@@ -4,6 +4,7 @@ import { Kalenderdatum, alsText, ausEingabe, eingabeFormatieren, heute } from ".
 import { pruefeTermin, terminAusPeriode } from "../logik/schwangerschaft";
 import { Absatz, Auswahl, Knopf } from "./bausteine";
 import { farben } from "./farben";
+import { radius, schrift, text as textstil } from "./stil";
 import { APP_NAME } from "../marke";
 
 type Art = "termin" | "periode";
@@ -75,8 +76,8 @@ export function TerminEingabe({
 }
 
 const s = StyleSheet.create({
-  box: { gap: 12 },
-  label: { fontSize: 15, fontWeight: "600", color: farben.text },
-  feld: { borderWidth: 1, borderColor: farben.rahmen, borderRadius: 12, padding: 14, fontSize: 18, backgroundColor: farben.flaeche, color: farben.text },
-  fehler: { color: farben.notfall, fontSize: 15 },
+  box: { gap: 14 },
+  label: { ...textstil.betont, marginTop: 6 },
+  feld: { borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.m, borderCurve: "continuous", padding: 14, fontFamily: schrift.titel, fontSize: 24, backgroundColor: farben.flaeche, color: farben.text },
+  fehler: { fontFamily: schrift.textFett, color: farben.notfall, fontSize: 15, lineHeight: 21 },
 });

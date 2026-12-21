@@ -4,6 +4,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { Absatz, Karte, Knopf, Seite, Titel } from "./bausteine";
 import { farben } from "./farben";
+import { schrift, text as textstil } from "./stil";
 import { NotfallHinweis } from "./NotfallHinweis";
 import { APP_NAME } from "../marke";
 
@@ -35,7 +36,7 @@ export function Ruheseite() {
     ]);
 
   return (
-    <Seite>
+    <Seite kopf={<View />}>
       <Titel>Wir sind für dich da</Titel>
       <Absatz>Es tut uns sehr leid. Nimm dir alle Zeit, die du brauchst. Hier findest du Menschen, die dich jetzt begleiten können.</Absatz>
 
@@ -76,8 +77,8 @@ export function Ruheseite() {
 }
 
 const s = StyleSheet.create({
-  name: { fontSize: 17, fontWeight: "600", color: farben.text },
-  link: { color: farben.akzent, fontSize: 15 },
+  name: textstil.betont,
+  link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, paddingVertical: 6 },
   wahl: { gap: 10, marginTop: 12 },
-  wahlTitel: { fontSize: 17, fontWeight: "600", color: farben.text },
+  wahlTitel: textstil.betont,
 });

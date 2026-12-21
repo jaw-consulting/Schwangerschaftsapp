@@ -1,12 +1,14 @@
 import { Link, Redirect, useRouter } from "expo-router";
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
 import { Kalenderdatum } from "../logik/datum";
-import { Absatz, Auswahl, KeinErsatzHinweis, Knopf, Seite, Titel } from "../ui/bausteine";
+import { Absatz, Auswahl, Fuss, Karte, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel } from "../ui/bausteine";
+import { Sproessling, Zeichen } from "../ui/Bild";
 import { farben } from "../ui/farben";
+import { abstand, text } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 import { APP_NAME } from "../marke";
 
@@ -39,50 +41,71 @@ export default function Einstieg() {
   };
 
   return (
-    <Seite>
-      <View style={s.oben}>
-        {nr > 0 ? (
-          <Text style={s.zurueck} onPress={zurueck} accessibilityRole="button">
-            Zurück
-          </Text>
-        ) : (
-          <View />
-        )}
-        <Text style={s.fortschritt}>
-          {nr + 1} von {REIHENFOLGE.length}
-        </Text>
-      </View>
-
+    <Seite
+      kopf={
+        <View style={s.kopf}>
+          {nr > 0 ? <SymbolKnopf name="zurueck" titel="Zurück" onPress={zurueck} /> : <View style={s.platz} />}
+          <View style={s.schritte} accessible accessibilityLabel={`Schritt ${nr + 1} von ${REIHENFOLGE.length}`}>
+            {REIHENFOLGE.map((r, i) => (
+              <View key={r} style={[s.schritt, i <= nr && s.schrittDa]} />
+            ))}
+          </View>
+          <View style={s.platz} />
+        </View>
+      }
+      fuss={
+        <Fuss>
+          {schritt === "willkommen" && <Knopf titel="Los geht's" onPress={weiter} />}
+          {schritt === "einwilligung" && (
+            <>
+              <Knopf
+                titel="Ich willige ein"
+                onPress={() => {
+                  setEinwilligungAm(new Date().toISOString());
+                  weiter();
+                }}
+              />
+              <Knopf titel="Nicht jetzt" art="neben" onPress={() => setNachgefragt(true)} />
+            </>
+          )}
+          {schritt === "land" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land} />}
+          {schritt === "rolle" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />}
+          <Link href="/notfall" style={s.notfall}>
+            Warnzeichen & Notfall
+          </Link>
+        </Fuss>
+      }
+    >
       {schritt === "willkommen" && (
-        <>
+        <View style={s.willkommen}>
+          <View style={s.buehne}>
+            <Sproessling stufe={2} groesse={210} />
+          </View>
           <Titel>Willkommen bei {APP_NAME}</Titel>
-          <Absatz>Kugelzeit begleitet dich Woche für Woche durch deine Schwangerschaft: jeden Tag ein paar Minuten geprüftes Wissen, passend zu deiner Woche. Für dich und, wenn du magst, für dein:e Partner:in.</Absatz>
-          <Absatz leise>Du brauchst kein Konto. Deine Angaben bleiben auf diesem Gerät.</Absatz>
-          <Knopf titel="Los geht's" onPress={weiter} />
-        </>
+          <Text style={s.mittig}>Kugelzeit begleitet dich Woche für Woche durch deine Schwangerschaft: jeden Tag ein paar Minuten geprüftes Wissen, passend zu deiner Woche. Für dich und, wenn du magst, für dein:e Partner:in.</Text>
+          <Text style={[text.klein, s.zentriert]}>Du brauchst kein Konto. Deine Angaben bleiben auf diesem Gerät.</Text>
+        </View>
       )}
 
       {schritt === "einwilligung" && (
         <>
           <Titel>Deine Daten</Titel>
-          <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir dein Land, deine Rolle und den Geburtstermin. Wenn du lernst, kommt dein Lernfortschritt dazu, also welche Lektionen du gemacht hast. Und falls du uns mitteilst, dass deine Schwangerschaft geendet hat, auch das, mit Datum. Weil es um eine Schwangerschaft geht, gelten diese Angaben als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
+          {nachgefragt && (
+            <Karte style={s.info}>
+              <Absatz>Kein Problem. Ohne diese Angaben kann {APP_NAME} dir leider keine Woche zeigen. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen.</Absatz>
+            </Karte>
+          )}
+          <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir:</Absatz>
+          <Karte>
+            <Punkt>dein Land, deine Rolle und den Geburtstermin</Punkt>
+            <Punkt>wenn du lernst: deinen Lernfortschritt, also welche Lektionen du gemacht hast</Punkt>
+            <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
+          </Karte>
+          <Absatz>Weil es um eine Schwangerschaft geht, gelten diese Angaben als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
           <Absatz>Alles bleibt verschlüsselt auf diesem Gerät und landet nicht in Backups. Es gibt keine Werbung und kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
           <Link href="/datenschutz" style={s.link}>
             Mehr zum Datenschutz
           </Link>
-          {nachgefragt && (
-            <View style={s.info}>
-              <Absatz>Kein Problem. Ohne diese Angaben kann {APP_NAME} dir leider keine Woche zeigen. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen.</Absatz>
-            </View>
-          )}
-          <Knopf
-            titel="Ich willige ein"
-            onPress={() => {
-              setEinwilligungAm(new Date().toISOString());
-              weiter();
-            }}
-          />
-          <Knopf titel="Nicht jetzt" art="neben" onPress={() => setNachgefragt(true)} />
         </>
       )}
 
@@ -91,7 +114,6 @@ export default function Einstieg() {
           <Titel>Wo lebst du?</Titel>
           <Absatz leise>Vorsorge, Hebammenleistungen und Notrufnummern sind je nach Land verschieden.</Absatz>
           <Auswahl<Land> optionen={inhalte.laender().map((l) => ({ wert: l.code, titel: l.name }))} wert={land} onWahl={setLand} />
-          <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land} />
         </>
       )}
 
@@ -106,7 +128,6 @@ export default function Einstieg() {
             wert={rolle}
             onWahl={setRolle}
           />
-          <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />
         </>
       )}
 
@@ -118,20 +139,33 @@ export default function Einstieg() {
           <KeinErsatzHinweis />
         </>
       )}
-
-      <Link href="/notfall" style={s.notfall}>
-        Warnzeichen & Notfall
-      </Link>
     </Seite>
   );
 }
 
+function Punkt({ children }: { children: ReactNode }) {
+  return (
+    <View style={s.punkt}>
+      <Zeichen name="haken" farbe={farben.akzent} groesse={22} stark />
+      <Text style={s.punktText}>{children}</Text>
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
-  oben: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 40 },
-  zurueck: { color: farben.akzent, fontSize: 16 },
-  fortschritt: { color: farben.textLeise, fontSize: 14 },
-  link: { color: farben.akzent, fontSize: 16, textDecorationLine: "underline" },
-  info: { backgroundColor: farben.flaeche, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: farben.rahmen },
-  fehler: { color: farben.notfall, fontSize: 15 },
-  notfall: { color: farben.notfall, fontSize: 15, textAlign: "center", marginTop: 12 },
+  kopf: { flexDirection: "row", alignItems: "center", paddingHorizontal: abstand.s, minHeight: 52 },
+  platz: { width: 44, height: 44 },
+  schritte: { flex: 1, flexDirection: "row", justifyContent: "center", gap: 6 },
+  schritt: { width: 28, height: 8, borderRadius: 4, backgroundColor: farben.rahmen },
+  schrittDa: { backgroundColor: farben.spross },
+  willkommen: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
+  buehne: { width: 280, height: 280, borderRadius: 140, backgroundColor: "#CBE6F5", alignItems: "center", justifyContent: "center" },
+  mittig: { ...text.normal, textAlign: "center" },
+  zentriert: { textAlign: "center" },
+  punkt: { flexDirection: "row", gap: abstand.m },
+  punktText: { ...text.normal, flex: 1 },
+  link: { ...text.betont, color: farben.akzent, textDecorationLine: "underline" },
+  info: { backgroundColor: farben.akzentFlaeche },
+  fehler: { ...text.betont, color: farben.notfall },
+  notfall: { ...text.kleinBetont, color: farben.notfall, textAlign: "center", paddingVertical: abstand.xs },
 });

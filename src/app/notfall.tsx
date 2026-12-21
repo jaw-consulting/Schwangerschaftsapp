@@ -3,6 +3,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { inhalte } from "../inhalte";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
 import { farben } from "../ui/farben";
+import { radius, text } from "../ui/stil";
 
 export default function Notfall() {
   const { profil } = useProfil();
@@ -13,7 +14,7 @@ export default function Notfall() {
   return (
     <Seite>
       <View style={s.box}>
-        <Titel>Warnzeichen & Notfall</Titel>
+        <Titel>Sofort Hilfe holen</Titel>
         <Text style={s.wichtig}>
           Bei Blutungen, starken Schmerzen, Fruchtwasserabgang oder weniger Kindsbewegungen: Melde dich sofort bei deiner Ärztin, deinem Arzt oder
           deiner Hebamme, oder ruf den Notruf.
@@ -25,7 +26,7 @@ export default function Notfall() {
             {l.name}: {l.notrufName} {l.notruf}
           </Absatz>
           {l.notrufAlternativ && <Absatz leise>oder {l.notrufAlternativ} (europäischer Notruf)</Absatz>}
-          <Knopf titel={`${l.notruf} anrufen`} art="gefahr" onPress={() => Linking.openURL(`tel:${l.notruf}`)} />
+          <Knopf titel={`${l.notruf} anrufen`} art="notruf" symbol="telefon" onPress={() => Linking.openURL(`tel:${l.notruf}`)} />
         </View>
       ))}
       <Absatz leise>Wenn du unsicher bist, ruf lieber einmal zu viel an. Dafür sind Ärztinnen, Ärzte und Hebammen da.</Absatz>
@@ -34,7 +35,7 @@ export default function Notfall() {
 }
 
 const s = StyleSheet.create({
-  box: { backgroundColor: farben.notfallFlaeche, borderRadius: 16, padding: 18, gap: 10 },
-  wichtig: { fontSize: 17, lineHeight: 24, color: farben.text, fontWeight: "600" },
+  box: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 20, gap: 10 },
+  wichtig: text.betont,
   land: { gap: 8 },
 });

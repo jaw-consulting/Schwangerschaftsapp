@@ -5,6 +5,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { endeTitel } from "../logik/texte";
 import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
 import { farben } from "../ui/farben";
+import { text } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { APP_NAME } from "../marke";
 
@@ -33,7 +34,7 @@ export default function Beenden() {
       <Absatz leise>Deine Daten werden dabei nicht gelöscht. Was mit ihnen passiert, entscheidest du danach in Ruhe.</Absatz>
       <Knopf titel="Ja, bestätigen" onPress={bestaetigen} />
       <Knopf titel="Abbrechen" art="neben" onPress={() => router.back()} />
-      {fehler && <Text style={{ color: farben.notfall }}>Das hat nicht geklappt. Bitte versuch es noch einmal.</Text>}
+      {fehler && <Text style={{ ...text.betont, color: farben.notfall }}>Das hat nicht geklappt. Bitte versuch es noch einmal.</Text>}
     </Seite>
   );
 }

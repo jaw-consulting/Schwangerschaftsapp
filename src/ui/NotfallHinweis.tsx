@@ -2,6 +2,7 @@ import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { inhalte, landinfo, Land } from "../inhalte";
 import { farben } from "./farben";
+import { radius, schrift } from "./stil";
 
 /**
  * Pflicht bei Warnzeichen-Inhalten (S-5, Redaktionsleitfaden 5).
@@ -29,7 +30,7 @@ export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnd
 }
 
 const s = StyleSheet.create({
-  box: { backgroundColor: farben.notfallFlaeche, borderRadius: 12, padding: 12, gap: 6 },
-  text: { color: farben.text, fontSize: 14, lineHeight: 20, fontWeight: "600" },
-  link: { color: farben.notfall, fontSize: 14, fontWeight: "600" },
+  box: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.m, borderCurve: "continuous", padding: 16, gap: 8 },
+  text: { fontFamily: schrift.textFett, color: farben.text, fontSize: 15, lineHeight: 21 },
+  link: { fontFamily: schrift.textFett, color: farben.notfall, fontSize: 15, lineHeight: 21, textDecorationLine: "underline" },
 });

@@ -6,6 +6,7 @@ import { Kalenderdatum } from "../logik/datum";
 import { Absatz, Seite } from "../ui/bausteine";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { farben } from "../ui/farben";
+import { text } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 
 export default function TerminAendern() {
@@ -28,7 +29,7 @@ export default function TerminAendern() {
     <Seite>
       <Absatz>Hat deine Ärztin oder Hebamme den Termin korrigiert? Trag ihn hier neu ein. Deine Woche wird sofort neu berechnet.</Absatz>
       <TerminEingabe start={profil.termin} knopfTitel="Speichern" onFertig={speichern} />
-      {fehler && <Text style={{ color: farben.notfall }}>{fehler}</Text>}
+      {fehler && <Text style={{ ...text.betont, color: farben.notfall }}>{fehler}</Text>}
     </Seite>
   );
 }
