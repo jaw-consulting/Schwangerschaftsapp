@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { Alert, StyleSheet, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
-import { alsText } from "../logik/datum";
+import { datumLang } from "../logik/datum";
 import { endeEintrag, geburtTexte } from "../logik/texte";
 import { KURS_NAME } from "../marke";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "./bausteine";
@@ -21,7 +21,7 @@ export function GeburtNachfrage({ ueberfaellig }: { ueberfaellig: boolean }) {
     <Karte style={s.karte}>
       <Zwischentitel>Wie ist es bei dir gerade?</Zwischentitel>
       <Absatz>
-        Der errechnete Termin war am {alsText(profil.termin)}. Wenn sich etwas verändert hat, kannst du es hier eintragen. Nur wenn du magst.
+        Der errechnete Termin war am {datumLang(profil.termin)}. Wenn sich etwas verändert hat, kannst du es hier eintragen. Nur wenn du magst.
       </Absatz>
       {ueberfaellig && <Absatz>Bei Fragen oder Sorgen kannst du dich jederzeit an deine Hebamme oder ans Spital wenden.</Absatz>}
       <Knopf titel={t.eintrag} art="neben" onPress={() => router.push("/geburt")} />

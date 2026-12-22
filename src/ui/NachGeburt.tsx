@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 import { FruehgeborenenHinweis } from "./Fruehgeborene";
 import { stile } from "./thema";
 import { useProfil } from "../daten/ProfilKontext";
-import { alsText } from "../logik/datum";
+import { datumLang } from "../logik/datum";
 import { istFruehgeburt } from "../logik/geburt";
 import { geburtTexte, verlustTexte } from "../logik/texte";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Titel } from "./bausteine";
@@ -26,9 +26,11 @@ export function NachGeburt() {
   return (
     <Seite inTabs kopf={<Kopf />}>
       <View style={s.kopf}>
-        <Sproessling stufe={3} laune="froh" groesse={120} />
+        <View style={s.kreis}>
+          <Sproessling stufe={3} laune="froh" groesse={110} />
+        </View>
         <Titel>{name ? `Willkommen, ${name}` : "Herzlichen Glückwunsch"}</Titel>
-        <Text style={s.datum}>geboren am {alsText(am)}</Text>
+        <Text style={s.datum}>geboren am {datumLang(am)}</Text>
       </View>
 
       {istFruehgeburt(profil.termin, am) && (
@@ -51,6 +53,7 @@ export function NachGeburt() {
 
 const useStile = stile(({ farben, text }) => ({
   kopf: { alignItems: "center", gap: abstand.s },
+  kreis: { width: 160, height: 160, borderRadius: 80, alignItems: "center", justifyContent: "center", backgroundColor: farben.felder.rosa },
   datum: { ...text.betont, textAlign: "center" },
-  leise: { ...text.kleinBetont, color: farben.textLeise, textAlign: "center", paddingVertical: abstand.s },
+  leise: { ...text.kleinBetont, color: farben.textLeise, textAlign: "center", paddingVertical: abstand.m },
 }));
