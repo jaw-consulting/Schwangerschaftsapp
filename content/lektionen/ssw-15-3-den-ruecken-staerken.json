@@ -1,0 +1,66 @@
+{
+  "ssw": 15,
+  "reihenfolge": 3,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Den Rücken stärken",
+  "lernziel": "Ich weiss, was meinem Rücken jetzt guttut.",
+  "karten": [
+    {
+      "text": "Dein Bauch wird schwerer, und Bänder und Gelenke werden weicher. Das kann der Rücken spüren, oft erst später in der Schwangerschaft."
+    },
+    {
+      "text": "Kräftige Muskeln beugen am besten vor. Gut passen Schwimmen, Wassergymnastik, Yoga für Schwangere oder Walken. Wärme und eine Massage können verspannte Stellen lösen."
+    },
+    {
+      "text": "Starke Rückenschmerzen, Fieber, Blutungen oder Schmerzen beim Wasserlassen gehören gleich abgeklärt. Ruf deine Ärztin oder Hebamme an, bei starken Beschwerden den Notruf."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was beugt Rückenschmerzen am besten vor?",
+      "antworten": [
+        "Möglichst viel liegen",
+        "Kräftige Muskeln durch Bewegung",
+        "Hohe Schuhe"
+      ],
+      "richtig": 2,
+      "erklaerung": "Sanfte, regelmässige Bewegung stärkt die Muskeln, die deinen Rücken tragen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Wassergymnastik",
+      "okay": true,
+      "erklaerung": "Das Wasser trägt dich, und die Muskeln arbeiten trotzdem mit."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wärme kann bei verspanntem Rücken guttun.",
+      "wahr": true,
+      "erklaerung": "Eine Wärmflasche am Rücken oder ein warmes, nicht heisses Bad ist für viele angenehm."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Back pain in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/back-pain/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

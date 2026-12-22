@@ -1,0 +1,66 @@
+{
+  "ssw": 30,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Die letzten Arbeitswochen",
+  "lernziel": "Ich weiss, wann mein Mutterschutz beginnt.",
+  "karten": [
+    {
+      "text": "In Deutschland beginnt der Mutterschutz sechs Wochen vor dem Termin. Nach der Geburt dauert er mindestens acht Wochen."
+    },
+    {
+      "text": "In den Wochen davor arbeitest du nur, wenn du das ausdrücklich möchtest. Nach der Geburt darfst du acht Wochen lang nicht arbeiten."
+    },
+    {
+      "text": "Etwa sieben Wochen vor dem Termin bekommst du die Bescheinigung für Krankenkasse und Betrieb. Sie ist wichtig für dein Mutterschaftsgeld."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann beginnt in Deutschland der Mutterschutz?",
+      "antworten": [
+        "Sechs Wochen vor dem Termin",
+        "Am Tag der Geburt",
+        "Im dritten Monat"
+      ],
+      "richtig": 1,
+      "erklaerung": "Nach der Geburt dauert er mindestens acht Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit der Bescheinigung beantrage ich das Mutterschaftsgeld.",
+      "wahr": true,
+      "erklaerung": "Krankenkasse und Betrieb brauchen sie beide."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Zwei Wochen nach der Geburt darf ich wieder arbeiten.",
+      "wahr": false,
+      "erklaerung": "Acht Wochen lang gilt ein Arbeitsverbot."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 33. bis 36. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/33-bis-36-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BMBFSFJ: Mutterschutz und Mutterschaftsleistungen",
+      "url": "https://www.bmbfsfj.bund.de/bmbfsfj/themen/familie/familienleistungen/mutterschaftsleistungen/mutterschutz-und-mutterschaftsleistungen-73754",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 29. bis 32. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/29-bis-32-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

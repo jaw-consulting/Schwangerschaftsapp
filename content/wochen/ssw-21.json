@@ -4,8 +4,20 @@
   "vergleich": "eine Karotte",
   "laengeCm": 26.7,
   "gewichtG": 360,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 21 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 21 folgt.",
+  "ueberblick": "Feiner Flaum bedeckt jetzt den Körper deines Babys, und der Saugreflex entwickelt sich. Manche Babys lutschen schon am Daumen. Deine Gebärmutter reicht etwa bis zum Nabel.",
+  "sammelkarte": "So lang wie eine Karotte und vielleicht schon mit dem Daumen im Mund.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 2nd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 21. bis 24. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

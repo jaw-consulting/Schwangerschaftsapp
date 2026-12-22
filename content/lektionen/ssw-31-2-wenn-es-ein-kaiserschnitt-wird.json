@@ -1,0 +1,61 @@
+{
+  "ssw": 31,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn es ein Kaiserschnitt wird",
+  "lernziel": "Ich weiss, wie ein Kaiserschnitt abläuft.",
+  "karten": [
+    {
+      "text": "Manchmal ist ein Kaiserschnitt für dich und dein Baby der sicherere Weg. Er kann geplant sein oder sich erst während der Geburt ergeben."
+    },
+    {
+      "text": "Meist bist du wach und spürst durch die Betäubung keinen Schmerz. Deine Begleitperson darf in der Regel neben deinem Kopf sitzen."
+    },
+    {
+      "text": "Dein Baby ist nach wenigen Minuten da, das Nähen dauert länger. Danach darf es zu dir, und ihr bleibt ein paar Tage in der Klinik."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei einem Kaiserschnitt bin ich meist wach.",
+      "wahr": true,
+      "erklaerung": "Eine Vollnarkose braucht es nur selten, zum Beispiel im Notfall."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was dauert beim Kaiserschnitt länger?",
+      "antworten": [
+        "Bis das Baby da ist",
+        "Das Nähen danach",
+        "Beides gleich kurz"
+      ],
+      "richtig": 2,
+      "erklaerung": "Das Baby kommt meist schon nach wenigen Minuten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Kaiserschnitt ist keine richtige Geburt.",
+      "wahr": false,
+      "erklaerung": "Du bringst dein Baby zur Welt, auf einem anderen Weg."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Was passiert beim Kaiserschnitt?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/kaiserschnitt/was-passiert-beim-kaiserschnitt/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Kaiserschnitt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/kaiserschnitt/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

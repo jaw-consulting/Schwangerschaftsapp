@@ -1,0 +1,61 @@
+{
+  "ssw": 29,
+  "reihenfolge": 3,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Beweglich in die Geburt",
+  "lernziel": "Ich weiss, welche Haltungen ich schon üben kann.",
+  "karten": [
+    {
+      "text": "Für die Geburt gibt es nicht die eine richtige Haltung. Du darfst sitzen, stehen, knien, auf der Seite liegen oder im Wasser sein."
+    },
+    {
+      "text": "Probier zu Hause aus, was sich gut anfühlt. Knie dich zum Beispiel hin und lehn dich über einen grossen Ball oder das Sofa."
+    },
+    {
+      "text": "Wechsle bei der Geburt so oft, wie du magst. Die Hebamme hilft dir, eine bequeme Position zu finden."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei der Geburt muss ich auf dem Rücken liegen.",
+      "wahr": false,
+      "erklaerung": "Du darfst die Haltung wählen und wechseln."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Kniend über den Ball lehnen",
+      "okay": true,
+      "erklaerung": "Das entlastet den Rücken und lässt sich gut üben."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer hilft dir, eine bequeme Position zu finden?",
+      "antworten": [
+        "Die Hebamme",
+        "Der Empfang",
+        "Niemand"
+      ],
+      "richtig": 1,
+      "erklaerung": "Sie kennt viele Möglichkeiten und schlägt dir etwas vor."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Geburt",
+      "url": "https://www.gesundheitsinformation.de/geburt.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

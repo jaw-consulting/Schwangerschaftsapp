@@ -1,0 +1,61 @@
+{
+  "ssw": 27,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Was du im Kurs lernst",
+  "lernziel": "Ich weiss, was mich im Geburtsvorbereitungskurs erwartet.",
+  "karten": [
+    {
+      "text": "Im Kurs erfährst du, wie eine Geburt beginnt und abläuft, was gegen Schmerzen hilft und welche Eingriffe es gibt."
+    },
+    {
+      "text": "Ihr probiert Positionen aus und übt Atmen und Entspannen. Auch Stillen und die ersten Wochen mit Baby sind oft Thema."
+    },
+    {
+      "text": "Du kannst alles fragen. Und du lernst andere kennen, die zur gleichen Zeit ein Kind bekommen. Oft entstehen daraus Freundschaften."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was übst du im Kurs?",
+      "antworten": [
+        "Atmen und Positionen",
+        "Operieren",
+        "Ultraschall lesen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Was du geübt hast, fällt dir bei der Geburt leichter ein."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Kurs geht es auch um die Zeit nach der Geburt.",
+      "wahr": true,
+      "erklaerung": "Stillen und Wochenbett gehören oft dazu."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer in keinen Kurs gehen kann, bekommt gar keine Vorbereitung.",
+      "wahr": false,
+      "erklaerung": "Es gibt auch Onlinekurse und Einzeltermine bei einer Hebamme."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Auf die Geburt vorbereiten",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/wie-kann-ich-mich-auf-die-geburt-vorbereiten/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Geburtsvorbereitungskurs",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/geburtsvorbereitungskurs.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

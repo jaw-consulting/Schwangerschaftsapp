@@ -1,0 +1,40 @@
+{
+  "ssw": 17,
+  "reihenfolge": 4,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Ausfluss und Blase",
+  "lernziel": "Ich weiss, was normal ist und wann ich anrufe.",
+  "karten": [
+    {
+      "text": "Mehr Ausfluss ist jetzt normal. Er ist weiss, klar oder leicht gelblich und riecht kaum. Klares Wasser genügt zum Waschen."
+    },
+    {
+      "text": "Ist er grünlich, grau oder krümelig, riecht unangenehm oder juckt es, lass es bald abklären. Dasselbe gilt, wenn es beim Wasserlassen brennt."
+    },
+    {
+      "text": "Ist es plötzlich sehr wässrig und tropft ständig, kann es Fruchtwasser sein. Dann melde dich sofort bei deiner Ärztin, Hebamme oder Klinik."
+    },
+    {
+      "text": "Hohes Fieber und Schmerzen in der Nierengegend können von einer Entzündung kommen. Ruf auch dann sofort an."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Ausfluss",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden/ausfluss/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Blasenentzündung",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/blaseninfektion-blasenentzuendung/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

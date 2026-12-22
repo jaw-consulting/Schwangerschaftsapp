@@ -1,0 +1,37 @@
+{
+  "ssw": 35,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Es wird eng",
+  "lernziel": "Ich weiss, wie sich Bewegungen jetzt anfühlen.",
+  "karten": [
+    {
+      "text": "Dein Baby hat jetzt weniger Platz. Purzelbäume gibt es kaum noch, dafür spürst du Rollen, Strecken und Schieben."
+    },
+    {
+      "text": "Es bewegt sich aber weiterhin regelmässig, bis zur Geburt. Die Bewegungen fühlen sich anders an, sie sollen nicht weniger werden."
+    },
+    {
+      "text": "Bewegt sich dein Baby deutlich weniger oder anders als sonst, ruf sofort deine Klinik oder Hebamme an. Warte nicht bis morgen. Hast du dazu eine starke Blutung oder starke Schmerzen, wähl den Notruf."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Your baby’s movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 9,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Ellbogen und Zehen",
+  "lernziel": "Ich weiss, wie sich mein Baby jetzt verändert.",
+  "karten": [
+    {
+      "text": "Die Arme werden länger, und die Ellbogen sind zu erkennen. Auch die Zehen zeigen sich."
+    },
+    {
+      "text": "An den Augen bilden sich die Lider. Der Kopf ist immer noch gross, ein Kinn sieht man kaum."
+    },
+    {
+      "text": "Bei dir wächst die Gebärmutter. Von aussen ist das noch nicht zu sehen, aber deine Kleidung kann schon anders sitzen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was zeigt sich jetzt an den Füssen?",
+      "antworten": [
+        "Die Zehennägel",
+        "Die Fusssohlen mit Rillen",
+        "Die Zehen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Zuerst kommen die Zehen, die Nägel folgen erst später."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Kopf ist jetzt im Vergleich zum Körper klein.",
+      "wahr": false,
+      "erklaerung": "Er ist sogar sehr gross. Der Körper holt später auf."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "An den Augen bilden sich jetzt die Lider.",
+      "wahr": true,
+      "erklaerung": "Später schliessen sie sich für viele Wochen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 1st trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 5. bis 8. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/5-bis-8-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

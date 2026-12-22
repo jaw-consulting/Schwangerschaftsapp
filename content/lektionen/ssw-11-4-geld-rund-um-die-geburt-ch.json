@@ -1,0 +1,56 @@
+{
+  "ssw": 11,
+  "reihenfolge": 4,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Geld rund um die Geburt",
+  "lernziel": "Ich weiss, welches Geld mir rund um die Geburt zusteht.",
+  "karten": [
+    {
+      "text": "Bist du erwerbstätig, bekommst du nach der Geburt 14 Wochen Mutterschaftsentschädigung. Es sind 80 Prozent deines Lohns, höchstens 220 Franken pro Tag."
+    },
+    {
+      "text": "Voraussetzung: Du warst in den neun Monaten vor der Geburt bei der AHV versichert und hast davon mindestens fünf Monate gearbeitet."
+    },
+    {
+      "text": "Das Geld kommt nicht automatisch. Angestellte stellen den Antrag über den Betrieb. Manche Betriebe und Kantone zahlen mehr, also frag nach."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie lange bekommst du Mutterschaftsentschädigung?",
+      "antworten": [
+        "8 Wochen",
+        "14 Wochen",
+        "1 Jahr"
+      ],
+      "richtig": 2,
+      "erklaerung": "Manche Betriebe und Kantone geben dir mehr."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Geld kommt ohne Antrag.",
+      "wahr": false,
+      "erklaerung": "Du musst es beantragen, als Angestellte über deinen Betrieb."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es sind 80 Prozent des bisherigen Lohns, bis zu einem Höchstbetrag.",
+      "wahr": true,
+      "erklaerung": "Der Höchstbetrag liegt bei 220 Franken pro Tag."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BSV: EO bei Mutterschaft",
+      "url": "https://www.bsv.admin.ch/de/eo-bei-mutterschaft",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

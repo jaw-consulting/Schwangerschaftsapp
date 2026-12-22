@@ -11,7 +11,7 @@
       "text": "Folsäure ist ein B-Vitamin. Es hilft, dass sich das Nervensystem deines Babys gut entwickelt, besonders in den ersten Wochen."
     },
     {
-      "text": "Viel Folat steckt in grünem Blattgemüse, Hülsenfrüchten und Vollkorn. Ob und wie lange du zusätzlich Folsäure nehmen sollst, sagt dir deine Ärztin oder Hebamme."
+      "text": "Viel Folat steckt in grünem Blattgemüse, Hülsenfrüchten und Vollkorn. Zusätzlich wird ein Präparat empfohlen, mindestens bis zum Ende der 12. Woche. Wie es danach weitergeht, sagt dir deine Ärztin oder Hebamme."
     }
   ],
   "fragen": [
@@ -41,9 +41,14 @@
   ],
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Essen und Trinken in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/essen-und-trinken-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "warnzeichen": false,

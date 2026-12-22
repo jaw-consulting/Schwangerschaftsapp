@@ -31,13 +31,24 @@
       ],
       "richtig": 1,
       "erklaerung": "Reden entlastet. Hebammen und Ärztinnen kennen diese Sorgen gut."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Über Sorgen spreche ich erst, wenn es gar nicht mehr geht.",
+      "wahr": false,
+      "erklaerung": "Du darfst jederzeit darüber reden. Auch kleine Sorgen sind ein guter Grund."
     }
   ],
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "familienplanung.de: 1. bis 4. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/1-bis-4-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 21. bis 24. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "warnzeichen": false,

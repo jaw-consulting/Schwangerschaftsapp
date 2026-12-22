@@ -1,0 +1,56 @@
+{
+  "ssw": 28,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Impfen für dich und dein Baby",
+  "lernziel": "Ich weiss, welche Impfungen in der Schwangerschaft empfohlen sind.",
+  "karten": [
+    {
+      "text": "Manche Impfungen schützen auch dein Baby. Du gibst ihm Abwehrstoffe mit, die in den ersten Monaten helfen, bevor es selbst geimpft werden kann."
+    },
+    {
+      "text": "In der Schweiz sind Impfungen gegen Grippe sowie ab dem zweiten Drittel gegen Keuchhusten und Corona empfohlen. Kommt dein Baby im Winterhalbjahr, ist auch die RSV-Impfung ein Thema."
+    },
+    {
+      "text": "Die RSV-Impfung gibt es zwischen der 32. und 36. Woche, von Oktober bis März. Frag deine Ärztin oder Hebamme, was für dich passt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Teil meiner Abwehrstoffe geht auf mein Baby über.",
+      "wahr": true,
+      "erklaerung": "Das heisst Nestschutz. Er hilft in den ersten Monaten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ob ich mich impfen lasse, entscheide ich.",
+      "wahr": true,
+      "erklaerung": "Lass dich in Ruhe beraten und stell alle Fragen, die du hast."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wogegen wird in jeder Schwangerschaft geimpft?",
+      "antworten": [
+        "Keuchhusten",
+        "Malaria",
+        "Tollwut"
+      ],
+      "richtig": 1,
+      "erklaerung": "Keuchhusten kann für kleine Babys gefährlich sein."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Infovac: Impfungen für schwangere Frauen",
+      "url": "https://www.infovac.ch/de/impfstoffe/nach-dem-komplikationsrisiko/schwangere-frauen",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

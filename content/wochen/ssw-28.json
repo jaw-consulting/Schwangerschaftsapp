@@ -4,8 +4,25 @@
   "vergleich": "eine Aubergine",
   "laengeCm": 37.6,
   "gewichtG": 1000,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 28 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 28 folgt.",
+  "ueberblick": "Das letzte Drittel beginnt. Dein Baby kann die Augen ein wenig öffnen und blinzeln. Am bequemsten liegst du jetzt wahrscheinlich auf der Seite, mit einem Kissen unter dem Bauch oder zwischen den Knien.",
+  "sammelkarte": "Eine Aubergine, die zum ersten Mal blinzelt.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 25. bis 28. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/25-bis-28-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Vena-Cava-Kompressionssyndrom",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/vena-cava-kompressionssyndrom/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

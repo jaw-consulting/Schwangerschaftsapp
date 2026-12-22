@@ -1,0 +1,61 @@
+{
+  "ssw": 41,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn nachgeholfen wird",
+  "lernziel": "Ich weiss, was eine Einleitung ist.",
+  "karten": [
+    {
+      "text": "Kommt dein Baby länger nicht, wird dir vielleicht eine Einleitung angeboten. Medikamente oder ein kleiner Ballon am Muttermund regen Wehen an."
+    },
+    {
+      "text": "Wann sie sinnvoll ist, beurteilen Fachleute verschieden. Oft bespricht man sie ein bis zwei Wochen nach dem Termin. Ist etwas auffällig, auch früher."
+    },
+    {
+      "text": "Es kann dauern, bis es losgeht, manchmal mehr als einen Tag. Frag nach Vorteilen, Nachteilen und was geschieht, wenn ihr noch wartet. Du entscheidest mit."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach einer Einleitung ist das Baby immer in einer Stunde da.",
+      "wahr": false,
+      "erklaerung": "Es kann auch mehr als einen Tag dauern. Nimm etwas zum Zeitvertreib mit."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was ist eine gute Frage vor der Einleitung?",
+      "antworten": [
+        "Was geschieht, wenn wir noch warten?",
+        "Darf ich gar nichts sagen?",
+        "Wie wird das Wetter?"
+      ],
+      "richtig": 1,
+      "erklaerung": "So kannst du gut mitentscheiden."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf bei der Einleitung mitentscheiden.",
+      "wahr": true,
+      "erklaerung": "Lass dir Zeit und alles gut erklären."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wann wird die Geburt eingeleitet?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/wann-wird-die-geburt-eingeleitet/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

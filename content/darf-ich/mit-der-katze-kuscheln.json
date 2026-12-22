@@ -1,7 +1,7 @@
 {
   "frage": "Darf ich mit der Katze kuscheln?",
   "kurzantwort": "vorsicht",
-  "erklaerung": "Kuscheln ist meist kein Problem. Das Katzenklo sollte aber besser jemand anderes reinigen, wegen Toxoplasmose. Wenn das nicht geht: Handschuhe tragen und danach gründlich Hände waschen.",
+  "erklaerung": "Kuscheln ist meist kein Problem, wenn du danach die Hände wäschst. Das Katzenklo sollte besser jemand anderes reinigen, wegen Toxoplasmose. Wenn das nicht geht: Handschuhe tragen und danach gründlich Hände waschen.",
   "kategorie": "alltag",
   "stichworte": [
     "Katze",
@@ -12,9 +12,14 @@
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "familienplanung.de: Toxoplasmose",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/toxoplasmose/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BAG: Toxoplasmose",
+      "url": "https://www.bag.admin.ch/de/toxoplasmose-de",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

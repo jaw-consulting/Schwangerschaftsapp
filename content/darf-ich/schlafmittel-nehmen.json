@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich Schlafmittel nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Nur nach Rücksprache, auch wenn das Mittel rezeptfrei oder pflanzlich ist. Manche Tropfen enthalten Alkohol. Schläfst du über längere Zeit schlecht, frag deine Ärztin, Hebamme oder Apotheke nach anderen Wegen.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Schlaf",
+    "Beruhigungsmittel",
+    "Baldrian",
+    "Tropfen",
+    "Medikament"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 17. bis 20. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

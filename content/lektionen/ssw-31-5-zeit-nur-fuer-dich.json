@@ -1,0 +1,56 @@
+{
+  "ssw": 31,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Zeit nur für dich",
+  "lernziel": "Ich weiss, was mir jetzt Kraft gibt.",
+  "karten": [
+    {
+      "text": "Alle fragen nach dem Baby. Aber wie geht es dir? Nimm dir jeden Tag einen Moment, der nur dir gehört."
+    },
+    {
+      "text": "Triff Freundinnen, lies, hör Musik, geh ins Kino. Auch Zeit zu zweit tut gut, bevor ihr eine Weile wenig davon habt."
+    },
+    {
+      "text": "Manches Hobby pausiert bald. Überleg dir, was dir besonders wichtig ist und wie es mit Baby Platz findet."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Zeit für mich ist jetzt egoistisch.",
+      "wahr": false,
+      "erklaerung": "Geht es dir gut, tut das auch deinem Baby gut."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein Nachmittag mit einer Freundin",
+      "okay": true,
+      "erklaerung": "Gute Gespräche geben Kraft."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch kurze Momente für mich zählen.",
+      "wahr": true,
+      "erklaerung": "Zehn ruhige Minuten sind besser als keine."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

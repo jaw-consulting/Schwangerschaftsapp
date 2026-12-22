@@ -1,0 +1,42 @@
+{
+  "ssw": 42,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Jetzt gut hinspüren",
+  "lernziel": "Ich weiss, wann ich sofort anrufe.",
+  "karten": [
+    {
+      "text": "Nach 42 Wochen gehörst du in enge Betreuung. Hast du keinen Termin für heute oder morgen, ruf jetzt in der Klinik an."
+    },
+    {
+      "text": "Ruf sofort an, wenn sich dein Baby weniger bewegt, wenn du blutest, Flüssigkeit verlierst, Fieber oder starke Schmerzen hast."
+    },
+    {
+      "text": "Ist die Blutung stark, bekommst du plötzlich schlecht Luft oder geht es dir sehr schlecht, wähl den Notruf."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "NHS: Your baby’s movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Pregnancy symptoms you need to get help for",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

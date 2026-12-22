@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich mich impfen lassen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Empfohlen sind Grippe (in der Saison, jederzeit), Keuchhusten und Corona (ab dem zweiten Drittel) und je nach Jahreszeit RSV (SSW 32 bis 36). Lebendimpfstoffe wie gegen Masern oder Windpocken werden jetzt nicht gegeben. Frag deine Ärztin, Hebamme oder Apotheke.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Impfung",
+    "Grippe",
+    "Keuchhusten",
+    "Corona",
+    "RSV"
+  ],
+  "land": "CH",
+  "quellen": [
+    {
+      "titel": "Infovac: Impfungen für schwangere Frauen",
+      "url": "https://www.infovac.ch/de/impfstoffe/nach-dem-komplikationsrisiko/schwangere-frauen",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

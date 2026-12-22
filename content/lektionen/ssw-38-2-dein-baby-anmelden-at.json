@@ -1,0 +1,56 @@
+{
+  "ssw": 38,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Dein Baby anmelden",
+  "lernziel": "Ich weiss, wie die Geburt gemeldet wird.",
+  "karten": [
+    {
+      "text": "Kommt dein Baby im Krankenhaus zur Welt, zeigt dieses die Geburt innerhalb einer Woche beim Standesamt an."
+    },
+    {
+      "text": "Den Vornamen gebt ihr mit einer Vornamenserklärung bekannt. Frag im Krankenhaus, ob du sie gleich dort abgeben kannst."
+    },
+    {
+      "text": "Bei einer Hausgeburt kümmert sich meist die Hebamme um die Anzeige. Sprich sie vorher darauf an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Bis wann wird die Geburt angezeigt?",
+      "antworten": [
+        "Innerhalb einer Woche",
+        "Nach drei Monaten",
+        "Nie"
+      ],
+      "richtig": 1,
+      "erklaerung": "Im Krankenhaus geschieht das ohne dein Zutun."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für den Vornamen braucht es eine eigene Erklärung.",
+      "wahr": true,
+      "erklaerung": "Sie heisst Vornamenserklärung."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach einer Hausgeburt braucht es keine Anzeige.",
+      "wahr": false,
+      "erklaerung": "Jede Geburt wird angezeigt. Oft übernimmt das die Hebamme."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "oesterreich.gv.at: Anzeige der Geburt",
+      "url": "https://www.oesterreich.gv.at/en/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

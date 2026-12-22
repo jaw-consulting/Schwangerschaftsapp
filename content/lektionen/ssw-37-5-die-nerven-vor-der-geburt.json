@@ -1,0 +1,61 @@
+{
+  "ssw": 37,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Dünne Nerven",
+  "lernziel": "Ich weiss, wie ich mit Fragen von aussen umgehe.",
+  "karten": [
+    {
+      "text": "«Ist es schon da?» Solche Nachrichten sind lieb gemeint und können trotzdem nerven. Du musst nicht antworten."
+    },
+    {
+      "text": "Bitte jemanden, die anderen zu informieren. Oder schreib einmal an alle: «Wir melden uns, wenn es Neues gibt.»"
+    },
+    {
+      "text": "Schlecht geschlafen, schnell gereizt? Das geht vielen so. Leg dich hin, wann immer es geht, und nimm dir jeden Tag etwas Schönes vor."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich muss auf jede Nachricht antworten.",
+      "wahr": false,
+      "erklaerung": "Du darfst das Telefon weglegen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Eine Nachricht an alle schreiben und dann Ruhe",
+      "okay": true,
+      "erklaerung": "Das spart dir viele einzelne Antworten."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft an müden Tagen?",
+      "antworten": [
+        "Sich zwischendurch hinlegen",
+        "Alles fertig putzen",
+        "Weniger trinken"
+      ],
+      "richtig": 1,
+      "erklaerung": "Kurze Pausen am Tag helfen, auch wenn du nicht schläfst."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

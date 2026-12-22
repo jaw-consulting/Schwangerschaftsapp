@@ -1,0 +1,66 @@
+{
+  "ssw": 7,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Der Kopf wächst voraus",
+  "lernziel": "Ich weiss, warum der Kopf jetzt so gross ist.",
+  "karten": [
+    {
+      "text": "Gehirn und Gesicht wachsen in dieser Woche besonders schnell. Darum ist der Kopf im Vergleich zum Körper sehr gross."
+    },
+    {
+      "text": "Erste Anlagen für Nase und Augen sind zu erkennen. Die Arme sehen aus wie kleine Paddel, und auch die Beine beginnen als Knospen."
+    },
+    {
+      "text": "Dein Baby bewegt sich bald, aber du spürst es noch lange nicht. Beim ersten Kind dauert das meist bis zur Mitte der Schwangerschaft."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was wächst in dieser Woche besonders schnell?",
+      "antworten": [
+        "Die Füsse",
+        "Der Kopf",
+        "Der Bauch"
+      ],
+      "richtig": 2,
+      "erklaerung": "Gehirn und Gesicht legen jetzt stark zu."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie sehen die Arme jetzt aus?",
+      "antworten": [
+        "Wie kleine Paddel",
+        "Wie fertige Arme",
+        "Man sieht noch nichts davon"
+      ],
+      "richtig": 1,
+      "erklaerung": "Finger und Ellbogen formen sich in den nächsten Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim ersten Kind spüre ich die Bewegungen meist schon jetzt.",
+      "wahr": false,
+      "erklaerung": "Bis dahin dauert es noch, oft bis etwa zur Mitte der Schwangerschaft."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 1st trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 17. bis 20. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

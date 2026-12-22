@@ -1,0 +1,56 @@
+{
+  "ssw": 24,
+  "reihenfolge": 4,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Eltern ohne Trauschein",
+  "lernziel": "Ich weiss, wie der Vater rechtlich anerkannt wird.",
+  "karten": [
+    {
+      "text": "Seid ihr nicht verheiratet, muss der Vater das Kind anerkennen. In der Schweiz geht das auf dem Zivilstandsamt, auch schon vor der Geburt."
+    },
+    {
+      "text": "Dort könnt ihr gleich erklären, dass ihr das Sorgerecht teilt. Ohne diese Erklärung hat die Mutter das Sorgerecht allein."
+    },
+    {
+      "text": "Macht früh einen Termin ab und fragt, welche Papiere es braucht. Seid ihr zwei Frauen oder ist eure Lage anders, berät euch das Zivilstandsamt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Vater kann das Kind schon vor der Geburt anerkennen.",
+      "wahr": true,
+      "erklaerung": "Dann ist nach der Geburt vieles schon geregelt."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wo wird das Kind anerkannt?",
+      "antworten": [
+        "Beim Zivilstandsamt",
+        "Bei der Post",
+        "Bei der Krankenkasse"
+      ],
+      "richtig": 1,
+      "erklaerung": "Beide Elternteile informieren sich am besten vorher über die Papiere."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Unverheiratete Eltern haben automatisch das gemeinsame Sorgerecht.",
+      "wahr": false,
+      "erklaerung": "Es braucht eine gemeinsame Erklärung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BJ: FAQ Kindesanerkennung",
+      "url": "https://www.bj.admin.ch/de/faq-kindesanerkennung",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

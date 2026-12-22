@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich ins Solarium gehen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser meiden. Auch in der Sonne lieber im Schatten bleiben und Sonnenschutz verwenden, weil deine Haut jetzt empfindlicher sein kann.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Bräunen",
+    "Sonne",
+    "UV"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

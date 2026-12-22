@@ -4,8 +4,20 @@
   "vergleich": "ein Kürbis",
   "laengeCm": 51.2,
   "gewichtG": 3400,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 40 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 40 folgt.",
+  "ueberblick": "In dieser Woche liegt dein errechneter Termin. Er ist eine Schätzung, viele Babys kommen etwas früher oder später. Mach es dir so gemütlich, wie es geht, und iss und ruh dich aus, wenn dir danach ist.",
+  "sammelkarte": "Ein Kürbis, der den besten Moment abwartet.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

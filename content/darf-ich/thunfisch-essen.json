@@ -1,0 +1,27 @@
+{
+  "frage": "Darf ich Thunfisch essen?",
+  "kurzantwort": "nein",
+  "erklaerung": "In Deutschland und Österreich wird Schwangeren von Thunfisch abgeraten, weil er viel Quecksilber enthalten kann. Gut durchgegarter Lachs oder Sardinen sind eine gute Alternative.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Fisch",
+    "Quecksilber",
+    "Dose"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Essen und Trinken in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/essen-und-trinken-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Richtig essen von Anfang an (AT): Was meiden oder einschränken",
+      "url": "https://www.richtigessenvonanfangan.at/en/was-sollten-sie-in-der-schwangerschaft-meiden-oder-einschraenken/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

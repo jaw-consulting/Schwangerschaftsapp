@@ -1,0 +1,61 @@
+{
+  "ssw": 29,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wehen aushalten: was hilft",
+  "lernziel": "Ich weiss, was ohne Medikamente gegen Wehenschmerz hilft.",
+  "karten": [
+    {
+      "text": "Eine vertraute Begleitung hilft nachweislich. Sie macht Mut, massiert und sorgt dafür, dass du dich sicher fühlst."
+    },
+    {
+      "text": "Warmes Wasser entspannt. In der Wanne brauchen Gebärende seltener starke Schmerzmittel. Auch warme Wickel im Rücken tun vielen gut."
+    },
+    {
+      "text": "Beweg dich, wie es dir passt: gehen, hocken, auf dem Ball kreisen. Atme lang aus. Was im Moment guttut, ist richtig."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was kann bei Wehen entspannen?",
+      "antworten": [
+        "Eiskalte Dusche",
+        "Ganz still liegen müssen",
+        "Ein warmes Bad"
+      ],
+      "richtig": 3,
+      "erklaerung": "Warmes Wasser lockert die Muskeln."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Auf dem grossen Ball sitzen und kreisen",
+      "okay": true,
+      "erklaerung": "Viele empfinden das als angenehm."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine vertraute Person an meiner Seite macht keinen Unterschied.",
+      "wahr": false,
+      "erklaerung": "Gute Begleitung kann Schmerzen erträglicher machen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Mit Geburtsschmerzen umgehen",
+      "url": "https://www.gesundheitsinformation.de/mit-geburtsschmerzen-umgehen.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,56 @@
+{
+  "ssw": 30,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Deine Wünsche für die Geburt",
+  "lernziel": "Ich weiss, wie ich meine Wünsche festhalte.",
+  "karten": [
+    {
+      "text": "Was ist dir wichtig? Licht, Musik, Wanne, wer dabei ist, was gegen Schmerzen? Schreib es auf eine Seite, kurz und freundlich."
+    },
+    {
+      "text": "Besprich die Liste mit deiner Begleitperson und beim Anmeldegespräch. Sie kann in deine Unterlagen kommen."
+    },
+    {
+      "text": "Eine Geburt lässt sich nicht genau planen. Schreib darum auch auf, was dir wichtig ist, wenn es anders kommt, zum Beispiel bei einem Kaiserschnitt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Meine Wunschliste darf auch für einen Plan B gelten.",
+      "wahr": true,
+      "erklaerung": "So wissen alle, was dir auch dann wichtig ist."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie lang ist eine gute Wunschliste?",
+      "antworten": [
+        "Zwanzig Seiten",
+        "Etwa eine Seite",
+        "Es braucht einen Anwalt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Kurz und klar wird sie am ehesten gelesen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Was ich aufschreibe, muss genau so eintreffen.",
+      "wahr": false,
+      "erklaerung": "Wünsche dürfen sich ändern, und manchmal braucht es andere Lösungen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Klinik, Geburtshaus oder Hausgeburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/klinik-geburtshaus-oder-hausgeburt/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

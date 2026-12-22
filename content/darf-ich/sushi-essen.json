@@ -1,7 +1,7 @@
 {
   "frage": "Darf ich Sushi essen?",
   "kurzantwort": "vorsicht",
-  "erklaerung": "Sushi mit rohem Fisch besser meiden, weil roher Fisch Keime enthalten kann. Vegetarisches Sushi oder Sushi mit gegartem Fisch, zum Beispiel mit gebratenem Lachs oder Garnelen, ist okay.",
+  "erklaerung": "Sushi mit rohem Fisch besser meiden, weil roher Fisch Keime enthalten kann. Sushi mit Gemüse oder mit gut gegartem Fisch ist okay, wenn es frisch zubereitet ist.",
   "kategorie": "essen",
   "stichworte": [
     "Fisch",
@@ -11,9 +11,19 @@
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

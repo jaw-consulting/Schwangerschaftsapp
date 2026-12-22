@@ -1,0 +1,61 @@
+{
+  "ssw": 39,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn dein Baby viel weint",
+  "lernziel": "Ich weiss, was ich tue, wenn mein Baby schreit.",
+  "karten": [
+    {
+      "text": "Weinen ist die Sprache deines Babys. Hunger, volle Windel, müde, zu viel los? Oder es braucht einfach dich. Verwöhnen kannst du es damit nicht."
+    },
+    {
+      "text": "Tragen, wiegen, singen oder ein Spaziergang beruhigen oft. Manchmal hilft gar nichts. Das liegt nicht an dir."
+    },
+    {
+      "text": "Wirst du wütend, leg dein Baby sicher ins Bett und geh kurz aus dem Zimmer. Ruf jemanden an. Schüttle es niemals, das kann lebensgefährlich sein."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was tust du, wenn du nicht mehr kannst?",
+      "antworten": [
+        "Das Baby sicher hinlegen und kurz hinausgehen",
+        "Das Baby schütteln",
+        "Lauter schreien"
+      ],
+      "richtig": 1,
+      "erklaerung": "Ein paar Minuten Abstand helfen. Hol dir dann Unterstützung."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Baby kann man in den ersten Monaten mit Trost verwöhnen.",
+      "wahr": false,
+      "erklaerung": "Es braucht Nähe und lernt so, dir zu vertrauen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Manchmal weint ein Baby, obwohl ich alles richtig mache.",
+      "wahr": true,
+      "erklaerung": "Meist wird es nach den ersten drei Monaten weniger."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Weinen und Schreien",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/weinen-und-schreien/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "elternsein.info: Gefahr Schütteln",
+      "url": "https://www.elternsein.info/schuetteln/gefahr-schuetteln/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

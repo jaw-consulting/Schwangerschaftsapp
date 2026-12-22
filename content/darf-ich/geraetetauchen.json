@@ -1,0 +1,28 @@
+{
+  "frage": "Darf ich tauchen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Tauchen mit der Flasche besser auf die Zeit nach der Schwangerschaft verschieben. Schwimmen an der Oberfläche ist eine gute Alternative.",
+  "kategorie": "bewegung",
+  "stichworte": [
+    "Tauchen",
+    "Flasche",
+    "Meer",
+    "Sport"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

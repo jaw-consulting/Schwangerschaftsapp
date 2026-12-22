@@ -1,0 +1,56 @@
+{
+  "ssw": 33,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Haut an Haut",
+  "lernziel": "Ich weiss, warum die erste Nähe so guttut.",
+  "karten": [
+    {
+      "text": "Nach der Geburt liegt dein Baby am besten nackt auf deiner Brust, warm zugedeckt. Das beruhigt es und hilft ihm, seine Temperatur zu halten."
+    },
+    {
+      "text": "Viele Babys suchen dann von selbst die Brust. Das kann eine halbe bis anderthalb Stunden dauern. Wiegen und Messen kann meist warten."
+    },
+    {
+      "text": "Geht es nicht gleich, zum Beispiel nach einer Vollnarkose, holt ihr es nach. In der Zwischenzeit kann deine Begleitperson das Baby halten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wiegen und Messen muss immer sofort geschehen.",
+      "wahr": false,
+      "erklaerung": "Sag vorher, dass du zuerst Zeit mit deinem Baby möchtest."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft deinem Baby nach der Geburt beim Warmhalten?",
+      "antworten": [
+        "Ein kaltes Bad",
+        "Haut an Haut bei dir",
+        "Ein offenes Fenster"
+      ],
+      "richtig": 2,
+      "erklaerung": "Dein Körper wärmt es am besten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Verpasst ihr die erste Stunde, ist die Bindung verloren.",
+      "wahr": false,
+      "erklaerung": "Nähe lässt sich nachholen, auch Stunden oder Tage später."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Frühes erstes Anlegen",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/fruehes-erstes-anlegen/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,56 @@
+{
+  "ssw": 30,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Die letzten Arbeitswochen",
+  "lernziel": "Ich weiss, wann mein Mutterschutz beginnt.",
+  "karten": [
+    {
+      "text": "In Österreich beginnt der Mutterschutz acht Wochen vor dem Termin und dauert acht Wochen nach der Geburt. In dieser Zeit darfst du nicht arbeiten."
+    },
+    {
+      "text": "Nach einem Kaiserschnitt, einer Frühgeburt oder bei Mehrlingen sind es nach der Geburt mindestens zwölf Wochen."
+    },
+    {
+      "text": "In dieser Zeit bekommst du in der Regel Wochengeld von der Krankenkasse. Die Arbeiterkammer hilft dir bei Fragen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann beginnt in Österreich der Mutterschutz?",
+      "antworten": [
+        "Zwei Wochen vor dem Termin",
+        "Acht Wochen vor dem Termin",
+        "Erst mit der Geburt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Dein Termin im Eltern-Kind-Pass zählt dafür."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach einem Kaiserschnitt ist die Schutzzeit länger.",
+      "wahr": true,
+      "erklaerung": "Dann sind es mindestens zwölf Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Mutterschutz bekomme ich kein Geld.",
+      "wahr": false,
+      "erklaerung": "In der Regel zahlt die Krankenkasse Wochengeld."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Arbeiterkammer OÖ: Beschäftigungsverbot",
+      "url": "https://ooe.arbeiterkammer.at/beratung/berufundfamilie/schwangerschaft/Beschaeftigungsverbot.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 40,
+  "reihenfolge": 3,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Warten, aber schön",
+  "lernziel": "Ich weiss, wie ich mir das Warten erleichtere.",
+  "karten": [
+    {
+      "text": "Warten kann mürbe machen. Plane jeden Tag etwas Kleines, das auch ohne Baby schön ist. Absagen darfst du immer."
+    },
+    {
+      "text": "Schlaf, so viel du kannst. Schau Filme, geh spazieren, lass dich bekochen."
+    },
+    {
+      "text": "Kommt das Baby heute, gut. Kommt es nächste Woche, auch gut. Dein Körper hat nichts verpasst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Morgen einen Kinobesuch planen",
+      "okay": true,
+      "erklaerung": "Und wenn das Baby kommt, verfällt halt das Ticket."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Warten über den Termin heisst, dass mein Körper etwas falsch macht.",
+      "wahr": false,
+      "erklaerung": "Der Termin ist nur geschätzt. Dein Körper macht nichts falsch."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was tut beim Warten gut?",
+      "antworten": [
+        "Stündlich im Internet suchen",
+        "Kleine schöne Pläne",
+        "Niemanden sehen dürfen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Ablenkung und Ruhe machen die Tage leichter."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 8,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Schwanger im Job",
+  "lernziel": "Ich kenne meine wichtigsten Rechte bei der Arbeit.",
+  "karten": [
+    {
+      "text": "Sag es im Betrieb, wenn es für dich passt. Ist deine Arbeit schwer oder gefährlich, sag es früh. Erst dann muss der Betrieb dich schützen."
+    },
+    {
+      "text": "Während der ganzen Schwangerschaft und 16 Wochen nach der Geburt darf dir nicht gekündigt werden. In der Probezeit kann es anders sein, frag dort nach."
+    },
+    {
+      "text": "Stehst du viel, hast du ab dem 4. Monat Recht auf mehr Pausen. Ab dem 8. Monat ist Arbeit zwischen 20 und 6 Uhr nicht erlaubt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei schwerer oder gefährlicher Arbeit sage ich es besser früh.",
+      "wahr": true,
+      "erklaerung": "Dann muss der Betrieb prüfen, was für dich sicher ist."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie lange nach der Geburt darf dir nicht gekündigt werden?",
+      "antworten": [
+        "2 Wochen",
+        "16 Wochen",
+        "1 Jahr"
+      ],
+      "richtig": 2,
+      "erklaerung": "Der Schutz gilt während der Schwangerschaft und 16 Wochen danach."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im 8. Monat darf mich der Betrieb nachts einteilen.",
+      "wahr": false,
+      "erklaerung": "Ab dem 8. Monat ist Arbeit zwischen 20 und 6 Uhr verboten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "SECO: Mutterschutz",
+      "url": "https://www.seco.admin.ch/de/mutterschutz",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "SECO: FAQ Mutterschutz",
+      "url": "https://www.seco.admin.ch/seco/de/home/Arbeit/Arbeitsbedingungen/faq_arbeitsbedingungen/faq_mutterschutz.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

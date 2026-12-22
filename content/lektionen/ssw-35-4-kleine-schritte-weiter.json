@@ -1,0 +1,61 @@
+{
+  "ssw": 35,
+  "reihenfolge": 4,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "In Bewegung bleiben",
+  "lernziel": "Ich weiss, was mir in den letzten Wochen guttut.",
+  "karten": [
+    {
+      "text": "Spazieren, Schwimmen und sanftes Dehnen gehen meist bis zum Schluss. Mach es langsamer und kürzer, so wie es dir passt."
+    },
+    {
+      "text": "Auf einem grossen Ball kannst du das Becken kreisen lassen. Das entlastet den Rücken. Halte dich fest oder lass jemanden neben dir stehen."
+    },
+    {
+      "text": "Hast du Schmerzen, Schwindel oder regelmässige Wehen, hör auf und melde dich bei deiner Hebamme oder Ärztin."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Ein kurzer Spaziergang am Abend",
+      "okay": true,
+      "erklaerung": "Er lockert den Rücken und hilft vielen beim Einschlafen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was entlastet den Rücken?",
+      "antworten": [
+        "Das Becken auf dem Ball kreisen",
+        "Schwere Kisten tragen",
+        "Den ganzen Tag stehen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Langsam und mit gutem Halt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "In den letzten Wochen darf ich mich gar nicht mehr bewegen.",
+      "wahr": false,
+      "erklaerung": "Ohne Komplikationen tut sanfte Bewegung bis zum Schluss gut."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

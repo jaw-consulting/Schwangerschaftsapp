@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich Frischkäse essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Abgepackter Frischkäse, Quark, Hüttenkäse oder Ricotta aus pasteurisierter Milch ist okay, frisch geöffnet und gekühlt. Offenen Frischkäse aus der Theke besser meiden.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Käse",
+    "Quark",
+    "Topfen",
+    "Hüttenkäse",
+    "Ricotta"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BLV: Listeria monocytogenes, Milch und Milchprodukte in der Schwangerschaft",
+      "url": "https://www.blv.admin.ch/dam/de/sd-web/Blo5VgJjLvnH/empfehlungen-milchkonsum-schwangerschaft-de.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

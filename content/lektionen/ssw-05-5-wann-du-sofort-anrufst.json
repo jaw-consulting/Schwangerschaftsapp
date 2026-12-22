@@ -1,0 +1,40 @@
+{
+  "ssw": 5,
+  "reihenfolge": 5,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wann du sofort anrufst",
+  "lernziel": "Ich weiss, wann ich in den ersten Wochen Hilfe hole.",
+  "karten": [
+    {
+      "text": "Eine Blutung am Anfang ist oft harmlos. Lass sie trotzdem immer abklären, auch wenn sie schwach ist und nicht weh tut."
+    },
+    {
+      "text": "Geh sofort in die Klinik oder ruf den Notruf, wenn die Blutung so stark ist wie deine Periode oder stärker, oder wenn starke Bauchschmerzen, Schwindel oder Schwarzwerden vor den Augen dazukommen."
+    },
+    {
+      "text": "Hol auch ohne Blutung sofort Hilfe, wenn du plötzlich sehr starke Schmerzen im Unterbauch hast, oder Bauchschmerzen zusammen mit Schmerzen in der Schulter oder Kreislaufproblemen."
+    },
+    {
+      "text": "Du bist unsicher? Ruf an. Lieber einmal zu viel als zu wenig. Deine Ärztin, deine Hebamme und die Klinik sind dafür da."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Blutungen in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Eileiterschwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/eileiterschwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

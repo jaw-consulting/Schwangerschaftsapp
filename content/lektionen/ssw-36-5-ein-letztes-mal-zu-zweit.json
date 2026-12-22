@@ -1,0 +1,56 @@
+{
+  "ssw": 36,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Bevor ihr mehr werdet",
+  "lernziel": "Ich weiss, was ich vor der Geburt noch geniessen möchte.",
+  "karten": [
+    {
+      "text": "Bald dreht sich vieles um das Baby. Was möchtest du vorher noch einmal in Ruhe tun? Ausschlafen, essen gehen, ein Buch fertig lesen?"
+    },
+    {
+      "text": "Sprich mit den Menschen, die dir nah sind, über eure ersten Wochen. Wer braucht was? Was macht euch Sorgen, worauf freut ihr euch?"
+    },
+    {
+      "text": "Bist du allein, sag zwei oder drei Menschen genau, womit sie dir helfen können. Konkrete Bitten nehmen viele gern an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Noch einmal gemütlich essen gehen",
+      "okay": true,
+      "erklaerung": "Gemeinsame Zeit vor der Geburt tut gut."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Konkrete Bitten helfen mehr als «Meldet euch mal».",
+      "wahr": true,
+      "erklaerung": "Dann wissen andere, was sie tun können."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Über Sorgen reden macht sie nur grösser.",
+      "wahr": false,
+      "erklaerung": "Oft werden sie kleiner, wenn jemand sie kennt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Das Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

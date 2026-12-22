@@ -1,7 +1,7 @@
 {
   "frage": "Darf ich Tiramisu essen?",
   "kurzantwort": "vorsicht",
-  "erklaerung": "Tiramisu mit rohem Ei besser meiden, weil rohe Eier Salmonellen enthalten können. Rezepte ohne rohes Ei oder gekaufte, erhitzte Varianten sind okay.",
+  "erklaerung": "Tiramisu mit rohem Ei besser meiden, weil rohe Eier Salmonellen enthalten können. Oft ist auch Alkohol drin. Rezepte ohne rohes Ei und ohne Alkohol sind eine gute Alternative.",
   "kategorie": "essen",
   "stichworte": [
     "Ei",
@@ -13,9 +13,14 @@
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Schutz vor Infektionen durch Lebensmittel",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/schutz-vor-infektionen-durch-lebensmittel-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

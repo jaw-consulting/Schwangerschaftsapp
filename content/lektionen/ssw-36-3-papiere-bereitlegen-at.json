@@ -1,0 +1,61 @@
+{
+  "ssw": 36,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Papiere bereitlegen",
+  "lernziel": "Ich weiss, welche Dokumente ich jetzt vorbereite.",
+  "karten": [
+    {
+      "text": "Leg Ausweise, Geburtsurkunden und wenn vorhanden die Heiratsurkunde bereit. Frag deine Klinik, was du mitbringen sollst."
+    },
+    {
+      "text": "Die Klinik zeigt die Geburt beim Standesamt an. Den Vornamen gebt ihr mit einer eigenen Erklärung bekannt."
+    },
+    {
+      "text": "Denk an den Eltern-Kind-Pass: Du brauchst ihn bei der Geburt und für die Untersuchungen deines Babys."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wer zeigt die Geburt in der Klinik beim Standesamt an?",
+      "antworten": [
+        "Die Nachbarn",
+        "Die Klinik",
+        "Niemand"
+      ],
+      "richtig": 2,
+      "erklaerung": "Um den Vornamen kümmert ihr euch selbst."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Den Eltern-Kind-Pass in die Tasche legen",
+      "okay": true,
+      "erklaerung": "Darin steht alles Wichtige zu deiner Schwangerschaft."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dokumente suche ich am besten erst nach der Geburt.",
+      "wahr": false,
+      "erklaerung": "Jetzt hast du mehr Ruhe dafür."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "oesterreich.gv.at: Anzeige der Geburt",
+      "url": "https://www.oesterreich.gv.at/en/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

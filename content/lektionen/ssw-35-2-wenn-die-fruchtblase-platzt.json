@@ -1,0 +1,45 @@
+{
+  "ssw": 35,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn die Fruchtblase platzt",
+  "lernziel": "Ich weiss, was ich bei einem Blasensprung tue.",
+  "karten": [
+    {
+      "text": "Beim Blasensprung läuft Fruchtwasser aus der Scheide, als Schwall oder nur tröpfchenweise. Du kannst es nicht zurückhalten."
+    },
+    {
+      "text": "Ruf dann gleich deine Klinik oder Hebamme an, auch ohne Wehen und auch bei wenig Flüssigkeit. Meist sollst du zügig kommen. Leg eine Binde ein, nichts in die Scheide."
+    },
+    {
+      "text": "Ist das Wasser verfärbt oder blutig, riecht es übel, hast du Fieber oder ist es vor der 37. Woche? Geh sofort hin. Bei starker Blutung wähl den Notruf."
+    },
+    {
+      "text": "Spürst du die Nabelschnur in oder vor der Scheide, wähl sofort den Notruf. Leg dich hin, das Becken hoch, bis Hilfe da ist. Das ist sehr selten."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Signs that labour has begun",
+      "url": "https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Geburtskomplikationen",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/geburtskomplikationen.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

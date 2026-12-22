@@ -1,0 +1,56 @@
+{
+  "ssw": 16,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Kleine Pausen, grosse Wirkung",
+  "lernziel": "Ich weiss, wie ich im Alltag zur Ruhe komme.",
+  "karten": [
+    {
+      "text": "Pausen müssen nicht lang sein. Eine Tasse Tee am Fenster oder ein kurzer Spaziergang am Mittag kann schon reichen."
+    },
+    {
+      "text": "Bewährt haben sich Yoga, Atemübungen, Meditation und die Muskelentspannung nach Jacobson. Dabei spannst du Muskeln kurz an und lässt wieder los."
+    },
+    {
+      "text": "Probier aus, was zu dir passt. Bleibt die Anspannung über Wochen, sprich mit deiner Hebamme oder Ärztin. Du musst das nicht allein tragen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie funktioniert die Muskelentspannung nach Jacobson?",
+      "antworten": [
+        "Muskeln kurz anspannen und loslassen",
+        "So lange wie möglich die Luft anhalten",
+        "Eine Stunde stillsitzen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Durch den Wechsel spürst du, wie sich die Muskeln lösen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Pause lohnt sich nur, wenn sie lang ist.",
+      "wahr": false,
+      "erklaerung": "Auch wenige Minuten können guttun."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein kurzer Spaziergang am Mittag",
+      "okay": true,
+      "erklaerung": "Bewegung und frische Luft helfen beim Abschalten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

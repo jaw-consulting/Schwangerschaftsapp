@@ -1,0 +1,61 @@
+{
+  "ssw": 38,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Dein Baby anmelden",
+  "lernziel": "Ich weiss, wie die Geburt gemeldet wird.",
+  "karten": [
+    {
+      "text": "Kommt dein Baby im Spital oder Geburtshaus zur Welt, melden diese die Geburt dem Zivilstandsamt. Du bekommst ein Formular und gibst den Namen an."
+    },
+    {
+      "text": "Bei einer Hausgeburt meldet sie die Hebamme. War keine Fachperson dabei, müsst ihr sie selbst innerhalb von drei Tagen melden."
+    },
+    {
+      "text": "Seid ihr nicht verheiratet, kann der Vater das Kind schon vor der Geburt anerkennen. Danach fehlt oft die Zeit dafür."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wer meldet eine Geburt im Spital?",
+      "antworten": [
+        "Das Spital",
+        "Die Grosseltern",
+        "Die Gemeindepolizei"
+      ],
+      "richtig": 1,
+      "erklaerung": "Die Meldung geht an das Zivilstandsamt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für die Meldung einer Geburt bleibt ein Jahr Zeit.",
+      "wahr": false,
+      "erklaerung": "Es sind nur drei Tage. Meist erledigen es Spital oder Hebamme."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Vaterschaft kann schon vor der Geburt anerkannt werden.",
+      "wahr": true,
+      "erklaerung": "Das geht beim Zivilstandsamt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "ch.ch: Eine Geburt melden",
+      "url": "https://www.ch.ch/de/geburt-anmelden/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BJ: FAQ Kindesanerkennung",
+      "url": "https://www.bj.admin.ch/de/faq-kindesanerkennung",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

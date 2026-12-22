@@ -1,0 +1,61 @@
+{
+  "ssw": 32,
+  "reihenfolge": 3,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Vorrat fürs Wochenbett",
+  "lernziel": "Ich weiss, wie ich mir das Essen danach einfach mache.",
+  "karten": [
+    {
+      "text": "Nach der Geburt bleibt wenig Zeit zum Kochen. Koch jetzt ab und zu die doppelte Menge und frier die Hälfte ein."
+    },
+    {
+      "text": "Gut eignen sich Suppen, Eintöpfe, Saucen und Aufläufe. Kühl das Essen rasch ab und schreib das Datum drauf. Beim Aufwärmen muss es richtig heiss werden."
+    },
+    {
+      "text": "Frag Freunde, ob sie in den ersten Wochen etwas vorbeibringen. Viele freuen sich, wenn sie helfen können."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Gemüsesuppe portionsweise einfrieren",
+      "okay": true,
+      "erklaerung": "So hast du in Minuten etwas Warmes."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Worauf achtest du beim Aufwärmen?",
+      "antworten": [
+        "Nur lauwarm machen",
+        "Richtig heiss machen",
+        "Über Nacht stehen lassen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Hitze tötet Keime ab."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich muss im Wochenbett jeden Tag selbst frisch kochen.",
+      "wahr": false,
+      "erklaerung": "Lass dich versorgen. Das ist jetzt genau richtig."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Das Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Schutz vor Infektionen durch Lebensmittel",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/schutz-vor-infektionen-durch-lebensmittel-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

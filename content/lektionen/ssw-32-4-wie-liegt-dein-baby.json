@@ -1,0 +1,61 @@
+{
+  "ssw": 32,
+  "reihenfolge": 4,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wie liegt dein Baby?",
+  "lernziel": "Ich weiss, wann sich mein Baby meist dreht.",
+  "karten": [
+    {
+      "text": "Jetzt hat dein Baby noch Platz zum Drehen. Bis kurz vor der Geburt liegen etwa 95 von 100 Babys mit dem Kopf nach unten."
+    },
+    {
+      "text": "Deine Hebamme oder Ärztin tastet deinen Bauch ab und sagt dir, wie es liegt. Frag, wo der Kopf ist. Vielleicht kannst du ihn selbst spüren."
+    },
+    {
+      "text": "Liegt es noch anders? Es hat noch Zeit. Mehr dazu erfährst du in der nächsten Woche."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die meisten Babys drehen sich vor der Geburt mit dem Kopf nach unten.",
+      "wahr": true,
+      "erklaerung": "Etwa 95 von 100 liegen am Schluss so."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer kann ertasten, wie dein Baby liegt?",
+      "antworten": [
+        "Nur das Labor",
+        "Hebamme oder Ärztin",
+        "Niemand"
+      ],
+      "richtig": 2,
+      "erklaerung": "Sie spüren von aussen, wo Kopf und Rücken sind."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Liegt mein Baby jetzt noch nicht mit dem Kopf nach unten, ist es zu spät.",
+      "wahr": false,
+      "erklaerung": "Viele drehen sich erst in den nächsten Wochen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 33. bis 36. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/33-bis-36-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

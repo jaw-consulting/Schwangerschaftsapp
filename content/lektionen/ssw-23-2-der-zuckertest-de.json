@@ -1,0 +1,56 @@
+{
+  "ssw": 23,
+  "reihenfolge": 2,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Der Zuckertest",
+  "lernziel": "Ich weiss, wozu der Zuckertest dient und wie er abläuft.",
+  "karten": [
+    {
+      "text": "Manche entwickeln in der Schwangerschaft einen Diabetes, meist ohne etwas zu merken. Der Zuckertest findet ihn. Behandelt verläuft die Schwangerschaft meist gut."
+    },
+    {
+      "text": "In Deutschland wird er zwischen der 24. und 28. Woche angeboten. Du trinkst ein Glas Wasser mit Zucker, und nach einer Stunde misst man den Blutzucker."
+    },
+    {
+      "text": "Ist der Wert erhöht, folgt ein zweiter Test. Dafür kommst du nüchtern. Erst wenn auch dieser auffällig ist, steht die Diagnose fest."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Einen Schwangerschaftsdiabetes merke ich immer selbst.",
+      "wahr": false,
+      "erklaerung": "Meist spürt man nichts. Darum gibt es den Test."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer einen Schwangerschaftsdiabetes hat, ist selbst schuld.",
+      "wahr": false,
+      "erklaerung": "Hormone spielen eine grosse Rolle. Es kann jede treffen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ist der erste Test auffällig, habe ich sicher Diabetes.",
+      "wahr": false,
+      "erklaerung": "Erst ein zweiter Test bringt Klarheit. Oft ist er unauffällig."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Vorsorgeuntersuchungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 25. bis 28. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/25-bis-28-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 16,
+  "reihenfolge": 3,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Den Geburtsvorbereitungskurs finden",
+  "lernziel": "Ich weiss, wann und wie ich einen Kurs finde.",
+  "karten": [
+    {
+      "text": "Im Kurs geht es um den Ablauf der Geburt, Wehen, Atmung, Positionen und die erste Zeit mit Baby. Meist leitet ihn eine Hebamme."
+    },
+    {
+      "text": "Viele machen den Kurs im letzten Drittel. Anmelden kannst du dich schon jetzt. Es gibt Abendkurse, Wochenenden und Onlinekurse, für Paare oder für dich allein."
+    },
+    {
+      "text": "In der Schweiz zahlt die Grundversicherung 150 Franken an den Kurs oder an ein Beratungsgespräch mit einer Hebamme. Den Rest übernimmst du, je nach Zusatzversicherung bekommst du mehr zurück."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Einen Kurs suche ich am besten früh.",
+      "wahr": true,
+      "erklaerung": "Viele Kurse sind schnell voll. Mit einem Platz im Kalender hast du Ruhe."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ohne Partnerin oder Partner kann ich keinen Kurs besuchen.",
+      "wahr": false,
+      "erklaerung": "Du kannst allein kommen oder eine Vertrauensperson mitnehmen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie viel zahlt die Grundversicherung an den Kurs?",
+      "antworten": [
+        "Nichts",
+        "150 Franken",
+        "1000 Franken"
+      ],
+      "richtig": 2,
+      "erklaerung": "Der Beitrag gilt für Kurse oder ein Beratungsgespräch mit einer Hebamme."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Auf die Geburt vorbereiten",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/wie-kann-ich-mich-auf-die-geburt-vorbereiten/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BAG: Krankenversicherung, Leistungen bei Mutterschaft",
+      "url": "https://www.bag.admin.ch/de/krankenversicherung-leistungen-bei-mutterschaft",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
