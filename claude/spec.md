@@ -108,3 +108,4 @@ Konzept: https://claude.ai/artifact/Agxw6CqXRE7StYAsFMGjtH. Noch kein Entwickler
 - **L-3 Themenkurse (Vorschlag, offen):** Die Kurse aus P-3 (Wochenbett/Rückbildung, Erziehung, Ernährung) werden Themen innerhalb der Level.
 - **L-4 Namen (Vorschlag, offen):** Kuschelzeit, Wackelzeit, Warumzeit. Markenprüfung fehlt.
 - **L-5 Themen, Aufbau, Gratis-Teil und Sonderfälle (Vorschlag, offen):** siehe Konzept. S-1 gilt in jedem Level: nach einem Verlust nie ein Angebot.
+- **L-6 Zweites Kind (offen):** Jamal (22.12.): 40 % Vergünstigung beim zweiten Kind auf jeden Kurs, den jemand schon hatte. Bei den Leveln passt das noch nicht zu L-2, weil ein gekauftes Level nicht abläuft. Zu klären: Gilt ein Level für alle Kinder (Empfehlung CPO) oder pro Kind mit 40 % Rabatt? Den Teil zu Kugelzeit regelt Abschnitt 8.
