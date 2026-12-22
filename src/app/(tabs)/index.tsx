@@ -87,8 +87,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
           <View style={s.held}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={standAlsText(stand)}
-              accessibilityHint="Erklärt die Zahlen"
+              accessibilityLabel={`${standAlsText(stand)}, was heisst das?`}
               accessibilityState={{ expanded: erklaert }}
               onPress={() => setErklaert(!erklaert)}
               style={({ pressed }) => [s.stand, pressed && s.gedrueckt]}
