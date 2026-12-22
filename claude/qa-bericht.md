@@ -496,3 +496,5 @@ Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage 
 | Q-58 | S-5 (Warnzeichen klar erkennbar), Gestaltung | Hell: notfallFlaeche #FDDCCF ist fast gleich wie felder.pfirsich #FAE0D3 (ΔE 2,5); das Etikett "Mutter" bei den Wochenfakten hat damit die Farbe des Warnkastens. Dunkel: Notfall-Schrift #FFB59F liegt nah am Akzent #EDB4C3 (ΔE 14), der Link "Warnzeichen & Notfall" im Einstieg wirkt fast wie ein normaler Link. Vorschlag: pfirsich gelblicher oder notfallFlaeche röter machen, Notfall-Schrift dunkel kräftiger orange-rot. Nicht blockierend. | niedrig |
 
 Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé.
+
+**Nachprüfung Q-58 (PR 10 4a9c6c7):** Drei Farbwerte geändert. notfallFlaeche hell #FFD3CB gegen pfirsich #FAE6D8 jetzt klar getrennt; Notfall-Schrift dunkel #FF9C80 deutlich oranger als Akzent. Kontraste nachgerechnet: #B02A1C auf #FFD3CB 4,83:1, #FF9C80 auf Hintergrund/Fläche/Notfallfläche dunkel 8,7/7,6/6,3:1. Farbtest, Lint grün. **Q-58 behoben.**
