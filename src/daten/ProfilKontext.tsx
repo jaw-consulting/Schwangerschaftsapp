@@ -1,6 +1,6 @@
 import { AppState } from "react-native";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Lektion } from "../inhalte/typen";
+import { Land, Lektion } from "../inhalte/typen";
 import { Kalenderdatum, heute } from "../logik/datum";
 import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
@@ -24,7 +24,7 @@ import { geraeteSpeicher } from "./geraetespeicher";
 import { geteilterSpeicher } from "./geteilterSpeicher";
 import { installationsMarker } from "./installation";
 import { beiNeuinstallationAufraeumen } from "./neuinstallation";
-import { ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, Profil, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
+import { ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, Profil, Rolle, allesLoeschen, profilLaden, profilSpeichern } from "./profil";
 
 type Neu = Omit<Profil, "beendetAm" | "geburt" | "nachfrageAb">;
 
@@ -44,6 +44,7 @@ type ProfilWert = {
   vaterFaktenAendern(an: boolean): Promise<void>;
   /** S-4 */
   mehrlingeAendern(ja: boolean): Promise<void>;
+  landRolleAendern(land: Land, rolle: Rolle): Promise<void>;
   datenLoeschen(): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
   schwangerschaftBeenden(): Promise<void>;
@@ -178,6 +179,17 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [profil],
   );
 
+  // Korrektur aus den Einstellungen. Fortschritt, Album und Briefe bleiben; Erinnerungen werden neu geplant.
+  const landRolleAendern = useCallback(
+    async (land: Land, rolle: Rolle) => {
+      if (!profil) return;
+      const neu = { ...profil, land, rolle };
+      await profilSpeichern(geraeteSpeicher, neu);
+      setProfil(neu);
+    },
+    [profil],
+  );
+
   const vaterFaktenAendern = useCallback(
     async (vaterFakten: boolean) => {
       if (!profil) return;
@@ -257,8 +269,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

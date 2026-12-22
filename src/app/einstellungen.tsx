@@ -56,9 +56,9 @@ export default function Einstellungen() {
       <Karte style={s.liste}>
         <Listenzeile titel="Geburtstermin" wert={alsText(profil.termin)} onPress={() => router.push("/termin")} />
         <View style={s.linie} />
-        <Listenzeile titel="Land" wert={landinfo(inhalte, profil.land).name} />
+        <Listenzeile titel="Land" wert={landinfo(inhalte, profil.land).name} onPress={() => router.push("/land-rolle")} />
         <View style={s.linie} />
-        <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} />
+        <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} onPress={() => router.push("/land-rolle")} />
         <View style={s.linie} />
         <Schalter titel="Wochenfakten auch zum Vater" an={profil.vaterFakten} onAenderung={vaterFaktenUmschalten} />
         <View style={s.linie} />
