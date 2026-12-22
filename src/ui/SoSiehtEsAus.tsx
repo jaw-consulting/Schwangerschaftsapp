@@ -7,10 +7,10 @@ import { Babybild } from "./Bild";
 import { abstand } from "./stil";
 import { useThema } from "./thema";
 
-export const UNGEFAEHR = "Eine ungefähre Zeichnung, nicht in echter Grösse. Jedes Baby sieht anders aus und wächst in seinem Tempo.";
+export const UNGEFAEHR = "Ungefähre Zeichnung, nicht in echter Grösse. Jedes Baby wächst in seinem Tempo.";
 
 /** F-02: Wie das Baby in dieser Woche ungefähr aussieht. */
-export function SoSiehtEsAus({ woche, rolle }: { woche: number; rolle: Rolle }) {
+export function SoSiehtEsAus({ woche, rolle, ohneEntwurf }: { woche: number; rolle: Rolle; /** Der Hinweis steht schon für die ganze Seite. */ ohneEntwurf?: boolean }) {
   const { text } = useThema();
   const router = useRouter();
   const stufe = entwicklungsstufe(inhalte, woche);
@@ -26,7 +26,7 @@ export function SoSiehtEsAus({ woche, rolle }: { woche: number; rolle: Rolle }) 
       <Text style={text.normal}>{stufe.text}</Text>
       <Text style={text.klein}>{UNGEFAEHR}</Text>
       {stufe.status === "entwurf" ? (
-        <EntwurfHinweis text="Entwurf: Bild und Text noch nicht geprüft" />
+        !ohneEntwurf && <EntwurfHinweis text="Entwurf: Bild und Text noch nicht geprüft" />
       ) : (
         <Text style={text.klein}>
           Geprüft von {stufe.geprueftVon} am {stufe.geprueftAm}

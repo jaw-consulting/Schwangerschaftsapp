@@ -13,7 +13,7 @@ const ANZEIGE: { person: Person; titel: string; farbe: Feldname }[] = [
 ];
 
 /** F-02: Jede Woche ein neuer Fakt zum Körper von Mutter und Kind, auf Wunsch auch zum Vater. */
-export function WochenfaktenKarte({ woche, mitVater }: { woche: number; mitVater: boolean }) {
+export function WochenfaktenKarte({ woche, mitVater, ohneEntwurf }: { woche: number; mitVater: boolean; /** Der Hinweis steht schon für die ganze Seite. */ ohneEntwurf?: boolean }) {
   const { farben, text } = useThema();
   const fakten = wochenfakten(inhalte, woche);
   return (
@@ -28,7 +28,7 @@ export function WochenfaktenKarte({ woche, mitVater }: { woche: number; mitVater
         </View>
       ))}
       {fakten.status === "entwurf" ? (
-        <EntwurfHinweis />
+        !ohneEntwurf && <EntwurfHinweis />
       ) : (
         <Text style={text.klein}>
           Geprüft von {fakten.geprueftVon} am {fakten.geprueftAm}

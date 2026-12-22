@@ -1,5 +1,5 @@
 import { alsIso, ausEingabe, ausIso, istGueltig, plusTage } from "../logik/datum";
-import { pruefeTermin, standAlsText, standAm, terminAusPeriode, trimesterFuer } from "../logik/schwangerschaft";
+import { pruefeTermin, standAlsText, standAm, terminAusPeriode, trimesterAnteile, trimesterFuer } from "../logik/schwangerschaft";
 
 const d = (jahr: number, monat: number, tag: number) => ({ jahr, monat, tag });
 
@@ -41,6 +41,14 @@ describe("Schwangerschaft", () => {
     expect(trimesterFuer(13)).toBe(2);
     expect(trimesterFuer(27)).toBe(2);
     expect(trimesterFuer(28)).toBe(3);
+  });
+  test("Weg durch die drei Trimester: passt zu den Grenzen und läuft nie über", () => {
+    const anteile = (woche: number) => trimesterAnteile(280 - woche * 7).map((a) => a.anteil);
+    expect(anteile(0)).toEqual([0, 0, 0]);
+    expect(anteile(13)).toEqual([1, 0, 0]);
+    expect(anteile(28)).toEqual([1, 1, 0]);
+    expect(anteile(34)).toEqual([1, 1, 0.5]);
+    expect(anteile(41)).toEqual([1, 1, 1]);
   });
   test("Plausibilität: höchstens 40 Wochen voraus, höchstens 42+0", () => {
     const heute = d(2026, 12, 5);

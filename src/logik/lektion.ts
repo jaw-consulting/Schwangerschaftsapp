@@ -7,6 +7,19 @@ export function schritte(l: Lektion): Schritt[] {
   return [...l.karten.map((k) => ({ art: "karte" as const, text: k.text })), ...l.fragen.map((f) => ({ art: "frage" as const, frage: f })), { art: "ende" }];
 }
 
+const WOERTER_PRO_MINUTE = 180;
+const SEKUNDEN_PRO_FRAGE = 8;
+
+/** Ungefähre Dauer in ganzen Minuten, aus der Textlänge berechnet. */
+export function dauerMinuten(l: Lektion): number {
+  const texte = [
+    ...l.karten.map((k) => k.text),
+    ...l.fragen.flatMap((f) => [f.typ === "quiz" ? `${f.frage} ${f.antworten.join(" ")}` : f.aussage, f.erklaerung]),
+  ];
+  const woerter = texte.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(woerter / WOERTER_PRO_MINUTE + (l.fragen.length * SEKUNDEN_PRO_FRAGE) / 60));
+}
+
 /** Antwort: Quiz = Nummer der Antwort (1–3), Wahr/Falsch und Wischen = true/false. */
 export type Antwort = number | boolean;
 
@@ -22,7 +35,13 @@ export function richtigeAntwortText(f: Frage): string {
   return f.okay ? "Okay" : "Besser meiden";
 }
 
+/** Auflösung nach einer falschen Antwort, als ganzer Satz. */
+export function aufloesung(f: Frage): string {
+  if (f.typ === "wahrfalsch") return f.wahr ? "Die Aussage stimmt." : "Die Aussage stimmt nicht.";
+  return `Richtig ist: ${richtigeAntwortText(f)}.`;
+}
+
 /** Freundliche Rückmeldung, nie beschämend (Redaktionsleitfaden 4). */
 export function rueckmeldung(richtig: boolean): string {
-  return richtig ? "Genau." : "Gute Frage, viele denken das.";
+  return richtig ? "Genau." : "Das denken viele.";
 }

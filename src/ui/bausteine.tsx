@@ -170,6 +170,7 @@ export function Auswahl<T extends string>({
           <Pressable
             key={o.wert}
             accessibilityRole="radio"
+            accessibilityLabel={richtig ? `${o.titel}, richtige Antwort` : undefined}
             accessibilityState={{ checked: aktiv }}
             onPress={() => onWahl(o.wert)}
             style={({ pressed }) => [s.option, aktiv && s.optionAktiv, richtig && s.optionRichtig, pressed && s.gedrueckt]}
@@ -250,11 +251,11 @@ const useStile = stile(({ farben, text }) => ({
     backgroundColor: farben.flaeche,
   },
   optionAktiv: { borderColor: farben.akzent },
-  optionRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzentFlaeche },
+  optionRichtig: { borderColor: farben.gut, backgroundColor: farben.gutFlaeche },
   optionText: { flex: 1 },
   punkt: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: farben.rahmen, alignItems: "center", justifyContent: "center" },
   punktAktiv: { borderColor: farben.akzent },
-  punktRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzent },
+  punktRichtig: { borderColor: farben.gut, backgroundColor: farben.gut },
   punktKern: { width: 12, height: 12, borderRadius: 6, backgroundColor: farben.akzent },
   karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.xl, gap: abstand.m },
   entwurf: { backgroundColor: farben.entwurfFlaeche, borderRadius: radius.voll, paddingVertical: 5, paddingHorizontal: 12, alignSelf: "flex-start" },
