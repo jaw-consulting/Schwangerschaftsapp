@@ -4,8 +4,9 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FELDER, svg } from "../../src/ui/bilder/fruechte.ts";
+import { svg } from "../../src/ui/bilder/fruechte.ts";
 import { sproesslingSvg } from "../../src/ui/bilder/sproessling.ts";
+import { HELL } from "../../src/ui/farben.ts";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const hier = path.dirname(fileURLToPath(import.meta.url));
@@ -21,7 +22,8 @@ const FOLIEN = [
   { aufnahme: "suche", titel: "Darf ich das? Schlag es kurz nach", feld: "pfirsich", bild: svg("avocado") },
   { aufnahme: "pfad", titel: "Geh deinen Weg im eigenen Tempo", feld: "mint", bild: svg("apfel") },
   { aufnahme: "album", titel: "Sammle für jede Woche eine Karte", feld: "flieder", bild: svg("erdbeere") },
-  { aufnahme: "einstellungen", titel: "Kein Konto nötig, keine Werbung", feld: "rosa", bild: sproesslingSvg(2, "wach") },
+  { aufnahme: "dunkel", titel: "Auch nachts sanft für die Augen", feld: "himmel", bild: svg("heidelbeere") },
+  { aufnahme: "einstieg", titel: "Kein Konto nötig, keine Werbung", feld: "rosa", bild: sproesslingSvg(2, "wach") },
 ];
 // Google: Text höchstens 20 % des Bildes, Seitenverhältnis höchstens 2:1.
 const FORMATE = {
@@ -35,7 +37,7 @@ const STIL = `
 h1{position:absolute;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;display:flex;align-items:center}
 .figur{position:absolute}.schirm{position:absolute;left:50%;transform:translateX(-50%);display:block;box-shadow:0 30px 90px rgba(29,46,37,.22)}`;
 
-const folie = (f, m) => `<style>${STIL}body{width:${m.b}px;height:${m.h}px;background:${FELDER[f.feld]}}</style>
+const folie = (f, m) => `<style>${STIL}body{width:${m.b}px;height:${m.h}px;background:${HELL.felder[f.feld]}}</style>
 <h1 style="left:${m.rand}px;top:0;height:${m.kopf}px;width:${m.b - 2 * m.rand - m.figur * 0.86}px;font-size:${m.schrift}px"><span>${f.titel}</span></h1>
 <div class="figur" style="right:${m.rand * 0.7}px;top:${m.kopf - m.figur * 0.9}px;width:${m.figur}px;height:${m.figur}px">${figur(f.bild)}</div>
 <img class="schirm" src="${roh(f.aufnahme)}" style="top:${m.kopf}px;width:${m.schirm}px;border-radius:${m.schirm * 0.07}px">`;

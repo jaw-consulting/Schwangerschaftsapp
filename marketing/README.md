@@ -2,11 +2,13 @@
 
 Nichts hier ist veröffentlicht. Store-Texte, Marktvergleich und Preisvorschlag stehen im Dokument [Verkaufsauftritt Sprössling](https://claude.ai/artifact/Deb87GAQP24gwey1NFqCuc).
 
-- `store/apple/`: 6 Bilder, 1320 x 2868
-- `store/google/`: 6 Bilder, 1080 x 1920, dazu `titelbild.png`, 1024 x 500
+- `store/apple/`: 7 Bilder, 1320 x 2868
+- `store/google/`: 7 Bilder, 1080 x 1920, dazu `titelbild.png`, 1024 x 500
 - `landingpage/`: fertige statische Seite, lädt nichts von fremden Servern
 
 Bilder nach jeder Änderung an App oder Inhalten neu erzeugen (Playwright mit Chromium muss installiert sein):
+
+Die Skripte brauchen die dunkle Fassung aus PR 7 (`HELL` in `src/ui/farben.ts`).
 
 ```bash
 npm run inhalte

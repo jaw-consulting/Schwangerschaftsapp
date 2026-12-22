@@ -74,9 +74,19 @@ const fortschritt = { version: 1, lektionen: Object.fromEntries(fertig.map((id) 
   await seite.setViewportSize({ width: 440, height: 620 });
   await bild("lektion-kurz");
   await seite.setViewportSize({ width: 440, height: 880 });
-  await seite.goto(`${url}/einstellungen`);
-  await seite.getByText("Alle Daten löschen").waitFor();
-  await bild("einstellungen");
+  await seite.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await seite.goto(url);
+  await sichtbar("Kugelzeit").waitFor();
+  await bild("dunkel");
+  await seite.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  // Ohne Profil zeigt die App die Willkommensseite.
+  await seite.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem("installiert", "1");
+  });
+  await seite.goto(url);
+  await sichtbar("Los geht’s").or(seite.getByRole("button").first()).first().waitFor();
+  await bild("einstieg");
   await browser.close();
   server.close();
 })().catch((e) => {
