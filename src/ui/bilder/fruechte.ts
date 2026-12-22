@@ -4,7 +4,7 @@
  * "ID" wird beim Anzeigen durch eine eindeutige Kennung ersetzt (siehe Bild.tsx).
  */
 
-import { Farben } from "../farben";
+import type { Farben } from "../farben";
 
 const TINTE = "#3A2A24";
 

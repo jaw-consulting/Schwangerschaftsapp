@@ -19,7 +19,7 @@ const FUELLWOERTER = new Set(["darf", "ich", "kann", "man", "in", "der", "die", 
 
 /**
  * Sucht in Frage und Stichworten. Jedes sinnvolle Suchwort muss vorkommen.
- * Ohne Suchwort: alle Einträge alphabetisch. Länder-Einträge ersetzen gleichlautende "alle"-Einträge.
+ * Ohne Suchwort: alle Einträge alphabetisch nach der Kurzfrage. Länder-Einträge ersetzen gleichlautende "alle"-Einträge.
  */
 export function suchen(eintraege: DarfIch[], text: string, land: Land): DarfIch[] {
   const passend = eintraege.filter((e) => e.land === "alle" || e.land === land);
@@ -29,15 +29,24 @@ export function suchen(eintraege: DarfIch[], text: string, land: Land): DarfIch[
     const vorher = proFrage.get(k);
     if (!vorher || (vorher.land === "alle" && e.land !== "alle")) proFrage.set(k, e);
   }
-  const liste = [...proFrage.values()].sort((a, b) => a.frage.localeCompare(b.frage, "de"));
+  const liste = [...proFrage.values()].sort((a, b) => kurzfrage(a.frage).localeCompare(kurzfrage(b.frage), "de"));
   const woerter = normalisieren(text)
     .split(" ")
     .filter((w) => w.length > 1 && !FUELLWOERTER.has(w));
   if (!woerter.length) return liste;
-  return liste.filter((e) => {
-    const woerterImEintrag = normalisieren([e.frage, ...e.stichworte].join(" ")).split(" ");
-    return woerter.every((w) => wortformen(w).some((f) => woerterImEintrag.some((x) => x.startsWith(f))));
-  });
+  const passtAuf = (t: string) => {
+    const vorhanden = normalisieren(t).split(" ");
+    return woerter.every((w) => wortformen(w).some((f) => vorhanden.some((x) => x.startsWith(f))));
+  };
+  const treffer = liste.filter((e) => passtAuf([e.frage, ...e.stichworte].join(" ")));
+  // Was schon in der Frage steht, ist fast immer gemeint. Treffer nur über ein Stichwort kommen danach.
+  return [...treffer.filter((e) => passtAuf(e.frage)), ...treffer.filter((e) => !passtAuf(e.frage))];
+}
+
+/** "Darf ich Sushi essen?" → "Sushi essen": Der Titel der Seite fragt schon "Darf ich …?". */
+export function kurzfrage(frage: string): string {
+  const kern = frage.replace(/^Darf ich\s+(.+?)\s*\?$/, "$1");
+  return kern.charAt(0).toUpperCase() + kern.slice(1);
 }
 
 /**
