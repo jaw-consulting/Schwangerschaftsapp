@@ -1,0 +1,61 @@
+{
+  "ssw": 30,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "PDA und andere Mittel",
+  "lernziel": "Ich weiss, welche Medikamente bei Wehen helfen können.",
+  "karten": [
+    {
+      "text": "Die PDA wirkt am stärksten gegen Wehenschmerz. Dabei kommt ein Betäubungsmittel über einen dünnen Schlauch in den Rücken. Du bleibst wach."
+    },
+    {
+      "text": "Es gibt auch andere Schmerzmittel und Lachgas. Sie wirken schwächer. Nicht jedes Haus bietet alles an."
+    },
+    {
+      "text": "Lass dir Nutzen und Risiken vor der Geburt erklären, dann hast du Ruhe dafür. Du darfst dich unter der Geburt umentscheiden, in beide Richtungen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Welche Methode lindert Wehenschmerz am stärksten?",
+      "antworten": [
+        "Lachgas",
+        "PDA",
+        "Massage"
+      ],
+      "richtig": 2,
+      "erklaerung": "Ob du sie möchtest, entscheidest du."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit einer PDA schlafe ich ein.",
+      "wahr": false,
+      "erklaerung": "Du bleibst wach und erlebst die Geburt mit."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer Schmerzmittel nimmt, hat versagt.",
+      "wahr": false,
+      "erklaerung": "Du hast nichts zu beweisen. Hilfe anzunehmen ist völlig in Ordnung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Mit Geburtsschmerzen umgehen",
+      "url": "https://www.gesundheitsinformation.de/mit-geburtsschmerzen-umgehen.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

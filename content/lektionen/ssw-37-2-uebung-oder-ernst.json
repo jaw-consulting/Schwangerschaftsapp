@@ -1,0 +1,66 @@
+{
+  "ssw": 37,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Übung oder Geburt?",
+  "lernziel": "Ich weiss, wie ich Geburtswehen erkenne.",
+  "karten": [
+    {
+      "text": "Vorwehen kommen unregelmässig und lassen nach, oft in einem warmen Bad. Geburtswehen werden länger, stärker und kommen in kürzeren Abständen."
+    },
+    {
+      "text": "Beim ersten Kind gilt oft: Kommen die Wehen eine Stunde lang alle fünf Minuten und dauern etwa eine Minute, ist es Zeit. Beim zweiten Kind schon bei zehn Minuten."
+    },
+    {
+      "text": "Die Regel gilt erst ab 37 Wochen. Du darfst jederzeit früher anrufen. Blutest du stark oder ist der Schmerz dauerhaft, ruf sofort an oder wähl den Notruf."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was spricht für Geburtswehen?",
+      "antworten": [
+        "Sie hören beim Baden auf",
+        "Sie werden stärker und regelmässiger",
+        "Sie kommen einmal am Tag"
+      ],
+      "richtig": 2,
+      "erklaerung": "Schau auf die Uhr und notiere die Abstände."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim zweiten Kind soll man oft früher losgehen.",
+      "wahr": true,
+      "erklaerung": "Es geht dann häufig schneller."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf erst anrufen, wenn die Wehen alle fünf Minuten kommen.",
+      "wahr": false,
+      "erklaerung": "Ruf an, sobald du unsicher bist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wie fühlen sich Wehen an?",
+      "url": "https://www.familienplanung.de/geburt/wie-fuehlen-sich-wehen-an/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Anzeichen der Geburt",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/anzeichen-geburt.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Signs that labour has begun",
+      "url": "https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

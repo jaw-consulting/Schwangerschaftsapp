@@ -1,0 +1,61 @@
+{
+  "ssw": 35,
+  "reihenfolge": 3,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Der Stillstart",
+  "lernziel": "Ich weiss, was mein Baby in den ersten Tagen trinkt.",
+  "karten": [
+    {
+      "text": "In den ersten Tagen gibt es kleine Mengen dicke, gelbliche Milch, das Kolostrum. Dein Baby braucht am Anfang nur wenig."
+    },
+    {
+      "text": "Zwischen dem zweiten und fünften Tag kommt mehr Milch. Die Brüste werden prall und können schmerzen. Häufiges Anlegen hilft, meist ist es nach einem Tag besser."
+    },
+    {
+      "text": "Tut das Stillen weh, hol dir gleich Hilfe bei Hebamme oder Stillberatung. Oft genügt es, dein Baby anders anzulegen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann kommt meist mehr Milch?",
+      "antworten": [
+        "Sofort in der ersten Stunde",
+        "Zwischen dem zweiten und fünften Tag",
+        "Nach einem Monat"
+      ],
+      "richtig": 2,
+      "erklaerung": "Bis dahin reichen die kleinen Mengen vom Anfang."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schmerzen beim Stillen muss ich einfach aushalten.",
+      "wahr": false,
+      "erklaerung": "Frag früh nach Hilfe. Meist lässt sich etwas ändern."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Pralle Brüste nach ein paar Tagen sind normal.",
+      "wahr": true,
+      "erklaerung": "Häufiges Anlegen und feuchte Wärme vor dem Stillen helfen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Milcheinschuss",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/stillen-im-wochenbett/initiale-brustdruesenschwellung-milcheinschuss/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Schon übers Stillen nachgedacht?",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/schon-uebers-stillen-nachgedacht/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

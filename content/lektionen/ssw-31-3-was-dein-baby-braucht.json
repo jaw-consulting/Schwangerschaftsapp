@@ -1,0 +1,66 @@
+{
+  "ssw": 31,
+  "reihenfolge": 3,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Was dein Baby wirklich braucht",
+  "lernziel": "Ich weiss, was für den Anfang genügt.",
+  "karten": [
+    {
+      "text": "Neugeborene brauchen wenig: Bodys und Strampler in Grösse 56 bis 62, eine Jacke, eine Mütze für draussen, Windeln und eine Decke für unterwegs."
+    },
+    {
+      "text": "Dazu kommen ein sicherer Schlafplatz, ein Platz zum Wickeln und eine Babyschale fürs Auto, falls ihr fahrt. Vieles gibt es gut gebraucht."
+    },
+    {
+      "text": "Beim Wickeln gilt: immer eine Hand am Kind. Auf dem Boden kann es nicht herunterfallen. Wasch neue Kleider vor dem ersten Tragen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Gut erhaltene gebrauchte Babykleider",
+      "okay": true,
+      "erklaerung": "Sie sind oft schon viele Male gewaschen und schonen das Budget."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was gilt beim Wickeln?",
+      "antworten": [
+        "Kurz weggehen ist okay",
+        "Immer eine Hand am Kind",
+        "Das Baby festbinden"
+      ],
+      "richtig": 2,
+      "erklaerung": "Auch kleine Babys können plötzlich rollen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Vor der Geburt muss alles perfekt eingerichtet sein.",
+      "wahr": false,
+      "erklaerung": "Für den Anfang genügt wenig. Den Rest siehst du mit der Zeit."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Checkliste Kliniktasche",
+      "url": "https://www.familienplanung.de/fileadmin/user_upload/familienplanung.de/Checklisten/fampl_Checkliste-Klinikkoffer.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "kindergesundheit-info.de: Babys Ausstattung",
+      "url": "https://www.kindergesundheit-info.de/themen/sicher-aufwachsen/0-12-monate/babys-ausstattung/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BFU: Sicherer Alltag mit Baby",
+      "url": "https://www.bfu.ch/de/ratgeber/sicherer-alltag-mit-baby",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,58 @@
+{
+  "ssw": 40,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Der Termin ist da",
+  "lernziel": "Ich weiss, was der Geburtstermin bedeutet.",
+  "karten": [
+    {
+      "text": "Heute ist vielleicht dein Termin, und nichts passiert? Das ist ganz normal. Nur wenige Babys kommen genau an diesem Tag."
+    },
+    {
+      "text": "Der Termin ist eine Schätzung. Zwei Wochen vorher und zwei Wochen danach gelten als üblich."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die meisten Babys kommen genau am Termin.",
+      "wahr": false,
+      "erklaerung": "Nur wenige halten sich an den Kalender."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was ist der Geburtstermin?",
+      "antworten": [
+        "Eine Schätzung",
+        "Eine Pflicht",
+        "Der letzte mögliche Tag"
+      ],
+      "richtig": 1,
+      "erklaerung": "Er hilft beim Planen, mehr nicht."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Geburt zwei Wochen vor oder nach dem Termin ist üblich.",
+      "wahr": true,
+      "erklaerung": "In dieser Spanne kommen die meisten Babys."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 36,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Papiere bereitlegen",
+  "lernziel": "Ich weiss, welche Dokumente ich jetzt vorbereite.",
+  "karten": [
+    {
+      "text": "Leg Ausweise und Dokumente bereit, am besten in einer Mappe. Frag deine Klinik, welche Papiere sie von dir braucht, zum Beispiel zur Ehe oder zur Vaterschaft."
+    },
+    {
+      "text": "Dein Baby braucht eine eigene Krankenversicherung. Du musst sie spätestens drei Monate nach der Geburt abschliessen. Dann gilt sie rückwirkend."
+    },
+    {
+      "text": "Möchtest du auch eine Zusatzversicherung, melde dein Baby am besten schon vor der Geburt an. Nach der Geburt kann die Kasse ablehnen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Bis wann braucht dein Baby eine Grundversicherung?",
+      "antworten": [
+        "Drei Monate nach der Geburt",
+        "Zum ersten Geburtstag",
+        "Erst zum Schulstart"
+      ],
+      "richtig": 1,
+      "erklaerung": "Sie gilt dann rückwirkend ab der Geburt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Zusatzversicherung schliesst man am besten vor der Geburt ab.",
+      "wahr": true,
+      "erklaerung": "Dann spielt der Gesundheitszustand meist noch keine Rolle."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mein Baby ist automatisch bei mir mitversichert.",
+      "wahr": false,
+      "erklaerung": "In der Schweiz braucht jedes Kind eine eigene Versicherung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "ch.ch: Krankenversicherung für das Baby",
+      "url": "https://www.ch.ch/de/familie-und-partnerschaft/mutterschaft-und-vaterschaft/schwangerschaft-und-geburt/krankenversicherung-abschliessen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "ch.ch: Eine Geburt melden",
+      "url": "https://www.ch.ch/de/geburt-anmelden/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

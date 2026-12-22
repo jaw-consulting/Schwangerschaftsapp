@@ -1,0 +1,51 @@
+{
+  "ssw": 38,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Worte für dein Baby",
+  "lernziel": "Ich weiss, wie ich diesen Moment festhalten kann.",
+  "karten": [
+    {
+      "text": "Bald lernst du dein Baby kennen. Was möchtest du ihm sagen? Schreib ein paar Zeilen, sprich eine Nachricht auf oder mach ein Foto vom Bauch."
+    },
+    {
+      "text": "Es muss nicht schön klingen. «Heute hast du Schluckauf und ich esse Suppe» ist eine wunderbare Erinnerung."
+    },
+    {
+      "text": "Fällt dir nichts ein, ist das auch in Ordnung. Du bist deswegen keine schlechtere Mama."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Ein Foto vom Bauch machen",
+      "okay": true,
+      "erklaerung": "Viele schauen es später gern an."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "So ein Brief muss perfekt sein.",
+      "wahr": false,
+      "erklaerung": "Ein einziger Satz genügt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer keinen Brief schreibt, liebt sein Baby weniger.",
+      "wahr": false,
+      "erklaerung": "Liebe zeigt sich auf viele Arten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

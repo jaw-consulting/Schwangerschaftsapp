@@ -14,7 +14,7 @@
       "text": "In Österreich gehört er zur Untersuchung im Eltern-Kind-Pass zwischen der 24. und 28. Woche. Du trinkst eine Zuckerlösung, danach misst man den Blutzucker."
     },
     {
-      "text": "Frag beim Abmachen, ob du nüchtern kommen sollst und wie lange es dauert. Nimm etwas zu lesen mit und eine Jause für danach."
+      "text": "Komm am Morgen nüchtern, also mindestens acht Stunden ohne Essen, ausser man sagt dir etwas anderes. Nimm etwas zu lesen mit und eine Jause für danach."
     }
   ],
   "fragen": [
@@ -46,6 +46,11 @@
     {
       "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
       "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Sozialministerium (AT): Erläuterungen zum Eltern-Kind-Pass (2026)",
+      "url": "https://www.sozialministerium.gv.at/dam/jcr:22e916bc-fbd4-476e-8364-1b706e9f4735/EKP_Erlaeuterungen_Schwangerschaft_Geburt_202609.pdf",
       "abgerufenAm": "2026-12-21"
     }
   ],

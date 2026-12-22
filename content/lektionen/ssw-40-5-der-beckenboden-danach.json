@@ -1,0 +1,56 @@
+{
+  "ssw": 40,
+  "reihenfolge": 5,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Der Beckenboden danach",
+  "lernziel": "Ich weiss, wie ich nach der Geburt wieder anfange.",
+  "karten": [
+    {
+      "text": "Dein Beckenboden hat viel geleistet. In den ersten Tagen genügt es, ihn beim Ausatmen sanft anzuspannen und wieder loszulassen. Nichts darf wehtun."
+    },
+    {
+      "text": "Mit einem Rückbildungskurs startest du meist einige Wochen nach der Geburt, nach einem Kaiserschnitt etwas später. Deine Hebamme sagt dir, wann es für dich passt."
+    },
+    {
+      "text": "Joggen hat mindestens vier bis sechs Monate Zeit. Verlierst du Urin, bist du damit nicht allein. Sprich darüber, es lässt sich viel machen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann beginnt ein Rückbildungskurs meist?",
+      "antworten": [
+        "Am Tag nach der Geburt",
+        "Einige Wochen nach der Geburt",
+        "Nach zwei Jahren"
+      ],
+      "richtig": 2,
+      "erklaerung": "Leichte Übungen sind schon im Wochenbett möglich."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Kurz nach der Geburt joggen gehen",
+      "okay": false,
+      "erklaerung": "Der Beckenboden braucht erst Zeit und sanftes Training."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Verliere ich nach der Geburt Urin, kann man etwas dagegen tun.",
+      "wahr": true,
+      "erklaerung": "Übungen und Physiotherapie helfen vielen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Sport nach der Geburt",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/baby/sport-nach-der-geburt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

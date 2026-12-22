@@ -1,0 +1,61 @@
+{
+  "ssw": 36,
+  "reihenfolge": 4,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Kraft für die Geburt",
+  "lernziel": "Ich weiss, was ich rund um die Geburt esse und trinke.",
+  "karten": [
+    {
+      "text": "Du musst jetzt nichts Besonderes essen. Regelmässige, bunte Mahlzeiten und genug Wasser geben dir Kraft für die letzten Wochen."
+    },
+    {
+      "text": "Datteln, Himbeerblättertee oder scharfes Essen sollen die Geburt anschieben. Sicher belegt ist das nicht. Frag deine Hebamme, bevor du etwas davon ausprobierst."
+    },
+    {
+      "text": "Pack leichte Snacks für die Geburt ein, zum Beispiel Bananen, Riegel oder Zwieback. Frag in der Klinik, was du unter Wehen essen darfst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es gibt ein Essen, das die Geburt sicher auslöst.",
+      "wahr": false,
+      "erklaerung": "Dafür fehlen gute Belege. Iss, was dir guttut."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Banane und Riegel in die Kliniktasche",
+      "okay": true,
+      "erklaerung": "Eine Geburt kann lange dauern, kleine Happen geben Energie."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wen fragst du vor Tees und Hausmitteln?",
+      "antworten": [
+        "Deine Hebamme",
+        "Eine Werbung im Internet",
+        "Niemanden"
+      ],
+      "richtig": 1,
+      "erklaerung": "Auch Pflanzliches kann wirken und passt nicht immer."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Checkliste Kliniktasche",
+      "url": "https://www.familienplanung.de/fileadmin/user_upload/familienplanung.de/Checklisten/fampl_Checkliste-Klinikkoffer.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

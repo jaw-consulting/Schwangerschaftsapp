@@ -1,0 +1,56 @@
+{
+  "ssw": 38,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Dein Baby anmelden",
+  "lernziel": "Ich weiss, wie die Geburt gemeldet wird.",
+  "karten": [
+    {
+      "text": "Die Geburt muss innerhalb einer Woche beim Standesamt gemeldet werden. Kommt dein Baby in der Klinik zur Welt, übernimmt sie das in der Regel."
+    },
+    {
+      "text": "Steht der Vorname noch nicht fest? Ihr könnt ihn bis zu einem Monat nach der Geburt nachreichen."
+    },
+    {
+      "text": "Mit der Geburtsurkunde beantragst du dann zum Beispiel Kindergeld und Elterngeld. Bestell gleich mehrere Exemplare."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Bis wann muss die Geburt gemeldet sein?",
+      "antworten": [
+        "Innerhalb einer Woche",
+        "Innerhalb eines Jahres",
+        "Es gibt keine Frist"
+      ],
+      "richtig": 1,
+      "erklaerung": "Die Klinik hilft dir dabei."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Den Vornamen dürfen wir auch etwas später angeben.",
+      "wahr": true,
+      "erklaerung": "Ihr habt dafür bis zu einem Monat Zeit."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Mehrere Geburtsurkunden bestellen",
+      "okay": true,
+      "erklaerung": "Verschiedene Stellen möchten eine sehen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal: Anmeldung beim Standesamt",
+      "url": "https://familienportal.de/familienportal/lebenslagen/schwangerschaft-geburt/anmeldung-standesamt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 28,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Impfen für dich und dein Baby",
+  "lernziel": "Ich weiss, welche Impfungen in der Schwangerschaft empfohlen sind.",
+  "karten": [
+    {
+      "text": "Manche Impfungen schützen auch dein Baby. Du gibst ihm Abwehrstoffe mit, die in den ersten Monaten helfen, bevor es selbst geimpft werden kann."
+    },
+    {
+      "text": "In Österreich ist die Impfung gegen Keuchhusten in jeder Schwangerschaft empfohlen, am besten zwischen der 27. und 36. Woche. Auch Impfungen gegen Grippe und Corona sind empfohlen."
+    },
+    {
+      "text": "Liegt dein Termin zwischen Oktober und März, ist die RSV-Impfung ein Thema, vier bis acht Wochen vor der Geburt. Alternativ gibt es Antikörper für dein Baby."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Teil meiner Abwehrstoffe geht auf mein Baby über.",
+      "wahr": true,
+      "erklaerung": "Das heisst Nestschutz. Er hilft in den ersten Monaten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ob ich mich impfen lasse, entscheide ich.",
+      "wahr": true,
+      "erklaerung": "Lass dich in Ruhe beraten und stell alle Fragen, die du hast."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Keuchhusten-Impfung brauche ich nur in der ersten Schwangerschaft.",
+      "wahr": false,
+      "erklaerung": "Sie ist in jeder Schwangerschaft empfohlen, damit auch dieses Baby geschützt ist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Impfungen für besondere Gruppen",
+      "url": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "impfen.gv.at: Keuchhusten",
+      "url": "https://impfen.gv.at/impfungen/pertussis",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Impfung gegen RSV",
+      "url": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/ueberblick/RSV.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

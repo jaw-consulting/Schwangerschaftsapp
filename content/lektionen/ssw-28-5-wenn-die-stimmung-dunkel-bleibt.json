@@ -1,0 +1,32 @@
+{
+  "ssw": 28,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn es innen dunkel bleibt",
+  "lernziel": "Ich weiss, wann ich mir für meine Stimmung Hilfe hole.",
+  "karten": [
+    {
+      "text": "Schlechte Tage kennt jede. Bleibst du aber länger als zwei Wochen niedergeschlagen, lustlos oder voller Schuldgefühle, kann es eine Depression sein."
+    },
+    {
+      "text": "Das trifft etwa jede achte Schwangere und hat nichts mit Schwäche zu tun. Es gibt gute Behandlungen. Sprich mit deiner Ärztin oder Hebamme."
+    },
+    {
+      "text": "Denkst du daran, dir etwas anzutun? Ruf jetzt an, Tag und Nacht: Schweiz 143, Deutschland 0800 111 0 111, Österreich 142. In akuter Gefahr wähl den Notruf."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Depressionen in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/depressionen/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

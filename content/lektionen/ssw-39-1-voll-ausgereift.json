@@ -1,0 +1,53 @@
+{
+  "ssw": 39,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Voll ausgereift",
+  "lernziel": "Ich weiss, dass mein Baby jetzt gut vorbereitet ist.",
+  "karten": [
+    {
+      "text": "Dein Baby ist jetzt reif für die Welt. Es legt noch etwas Fett an, damit es draussen warm bleibt."
+    },
+    {
+      "text": "Sein Brustkorb wölbt sich etwas mehr. Lunge und Gehirn reifen auch nach der Geburt noch lange weiter."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Gehirn ist bei der Geburt fertig entwickelt.",
+      "wahr": false,
+      "erklaerung": "Es reift noch viele Jahre weiter."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wozu legt dein Baby noch Fett an?",
+      "antworten": [
+        "Um warm zu bleiben",
+        "Um zu schwimmen",
+        "Um lauter zu schreien"
+      ],
+      "richtig": 1,
+      "erklaerung": "Draussen ist es kühler als bei dir im Bauch."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ab jetzt ist dein Baby gut auf die Welt vorbereitet.",
+      "wahr": true,
+      "erklaerung": "Wann es kommt, bestimmt es meist selbst mit."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

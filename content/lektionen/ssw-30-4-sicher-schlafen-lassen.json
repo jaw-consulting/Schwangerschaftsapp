@@ -1,0 +1,61 @@
+{
+  "ssw": 30,
+  "reihenfolge": 4,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "So schläft dein Baby sicher",
+  "lernziel": "Ich weiss, wie ein sicherer Schlafplatz aussieht.",
+  "karten": [
+    {
+      "text": "Leg dein Baby im ersten Jahr zum Schlafen immer auf den Rücken, in ein eigenes Bett in eurem Schlafzimmer."
+    },
+    {
+      "text": "Ins Bett gehören nur eine feste Matratze und ein passender Schlafsack. Kissen, Decken, Felle, Nestchen und Kuscheltiere lässt du weg."
+    },
+    {
+      "text": "Rund 18 Grad sind ideal, eine Mütze braucht es drinnen nicht. Und die Wohnung bleibt rauchfrei. So senkst du das Risiko für den plötzlichen Kindstod deutlich."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie liegt dein Baby zum Schlafen?",
+      "antworten": [
+        "Auf dem Rücken",
+        "Auf dem Bauch",
+        "Auf der Seite"
+      ],
+      "richtig": 1,
+      "erklaerung": "Auf dem Bauch darf es liegen, wenn es wach ist und du dabei bist."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein Schlafsack statt einer Decke",
+      "okay": true,
+      "erklaerung": "Er kann nicht über das Gesicht rutschen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein weiches Nestchen rund ums Bett",
+      "okay": false,
+      "erklaerung": "Es sieht hübsch aus, kann aber die Luft behindern."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "kindergesundheit-info.de: Dem plötzlichen Kindstod vorbeugen",
+      "url": "https://www.kindergesundheit-info.de/themen/risiken-vorbeugen/ploetzlicher-kindstod-sids/vorbeugung-kindstod/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BFU: Sicherer Alltag mit Baby",
+      "url": "https://www.bfu.ch/de/ratgeber/sicherer-alltag-mit-baby",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

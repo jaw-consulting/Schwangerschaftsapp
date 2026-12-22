@@ -1,0 +1,61 @@
+{
+  "ssw": 31,
+  "reihenfolge": 4,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Kontrollen im letzten Drittel",
+  "lernziel": "Ich weiss, welche Untersuchungen noch kommen.",
+  "karten": [
+    {
+      "text": "Auch im letzten Drittel misst man Blutdruck, prüft den Urin, hört die Herztöne und schaut, wie dein Baby wächst und liegt."
+    },
+    {
+      "text": "In Deutschland findet der dritte grosse Ultraschall um die 30. Woche statt. Gegen Ende kommst du dann alle zwei Wochen zur Vorsorge."
+    },
+    {
+      "text": "Die Vorsorge kann auch eine Hebamme übernehmen. Die Ultraschalle macht die Frauenarztpraxis."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf bei jeder Kontrolle Fragen zur Geburt stellen.",
+      "wahr": true,
+      "erklaerung": "Schreib sie dir auf, dann geht nichts vergessen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Die Unterlagen zu jedem Termin mitnehmen",
+      "okay": true,
+      "erklaerung": "So sind alle Werte beisammen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann ist der dritte grosse Ultraschall?",
+      "antworten": [
+        "Um die 30. Woche",
+        "Um die 12. Woche",
+        "Nach der Geburt"
+      ],
+      "richtig": 1,
+      "erklaerung": "Man schaut, wie dein Baby wächst und liegt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Vorsorgeuntersuchungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 33. bis 36. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/33-bis-36-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

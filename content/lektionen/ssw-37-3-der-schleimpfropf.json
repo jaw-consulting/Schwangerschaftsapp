@@ -1,0 +1,66 @@
+{
+  "ssw": 37,
+  "reihenfolge": 3,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Der Schleimpfropf",
+  "lernziel": "Ich weiss, was der Schleimpfropf bedeutet.",
+  "karten": [
+    {
+      "text": "Ein Pfropf aus Schleim verschliesst den Muttermund. Gegen Ende löst er sich. Er kann klar, gelblich oder mit etwas Blut gemischt sein."
+    },
+    {
+      "text": "Das ist ein Zeichen, dass sich dein Körper vorbereitet. Bis zur Geburt können noch Stunden oder viele Tage vergehen. Du musst nicht gleich los."
+    },
+    {
+      "text": "Blutet es mehr als ein wenig, fühlst du dich krank oder ist es vor der 37. Woche, ruf sofort in der Klinik an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Geht der Schleimpfropf ab, muss ich gleich in die Klinik.",
+      "wahr": false,
+      "erklaerung": "Allein ist das kein Grund zur Eile. Ruf an, wenn du unsicher bist."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Etwas Blut im Schleim kann normal sein.",
+      "wahr": true,
+      "erklaerung": "Kleine Spuren kommen oft vor. Bei mehr Blut ruf sofort an."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was macht der Schleimpfropf?",
+      "antworten": [
+        "Er verschliesst den Muttermund",
+        "Er ernährt das Baby",
+        "Er löst Wehen aus"
+      ],
+      "richtig": 1,
+      "erklaerung": "Er schützt die Gebärmutter vor Keimen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Geburt",
+      "url": "https://gesund.bund.de/en/geburt",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Anzeichen der Geburt",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/anzeichen-geburt.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

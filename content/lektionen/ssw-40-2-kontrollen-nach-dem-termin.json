@@ -1,0 +1,61 @@
+{
+  "ssw": 40,
+  "reihenfolge": 2,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Kontrollen nach dem Termin",
+  "lernziel": "Ich weiss, wie es nach dem Termin weitergeht.",
+  "karten": [
+    {
+      "text": "Nach dem Termin wirst du öfter kontrolliert, meist alle zwei bis drei Tage. Man hört die Herztöne und schaut oft auch nach dem Fruchtwasser."
+    },
+    {
+      "text": "Frag bei jedem Termin: Wie geht es meinem Baby? Wie lange können wir noch warten? Was schlagen Sie als Nächstes vor?"
+    },
+    {
+      "text": "Achte weiter auf die Bewegungen. Werden sie deutlich weniger, ruf sofort an, auch wenn die nächste Kontrolle schon morgen ist."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie oft wird nach dem Termin meist kontrolliert?",
+      "antworten": [
+        "Alle zwei bis drei Tage",
+        "Einmal im Monat",
+        "Gar nicht mehr"
+      ],
+      "richtig": 1,
+      "erklaerung": "So sieht man früh, wie es deinem Baby geht."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Fragen für die Kontrolle notieren",
+      "okay": true,
+      "erklaerung": "So bekommst du alle Antworten, die du brauchst."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei weniger Bewegungen warte ich auf die nächste Kontrolle.",
+      "wahr": false,
+      "erklaerung": "Ruf sofort an, zu jeder Uhrzeit."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 37. bis 40. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Your baby’s movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

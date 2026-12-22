@@ -1,0 +1,61 @@
+{
+  "ssw": 38,
+  "reihenfolge": 4,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Die ersten Stunden",
+  "lernziel": "Ich weiss, was mich nach der Geburt erwartet.",
+  "karten": [
+    {
+      "text": "Ist der Mutterkuchen da, schaut die Hebamme, ob etwas verletzt ist. Kleine Risse werden mit Betäubung genäht."
+    },
+    {
+      "text": "Du bleibst noch etwa zwei Stunden im Gebärzimmer. Man prüft Blutung und Kreislauf. Dein Baby bleibt bei dir und sucht vielleicht schon die Brust."
+    },
+    {
+      "text": "Zittern, Weinen, Lachen, Leere: Alles darf sein. Manche spüren die grosse Liebe sofort, bei anderen wächst sie in den Tagen und Wochen danach."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Fühle ich nicht sofort grosse Liebe, stimmt etwas nicht.",
+      "wahr": false,
+      "erklaerung": "Bei vielen wächst sie erst mit der Zeit."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was wird nach der Geburt bei dir geprüft?",
+      "antworten": [
+        "Blutung und Kreislauf",
+        "Dein Führerausweis",
+        "Deine Haarfarbe"
+      ],
+      "richtig": 1,
+      "erklaerung": "Darum bleibst du noch etwas im Gebärzimmer."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Zittern nach der Geburt kommt vor.",
+      "wahr": true,
+      "erklaerung": "Dein Körper hat viel geleistet. Sag, wenn dir kalt oder unwohl ist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheitsinformation.de: Geburt",
+      "url": "https://www.gesundheitsinformation.de/geburt.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Frühes erstes Anlegen",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/fruehes-erstes-anlegen/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

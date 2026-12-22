@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich mich impfen lassen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Empfohlen sind Grippe (vor oder während der Saison), Keuchhusten (am besten zwischen der 27. und 36. Woche) und Corona. Liegt dein Termin zwischen Oktober und März, ist auch RSV ein Thema. Lebendimpfstoffe wie gegen Masern oder Windpocken sind nicht erlaubt. Frag deine Ärztin, Hebamme oder Apotheke.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Impfung",
+    "Grippe",
+    "Keuchhusten",
+    "Corona",
+    "RSV"
+  ],
+  "land": "AT",
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Impfungen für besondere Gruppen",
+      "url": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "impfen.gv.at: Keuchhusten",
+      "url": "https://impfen.gv.at/impfungen/pertussis",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 33,
+  "reihenfolge": 4,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Loslassen üben",
+  "lernziel": "Ich weiss, wie ich Spannung aus dem Körper nehme.",
+  "karten": [
+    {
+      "text": "Unter Wehen hilft es, Schultern, Kiefer und Hände locker zu lassen. Das kannst du jetzt schon üben."
+    },
+    {
+      "text": "Setz dich bequem hin. Spann beim Einatmen die Fäuste an und lass beim Ausatmen alles sinken. Danach Schultern, Gesicht, Beine."
+    },
+    {
+      "text": "Mach das mit deiner Begleitperson. Eine Hand auf der Schulter kann später das Zeichen sein: loslassen, ausatmen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was lässt du unter Wehen am besten locker?",
+      "antworten": [
+        "Schultern und Kiefer",
+        "Gar nichts",
+        "Nur die Zehen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Ist der Kiefer locker, entspannt sich oft auch der Rest."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Beim Ausatmen die Schultern sinken lassen",
+      "okay": true,
+      "erklaerung": "Das geht überall, auch im Bus."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Entspannen kann man nicht üben.",
+      "wahr": false,
+      "erklaerung": "Je öfter du es machst, desto leichter fällt es dir."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

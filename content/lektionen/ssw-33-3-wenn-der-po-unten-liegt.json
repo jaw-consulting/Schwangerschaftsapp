@@ -1,0 +1,61 @@
+{
+  "ssw": 33,
+  "reihenfolge": 3,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn der Po unten liegt",
+  "lernziel": "Ich weiss, welche Möglichkeiten es bei Beckenendlage gibt.",
+  "karten": [
+    {
+      "text": "Manche Babys sitzen mit dem Po nach unten. Bis zur 36. Woche drehen sich viele noch von selbst."
+    },
+    {
+      "text": "Etwa vier Wochen vor dem Termin kann man in der Klinik versuchen, das Baby von aussen zu drehen. Das klappt in gut der Hälfte der Fälle."
+    },
+    {
+      "text": "Auch eine Geburt mit dem Po voran ist oft möglich, in einer Klinik mit Erfahrung. Oder es wird ein Kaiserschnitt. Lass dir alles in Ruhe erklären."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Liegt der Po unten, braucht es immer einen Kaiserschnitt.",
+      "wahr": false,
+      "erklaerung": "Oft gibt es mehrere Wege. Du entscheidest mit."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was kann man in der Klinik versuchen?",
+      "antworten": [
+        "Das Baby von aussen drehen",
+        "Das Baby kitzeln",
+        "Den Termin verschieben"
+      ],
+      "richtig": 1,
+      "erklaerung": "Dabei drückt eine Ärztin von aussen sanft auf den Bauch."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für eine Geburt mit dem Po voran ist Erfahrung im Team wichtig.",
+      "wahr": true,
+      "erklaerung": "Frag deine Klinik, ob sie das anbietet."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Beckenendlage",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/beckenendlage/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 33. bis 36. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/33-bis-36-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

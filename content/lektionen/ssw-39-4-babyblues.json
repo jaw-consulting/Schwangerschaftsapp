@@ -1,0 +1,56 @@
+{
+  "ssw": 39,
+  "reihenfolge": 4,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Tränen am dritten Tag",
+  "lernziel": "Ich weiss, was der Babyblues ist.",
+  "karten": [
+    {
+      "text": "In den ersten Tagen nach der Geburt weinen viele und wissen nicht warum. Das ist der Babyblues. Er geht nach wenigen Tagen von selbst vorbei."
+    },
+    {
+      "text": "Lass dich halten, schlaf, wenn dein Baby schläft, und schick Besuch nach Hause. Du machst nichts falsch."
+    },
+    {
+      "text": "Bleibt die Stimmung länger als zwei Wochen dunkel oder wird es schlimmer, sprich mit Hebamme oder Ärztin. Eine Wochenbettdepression ist behandelbar."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Babyblues geht meist nach wenigen Tagen vorbei.",
+      "wahr": true,
+      "erklaerung": "Ruhe und Nähe helfen in dieser Zeit."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann holst du dir Hilfe?",
+      "antworten": [
+        "Wenn es länger als zwei Wochen dunkel bleibt",
+        "Erst nach einem Jahr",
+        "Nie, da muss man durch"
+      ],
+      "richtig": 1,
+      "erklaerung": "Du darfst dich auch früher melden."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Wochenbettdepression bedeutet, dass ich eine schlechte Mutter bin.",
+      "wahr": false,
+      "erklaerung": "Sie ist eine Krankheit und lässt sich gut behandeln."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wochenbett-Depression",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/wochenbett-depression/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

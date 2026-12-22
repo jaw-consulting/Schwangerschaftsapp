@@ -40,8 +40,8 @@ describe("Inhaltsquelle", () => {
 });
 
 describe("Lektionen", () => {
-  test("SSW 4–27 haben in jedem Land 5 bis 7 Lektionen für Schwangere (A-3)", () => {
-    for (let w = 4; w <= 27; w++) {
+  test("SSW 4–42 haben in jedem Land 5 bis 7 Lektionen für Schwangere (A-3)", () => {
+    for (let w = 4; w <= 42; w++) {
       for (const land of LAENDER) {
         const n = wochenpaket(dateiQuelle, w, land, "schwanger").length;
         expect(n).toBeGreaterThanOrEqual(5);

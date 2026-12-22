@@ -1,0 +1,58 @@
+{
+  "ssw": 31,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Jetzt wird zugelegt",
+  "lernziel": "Ich weiss, was mein Baby in diesen Wochen macht.",
+  "karten": [
+    {
+      "text": "Das meiste ist angelegt. Jetzt nimmt dein Baby vor allem zu. Es wird runder und kräftiger."
+    },
+    {
+      "text": "Es reagiert auf Licht und kann verschiedene Geschmäcker unterscheiden. Mit dem Fruchtwasser übt es das Atmen und Schlucken."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Womit übt dein Baby das Atmen?",
+      "antworten": [
+        "Mit Luft",
+        "Mit Fruchtwasser",
+        "Gar nicht"
+      ],
+      "richtig": 2,
+      "erklaerung": "Es bewegt den Brustkorb, als würde es atmen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dein Baby kann schon Geschmack unterscheiden.",
+      "wahr": true,
+      "erklaerung": "Was du isst, schmeckt es vielleicht ein wenig mit."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ab jetzt wächst nur noch dein Bauch, nicht mehr dein Baby.",
+      "wahr": false,
+      "erklaerung": "Dein Baby legt in diesen Wochen besonders viel zu."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 29. bis 32. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/29-bis-32-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

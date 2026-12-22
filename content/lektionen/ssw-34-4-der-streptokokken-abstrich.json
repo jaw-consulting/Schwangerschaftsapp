@@ -1,0 +1,56 @@
+{
+  "ssw": 34,
+  "reihenfolge": 4,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Ein Abstrich vor der Geburt",
+  "lernziel": "Ich weiss, was B-Streptokokken sind.",
+  "karten": [
+    {
+      "text": "Viele Menschen tragen B-Streptokokken in sich, ohne es zu merken. Selten steckt sich ein Baby bei der Geburt an und wird krank."
+    },
+    {
+      "text": "Ein Abstrich zwischen der 35. und 37. Woche zeigt, ob du sie hast. Ob er empfohlen und bezahlt wird, ist je nach Land und Klinik verschieden."
+    },
+    {
+      "text": "Findet man sie, bekommst du während der Geburt ein Antibiotikum. Vorher bringt es nichts. Frag beim nächsten Termin, wie es bei dir gemacht wird."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer B-Streptokokken hat, ist unsauber.",
+      "wahr": false,
+      "erklaerung": "Sie kommen bei vielen ganz natürlich vor."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann hilft das Antibiotikum deinem Baby?",
+      "antworten": [
+        "Während der Geburt",
+        "Wochen vorher",
+        "Ein Jahr danach"
+      ],
+      "richtig": 1,
+      "erklaerung": "Vorher eingenommen kommen die Bakterien oft zurück."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Abstrich wird überall gleich gemacht.",
+      "wahr": false,
+      "erklaerung": "Darum lohnt es sich, bei deinem Termin nachzufragen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Streptokokken",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/streptokokken/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

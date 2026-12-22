@@ -1,0 +1,61 @@
+{
+  "ssw": 28,
+  "reihenfolge": 4,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Voller Bauch, kleine Portionen",
+  "lernziel": "Ich weiss, wie ich trotz wenig Platz gut esse.",
+  "karten": [
+    {
+      "text": "Dein Baby drückt auf den Magen, darum bist du schneller satt. Gleichzeitig brauchst du jetzt etwas mehr Energie."
+    },
+    {
+      "text": "Iss öfter und dafür weniger auf einmal. Gut sind Dinge, die viel liefern: Nüsse, Joghurt, Vollkorn, Hülsenfrüchte, Ei und Gemüse."
+    },
+    {
+      "text": "Das letzte Essen darf etwas früher am Abend sein. So hast du weniger Sodbrennen und schläfst ruhiger."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Eine Handvoll Nüsse zwischendurch",
+      "okay": true,
+      "erklaerung": "Kleine Menge, viel Energie und gute Fette."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft, wenn du schnell satt bist?",
+      "antworten": [
+        "Mahlzeiten auslassen",
+        "Öfter kleine Portionen essen",
+        "Nur Suppe trinken"
+      ],
+      "richtig": 2,
+      "erklaerung": "So bekommst du genug, ohne dass der Magen drückt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Spätes, schweres Essen kann Sodbrennen verstärken.",
+      "wahr": true,
+      "erklaerung": "Zwischen Essen und Hinlegen darf etwas Zeit vergehen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
