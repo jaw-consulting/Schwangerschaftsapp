@@ -1,0 +1,40 @@
+{
+  "ssw": 5,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wann ihr sofort Hilfe holt",
+  "lernziel": "Ich weiss, bei welchen Zeichen wir sofort anrufen.",
+  "karten": [
+    {
+      "text": "Jede Blutung gehört abgeklärt, auch eine schwache ohne Schmerzen. Oft steckt nichts Schlimmes dahinter. Ruft trotzdem gleich in der Praxis oder bei der Hebamme an."
+    },
+    {
+      "text": "Wählt den Notruf oder fahrt sofort in die Klinik, wenn es so stark blutet wie bei einer Periode oder stärker. Ebenso bei starken Bauchschmerzen oder wenn ihr bei Blutung oder Schmerzen schwindlig oder schwarz vor den Augen wird."
+    },
+    {
+      "text": "Bleib bei ihr und übernimm das Telefon. Sag, in welcher Woche sie ist, was sie spürt und seit wann."
+    },
+    {
+      "text": "Ihr seid unsicher? Ruft an. Lieber einmal zu viel als zu wenig."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Blutungen und Zwischenblutungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Eileiterschwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/eileiterschwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,56 @@
+{
+  "ssw": 24,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "CH",
+  "titel": "Vor dem Gesetz Eltern werden",
+  "lernziel": "Ich weiss, wie ich in der Schweiz rechtlich Elternteil werde.",
+  "karten": [
+    {
+      "text": "Bist du mit der Mutter verheiratet, giltst du als Ehemann automatisch als Vater. Seid ihr nicht verheiratet, anerkennst du das Kind auf dem Zivilstandsamt, auch schon vor der Geburt."
+    },
+    {
+      "text": "Dort könnt ihr zusammen erklären, dass ihr das Sorgerecht teilt. Später geht das bei der Kindesschutzbehörde."
+    },
+    {
+      "text": "Seid ihr zwei Frauen, kommt es darauf an, ob ihr verheiratet seid und wie das Kind entstanden ist. Lasst euch früh beim Zivilstandsamt beraten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Unverheiratete Väter können das Kind schon vor der Geburt anerkennen.",
+      "wahr": true,
+      "erklaerung": "Fragt vorher, welche Papiere ihr mitbringen müsst."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wo anerkennst du das Kind?",
+      "antworten": [
+        "Beim Zivilstandsamt",
+        "Im Spital",
+        "Bei der Krankenkasse"
+      ],
+      "richtig": 1,
+      "erklaerung": "Macht dort früh einen Termin ab, dann ist es vor der Geburt erledigt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit der Anerkennung habt ihr das Sorgerecht automatisch gemeinsam.",
+      "wahr": false,
+      "erklaerung": "Dafür braucht es eine eigene Erklärung. Ihr könnt sie am gleichen Termin abgeben."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Bundesamt für Justiz: Kindesanerkennung",
+      "url": "https://www.bj.admin.ch/de/faq-kindesanerkennung",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

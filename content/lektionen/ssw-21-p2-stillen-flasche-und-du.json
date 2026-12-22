@@ -1,0 +1,56 @@
+{
+  "ssw": 21,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Stillen, Flasche und du",
+  "lernziel": "Ich weiss, wie ich sie beim Füttern unterstütze, egal wie sie sich entscheidet.",
+  "karten": [
+    {
+      "text": "Muttermilch passt sich dem Baby an und schützt vor manchen Infekten. Stillen kostet aber auch Zeit und Kraft."
+    },
+    {
+      "text": "Ob sie stillt, entscheidet sie. Es ist ihr Körper. Es gibt gute Gründe für beides, und niemand muss sich rechtfertigen."
+    },
+    {
+      "text": "Dein Platz ist in beiden Fällen wichtig: das Baby bringen, wickeln, trösten, ihr etwas zu trinken hinstellen. Mit der Flasche kannst du auch selbst füttern."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Sie möchte nicht stillen. Was hilft?",
+      "antworten": [
+        "Sie umstimmen",
+        "Die Familie fragen",
+        "Ihre Entscheidung mittragen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Ein sattes Baby und entspannte Eltern sind das Ziel. Eure Hebamme hilft auch bei der Flasche."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wenn sie stillt, kannst du wenig für das Baby tun.",
+      "wahr": false,
+      "erklaerung": "Tragen, wickeln, baden, trösten, spazieren: Es bleibt viel Zeit für euch zwei."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei Problemen mit dem Stillen gibt es Hilfe.",
+      "wahr": true,
+      "erklaerung": "Hebammen und Stillberaterinnen kennen viele Lösungen. Du kannst den Anruf übernehmen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Ist Stillen etwas für mich?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/ist-stillen-etwas-fuer-mich/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

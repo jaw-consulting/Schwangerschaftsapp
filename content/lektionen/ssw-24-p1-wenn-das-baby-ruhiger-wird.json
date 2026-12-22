@@ -1,0 +1,35 @@
+{
+  "ssw": 24,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn das Baby ruhiger wird",
+  "lernziel": "Ich weiss, was wir tun, wenn sich das Baby weniger bewegt.",
+  "karten": [
+    {
+      "text": "Sie kennt das Muster eures Babys am besten: wann es munter ist und wann es schläft. Frag ab und zu, wie es sich heute bewegt."
+    },
+    {
+      "text": "Sagt sie, es bewegt sich weniger als sonst oder gar nicht, ruft sofort in der Klinik oder bei der Hebamme an. Auch mitten in der Nacht."
+    },
+    {
+      "text": "Wartet nicht bis zum nächsten Tag. Verlasst euch auch nicht auf ein Gerät für zu Hause, das Herztöne hörbar macht."
+    },
+    {
+      "text": "Meist geht es dem Baby gut. Trotzdem ist es richtig, nachschauen zu lassen, auch ein zweites Mal."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "NHS: Your baby's movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

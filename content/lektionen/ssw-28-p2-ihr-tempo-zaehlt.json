@@ -1,0 +1,56 @@
+{
+  "ssw": 28,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Ihr Tempo zählt",
+  "lernziel": "Ich weiss, wie ich ihr im letzten Drittel Ruhe verschaffe.",
+  "karten": [
+    {
+      "text": "Der Bauch braucht Platz. Treppen und Schuhebinden werden mühsam, und sie kommt schneller ausser Atem. Das ist jetzt normal."
+    },
+    {
+      "text": "Lauf in ihrem Tempo, plant weniger und lasst Zeit für Pausen. Kochen, Putzen und Termine kannst du übernehmen oder verschieben."
+    },
+    {
+      "text": "Bekommt sie plötzlich auch in Ruhe kaum Luft, ist das nicht mehr normal. Dann wählt den Notruf."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Das Wochenende halb leer lassen",
+      "okay": true,
+      "erklaerung": "Ruhe braucht Platz im Kalender. Was wegfällt, vermisst später kaum jemand."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sie zum schnelleren Gehen antreiben",
+      "okay": false,
+      "erklaerung": "Ihr Herz und ihre Lunge leisten jetzt mehr. Ihr Tempo ist das richtige."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was entlastet im Alltag am meisten?",
+      "antworten": [
+        "Ein neues Hobby",
+        "Aufgaben abgeben und verschieben",
+        "Ein voller Terminkalender"
+      ],
+      "richtig": 2,
+      "erklaerung": "Fragt euch bei jedem Punkt: Muss das jetzt sein, und muss sie es tun?"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 29. bis 32. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/29-bis-32-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,40 @@
+{
+  "ssw": 27,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wehen, die zu früh kommen",
+  "lernziel": "Ich weiss, wann wir wegen Wehen sofort anrufen.",
+  "karten": [
+    {
+      "text": "Ab und zu wird der Bauch kurz hart. Das sind meist Übungswehen. Sie sind unregelmässig und gehen in Ruhe wieder weg."
+    },
+    {
+      "text": "Werden sie häufiger, regelmässig oder schmerzhaft, ruft sofort in der Klinik oder bei der Hebamme an. Bis zur 37. Woche kann das eine zu frühe Geburt ankündigen."
+    },
+    {
+      "text": "Sofort anrufen heisst es auch, wenn Flüssigkeit oder Blut aus der Scheide kommt. Bei starker Blutung oder sehr starken Schmerzen wählt den Notruf."
+    },
+    {
+      "text": "Schau auf die Uhr und schreib auf, wie oft der Bauch hart wird. Diese Angabe hilft am Telefon."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Vorzeitige Wehen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/vorzeitige-wehen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Blutungen und Zwischenblutungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

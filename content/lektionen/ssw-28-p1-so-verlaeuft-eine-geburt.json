@@ -1,0 +1,61 @@
+{
+  "ssw": 28,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "So verläuft eine Geburt",
+  "lernziel": "Ich weiss, welche Phasen eine Geburt hat.",
+  "karten": [
+    {
+      "text": "Am Anfang öffnen Wehen den Muttermund, bis auf etwa zehn Zentimeter. Das ist die längste Phase. Beim ersten Kind dauert die Geburt oft mehr als zwölf Stunden."
+    },
+    {
+      "text": "Danach kommt das Baby zur Welt. Die Wehen werden kräftiger, und sie presst mit."
+    },
+    {
+      "text": "Zum Schluss löst sich die Plazenta. Dann schaut die Hebamme nach beiden, und ihr lernt euch kennen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Welche Phase dauert meist am längsten?",
+      "antworten": [
+        "Das Öffnen des Muttermunds",
+        "Das Pressen",
+        "Die Geburt der Plazenta"
+      ],
+      "richtig": 1,
+      "erklaerung": "Darum lohnt es sich, Kraft einzuteilen, auch für dich."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim ersten Kind geht es meist nach zwei Stunden schnell vorbei.",
+      "wahr": false,
+      "erklaerung": "Oft dauert es mehr als zwölf Stunden. Es gibt aber auch schnellere Geburten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach dem Baby kommt noch die Plazenta.",
+      "wahr": true,
+      "erklaerung": "Das gehört zur Geburt dazu und dauert meist nicht lange."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie verläuft eine Geburt?",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wie-verlaeuft-eine-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

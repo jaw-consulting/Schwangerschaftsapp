@@ -1,0 +1,61 @@
+{
+  "ssw": 11,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Den Geburtsort mitdenken",
+  "lernziel": "Ich weiss, welche Geburtsorte es gibt und was mir dabei wichtig ist.",
+  "karten": [
+    {
+      "text": "Ein Baby kann in einer Klinik, einem Geburtshaus oder zu Hause zur Welt kommen. Was möglich ist, hängt auch davon ab, wie die Schwangerschaft verläuft."
+    },
+    {
+      "text": "Die wichtigste Frage: Wo fühlt sie sich sicher? Erzähl auch, was dir Ruhe gibt. Die Entscheidung liegt am Ende bei ihr."
+    },
+    {
+      "text": "Übernimm die Recherche: Infoabende, Anfahrt, Anmeldefristen. Fragt auch, ob du die ganze Zeit dabei sein und dort übernachten kannst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was fragst du als Begleitperson am besten nach?",
+      "antworten": [
+        "Ob du die ganze Zeit dabei sein kannst",
+        "Ob es WLAN gibt",
+        "Wie viele Geburten am Tag sind"
+      ],
+      "richtig": 1,
+      "erklaerung": "Fragt auch, ob es Familienzimmer gibt und was sie kosten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Jede Schwangere kann überall gebären.",
+      "wahr": false,
+      "erklaerung": "Bei bestimmten Risiken ist eine Klinik der bessere Ort. Das bespricht sie mit Ärztin oder Hebamme."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es lohnt sich, sich früh umzusehen.",
+      "wahr": true,
+      "erklaerung": "Hebammen, Kurse und manche Orte sind schnell ausgebucht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Klinik, Geburtshaus oder Hausgeburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/klinik-geburtshaus-oder-hausgeburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Die ersten Tage nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/die-ersten-tage-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

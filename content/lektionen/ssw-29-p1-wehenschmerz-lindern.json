@@ -1,0 +1,56 @@
+{
+  "ssw": 29,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wehenschmerz lindern",
+  "lernziel": "Ich weiss, welche Möglichkeiten es gegen Wehenschmerz gibt.",
+  "karten": [
+    {
+      "text": "Vieles geht ohne Medikamente: ein warmes Bad, Bewegung, andere Positionen, Massage und ruhiges Atmen. Auch deine Nähe hilft."
+    },
+    {
+      "text": "Es gibt auch Medikamente. Am bekanntesten ist die PDA: Sie betäubt den Unterleib, und die Gebärende bleibt wach."
+    },
+    {
+      "text": "Sprecht vorher über ihre Wünsche. Ändert sie während der Geburt ihre Meinung, gilt, was sie dann sagt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer eine PDA will, hat versagt.",
+      "wahr": false,
+      "erklaerung": "Jede Geburt und jedes Schmerzempfinden ist anders. Schmerzlinderung ist eine gute Möglichkeit, kein Scheitern."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Sie wollte keine PDA und möchte nun doch eine. Was machst du?",
+      "antworten": [
+        "An den Plan erinnern",
+        "Sie zum Warten überreden",
+        "Sie unterstützen und die Hebamme holen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Sie spürt, was sie braucht. Deine Aufgabe ist, dass sie gehört wird."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein warmes Bad kann Wehenschmerz lindern.",
+      "wahr": true,
+      "erklaerung": "Das ist gut untersucht. Fragt, ob es an eurem Geburtsort eine Wanne gibt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie sich Wehenschmerzen lindern lassen",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

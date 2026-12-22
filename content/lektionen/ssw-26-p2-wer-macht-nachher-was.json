@@ -1,0 +1,61 @@
+{
+  "ssw": 26,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wer macht nachher was?",
+  "lernziel": "Ich weiss, wie wir die Zeit mit dem Baby planen.",
+  "karten": [
+    {
+      "text": "Mit einem Baby kommen viele neue Aufgaben dazu. Wer jetzt darüber spricht, streitet später weniger."
+    },
+    {
+      "text": "Geht einen normalen Tag durch: Wer steht nachts auf? Wer kocht? Wer arbeitet wann wieder? Wann hat jede Person eine Pause?"
+    },
+    {
+      "text": "Plant auch Hilfe von aussen ein: Grosseltern, Freunde, Nachbarn. Und schreibt dazu, dass ihr den Plan nach ein paar Wochen neu anschaut."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was macht einen guten Plan aus?",
+      "antworten": [
+        "Er lässt sich anpassen",
+        "Er gilt für das ganze Jahr",
+        "Er regelt jede Minute"
+      ],
+      "richtig": 1,
+      "erklaerung": "Jedes Baby ist anders. Ein Plan, den ihr ändern könnt, hält länger."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch Pausen gehören in den Plan.",
+      "wahr": true,
+      "erklaerung": "Regelmässige Auszeiten tun beiden gut und beugen Überlastung vor."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer Geld verdient, hat nachts frei.",
+      "wahr": false,
+      "erklaerung": "Eine feste Regel gibt es nicht. Auch der Tag mit einem Baby ist Arbeit, also teilt so auf, dass beide genug Schlaf bekommen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Stress und Stimmungstiefs nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/vaeter-und-co-muetter-stress-und-stimmungstiefs-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wochenbett-Depression",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/wochenbett-depression/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

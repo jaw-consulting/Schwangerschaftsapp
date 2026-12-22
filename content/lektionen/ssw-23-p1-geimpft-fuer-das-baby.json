@@ -1,0 +1,61 @@
+{
+  "ssw": 23,
+  "reihenfolge": 1,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Geimpft für das Baby",
+  "lernziel": "Ich weiss, warum mein Impfschutz gegen Keuchhusten wichtig ist.",
+  "karten": [
+    {
+      "text": "Keuchhusten ist für Neugeborene gefährlich. Angesteckt werden sie oft von Menschen aus der nächsten Umgebung."
+    },
+    {
+      "text": "Darum wird auch dir eine Auffrischung empfohlen, wenn deine letzte Impfung lange her ist, meist mehr als zehn Jahre. Am besten einige Wochen vor der Geburt."
+    },
+    {
+      "text": "Such deinen Impfausweis heraus und frag in deiner Praxis nach. Denk auch an Grosseltern und andere, die das Baby oft sehen. Die Schwangere bespricht ihre Impfung selbst mit der Ärztin."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann lässt du deinen Schutz am besten prüfen?",
+      "antworten": [
+        "Jetzt, vor der Geburt",
+        "Wenn das Baby hustet",
+        "Vor dem ersten Kindergartentag"
+      ],
+      "richtig": 1,
+      "erklaerung": "So bist du geschützt, wenn das Baby kommt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Keuchhusten betrifft nur Kinder.",
+      "wahr": false,
+      "erklaerung": "Auch Erwachsene stecken sich an, oft ohne es zu merken. So kommt er zum Baby."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch Grosseltern sollten ihren Schutz prüfen.",
+      "wahr": true,
+      "erklaerung": "Wer oft nahe beim Baby ist, kann es mit einer aktuellen Impfung mitschützen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BAG: Keuchhusten-Impfung schützt Säuglinge",
+      "url": "https://www.bag.admin.ch/de/keuchhusten-impfung-schuetzt-saeuglinge-vor-schwerem-verlauf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "LGL Bayern: Pertussis",
+      "url": "https://www.lgl.bayern.de/gesundheit/praevention/impfen/schutzimpfungen/pertussis.htm",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 38,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "AT",
+  "titel": "Die Geburt melden",
+  "lernziel": "Ich weiss, wie wir in Österreich die Geburt melden.",
+  "karten": [
+    {
+      "text": "In Österreich zeigt das Spital die Geburt beim Standesamt am Geburtsort an. Bei einer Hausgeburt macht das die Hebamme. Die Frist ist eine Woche."
+    },
+    {
+      "text": "Ihr bringt eure Dokumente zum Standesamt und nennt den Vornamen. Manche Spitäler leiten alles für euch weiter. Fragt vorher nach."
+    },
+    {
+      "text": "Danach kommen die Anträge bei der Krankenkasse. Willst du den Familienzeitbonus, stell den Antrag spätestens 121 Tage nach der Geburt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wer zeigt eine Geburt im Spital an?",
+      "antworten": [
+        "Die Eltern allein",
+        "Das Spital",
+        "Die Arbeiterkammer"
+      ],
+      "richtig": 2,
+      "erklaerung": "Eure Dokumente und den Vornamen braucht das Standesamt trotzdem von euch."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für den Familienzeitbonus gibt es eine Frist.",
+      "wahr": true,
+      "erklaerung": "Es sind 121 Tage ab der Geburt. Trag dir den Tag gleich ein."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach einer Hausgeburt müsst ihr die Geburt immer selbst anzeigen.",
+      "wahr": false,
+      "erklaerung": "In der Regel macht das die Hebamme. Fragt sie, was ihr noch bringen müsst."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "oesterreich.gv.at: Anzeige der Geburt",
+      "url": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Bundeskanzleramt: papa sein 2026",
+      "url": "https://www.bundeskanzleramt.gv.at/dam/jcr:220f92e9-43fc-4199-99e7-22cd2e77957a/broschuere_papa_sein_2026.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

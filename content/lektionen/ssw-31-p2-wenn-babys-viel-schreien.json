@@ -1,0 +1,64 @@
+{
+  "ssw": 31,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn Babys viel schreien",
+  "lernziel": "Ich weiss, was ich tue, wenn mir das Schreien zu viel wird.",
+  "karten": [
+    {
+      "text": "Alle Babys schreien, in den ersten Wochen oft viel. Es ist ihre Sprache, und niemand ist schuld daran. Mit der Zeit wird es weniger."
+    },
+    {
+      "text": "Prüf der Reihe nach: Hunger, Windel, müde, zu warm? Dann hilft oft tragen, wiegen oder leise summen. Manchmal hilft gerade nichts."
+    },
+    {
+      "text": "Merkst du, dass du wütend wirst? Leg das Baby sicher in sein Bettchen und geh kurz aus dem Zimmer. Atme durch, schau alle paar Minuten nach und hol Hilfe."
+    },
+    {
+      "text": "Ein Baby darf man nie schütteln, auch nicht kurz. Das kann sein Gehirn schwer verletzen. Ist es passiert, fahrt sofort in die Klinik."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Das Schreien wird dir zu viel. Was ist richtig?",
+      "antworten": [
+        "Weitermachen, bis es still ist",
+        "Lauter werden",
+        "Das Baby sicher hinlegen und kurz hinausgehen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Ein paar Minuten Abstand sind gut und richtig. Danach geht es ruhiger weiter."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schreit das Baby, machen die Eltern etwas falsch.",
+      "wahr": false,
+      "erklaerung": "Schreien gehört am Anfang dazu. Auch sehr geduldige Eltern finden nicht immer den Grund."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hilfe holen ist ein gutes Zeichen.",
+      "wahr": true,
+      "erklaerung": "Hebamme, Kinderarztpraxis und Beratungsstellen kennen das und helfen weiter."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Weinen und Schreien",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/weinen-und-schreien/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Nationales Zentrum Frühe Hilfen: Babys nicht schütteln",
+      "url": "https://www.elternsein.info/fileadmin/user_upload/elternsein.info/pdf/NZFH-Schuetteltrauma-Flyer-deutsch-bf.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

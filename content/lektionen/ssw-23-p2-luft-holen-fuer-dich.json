@@ -1,0 +1,56 @@
+{
+  "ssw": 23,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Luft holen für dich",
+  "lernziel": "Ich weiss, warum meine Auszeiten allen guttun.",
+  "karten": [
+    {
+      "text": "Du trägst jetzt viel mit: Arbeit, Haushalt, Gedanken an später. Auch du brauchst Pausen, sonst wird es eng."
+    },
+    {
+      "text": "Behalte etwas, das nur dir gehört: Sport, Musik, Freundinnen und Freunde. Sprecht ab, wann das passt, und gönnt es einander."
+    },
+    {
+      "text": "Triff auch Menschen, die schon ein Kind haben. Wie war es für sie? Ehrliche Geschichten helfen oft mehr als perfekte Bilder."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hobbys sind jetzt egoistisch.",
+      "wahr": false,
+      "erklaerung": "Wer auftankt, hat mehr zu geben. Wichtig ist, dass ihr beide zu euren Pausen kommt."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was macht Auszeiten für beide fair?",
+      "antworten": [
+        "Wer zuerst fragt, gewinnt",
+        "Ihr plant für beide feste Zeiten ein",
+        "Ihr verzichtet beide ganz"
+      ],
+      "richtig": 2,
+      "erklaerung": "Feste Zeiten geben Sicherheit, und niemand muss um eine Pause bitten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit anderen Eltern zu reden, kann entlasten.",
+      "wahr": true,
+      "erklaerung": "Vieles, was dich beschäftigt, kennen andere auch."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,56 @@
+{
+  "ssw": 19,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Ungefragte Ratschläge",
+  "lernziel": "Ich weiss, wie wir mit gut gemeinten Ratschlägen umgehen.",
+  "karten": [
+    {
+      "text": "Sobald man den Bauch sieht, haben plötzlich alle eine Meinung. Das ist oft lieb gemeint und kann trotzdem nerven."
+    },
+    {
+      "text": "Stell dich an ihre Seite. „Danke, wir besprechen das mit unserer Hebamme“ beendet viele Gespräche freundlich."
+    },
+    {
+      "text": "Kommen die Tipps aus deiner Familie, übernimm du das Gespräch. Und niemand fasst den Bauch an, ohne zu fragen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Deine Tante kritisiert eure Pläne. Was passt?",
+      "antworten": [
+        "Ihr zuliebe die Pläne ändern",
+        "Freundlich sagen, dass ihr das selbst entscheidet",
+        "Die Schwangere antworten lassen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Eine kurze, freundliche Antwort genügt. Ihr müsst euch nicht rechtfertigen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Den Bauch darf jede und jeder einfach anfassen.",
+      "wahr": false,
+      "erklaerung": "Es ist ihr Körper. Wer ihn berühren möchte, fragt vorher."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hilfsangebote dürft ihr trotzdem annehmen.",
+      "wahr": true,
+      "erklaerung": "Aus ungebetenem Rat wird oft echte Hilfe, wenn ihr sagt, was ihr braucht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 17. bis 20. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

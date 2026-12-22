@@ -1,0 +1,61 @@
+{
+  "ssw": 42,
+  "reihenfolge": 1,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Nähe darf wachsen",
+  "lernziel": "Ich weiss, wie meine Bindung zum Baby entsteht.",
+  "karten": [
+    {
+      "text": "Bindung entsteht im Alltag: wickeln, tragen, baden, trösten. Jedes Mal, wenn du reagierst, lernt das Baby, dass es dir vertrauen kann."
+    },
+    {
+      "text": "Das Baby spricht mit dem Körper. Es dreht sich weg, sucht mit dem Mund oder ballt die Fäuste. Mit der Zeit verstehst du es immer besser."
+    },
+    {
+      "text": "Fühlt sich das Baby über Wochen fremd an, sprich mit der Hebamme oder einer Beratungsstelle. Das lässt sich ändern."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wodurch wächst Bindung?",
+      "antworten": [
+        "Durch teure Geschenke",
+        "Durch viele kleine Momente im Alltag",
+        "Nur durch Stillen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Auch Windelwechseln ist gemeinsame Zeit. Ein Blick und ein paar Worte genügen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer am Anfang keine grosse Liebe spürt, ist ein schlechter Elternteil.",
+      "wahr": false,
+      "erklaerung": "Viele brauchen Zeit. Das Gefühl darf mit dem Alltag wachsen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Eine Aufgabe ganz zu deiner machen, zum Beispiel das Baden",
+      "okay": true,
+      "erklaerung": "So bekommt ihr zwei eure eigene Zeit, und du wirst schnell sicher."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Zu wenig Zuneigung für das Kind?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/wochenbett-zu-wenig-zuneigung-fuer-das-kind/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Stress und Stimmungstiefs nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/vaeter-und-co-muetter-stress-und-stimmungstiefs-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

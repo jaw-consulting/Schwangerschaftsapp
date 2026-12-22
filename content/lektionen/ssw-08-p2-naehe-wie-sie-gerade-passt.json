@@ -1,0 +1,61 @@
+{
+  "ssw": 8,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Nähe, wie sie gerade passt",
+  "lernziel": "Ich weiss, dass sich die Lust verändern kann und Nähe viele Formen hat.",
+  "karten": [
+    {
+      "text": "In den ersten Wochen haben viele Schwangere weniger Lust auf Sex. Müdigkeit und Übelkeit spielen mit. Mit dir hat das meist nichts zu tun."
+    },
+    {
+      "text": "Verläuft die Schwangerschaft normal, schadet Sex dem Baby nicht. Gab es Komplikationen, fragt zuerst die Ärztin oder Hebamme."
+    },
+    {
+      "text": "Nähe geht auch ohne Sex: im Arm liegen, eine Massage, zusammen lachen. Fragt euch, was gerade guttut. Ein Nein braucht keine Begründung."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Sex schadet dem Baby bei einer normalen Schwangerschaft nicht.",
+      "wahr": true,
+      "erklaerung": "Gebärmutter und Fruchtwasser schützen das Baby. Bei Komplikationen gilt der Rat der Ärztin."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Ihr habt unterschiedlich viel Lust. Woran richtet ihr euch?",
+      "antworten": [
+        "An der Person mit weniger Lust",
+        "An der Person mit mehr Lust",
+        "An dem, was früher war"
+      ],
+      "richtig": 1,
+      "erklaerung": "So fühlt sich niemand gedrängt. Nähe findet ihr auch auf anderen Wegen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Weniger Lust bedeutet, dass etwas in der Beziehung nicht stimmt.",
+      "wahr": false,
+      "erklaerung": "Hormone, Müdigkeit und Übelkeit verändern die Lust. Darüber zu reden hilft euch beiden."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Sex in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/sex-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

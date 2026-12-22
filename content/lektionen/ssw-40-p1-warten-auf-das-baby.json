@@ -1,0 +1,61 @@
+{
+  "ssw": 40,
+  "reihenfolge": 1,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Warten auf das Baby",
+  "lernziel": "Ich weiss, warum der Geburtstermin nur ungefähr stimmt.",
+  "karten": [
+    {
+      "text": "Nur wenige Babys kommen genau am Termin. Die meisten kommen in den zwei Wochen davor oder danach."
+    },
+    {
+      "text": "Halte ihr Nachfragen vom Leib. Eine Nachricht an alle genügt: „Wir melden uns, sobald es etwas zu erzählen gibt.“"
+    },
+    {
+      "text": "Macht euch schöne Tage: ausschlafen, Lieblingsessen, ein Film. Spürt sie das Baby weniger als sonst, wartet nicht und ruft sofort in der Klinik an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Kommt das Baby nicht am Termin, stimmt etwas nicht.",
+      "wahr": false,
+      "erklaerung": "Der Termin ist eine Schätzung. Ein paar Tage früher oder später sind ganz normal."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Alle fragen ständig nach. Was entlastet sie?",
+      "antworten": [
+        "Du beantwortest die Nachrichten",
+        "Sie erklärt es jeder Person einzeln",
+        "Ihr nennt ein neues Datum"
+      ],
+      "richtig": 1,
+      "erklaerung": "So hat sie Ruhe, und alle wissen Bescheid."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Etwas Schönes ohne feste Zeit planen",
+      "okay": true,
+      "erklaerung": "Ihr könnt es geniessen und jederzeit abbrechen, wenn es losgeht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wenn das Baby auf sich warten lässt",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wenn-das-baby-auf-sich-warten-laesst/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "NHS: Your baby's movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

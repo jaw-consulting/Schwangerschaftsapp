@@ -1,0 +1,61 @@
+{
+  "ssw": 13,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Anstossen ohne Alkohol",
+  "lernziel": "Ich weiss, warum sie auf Alkohol verzichtet und wie ich helfe.",
+  "karten": [
+    {
+      "text": "Alkohol geht über das Blut direkt zum Baby. Eine sichere Menge kennt niemand. Darum trinkt sie am besten gar keinen Alkohol."
+    },
+    {
+      "text": "Bei Festen kommt oft die Frage: „Nur ein Gläschen?“ Du kannst sie abfangen, bevor sie antworten muss."
+    },
+    {
+      "text": "Trinkst du selbst weniger oder nichts, fällt es ihr leichter. Sorgt für etwas Gutes ohne Alkohol, das ihr beide mögt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein kleines Glas zum Anstossen ist unbedenklich.",
+      "wahr": false,
+      "erklaerung": "Es ist keine sichere Menge bekannt. Darum gilt: am besten ganz verzichten."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Alkoholfreie Drinks für das Fest mitbringen",
+      "okay": true,
+      "erklaerung": "So gibt es etwas Besonderes für alle, und niemand muss sich erklären."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Jemand drängt sie zu einem Glas. Was hilft?",
+      "antworten": [
+        "Mitlachen",
+        "Ihr die Antwort überlassen",
+        "Freundlich für sie Nein sagen, wenn sie das möchte"
+      ],
+      "richtig": 3,
+      "erklaerung": "Macht vorher ab, wie du sie unterstützen sollst. Dann fühlt es sich für beide gut an."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Alkohol und Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/alkohol/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

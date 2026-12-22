@@ -1,0 +1,60 @@
+{
+  "ssw": 39,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Warnzeichen nach der Geburt",
+  "lernziel": "Ich weiss, wann die Mutter nach der Geburt rasch Hilfe braucht.",
+  "karten": [
+    {
+      "text": "Ruf den Notruf bei Atemnot, plötzlichen Brustschmerzen, Bewusstlosigkeit oder einem Krampfanfall. Auch bei sehr starker Blutung: wenn sich grosse Binden Stunde um Stunde ganz füllen oder grosse Klumpen abgehen."
+    },
+    {
+      "text": "Ruft noch am gleichen Tag an bei Fieber ab 38 Grad, übel riechendem Wochenfluss, einem geschwollenen, schmerzenden Bein oder starken, anhaltenden Kopfschmerzen und Sehstörungen."
+    },
+    {
+      "text": "Denkt sie daran, sich oder dem Baby etwas anzutun, bleib bei ihr und hol sofort Hilfe, auch über den Notruf."
+    },
+    {
+      "text": "Beim Baby gilt: Bei Fieber, Atemnot oder wenn es sehr schlapp ist, sofort zur Ärztin, in die Klinik oder den Notruf wählen."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "MSD Manual: Wochenbett, wann Sie den Arzt anrufen sollten",
+      "url": "https://www.msdmanuals.com/de/heim/multimedia/table/nach-schwangerschaft-und-geburt-wochenbett-wann-sie-den-arzt-anrufen-sollten",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Fieber im Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/fieber/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Thrombosen im Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/thrombosen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Die ersten Tage nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/die-ersten-tage-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wochenbett-Depression",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/wochenbett-depression/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Hoher Blutdruck in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/hypertensive-schwangerschaftserkrankungen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

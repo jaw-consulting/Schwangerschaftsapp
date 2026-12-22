@@ -1,0 +1,61 @@
+{
+  "ssw": 17,
+  "reihenfolge": 1,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "DE",
+  "titel": "Deine freie Zeit nach der Geburt",
+  "lernziel": "Ich weiss, wie ich in Deutschland Elternzeit nehmen kann.",
+  "karten": [
+    {
+      "text": "In Deutschland haben beide Eltern Anspruch auf Elternzeit, wenn sie angestellt sind. Du kannst bis zu drei Jahre pro Kind nehmen, auch in Abschnitten."
+    },
+    {
+      "text": "Soll sie gleich nach der Geburt beginnen, melde sie spätestens sieben Wochen vorher im Betrieb an. Eine E-Mail genügt."
+    },
+    {
+      "text": "Lohn gibt es in der Elternzeit nicht, dafür oft Elterngeld. Bist du als Frau die Partnerin der Mutter oder seid ihr nicht verheiratet, lasst euch früh beraten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann meldest du Elternzeit ab der Geburt an?",
+      "antworten": [
+        "Mindestens sieben Wochen vorher",
+        "Am Tag der Geburt",
+        "Im Monat danach"
+      ],
+      "richtig": 1,
+      "erklaerung": "Gerechnet wird ab dem geplanten Beginn. Lass dir die Anmeldung bestätigen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Elternzeit kann nur die Mutter nehmen.",
+      "wahr": false,
+      "erklaerung": "Beide Eltern haben einen eigenen Anspruch, unabhängig voneinander."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Während der Elternzeit zahlt der Betrieb den Lohn weiter.",
+      "wahr": false,
+      "erklaerung": "Den Lohn zahlt er nicht. Ob ihr Elterngeld bekommt, klärt eine Beratungsstelle mit euch."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal des Bundes: Elternzeit",
+      "url": "https://familienportal.de/familienportal/familienleistungen/elternzeit/faq",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Als unverheiratetes Paar ein Kind erwarten",
+      "url": "https://www.familienplanung.de/schwangerschaft/rechtliches-und-finanzielle-hilfen/wenn-sie-als-unverheiratetes-paar-ein-kind-erwarten/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 41,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn die Geburt eingeleitet wird",
+  "lernziel": "Ich weiss, was eine Einleitung bedeutet und was ich fragen kann.",
+  "karten": [
+    {
+      "text": "Lässt das Baby auf sich warten, schaut das Team jetzt öfter nach. Vielleicht schlägt es vor, die Geburt einzuleiten. Dabei werden Wehen angestossen, meist mit Medikamenten."
+    },
+    {
+      "text": "Fragt nach: Warum jetzt? Was passiert, wenn wir noch warten? Welche Vor- und Nachteile gibt es?"
+    },
+    {
+      "text": "Eine Einleitung kann dauern, manchmal mehr als einen Tag. Nimm etwas zu lesen, zu essen und Geduld mit. Lenk sie ab, wenn sie das mag."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Welche Frage bringt euch weiter?",
+      "antworten": [
+        "Wie machen es alle anderen?",
+        "Wer hat Schuld?",
+        "Was spricht dafür und was dagegen?"
+      ],
+      "richtig": 3,
+      "erklaerung": "Mit den Vor- und Nachteilen könnt ihr eine Entscheidung treffen, die ihr versteht."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach der Einleitung ist das Baby immer in einer Stunde da.",
+      "wahr": false,
+      "erklaerung": "Es kann viele Stunden dauern, bis Wehen kommen. Pausen gehören dazu."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ihr dürft um Bedenkzeit bitten.",
+      "wahr": true,
+      "erklaerung": "Wenn es nicht eilt, ist das möglich. Das Team sagt euch, wie viel Zeit ihr habt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wann wird die Geburt eingeleitet?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/wann-wird-die-geburt-eingeleitet/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wenn das Baby auf sich warten lässt",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wenn-das-baby-auf-sich-warten-laesst/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,67 @@
+{
+  "ssw": 30,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "So schläft das Baby sicher",
+  "lernziel": "Ich weiss, wie wir den Schlafplatz sicher einrichten.",
+  "karten": [
+    {
+      "text": "Das Baby schläft auf dem Rücken, im eigenen Bettchen, in eurem Zimmer. Die Matratze ist fest und flach."
+    },
+    {
+      "text": "Ein passender Schlafsack genügt. Kissen, Decken, Felle, Nestchen und Stofftiere bleiben draussen. Etwa 18 Grad sind gut."
+    },
+    {
+      "text": "Die Wohnung bleibt rauchfrei. So senkt ihr das Risiko für den plötzlichen Kindstod. Er ist sehr selten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Ein Schlafsack in der passenden Grösse",
+      "okay": true,
+      "erklaerung": "Er wärmt, ohne dass etwas über das Gesicht rutscht."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein weiches Kissen für den Kopf",
+      "okay": false,
+      "erklaerung": "Babys schlafen ohne Kissen am sichersten."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Das Bettchen neben eurem Bett",
+      "okay": true,
+      "erklaerung": "So seid ihr nachts nah, und das Baby hat seinen eigenen Platz."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie legt ihr das Baby zum Schlafen hin?",
+      "antworten": [
+        "Auf den Bauch",
+        "Auf die Seite",
+        "Auf den Rücken"
+      ],
+      "richtig": 3,
+      "erklaerung": "Die Rückenlage ist zum Schlafen am sichersten. Auf den Bauch darf es, wenn es wach ist und ihr dabei seid."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Plötzlicher Kindstod",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/ploetzlicher-kindstod/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Schlafen",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/schlafen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

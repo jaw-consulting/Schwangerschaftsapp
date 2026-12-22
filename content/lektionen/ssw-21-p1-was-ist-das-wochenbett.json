@@ -1,0 +1,66 @@
+{
+  "ssw": 21,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Was ist das Wochenbett?",
+  "lernziel": "Ich weiss, was in den ersten Wochen nach der Geburt wichtig ist.",
+  "karten": [
+    {
+      "text": "Wochenbett heissen die ersten sechs bis acht Wochen nach der Geburt. Der Körper heilt, und ihr lernt euer Baby kennen."
+    },
+    {
+      "text": "In dieser Zeit braucht die Mutter viel Ruhe. Nimm dir wenn möglich frei und halte ihr den Rücken frei."
+    },
+    {
+      "text": "Eine Hebamme kommt nach Hause, schaut nach beiden und beantwortet auch deine Fragen. Falls ihr noch keine habt, ist jetzt ein guter Moment zum Suchen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie lange dauert das Wochenbett etwa?",
+      "antworten": [
+        "Drei Tage",
+        "Zwei Wochen",
+        "Sechs bis acht Wochen"
+      ],
+      "richtig": 3,
+      "erklaerung": "So lange braucht der Körper mindestens, um sich zu erholen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Hebamme ist nach der Geburt nur für die Mutter da.",
+      "wahr": false,
+      "erklaerung": "Sie schaut auch nach dem Baby und ist für dich ansprechbar."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du kannst jetzt schon planen, wann du frei nimmst.",
+      "wahr": true,
+      "erklaerung": "Je früher du es im Betrieb ansprichst, desto leichter lässt es sich einrichten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Was passiert im Wochenbett?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/was-passiert-im-wochenbett/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wochenbett-Betreuung durch die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/hebammen-nachsorge/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Die ersten Tage nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/die-ersten-tage-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

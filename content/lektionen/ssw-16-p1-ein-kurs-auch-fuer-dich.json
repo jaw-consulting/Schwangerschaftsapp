@@ -1,0 +1,61 @@
+{
+  "ssw": 16,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Ein Kurs auch für dich",
+  "lernziel": "Ich weiss, was mir ein Geburtsvorbereitungskurs bringt.",
+  "karten": [
+    {
+      "text": "Im Kurs erfährst du, wie eine Geburt abläuft, was gegen Schmerzen hilft und was du als Begleitperson tun kannst."
+    },
+    {
+      "text": "Hier passen auch die Fragen, die du dich sonst nicht traust: Was mache ich, wenn ich Angst bekomme? Was, wenn ich nur zusehen kann?"
+    },
+    {
+      "text": "Es gibt Kurse für Paare, an Abenden, Wochenenden oder online. Viele sind früh ausgebucht. Übernimm du die Anmeldung und frag gleich nach den Kosten für dich."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Kurs lohnt sich nur, wenn du bei der Geburt dabei bist.",
+      "wahr": false,
+      "erklaerung": "Du lernst auch viel über Schwangerschaft, Baby und die erste Zeit. Das hilft in jedem Fall."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann kümmert ihr euch um einen Platz?",
+      "antworten": [
+        "Jetzt, denn viele Kurse sind früh voll",
+        "Erst in der letzten Woche",
+        "Nach der Geburt"
+      ],
+      "richtig": 1,
+      "erklaerung": "Stattfinden darf der Kurs später. Die Anmeldung lohnt sich früh."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Kurs darfst du auch über deine Ängste reden.",
+      "wahr": true,
+      "erklaerung": "Hebammen kennen diese Fragen gut. Meist geht es anderen im Raum ähnlich."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie kann ich mich auf die Geburt vorbereiten?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/wie-kann-ich-mich-auf-die-geburt-vorbereiten/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Vater und Co-Mutter: Geburtsvorbereitung",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/vater-und-co-mutter-geburtsvorbereitung/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

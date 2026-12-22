@@ -1,0 +1,45 @@
+{
+  "ssw": 35,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn die Fruchtblase springt",
+  "lernziel": "Ich weiss, was wir tun, wenn Fruchtwasser abgeht.",
+  "karten": [
+    {
+      "text": "Springt die Fruchtblase, läuft klare Flüssigkeit aus der Scheide. Mal ist es ein Schwall, mal sind es nur Tropfen. Anhalten lässt es sich nicht."
+    },
+    {
+      "text": "Ruft in der Klinik oder bei der Hebamme an und macht euch ruhig, aber zügig auf den Weg. Das gilt auch, wenn noch keine Wehen da sind."
+    },
+    {
+      "text": "Ihr wisst nicht, ob es Fruchtwasser ist? Ruft trotzdem an und lasst es prüfen."
+    },
+    {
+      "text": "Kommt viel Blut oder hat sie plötzlich sehr starke Schmerzen, die nicht mehr nachlassen, wählt den Notruf."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie verläuft eine Geburt?",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wie-verlaeuft-eine-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 37. bis 40. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Blutungen und Zwischenblutungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

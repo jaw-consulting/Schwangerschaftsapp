@@ -1,0 +1,56 @@
+{
+  "ssw": 22,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Angst vor der Geburt",
+  "lernziel": "Ich weiss, wie wir mit Angst vor der Geburt umgehen.",
+  "karten": [
+    {
+      "text": "Vor einer Geburt Respekt oder Angst zu haben, ist normal, auch für dich. Vielleicht fragst du dich, ob du sie leiden sehen kannst."
+    },
+    {
+      "text": "Sprecht aus, wovor ihr euch fürchtet. Hör dir ihre Angst an, ohne sie wegzureden. „Das wird schon“ hilft selten."
+    },
+    {
+      "text": "Nehmt eure Fragen mit zur Hebamme. Wer weiss, was passieren kann und was dann gemacht wird, fühlt sich oft sicherer."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Sie sagt: „Ich habe Angst.“ Was hilft zuerst?",
+      "antworten": [
+        "„Das schaffen doch alle.“",
+        "Schnell das Thema wechseln",
+        "„Erzähl, was macht dir am meisten Angst?“"
+      ],
+      "richtig": 3,
+      "erklaerung": "Wer erzählen darf, fühlt sich weniger allein. Danach könnt ihr zusammen Antworten suchen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Als Begleitperson darfst du keine Angst haben.",
+      "wahr": false,
+      "erklaerung": "Auch du erlebst etwas Grosses. Darüber zu reden, macht dich nicht zu einer schlechten Stütze."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ist die Angst sehr gross, gibt es Hilfe.",
+      "wahr": true,
+      "erklaerung": "Sprecht früh mit Hebamme oder Ärztin. Sie kennen gute Wege."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Vater und Co-Mutter: Geburtsvorbereitung",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/vater-und-co-mutter-geburtsvorbereitung/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

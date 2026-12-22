@@ -1,0 +1,56 @@
+{
+  "ssw": 12,
+  "reihenfolge": 2,
+  "thema": "Bewegung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Zusammen in Bewegung",
+  "lernziel": "Ich weiss, welche Bewegung ihr guttut und wie ich mitmache.",
+  "karten": [
+    {
+      "text": "Verläuft die Schwangerschaft gut, tut Bewegung ihr und dem Baby gut. Ein Spaziergang nach dem Abendessen zählt schon."
+    },
+    {
+      "text": "Eine einfache Regel: Ihr könnt euch dabei noch unterhalten. Wird sie ausser Atem, macht ihr langsamer."
+    },
+    {
+      "text": "Geh mit, statt sie zu schicken. So wird Bewegung zu Zeit für euch. An Tagen, an denen nichts geht, ist das Sofa auch gut."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Am Abend zusammen spazieren",
+      "okay": true,
+      "erklaerung": "Regelmässige, leichte Bewegung passt gut in die Schwangerschaft."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sie zu einem harten Training antreiben",
+      "okay": false,
+      "erklaerung": "Sehr starke Belastung ist besser zu meiden. Das Tempo bestimmt sie."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Woran merkt ihr, dass das Tempo passt?",
+      "antworten": [
+        "Sie schwitzt stark",
+        "Ihr könnt euch noch unterhalten",
+        "Der Puls ist möglichst hoch"
+      ],
+      "richtig": 2,
+      "erklaerung": "Wer noch reden kann, belastet sich meist nicht zu stark."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

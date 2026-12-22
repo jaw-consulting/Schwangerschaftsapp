@@ -45,14 +45,14 @@ describe("Lektionen", () => {
   });
   test("Wochenpaket: sortiert, nur passendes Land und passende Zielgruppe", () => {
     const basis = dateiQuelle.lektionen();
-    const de: Lektion = { ...basis[0], id: "nur-de", land: "DE", reihenfolge: 0 };
-    const partner: Lektion = { ...basis[0], id: "partner", zielgruppe: "partner" };
+    const de: Lektion = { ...basis[0], id: "nur-de", zielgruppe: "schwanger", land: "DE", reihenfolge: 0 };
+    const partner: Lektion = { ...basis[0], id: "partner", zielgruppe: "partner", land: "alle" };
     const q = mit({ lektionen: () => [...basis, de, partner] });
     const paketDe = wochenpaket(q, de.ssw, "DE", "schwanger").map((l) => l.id);
     expect(paketDe[0]).toBe("nur-de");
     expect(paketDe).not.toContain("partner");
     expect(wochenpaket(q, de.ssw, "CH", "schwanger").map((l) => l.id)).not.toContain("nur-de");
-    expect(wochenpaket(q, de.ssw, "CH", "partner").map((l) => l.id)).toEqual(["partner"]);
+    expect(wochenpaket(q, de.ssw, "CH", "partner").map((l) => l.id)).toContain("partner");
   });
   test("verständliche Fehler bei kaputten Lektionen", () => {
     const l = ersteLektion();
@@ -80,7 +80,7 @@ describe("Lektionen", () => {
     expect(inhaltsfehler(mit({ lektionen: () => [{ ...l, warnzeichen: true }] }))).toEqual([]);
   });
   test("geprüfte Lektion braucht Quelle mit Link", () => {
-    const l: Lektion = { ...ersteLektion(), status: "geprueft", geprueftVon: "Hebamme X", geprueftAm: "2026-12-05" };
+    const l: Lektion = { ...ersteLektion(), status: "geprueft", geprueftVon: "Hebamme X", geprueftAm: "2026-12-05", quellen: [{ titel: "Ohne Link", url: null, abgerufenAm: null }] };
     expect(inhaltsfehler(mit({ lektionen: () => [l] })).join()).toMatch(/Quelle mit Link/);
   });
 });
