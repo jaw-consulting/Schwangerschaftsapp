@@ -1,41 +1,89 @@
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
-import { inhalte } from "../inhalte";
-import { Absatz, Knopf, Seite, Titel } from "../ui/bausteine";
-import { farben } from "../ui/farben";
-import { radius, text } from "../ui/stil";
+import { inhalte, Landinfo } from "../inhalte";
+import { Absatz, Fuss, Knopf, Seite, Titel } from "../ui/bausteine";
+import { radius } from "../ui/stil";
+import { stile } from "../ui/thema";
+
+/** Warnzeichen aus dem Redaktionsleitfaden 5 (S-5). Entwurf, bis die Hebamme gegengelesen hat. */
+const WARNZEICHEN = [
+  "Blutungen",
+  "starken Schmerzen",
+  "Fruchtwasserabgang",
+  "weniger Kindsbewegungen",
+  "starken Kopfschmerzen",
+  "Sehstörungen wie Flimmern",
+  "einem Bauch, der vor der 37. Woche regelmässig hart wird",
+];
 
 export default function Notfall() {
+  const s = useStile();
   const { profil } = useProfil();
   const laender = inhalte.laender();
-  // Eigenes Land zuerst; vor dem Einstieg alle Länder.
-  const anzeigen = profil ? laender.filter((l) => l.code === profil.land) : laender;
+  const land = profil && laender.find((l) => l.code === profil.land);
 
   return (
-    <Seite>
+    // Der Anruf bleibt unten fest, damit er auch auf kleinen Handys und vor dem Einstieg ohne Scrollen da ist.
+    <Seite
+      fuss={
+        <Fuss>
+          {land ? (
+            <>
+              <Angaben l={land} />
+              <Knopf titel={`${land.notruf} anrufen`} art="notruf" symbol="telefon" onPress={() => anrufen(land.notruf)} />
+            </>
+          ) : (
+            <View style={s.nummern}>
+              {[...new Set(laender.map((l) => l.notruf))].map((nummer) => {
+                const orte = laender.filter((l) => l.notruf === nummer).map((l) => l.name).join(", ");
+                return (
+                  <View key={nummer} style={s.nummer}>
+                    <Text style={s.orte}>{orte}</Text>
+                    <Knopf titel={nummer} ansage={`${nummer} anrufen, ${orte}`} art="notruf" symbol="telefon" onPress={() => anrufen(nummer)} />
+                  </View>
+                );
+              })}
+            </View>
+          )}
+        </Fuss>
+      }
+    >
       <View style={s.box}>
         <Titel>Sofort Hilfe holen</Titel>
-        <Text style={s.wichtig}>
-          Bei Blutungen, starken Schmerzen, Fruchtwasserabgang oder weniger Kindsbewegungen: Melde dich sofort bei deiner Ärztin, deinem Arzt oder
-          deiner Hebamme, oder ruf den Notruf.
-        </Text>
+        <Text style={s.wichtig}>Melde dich sofort bei deiner Ärztin, deinem Arzt oder deiner Hebamme, oder ruf den Notruf bei:</Text>
+        {WARNZEICHEN.map((w) => (
+          <View key={w} style={s.zeile}>
+            <View style={s.punkt} />
+            <Text style={s.zeichen}>{w}</Text>
+          </View>
+        ))}
       </View>
-      {anzeigen.map((l) => (
-        <View key={l.code} style={s.land}>
-          <Absatz>
-            {l.name}: {l.notrufName} {l.notruf}
-          </Absatz>
-          {l.notrufAlternativ && <Absatz leise>oder {l.notrufAlternativ} (europäischer Notruf)</Absatz>}
-          <Knopf titel={`${l.notruf} anrufen`} art="notruf" symbol="telefon" onPress={() => Linking.openURL(`tel:${l.notruf}`)} />
-        </View>
-      ))}
+      {!land && laender.map((l) => <Angaben key={l.code} l={l} />)}
       <Absatz leise>Wenn du unsicher bist, ruf lieber einmal zu viel an. Dafür sind Ärztinnen, Ärzte und Hebammen da.</Absatz>
     </Seite>
   );
 }
 
-const s = StyleSheet.create({
+const anrufen = (nummer: string) => Linking.openURL(`tel:${nummer}`);
+
+function Angaben({ l }: { l: Landinfo }) {
+  return (
+    <View>
+      <Absatz>
+        {l.name}: {l.notrufName} {l.notruf}
+      </Absatz>
+      {l.notrufAlternativ && <Absatz leise>oder {l.notrufAlternativ} (europäischer Notruf)</Absatz>}
+    </View>
+  );
+}
+
+const useStile = stile(({ farben, text }) => ({
   box: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 20, gap: 10 },
   wichtig: text.betont,
-  land: { gap: 8 },
-});
+  zeile: { flexDirection: "row", gap: 10 },
+  punkt: { width: 7, height: 7, borderRadius: 4, backgroundColor: farben.notfall, marginTop: 9 },
+  zeichen: { ...text.betont, flex: 1 },
+  nummern: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
+  nummer: { flex: 1, gap: 6 },
+  orte: { ...text.kleinBetont, textAlign: "center" },
+}));

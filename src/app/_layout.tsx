@@ -5,14 +5,17 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { ProfilAnbieter, useProfil } from "../daten/ProfilKontext";
-import { farben } from "../ui/farben";
 import { schrift } from "../ui/stil";
+import { useThema } from "../ui/thema";
 
 SplashScreen.preventAutoHideAsync();
 
 function Navigation() {
+  const { farben } = useThema();
   const { geladen } = useProfil();
   const [schriftDa, schriftFehler] = useFonts({ Gabarito_700Bold, Figtree_400Regular, Figtree_600SemiBold });
   // Fehlt eine Schrift, läuft die App mit der Systemschrift weiter.
@@ -21,6 +24,11 @@ function Navigation() {
   useEffect(() => {
     if (bereit) SplashScreen.hide();
   }, [bereit]);
+
+  // Grund hinter allen Seiten, sonst blitzt es beim Seitenwechsel in der dunklen Fassung hell auf.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(farben.hintergrund).catch(() => {});
+  }, [farben.hintergrund]);
 
   // Ohne Profil leiten die Seiten selbst zum Einstieg um (siehe ui/umleitung.tsx).
   if (!bereit) return null;
@@ -45,6 +53,8 @@ function Navigation() {
       <Stack.Screen name="entwicklung" options={{ title: "Wie dein Baby wächst" }} />
       <Stack.Screen name="lektion/[id]" options={{ headerShown: false }} />
       <Stack.Screen name="beenden" options={{ title: "" }} />
+      <Stack.Screen name="geburt" options={{ title: "" }} />
+      <Stack.Screen name="urkunde" options={{ title: "Urkunde" }} />
       <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
       <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />
     </Stack>
@@ -53,9 +63,11 @@ function Navigation() {
 
 export default function Wurzel() {
   return (
-    <ProfilAnbieter>
-      <StatusBar style="dark" />
-      <Navigation />
-    </ProfilAnbieter>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ProfilAnbieter>
+        <StatusBar style="auto" />
+        <Navigation />
+      </ProfilAnbieter>
+    </GestureHandlerRootView>
   );
 }

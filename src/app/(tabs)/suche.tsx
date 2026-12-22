@@ -1,22 +1,25 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { DarfIch, inhalte, Kurzantwort } from "../../inhalte";
 import { suchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Seite, Titel } from "../../ui/bausteine";
 import { Zeichen } from "../../ui/Bild";
-import { farben } from "../../ui/farben";
-import { abstand, radius, schrift, text as textstil } from "../../ui/stil";
+import { Farben } from "../../ui/farben";
+import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
+import { stile, useThema } from "../../ui/thema";
 
-const ANTWORT: Record<Kurzantwort, { text: string; farbe: string; flaeche: string }> = {
+const antworten = (farben: Farben): Record<Kurzantwort, { text: string; farbe: string; flaeche: string }> => ({
   ja: { text: "Ja", farbe: farben.akzent, flaeche: farben.akzentFlaeche },
   vorsicht: { text: "Mit Vorsicht", farbe: farben.entwurf, flaeche: farben.entwurfFlaeche },
   nein: { text: "Besser meiden", farbe: farben.notfall, flaeche: farben.notfallFlaeche },
-};
+});
 
 /** F-05: Nachschlagen "Darf ich ...?" (Lebensmittel, Bewegung, Alltag, Medikamente mit "frag nach"). */
 export default function Suche() {
+  const { farben } = useThema();
+  const s = useStile();
   const { profil } = useProfil();
   const [text, setText] = useState("");
   const [offen, setOffen] = useState<string | null>(null);
@@ -63,7 +66,9 @@ export default function Suche() {
 }
 
 function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: () => void }) {
-  const a = ANTWORT[e.kurzantwort];
+  const { farben } = useThema();
+  const s = useStile();
+  const a = antworten(farben)[e.kurzantwort];
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ expanded: offen }} style={({ pressed }) => [s.eintrag, pressed && s.gedrueckt]}>
       <View style={s.kopf}>
@@ -81,7 +86,7 @@ function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: (
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text: textstil }) => ({
   oben: { paddingHorizontal: abstand.xl, paddingBottom: abstand.s, minHeight: 60, gap: abstand.s, paddingTop: 13 },
   suchfeld: { flexDirection: "row", alignItems: "center", gap: abstand.s, borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.voll, paddingHorizontal: abstand.l, backgroundColor: farben.flaeche },
   feld: { flex: 1, minWidth: 0, minHeight: 50, fontFamily: schrift.text, fontSize: 17, color: farben.text },
@@ -94,4 +99,4 @@ const s = StyleSheet.create({
   antwort: { gap: abstand.m },
   medikament: textstil.betont,
   leise: textstil.klein,
-});
+}));

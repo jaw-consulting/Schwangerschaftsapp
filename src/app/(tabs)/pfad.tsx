@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, Lektion, wocheninhalt, wochenpaket } from "../../inhalte";
 import { heute } from "../../logik/datum";
@@ -9,9 +9,9 @@ import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../../logik/schwange
 import { Absatz, Knopf, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Zeichen } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
-import { farben } from "../../ui/farben";
-import { abstand, radius, schrift, text } from "../../ui/stil";
+import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
+import { stile, useThema } from "../../ui/thema";
 
 const VORSCHAU_WOCHEN = 2;
 const KREIS = 64;
@@ -20,13 +20,17 @@ const BOGEN = [0, 30, 44, 30, 0, 18];
 
 /** F-03 / A-2 / A-3: Wochenpakete als Pfad. Aktuelle Woche offen, künftige gesperrt, frühere freiwillig. */
 export default function Pfad() {
+  const { farben, text } = useThema();
+  const s = useStile();
   const { profil, fortschritt } = useProfil();
   const router = useRouter();
   const [frueherOffen, setFrueherOffen] = useState(false);
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
-  const woche = anzeigewoche(standAm(profil.termin, heute()));
+  // Nach der Geburt bleiben alle Lektionen offen (S-2, dev-fragen F18.3).
+  const nachGeburt = profil.geburt !== null;
+  const woche = nachGeburt ? LETZTE_ANZEIGEWOCHE : anzeigewoche(standAm(profil.termin, heute()));
   const paket = (w: number) => wochenpaket(inhalte, w, profil.land, profil.rolle);
   const frueher: number[] = [];
   for (let w = woche - 1; w >= ERSTE_WOCHE; w--) if (paket(w).length) frueher.push(w);
@@ -43,7 +47,7 @@ export default function Pfad() {
         </View>
       }
     >
-      <Zwischentitel>SSW {woche} · diese Woche</Zwischentitel>
+      <Zwischentitel>{nachGeburt ? `SSW ${woche}` : `SSW ${woche} · diese Woche`}</Zwischentitel>
       {paket(woche).length ? (
         <Weg woche={woche} vergleich={vergleich(woche)} lektionen={paket(woche)} fortschritt={fortschritt} onOeffnen={oeffnen} fuehrt />
       ) : (
@@ -52,7 +56,7 @@ export default function Pfad() {
 
       {kommend.map((w) => (
         <View key={w} style={s.gesperrt} accessible accessibilityLabel={`SSW ${w}, öffnet sich in SSW ${w}`}>
-          <View style={[s.vorschau, { backgroundColor: wochenbild(w).feld }]}>
+          <View style={[s.vorschau, { backgroundColor: farben.felder[wochenbild(w).feld] }]}>
             <Fruchtbild woche={w} groesse={48} />
           </View>
           <View style={s.voll}>
@@ -99,6 +103,8 @@ function Weg({
   onOeffnen: (id: string) => void;
   fuehrt?: boolean;
 }) {
+  const { farben, text } = useThema();
+  const s = useStile();
   const naechste = fuehrt ? lektionen.find((l) => !istAbgeschlossen(fortschritt, l.id))?.id : undefined;
   const hatKarte = fortschritt.karten.includes(woche);
   const versatz = (i: number) => BOGEN[i % BOGEN.length];
@@ -119,7 +125,7 @@ function Weg({
             >
               <View style={[s.hof, dran && s.hofDran]}>
                 <View style={[s.kreis, fertig && s.kreisFertig, dran && s.kreisDran]}>
-                  {fertig ? <Zeichen name="haken" farbe={farben.text} groesse={28} stark /> : <Text style={[s.zahl, dran && s.zahlDran]}>{i + 1}</Text>}
+                  {fertig ? <Zeichen name="haken" farbe={farben.tinte} groesse={28} stark /> : <Text style={[s.zahl, dran && s.zahlDran]}>{i + 1}</Text>}
                 </View>
               </View>
               <View style={s.voll}>
@@ -134,7 +140,7 @@ function Weg({
           </View>
         );
       })}
-      <View style={[s.ziel, { backgroundColor: hatKarte ? wochenbild(woche).feld : farben.akzentFlaeche }]} accessible>
+      <View style={[s.ziel, { backgroundColor: hatKarte ? farben.felder[wochenbild(woche).feld] : farben.akzentFlaeche }]} accessible>
         <Fruchtbild woche={woche} groesse={64} />
         <View style={s.voll}>
           <Text style={text.betont}>{hatKarte ? "In deinem Album" : "Deine Wachstumskarte"}</Text>
@@ -147,6 +153,7 @@ function Weg({
 
 /** Gepunktete Spur zwischen zwei Stationen. */
 function Spur({ von, nach }: { von: number; nach: number }) {
+  const s = useStile();
   return (
     <View style={s.spur}>
       {[0.25, 0.5, 0.75].map((t) => (
@@ -159,23 +166,23 @@ function Spur({ von, nach }: { von: number; nach: number }) {
 const HOF = KREIS + 12;
 const MITTE = HOF / 2 - 3;
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   kopf: { paddingHorizontal: abstand.xl, minHeight: 60, justifyContent: "center" },
   voll: { flex: 1 },
   woche: { gap: abstand.m },
   gedrueckt: { opacity: 0.65 },
   station: { flexDirection: "row", alignItems: "center", gap: abstand.m },
   hof: { width: HOF, height: HOF, borderRadius: HOF / 2, alignItems: "center", justifyContent: "center" },
-  hofDran: { backgroundColor: "#C6E6BF" },
+  hofDran: { backgroundColor: farben.wegDran },
   kreis: { width: KREIS, height: KREIS, borderRadius: KREIS / 2, backgroundColor: farben.flaeche, borderWidth: 2, borderColor: farben.rahmen, alignItems: "center", justifyContent: "center" },
   kreisFertig: { backgroundColor: farben.spross, borderColor: farben.spross },
   kreisDran: { backgroundColor: farben.akzent, borderColor: farben.akzent },
   zahl: { fontFamily: schrift.titel, fontSize: 24, lineHeight: 30, color: farben.textLeise },
   zahlDran: { color: farben.akzentText },
   spur: { height: 28, justifyContent: "space-evenly" },
-  spurPunkt: { width: 6, height: 6, borderRadius: 3, backgroundColor: "#BFD3B8" },
+  spurPunkt: { width: 6, height: 6, borderRadius: 3, backgroundColor: farben.wegPunkt },
   ziel: { flexDirection: "row", alignItems: "center", gap: abstand.m, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.m },
   zielText: { ...text.klein, color: farben.text },
   gesperrt: { flexDirection: "row", alignItems: "center", gap: abstand.m, paddingRight: abstand.m },
   vorschau: { width: HOF, height: 64, borderRadius: radius.m, borderCurve: "continuous", alignItems: "center", justifyContent: "center", opacity: 0.55 },
-});
+}));

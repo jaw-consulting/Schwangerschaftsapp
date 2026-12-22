@@ -1,6 +1,6 @@
 import { FORTSCHRITT_SCHLUESSEL, Profil, Speicher, allesLoeschen, deserialisiere, profilLaden, profilSpeichern, serialisiere } from "../daten/profil";
 
-const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null, vaterFakten: false };
+const beispiel: Profil = { land: "CH", rolle: "schwanger", termin: { jahr: 2027, monat: 6, tag: 8 }, einwilligungAm: "2026-12-05T08:00:00.000Z", beendetAm: null, vaterFakten: false, mehrlinge: false, geburt: null, nachfrageAb: null };
 
 function speicher(): Speicher & { daten: Map<string, string> } {
   const daten = new Map<string, string>();
@@ -12,8 +12,8 @@ function speicher(): Speicher & { daten: Map<string, string> } {
   };
 }
 
-test("speichert nur Land, Rolle, Termin, Einwilligung und die Wahl der Fakten (D-1)", () => {
-  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "land", "rolle", "termin", "vaterFakten", "version"]);
+test("speichert nur Land, Rolle, Termin, Einwilligung , die Wahl der Fakten und Mehrlinge (D-1, S-4)", () => {
+  expect(Object.keys(JSON.parse(serialisiere(beispiel))).sort()).toEqual(["beendetAm", "einwilligungAm", "geburt", "land", "mehrlinge", "nachfrageAb", "rolle", "termin", "vaterFakten", "version"]);
 });
 
 test("speichern, laden, löschen (Profil und Fortschritt)", async () => {
@@ -57,4 +57,10 @@ test("Alle Daten löschen entfernt auch die Erinnerungs-Einstellung", async () =
   const s: Speicher = { lesen: async (k) => daten.get(k) ?? null, schreiben: async (k, v) => void daten.set(k, v), loeschen: async (k) => void daten.delete(k) };
   await allesLoeschen(s, s);
   expect(daten.size).toBe(0);
+});
+
+test("S-4: Mehrlinge wird gespeichert, alte Profile gelten als Einling", () => {
+  expect(deserialisiere(serialisiere({ ...beispiel, mehrlinge: true }))?.mehrlinge).toBe(true);
+  const alt = JSON.stringify({ version: 1, land: "CH", rolle: "schwanger", termin: "2027-06-08", einwilligungAm: "2026-12-05T08:00:00.000Z" });
+  expect(deserialisiere(alt)?.mehrlinge).toBe(false);
 });

@@ -3,6 +3,7 @@ import { View } from "react-native";
 import Svg, { Circle, Path, SvgXml } from "react-native-svg";
 import { babySvg } from "./bilder/baby";
 import { svg, wochenbild } from "./bilder/fruechte";
+import { useThema } from "./thema";
 import { Laune, sproesslingSvg, Stufe } from "./bilder/sproessling";
 
 /** Bilder sind Schmuck: Der Text daneben sagt dasselbe, darum für Vorlesefunktionen ausgeblendet. */
@@ -22,7 +23,8 @@ export function Fruchtbild({ woche, groesse }: { woche: number; groesse: number 
 
 /** Ungefähres Aussehen des Babys in dieser Woche. Nicht auf Ruheseite oder Notfallseite verwenden. */
 export function Babybild({ woche, groesse }: { woche: number; groesse: number }) {
-  return <Zeichnung xml={babySvg(woche)} groesse={groesse} />;
+  const { dunkel } = useThema();
+  return <Zeichnung xml={babySvg(woche, dunkel)} groesse={groesse} />;
 }
 
 export function Sproessling({ stufe = 1, laune = "wach", groesse }: { stufe?: Stufe; laune?: Laune; groesse: number }) {

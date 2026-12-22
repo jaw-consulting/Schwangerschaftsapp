@@ -69,8 +69,9 @@ const HAUT = "#F9BFB0";
 const HAUT_SCHATTEN = "#EE9C90";
 const ADER = "#D9707A";
 
-/** Fruchthöhle als ruhiger Hintergrund. */
+/** Fruchthöhle als ruhiger Hintergrund. In der dunklen Fassung gedämpft, damit sie nachts nicht blendet. */
 const HOEHLE = `<circle cx="100" cy="100" r="98" fill="#F6A99B" opacity="0.38"/><circle cx="100" cy="100" r="88" fill="#FBD0C2" opacity="0.7"/><circle cx="100" cy="100" r="78" fill="#FFE7DC"/>`;
+const HOEHLE_DUNKEL = `<circle cx="100" cy="100" r="98" fill="#4A2F2C"/><circle cx="100" cy="100" r="88" fill="#5C3A35"/><circle cx="100" cy="100" r="78" fill="#6E4740"/>`;
 
 /** Segmente (Somiten) entlang des Rückens. */
 function segmente(achse: Achse[], von: number, bis: number, seite: 1 | -1, farbe: string): string {
@@ -291,9 +292,9 @@ const FRUEH: Record<number, () => string> = { 4: keimblase, 5: woche5, 6: woche6
 /** Ab dieser Woche liegt das Baby in der Zeichnung mit dem Kopf nach unten, wie meist vor der Geburt. */
 export const KOPF_UNTEN_AB = 36;
 
-export function babySvg(woche: number): string {
+export function babySvg(woche: number, dunkel = false): string {
   const w = Math.min(42, Math.max(4, woche));
   const bild = w < 10 ? FRUEH[w]() : foetus(w);
   const lage = w >= KOPF_UNTEN_AB ? `<g transform="rotate(180 100 100)">${bild}</g>` : bild;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${w === 4 ? "" : HOEHLE}${lage}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${w === 4 ? "" : dunkel ? HOEHLE_DUNKEL : HOEHLE}${lage}</svg>`;
 }
