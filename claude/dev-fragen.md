@@ -150,3 +150,25 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 **Antwort Entwickler zum Zusatz (05.12.):** Ist bereits je Land geschaltet. Die Ruheseite liest die Hilfsangebote aus `content/laender.json` für das Land der Person. Heute drin: CH Dargebotene Hand 143 + Platzhalter Fachstelle Kindsverlust; DE TelefonSeelsorge 0800 111 0 111 + Platzhalter Beratungsstelle Kindsverlust; AT TelefonSeelsorge 142 + Platzhalter Beratungsstelle Kindsverlust; überall zusätzlich "Deine Hebamme oder Frauenärztin". Alle als Entwurf. Ein automatischer Test verlangt mindestens ein Hilfsangebot pro Land. Die Redaktion kann sie in der Oberfläche unter "Länder" pflegen.
 
 **Name (05.12.):** Umgestellt auf "Sprössling" (Code, Texte, Doku; Name zentral in src/marke.ts). Projektordner heisst jetzt sproessling/. Ich lege nichts weiter darauf fest, bis Jamal neu entschieden hat.
+
+### F18 – Lücken in A-6 "Geburt" (Auftrag 5) — beantwortet (CPO-Entscheid 21.12., nicht Jamal; Punkt 6 bleibt offen in offene-punkte.md)
+Gebaut wurde jeweils die zurückhaltendste Fassung. Bitte bestätigen oder korrigieren:
+1. **"Einige Tage" nach dem Termin:** Die Nachfrage erscheint ab 7 Tagen nach dem Termin (SSW 41+0). Wer "Noch schwanger" wählt, wird 3 Tage später wieder gefragt.
+2. **Ab 42+0 ohne Meldung:** keine Wocheninhalte mehr (keine Baby-Grösse), nur noch die neutrale Nachfrage mit der Möglichkeit, den Termin zu korrigieren.
+3. **Nach der Geburt:** Statt der Wochenseite erscheint eine ruhige Seite mit Gratulation, Urkunde und Album. Alle Lektionen bleiben freiwillig lesbar (wie S-2 für Frühgeburten, gilt für alle). Erinnerungen werden ausgeschaltet.
+4. **Frühgeburt:** gilt bei Geburt vor 37+0. Der Hinweis empfiehlt, im Spital oder bei der Hebamme nach Begleitung für Frühgeborene zu fragen. Konkrete Anlaufstellen je Land (z. B. Elternvereine) gehören in die Länderinhalte und sollten von der Autorin ergänzt werden.
+5. **Urkunde:** im Moment eine Seite in der App (Name, Datum, abgeschlossene Lektionen). Soll sie als PDF zum Drucken/Teilen kommen? Das braucht eine zusätzliche Bibliothek, aber keinen Server.
+6. **Folgekurs-Angebot:** fehlt, bis Bezahlung und Rabatthöhe stehen.
+
+**CPO-Entscheid 21.12.2026 zu F18:**
+1. So lassen. Die Nachfrage erscheint nur in der App, nie als Mitteilung.
+2. So lassen, dazu ein ruhiger Satz, dass sie sich bei Fragen an Hebamme oder Spital wendet (umgesetzt).
+3. So lassen.
+4. 37+0 passt. Kein eigener Adresseintrag, bevor er an einer offiziellen Quelle geprüft ist; die Anlaufstellen für Frühgeborene je Land trägt "Kurs Kugelzeit mit Inhalten füllen" mit Quelle als Entwurf ein.
+5. Ja, PDF zum Teilen und Drucken, nur auf dem Gerät erzeugt und nur auf Knopfdruck (umgesetzt mit expo-print und expo-sharing).
+6. Nichts anzeigen, auch kein "bald verfügbar". Rabatt und erster Folgekurs bleiben offen in offene-punkte.md.
+7. (aus QA Q-45/Q-47) "Das Baby ist da" erscheint auf der Wochenseite und in den Einstellungen erst ab SSW 22+0; ein Geburtsdatum vor 22+0 wird sanft abgewiesen, mit Knopf zum Eintrag "Schwangerschaft hat geendet". Vorher wäre eine Geburt ein Verlust, und der Eintrag würde zu einer Gratulation führen.
+
+### F19 – Tod eines Babys nach der Geburt — CPO-Entscheid 21.12.2026, Jamal kann ihn umstossen
+Nach "Das Baby ist da" passt "Schwangerschaft hat geendet" nicht mehr. Entscheid: eigener, leicht erreichbarer Weg zur Ruheseite (Startseite nach der Geburt unten und Einstellungen), mit eigener Bezeichnung und eigenem kurzem Text. Verhalten wie S-1: keine Erinnerungen, keine Figuren, keine Gratulation, keine Urkunde, nichts ungefragt löschen.
+Umgesetzt (Branch auftrag-5-geburt): Eintrag "Mein Baby ist gestorben" (bei Mehrlingen "Mein Baby oder meine Babys sind gestorben"), Bestätigung "Es tut uns unendlich leid" ohne Begründungspflicht, danach Ruheseite mit eigenem ersten Satz. **Alle Texte sind Entwurf**, bis Autorin und Hebamme sie gelesen haben. Offen für Autorin und Hebamme (QA Q-48): Der Eintrag bei Mehrlingen "Mein Baby oder meine Babys sind gestorben" ist sprachlich schief. Ausserdem stellt er die ganze App auf die Ruheseite, auch wenn nur ein Zwilling gestorben ist und das andere Kind lebt. Bitte Formulierung und gewünschtes Verhalten für diesen Fall festlegen.
