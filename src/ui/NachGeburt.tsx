@@ -1,5 +1,6 @@
 import { Link, useRouter } from "expo-router";
 import { Text, View } from "react-native";
+import { FruehgeborenenHinweis } from "./Fruehgeborene";
 import { stile } from "./thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { datumLang } from "../logik/datum";
@@ -33,9 +34,7 @@ export function NachGeburt() {
       </View>
 
       {istFruehgeburt(profil.termin, am) && (
-        <Karte>
-          <Absatz>{t.fruehchen}</Absatz>
-        </Karte>
+        <FruehgeborenenHinweis land={profil.land} text={t.fruehchen} />
       )}
 
       <Knopf titel="Urkunde ansehen" onPress={() => router.push("/urkunde")} />

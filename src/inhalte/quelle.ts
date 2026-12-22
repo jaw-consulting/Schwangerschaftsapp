@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { DarfIch, Entwicklungsstufe, Frage, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
+import { DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -130,6 +130,12 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
     }
     if (!l.notruf) fehler.push(`Land ${land}: Notrufnummer fehlt`);
     if (!l.hilfsangebote?.length) fehler.push(`Land ${land}: Hilfsangebote fehlen`);
+    for (const f of l.fruehgeborene ?? []) {
+      const wo = `Land ${land}, Frühgeborene "${f.name}"`;
+      if (!f.name?.trim() || !f.beschreibung?.trim()) fehler.push(`${wo}: Name oder Beschreibung fehlt`);
+      if (!f.telefon && !f.url) fehler.push(`${wo}: Telefon oder Webseite fehlt`);
+      if (!f.quellen?.some((x) => x.url)) fehler.push(`${wo}: Quelle mit Link fehlt (CPO-Entscheid F18.4)`);
+    }
     pruefePruefstatus(l, `Land ${land}`, fehler);
   }
   const ids = new Set<string>();
@@ -199,4 +205,14 @@ export function wochenpaket(quelle: Inhaltsquelle, woche: number, land: Land, zi
 
 export function lektion(quelle: Inhaltsquelle, id: string): Lektion | undefined {
   return quelle.lektionen().find((l) => l.id === id);
+}
+
+/**
+ * Anlaufstellen für Eltern von Frühgeborenen (S-2). Erst sichtbar, wenn die Länderinhalte fachlich
+ * geprüft sind (CPO-Entscheid F18.4: kein Adresseintrag vor der Prüfung).
+ */
+export function fruehgeborenenStellen(quelle: Inhaltsquelle, land: Land): Hilfsangebot[] {
+  const l = landinfo(quelle, land);
+  if (l.status !== "geprueft") return [];
+  return (l.fruehgeborene ?? []).map(({ name, beschreibung, telefon, url }) => ({ name, beschreibung, telefon, url }));
 }
