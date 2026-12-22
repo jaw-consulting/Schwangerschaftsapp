@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
+import { DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -68,6 +68,22 @@ function pruefeDarfIch(d: DarfIch, fehler: string[]) {
   }
   if (d.status === "geprueft" && !d.quellen?.some((q) => q.url)) fehler.push(`${wo}: Geprüfte Einträge brauchen eine Quelle mit Link`);
   pruefePruefstatus(d, wo, fehler);
+}
+
+/** S-9: Aufbau der Karte, Quellen mit Link, keine Dosierungen, keine Heilversprechen. */
+function pruefeWasHilft(k: WasHilft, fehler: string[]) {
+  const wo = `Was hilft bei ${k.id}`;
+  pruefePruefstatus(k, wo, fehler);
+  if (!k.beschwerde?.trim()) fehler.push(`${wo}: Beschwerde fehlt`);
+  if (!k.holDirHilfe?.length) fehler.push(`${wo}: "Hol dir Hilfe, wenn" fehlt`);
+  if (!k.kannGuttun?.length) fehler.push(`${wo}: "Das kann guttun" fehlt`);
+  if (!Array.isArray(k.lieberLassenOderFragen)) fehler.push(`${wo}: "Lieber lassen oder vorher fragen" fehlt`);
+  if (!Array.isArray(k.stichworte)) fehler.push(`${wo}: Stichworte fehlen`);
+  if (!k.quellen?.length || k.quellen.some((q) => !q.titel || !q.url)) fehler.push(`${wo}: Jede Quelle braucht Titel und Link`);
+  if (k.land !== "alle" && !LAENDER.includes(k.land)) fehler.push(`${wo}: unbekanntes Land ${k.land}`);
+  const alles = [...(k.holDirHilfe ?? []), ...(k.kannGuttun ?? []), ...(k.lieberLassenOderFragen ?? [])].join(" ");
+  if (/\d+\s*(mg|g|ml|µg|mcg|Tabletten?|Kapseln?|Tropfen)\b/i.test(alles)) fehler.push(`${wo}: keine Dosierungen`);
+  if (/\bheil(t|en|ung)\b/i.test(alles)) fehler.push(`${wo}: "kann guttun", nie "heilt"`);
 }
 
 function pruefeEntwicklung(stufen: Entwicklungsstufe[], fehler: string[]) {
@@ -145,6 +161,7 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
     pruefeLektion(l, fehler);
   }
   for (const d of q.darfIch()) pruefeDarfIch(d, fehler);
+  for (const k of q.wasHilft()) pruefeWasHilft(k, fehler);
   pruefeEntwicklung(q.entwicklung(), fehler);
   pruefeFakten(q.fakten(), fehler);
   return fehler;
@@ -160,6 +177,7 @@ export const dateiQuelle: Inhaltsquelle = {
   laender: () => gebuendelt.laender as Landinfo[],
   lektionen: () => gebuendelt.lektionen as Lektion[],
   darfIch: () => gebuendelt.darfIch as DarfIch[],
+  wasHilft: () => gebuendelt.wasHilft as WasHilft[],
   entwicklung: () => gebuendelt.entwicklung as Entwicklungsstufe[],
   fakten: () => gebuendelt.fakten as Wochenfakten[],
 };
@@ -215,4 +233,8 @@ export function fruehgeborenenStellen(quelle: Inhaltsquelle, land: Land): Hilfsa
   const l = landinfo(quelle, land);
   if (l.status !== "geprueft") return [];
   return (l.fruehgeborene ?? []).map(({ name, beschreibung, telefon, url }) => ({ name, beschreibung, telefon, url }));
+}
+
+export function wasHilftKarte(quelle: Inhaltsquelle, id: string): WasHilft | undefined {
+  return quelle.wasHilft().find((k) => k.id === id);
 }

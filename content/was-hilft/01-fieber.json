@@ -1,0 +1,50 @@
+{
+  "nr": "H1",
+  "beschwerde": "Fieber",
+  "stichworte": [
+    "Temperatur",
+    "Schüttelfrost"
+  ],
+  "holDirHilfe": [
+    "Du bekommst schlecht Luft, hast Schmerzen in der Brust, einen steifen Nacken oder bist verwirrt: sofort Notruf.",
+    "Du hast 38 Grad oder mehr: Ruf noch heute deine Ärztin oder Klinik an, auch ohne andere Beschwerden.",
+    "Dazu kommen Schüttelfrost, starke Schmerzen, Blutungen, Fruchtwasser oder weniger Kindsbewegungen: ruf sofort an. Bei starker Blutung wähl den Notruf."
+  ],
+  "kannGuttun": [
+    "Kein Hausmittel ersetzt den Anruf. Bis du jemanden erreichst: Ruh dich aus, trink genug und zieh dich leicht an."
+  ],
+  "lieberLassenOderFragen": [
+    "Fiebermittel: Frag beim Anruf, welches für dich passt."
+  ],
+  "quellen": [
+    {
+      "titel": "NHS: Pregnancy symptoms you need to get help for (englisch)",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/",
+      "stand": "2026",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BAG: Grippe, Schwangere und Stillende (englisch)",
+      "url": "https://www.bag.admin.ch/bag/en/home/krankheiten/ausbrueche-epidemien-pandemien/empfehlungen-im-pandemiefall/schwangere-stillende-frauen.html",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: Listeriose",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/listeriose/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: Kopfschmerzen",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/kopfschmerzen/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Bitte zuerst lesen. Der NHS sagt Schwangeren, dass 38 Grad oder mehr abgeklärt gehören, nennt aber keine Frist. Das BAG rät bei Grippe zum Anruf, wenn das Fieber anhält. Eine deutschsprachige Behördenseite zu Fieber in der Schwangerschaft haben wir nicht gefunden. „Noch heute“ ist unsere vorsichtige Fassung, weil auch eine Infektion wie Listeriose mild beginnen kann. Der sofortige Anruf bei Schüttelfrost und der Notruf sind unsere strengere Fassung. „Leicht anziehen“ ist nicht belegt.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

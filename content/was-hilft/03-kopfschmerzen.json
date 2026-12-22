@@ -1,0 +1,33 @@
+{
+  "nr": "H3",
+  "beschwerde": "Kopfschmerzen",
+  "stichworte": [
+    "Kopfweh"
+  ],
+  "holDirHilfe": [
+    "Sie sind plötzlich und sehr stark, fühlen sich anders an als sonst oder lassen nicht nach: sofort Ärztin oder Klinik.",
+    "Du siehst verschwommen, bist verwirrt oder unruhig oder hast einen steifen Nacken: sofort Ärztin oder Klinik.",
+    "Du bist über der 20. Woche: ruf immer gleich an, auch wenn die Schmerzen leicht sind."
+  ],
+  "kannGuttun": [
+    "Schlaf genug und gönn dir Pausen.",
+    "Beweg dich regelmässig und iss ausgewogen.",
+    "Achte darauf, was die Schmerzen auslöst, zum Beispiel Stress."
+  ],
+  "lieberLassenOderFragen": [
+    "Schmerzmittel: Nicht alle sind jetzt sicher. Frag zuerst deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Kopfschmerzen",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/kopfschmerzen/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Quelle rät nach der 20. Woche bei jedem Kopfschmerz zur Abklärung. Auf unserer Notfallseite stehen nur starke Kopfschmerzen. Passt es, jeden Kopfschmerz ab der 20. Woche zu melden, oder macht das unnötig Angst?",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,41 @@
+{
+  "nr": "H9",
+  "beschwerde": "Sodbrennen",
+  "stichworte": [
+    "Magenbrennen",
+    "saures Aufstossen"
+  ],
+  "holDirHilfe": [
+    "Du hast anhaltende Schmerzen im rechten Oberbauch, plötzlich starke Kopfschmerzen oder Sehstörungen: sofort in die Klinik. Das kann etwas anderes sein als Sodbrennen.",
+    "Das Brennen bleibt oder hindert dich am Essen oder Schlafen: sprich mit deiner Ärztin oder Hebamme."
+  ],
+  "kannGuttun": [
+    "Iss mehrere kleine Mahlzeiten und kau in Ruhe.",
+    "Schlaf mit leicht erhöhtem Oberkörper.",
+    "Kau ein paar Mandeln, Haselnüsse oder etwas trockenes Brot."
+  ],
+  "lieberLassenOderFragen": [
+    "Kurz vor dem Hinlegen essen.",
+    "Was bei dir das Brennen auslöst, oft Kaffee, Schwarztee, Süsses oder Zitrusfrüchte.",
+    "Mittel gegen Sodbrennen: Frag zuerst deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: HELLP-Syndrom",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/hellp-syndrom/",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Den zweiten Punkt unter „Hol dir Hilfe“ haben wir ergänzt. Die Quelle nennt auch Salbeitee, eine Hebamme der Krankenkasse CSS zählt Salbei zu den Kräutern, die frühe Wehen auslösen können. Wir lassen ihn weg.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

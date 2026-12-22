@@ -1,0 +1,57 @@
+{
+  "nr": "H4",
+  "beschwerde": "Geschwollene Beine und Füsse",
+  "stichworte": [
+    "Wassereinlagerungen",
+    "Ödeme",
+    "Schwellung",
+    "dicke Füsse"
+  ],
+  "holDirHilfe": [
+    "Hände oder Gesicht schwellen plötzlich oder stark an, oder du hast dazu Kopfschmerzen, Sehstörungen oder Schmerzen im Oberbauch: sofort Ärztin oder Klinik.",
+    "Ein Bein ist geschwollen, spannt, schmerzt oder wird bläulich: ruf sofort an. Das kann eine Thrombose sein.",
+    "Dazu kommen Atemnot oder Schmerzen in der Brust: sofort Notruf."
+  ],
+  "kannGuttun": [
+    "Leg die Beine hoch, sooft es geht.",
+    "Steh und sitz nicht zu lange am Stück und schlag die Beine nicht übereinander.",
+    "Beweg dich im Wasser, zum Beispiel beim Schwimmen.",
+    "Trag bequeme, lockere Kleidung."
+  ],
+  "lieberLassenOderFragen": [
+    "Beim Salz sparen: Das hilft nicht und kann es schlimmer machen.",
+    "Entwässernde Tees und Mittel: Nimm sie nie ohne deine Ärztin.",
+    "Kompressionsstrümpfe: Frag deine Ärztin, ob sie dir helfen."
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Ödeme",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/oedeme/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: Thrombosen (Wochenbett)",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/thrombosen/",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: HELLP-Syndrom",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/hellp-syndrom/",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Zeichen der Thrombose stammen von einer Seite zum Wochenbett. Gelten sie so auch vor der Geburt?",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

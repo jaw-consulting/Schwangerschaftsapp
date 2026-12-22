@@ -2,8 +2,8 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
-import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort } from "../../inhalte";
-import { haeufigGefragt, kurzfrage, suchen } from "../../logik/suche";
+import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort, WasHilft } from "../../inhalte";
+import { haeufigGefragt, kurzfrage, suchen, wasHilftSuchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
 import { Farben } from "../../ui/farben";
@@ -18,8 +18,12 @@ const antworten = (farben: Farben): Record<Kurzantwort, { text: string; zeichen:
   nein: { text: "Besser meiden", zeichen: "kreuz", farbe: farben.notfall, flaeche: farben.notfallFlaeche },
 });
 
-const KATEGORIEN: { wert: DarfIchKategorie | null; titel: string }[] = [
+/** "beschwerden" zeigt die Karten "Was hilft bei ...?" (F-14). */
+type Filter = DarfIchKategorie | "beschwerden";
+
+const KATEGORIEN: { wert: Filter | null; titel: string }[] = [
   { wert: null, titel: "Alle" },
+  { wert: "beschwerden", titel: "Beschwerden" },
   { wert: "essen", titel: "Essen" },
   { wert: "bewegung", titel: "Bewegung" },
   { wert: "alltag", titel: "Alltag" },
@@ -37,7 +41,7 @@ export default function Suche() {
   const { profil } = useProfil();
   const [text, setText] = useState("");
   const [fokus, setFokus] = useState(false);
-  const [kategorie, setKategorie] = useState<DarfIchKategorie | null>(null);
+  const [kategorie, setKategorie] = useState<Filter | null>(null);
   /** Von Hand auf- oder zugeklappt, sonst gilt SOFORT_OFFEN. */
   const [geklappt, setGeklappt] = useState<Record<string, boolean>>({});
   if (!profil) return <ZumEinstieg />;
@@ -46,7 +50,9 @@ export default function Suche() {
   const sucht = text.trim().length > 1;
   const gefunden = suchen(inhalte.darfIch(), text, profil.land);
   // Eine Suche geht immer über alle Bereiche, sonst fehlt eine Antwort, die es gibt.
-  const treffer = sucht || !kategorie ? gefunden : gefunden.filter((e) => e.kategorie === kategorie);
+  const treffer = kategorie === "beschwerden" && !sucht ? [] : sucht || !kategorie ? gefunden : gefunden.filter((e) => e.kategorie === kategorie);
+  // F-14: dieselbe Suche findet auch die Karten "Was hilft bei ...?"; gespeichert wird keine Suche (S-9, D-1).
+  const hilfe = sucht || kategorie === "beschwerden" ? wasHilftSuchen(inhalte.wasHilft(), text, profil.land) : [];
   const haeufig = sucht || kategorie ? [] : haeufigGefragt(gefunden);
   const vonSelbstOffen = sucht && treffer.length <= SOFORT_OFFEN;
   const eingeben = (t: string) => {
@@ -79,7 +85,7 @@ export default function Suche() {
                 onChangeText={eingeben}
                 onFocus={() => setFokus(true)}
                 onBlur={() => setFokus(false)}
-                placeholder="Sushi, Kaffee, joggen"
+                placeholder="Sushi, Kaffee, Sodbrennen"
                 placeholderTextColor={farben.textLeise}
                 autoCorrect={false}
                 returnKeyType="search"
@@ -110,18 +116,40 @@ export default function Suche() {
         </View>
       }
     >
-      {treffer.length === 0 ? (
+      {hilfe.length > 0 && (
+        <>
+          <Zwischentitel>Was hilft bei …?</Zwischentitel>
+          <View style={s.liste}>
+            {hilfe.map((k) => (
+              <HilfeEintrag key={k.id} k={k} onPress={() => router.push({ pathname: "/hilfe/[id]", params: { id: k.id } })} />
+            ))}
+          </View>
+          {treffer.length > 0 && <Zwischentitel>Darf ich …?</Zwischentitel>}
+        </>
+      )}
+      {kategorie === "beschwerden" && !sucht ? null : treffer.length === 0 && hilfe.length === 0 ? (
         <>
           <Absatz>Dazu haben wir noch keinen Eintrag. Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.</Absatz>
           <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
           <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
         </>
-      ) : (
+      ) : treffer.length === 0 ? null : (
         <>
           {haeufig.length > 0 && (
             <>
               <Zwischentitel>Häufig gefragt</Zwischentitel>
               {liste(haeufig, "haeufig-")}
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setKategorie("beschwerden")}
+                style={({ pressed }) => [s.eintrag, s.kopf, pressed && s.gedrueckt]}
+              >
+                <View style={s.hilfeText}>
+                  <Text style={s.frage}>Was hilft bei …?</Text>
+                  <Text style={s.leise}>Übelkeit, Sodbrennen, Rückenschmerzen und mehr</Text>
+                </View>
+                <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
+              </Pressable>
               <Zwischentitel>Alle von A bis Z</Zwischentitel>
             </>
           )}
@@ -130,6 +158,18 @@ export default function Suche() {
       )}
       <KeinErsatzHinweis />
     </Seite>
+  );
+}
+
+function HilfeEintrag({ k, onPress }: { k: WasHilft; onPress: () => void }) {
+  const { farben } = useThema();
+  const s = useStile();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`Was hilft bei ${k.beschwerde}?`} onPress={onPress} style={({ pressed }) => [s.eintrag, s.kopf, pressed && s.gedrueckt]}>
+      <Text style={s.frage}>{k.beschwerde}</Text>
+      {k.status === "entwurf" && <Text style={s.entwurf}>Entwurf</Text>}
+      <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
+    </Pressable>
   );
 }
 
@@ -196,4 +236,6 @@ const useStile = stile(({ farben, text: textstil }) => ({
   antwort: { gap: abstand.m, paddingHorizontal: abstand.l, paddingBottom: abstand.l },
   medikament: textstil.betont,
   leise: textstil.klein,
+  hilfeText: { flexGrow: 1, flexShrink: 1, flexBasis: 150, gap: 2 },
+  entwurf: { ...textstil.kleinBetont, color: farben.entwurf, backgroundColor: farben.entwurfFlaeche, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, overflow: "hidden" },
 }));

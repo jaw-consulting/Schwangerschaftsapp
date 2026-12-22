@@ -1,0 +1,43 @@
+{
+  "nr": "H13",
+  "beschwerde": "Schlafprobleme",
+  "stichworte": [
+    "Schlaflosigkeit",
+    "nicht schlafen",
+    "Einschlafen"
+  ],
+  "holDirHilfe": [
+    "Du denkst daran, dir etwas anzutun: ruf jetzt an, Tag und Nacht. Schweiz 143, Deutschland 0800 111 0 111, Österreich 142. In akuter Gefahr wähl den Notruf.",
+    "Es juckt dich nachts stark, vor allem an Handflächen oder Fusssohlen: ruf noch heute deine Ärztin oder Hebamme an.",
+    "Du bist länger als zwei Wochen niedergeschlagen oder voller Sorgen: sprich mit deiner Ärztin oder Hebamme."
+  ],
+  "kannGuttun": [
+    "Iss abends leicht und lass den Tag ruhig ausklingen.",
+    "Halt das Schlafzimmer kühl und gut gelüftet.",
+    "Leg dich auf die Seite, mit einem Kissen zwischen den Knien.",
+    "Ein Spaziergang am Abend tut vielen gut."
+  ],
+  "lieberLassenOderFragen": [
+    "Kaffee, Schwarztee und Cola am Abend.",
+    "Schlafmittel, auch pflanzliche: Frag zuerst deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "NHS: Itching in pregnancy (englisch)",
+      "url": "https://www.nhs.uk/pregnancy/complications/itching-and-intrahepatic-cholestasis/",
+      "stand": "2026",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Zeichen zu Juckreiz und Stimmung sind gleich wie in den Lektionen 16-4 und 28-5. Dort stehen die weiteren Quellen und die Krisennummern.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

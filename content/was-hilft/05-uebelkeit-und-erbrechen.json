@@ -1,0 +1,48 @@
+{
+  "nr": "H5",
+  "beschwerde": "Übelkeit und Erbrechen",
+  "stichworte": [
+    "Brechreiz",
+    "Morgenübelkeit",
+    "schlecht"
+  ],
+  "holDirHilfe": [
+    "Du erbrichst mehrmals am Tag, behältst kaum Essen oder Trinken bei dir oder nimmst ab: ruf noch heute deine Ärztin oder Hebamme an. Das lässt sich behandeln.",
+    "Dir ist in der zweiten Hälfte der Schwangerschaft plötzlich sehr übel, und du hast Schmerzen im rechten Oberbauch, starke Kopfschmerzen oder Sehstörungen: sofort in die Klinik."
+  ],
+  "kannGuttun": [
+    "Iss eine Kleinigkeit, bevor du aufstehst, zum Beispiel Zwieback.",
+    "Iss mehrere kleine Mahlzeiten, damit der Magen nie ganz leer ist.",
+    "Geh Gerüchen aus dem Weg, die dich stören.",
+    "Etwas Ingwer im Essen oder im Tee kann manchen helfen."
+  ],
+  "lieberLassenOderFragen": [
+    "Sehr fettiges, süsses oder scharfes Essen, Kaffee und Getränke mit Kohlensäure.",
+    "Ingwerkapseln, Vitamine und Mittel gegen Übelkeit: Frag deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Übelkeit und Erbrechen",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/uebelkeit-und-erbrechen/",
+      "stand": "2023",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: HELLP-Syndrom",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/hellp-syndrom/",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Quelle nennt mehr als 5-mal Erbrechen am Tag oder 5 % Gewichtsverlust. Wir schreiben wie in Lektion 6-2 „mehrmals am Tag“. „Zweite Hälfte“ ist von uns ergänzt.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

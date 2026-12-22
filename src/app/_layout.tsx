@@ -56,6 +56,7 @@ function Navigation() {
       <Stack.Screen name="beenden" options={{ title: "" }} />
       <Stack.Screen name="geburt" options={{ title: "" }} />
       <Stack.Screen name="urkunde" options={{ title: "Urkunde" }} />
+      <Stack.Screen name="hilfe/[id]" options={{ title: "Was hilft bei …?" }} />
       <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
       <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />
     </Stack>

@@ -1,0 +1,62 @@
+{
+  "nr": "H7",
+  "beschwerde": "Erkältung",
+  "stichworte": [
+    "Schnupfen",
+    "Grippe",
+    "verstopfte Nase"
+  ],
+  "holDirHilfe": [
+    "Du bekommst schlecht Luft oder hast Schmerzen in der Brust: sofort Notruf.",
+    "Du hast 38 Grad Fieber oder mehr, Schüttelfrost, starke Kopfschmerzen oder fühlst dich richtig krank: ruf noch heute deine Ärztin an.",
+    "Es wird nach ein paar Tagen nicht besser oder wieder schlimmer: ruf deine Ärztin oder Hebamme an."
+  ],
+  "kannGuttun": [
+    "Ruh dich aus und schlaf viel.",
+    "Trink genug. Warmes empfinden viele als angenehm.",
+    "Nimm bei verstopfter Nase ein Spray mit Salzwasser.",
+    "Leg den Kopf zum Schlafen etwas höher.",
+    "Leg bei Halsweh einen warmen Wickel um den Hals."
+  ],
+  "lieberLassenOderFragen": [
+    "Ätherische Öle, Erkältungssalben und Heiltees: Frag deine Hebamme oder Apotheke.",
+    "Medikamente, auch pflanzliche: Frag deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "Frauenärzte im Netz: Erkältungszeit",
+      "url": "https://www.frauenaerzte-im-netz.de/aktuelles/meldung/erkaeltungszeit-orientierungshilfe-zu-medikamenten-und-impfungen-in-der-schwangerschaft/",
+      "stand": "2026",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BAG: Grippe, Schwangere und Stillende (englisch)",
+      "url": "https://www.bag.admin.ch/bag/en/home/krankheiten/ausbrueche-epidemien-pandemien/empfehlungen-im-pandemiefall/schwangere-stillende-frauen.html",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Schnupfen, Husten und Halsschmerzen lindern",
+      "url": "https://www.gesundheitsinformation.de/schnupfen-husten-und-halsschmerzen-lindern.html",
+      "stand": "2023",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "DAK: Erkältung in der Schwangerschaft",
+      "url": "https://www.dak.de/dak/gesundheit/familie-leben/schwangerschaft/erkaeltung-in-der-schwangerschaft-was-hilft-und-was-sie-beachten-sollten_44570",
+      "stand": "2026",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "TK: Erkältung in der Schwangerschaft",
+      "url": "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/infektionen/erkaeltung-in-der-schwangerschaft-tipps-fuer-werdende-eltern-2194152",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "38 Grad: siehe Karte Fieber. Auch der Notruf bei Atemnot ist unsere strengere Fassung.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

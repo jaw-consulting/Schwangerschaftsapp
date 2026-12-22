@@ -1,0 +1,47 @@
+{
+  "nr": "H11",
+  "beschwerde": "Hämorrhoiden",
+  "stichworte": [
+    "After"
+  ],
+  "holDirHilfe": [
+    "Es blutet stark: wähl den Notruf.",
+    "Du weisst nicht, woher das Blut kommt: ruf sofort deine Ärztin oder Klinik an. Es kann auch aus der Scheide kommen.",
+    "Du siehst Blut im Stuhl oder am Papier, oder es schmerzt stark: lass es bald von deiner Ärztin anschauen, auch wenn du an Hämorrhoiden denkst."
+  ],
+  "kannGuttun": [
+    "Trink genug und iss Vollkorn, Obst und Gemüse, damit der Stuhl weich bleibt.",
+    "Geh, wenn du musst, press nicht und bleib nicht lange sitzen.",
+    "Reinige dich sanft mit Wasser oder feuchtem Papier und tupf trocken.",
+    "Ein kurzes Sitzbad in warmem, klarem Wasser empfinden manche als angenehm."
+  ],
+  "lieberLassenOderFragen": [
+    "Feuchttücher und Badezusätze.",
+    "Salben und Zäpfchen: Frag zuerst deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Hämorrhoiden",
+      "url": "https://www.gesundheitsinformation.de/vergroesserte-haemorrhoiden-haemorrhoidalleiden.html",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheit.gv.at: Hämorrhoiden, was kann ich selbst tun?",
+      "url": "https://www.gesundheit.gv.at/krankheiten/verdauung/haemorrhoiden/was-kann-ich-selbst-tun.html",
+      "stand": "2026",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Das Sitzbad steht auf einer Seite für alle Erwachsenen. Passt es in der Schwangerschaft? Die ersten zwei Punkte unter „Hol dir Hilfe“ sind von uns, weil Blutungen auf der Notfallseite stehen.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

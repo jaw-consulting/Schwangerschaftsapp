@@ -79,6 +79,25 @@ export type DarfIch = Pruefstatus & {
   quellen: Quelle[];
 };
 
+/** Quelle einer "Was hilft bei"-Karte, mit Stand der Seite (S-9). */
+export type QuelleMitStand = Quelle & { stand: string | null };
+
+/** Karte "Was hilft bei ...?" zu einer Alltagsbeschwerde (F-14, S-9, Redaktionsleitfaden Vorlage F-14). */
+export type WasHilft = Pruefstatus & {
+  id: string;
+  nr: string;
+  beschwerde: string;
+  /** Weitere Suchwörter, z. B. "Kopfweh". */
+  stichworte: string[];
+  /** Steht immer zuoberst, mit Weg zur Notfallseite. */
+  holDirHilfe: string[];
+  /** "Kann guttun", nie "heilt". Bei Fieber und Brennen beim Wasserlassen kein Hausmittel, sondern der Weg zur Ärztin. */
+  kannGuttun: string[];
+  lieberLassenOderFragen: string[];
+  quellen: QuelleMitStand[];
+  land: Land | "alle";
+};
+
 /** Aussehen des Babys in einem Abschnitt der Schwangerschaft (F-02). Das Bild dazu zeichnet ui/bilder/baby.ts. */
 export type Entwicklungsstufe = Pruefstatus & {
   id: string;
@@ -102,6 +121,7 @@ export interface Inhaltsquelle {
   laender(): Landinfo[];
   lektionen(): Lektion[];
   darfIch(): DarfIch[];
+  wasHilft(): WasHilft[];
   entwicklung(): Entwicklungsstufe[];
   fakten(): Wochenfakten[];
 }

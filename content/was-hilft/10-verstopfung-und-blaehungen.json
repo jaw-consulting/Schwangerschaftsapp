@@ -1,0 +1,56 @@
+{
+  "nr": "H10",
+  "beschwerde": "Verstopfung und Blähungen",
+  "stichworte": [
+    "Stuhlgang",
+    "Bauchweh"
+  ],
+  "holDirHilfe": [
+    "Du hast starke Bauchschmerzen, oder dein Bauch wird vor der 37. Woche regelmässig hart: ruf sofort deine Ärztin oder Klinik an.",
+    "Du blutest und weisst nicht, woher das Blut kommt: ruf sofort an. Bei starker Blutung wähl den Notruf.",
+    "Du siehst Blut im Stuhl, oder es wird trotz dieser Tipps nicht besser: sprich mit deiner Ärztin."
+  ],
+  "kannGuttun": [
+    "Trink genug, am besten Wasser.",
+    "Iss Vollkorn, Obst und Gemüse.",
+    "Eingeweichtes Dörrobst, Leinsamen oder Flohsamenschalen können helfen. Trink viel dazu.",
+    "Beweg dich jeden Tag ein wenig.",
+    "Iss langsam und in kleinen Portionen."
+  ],
+  "lieberLassenOderFragen": [
+    "Was dich bläht, oft Kohl, Zwiebeln, Hülsenfrüchte und Getränke mit Kohlensäure.",
+    "Abführmittel und Einläufe: nie ohne deine Ärztin.",
+    "Eisentabletten können verstopfen. Setz sie nicht einfach ab, frag nach einem anderen Präparat."
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Blähungen und Verstopfung",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/blaehungen/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "stand": "2020",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Hämorrhoiden",
+      "url": "https://www.gesundheitsinformation.de/vergroesserte-haemorrhoiden-haemorrhoidalleiden.html",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Quellen nennen kaum Warnzeichen. Die ersten zwei Punkte unter „Hol dir Hilfe“ folgen der Notfallseite.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

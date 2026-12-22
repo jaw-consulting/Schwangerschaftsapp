@@ -1,0 +1,41 @@
+{
+  "nr": "H14",
+  "beschwerde": "Zahnfleischbluten",
+  "stichworte": [
+    "Zahnfleisch",
+    "Zähne"
+  ],
+  "holDirHilfe": [
+    "Dein Gesicht schwillt an, oder du hast Fieber und Zahnschmerzen: ruf sofort in der Zahnarztpraxis oder beim Notfalldienst an.",
+    "Das Zahnfleisch blutet immer wieder oder schmerzt: mach einen Termin in der Zahnarztpraxis und sag, dass du schwanger bist. Eine Behandlung ist meist möglich."
+  ],
+  "kannGuttun": [
+    "Putz zweimal am Tag mit weicher Bürste und Zahnpasta mit Fluorid.",
+    "Reinige einmal am Tag die Zwischenräume.",
+    "Spül den Mund mit ungesüsstem Kamillentee.",
+    "Spül nach dem Erbrechen mit Wasser und putz erst nach einer halben Stunde."
+  ],
+  "lieberLassenOderFragen": [
+    "Viel Süsses und Saures zwischendurch.",
+    "Spülungen mit Chlorhexidin: Frag zuerst deine Zahnärztin."
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Zähne und Zahnfleischbluten",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/zaehne-und-zahnfleischbluten/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Der erste Punkt unter „Hol dir Hilfe“ ist von uns. Salbeitee nennen die Quellen auch, wir lassen ihn wie beim Sodbrennen weg.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

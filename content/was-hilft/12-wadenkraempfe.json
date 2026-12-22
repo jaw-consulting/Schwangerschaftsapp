@@ -1,0 +1,49 @@
+{
+  "nr": "H12",
+  "beschwerde": "Wadenkrämpfe",
+  "stichworte": [
+    "Krampf",
+    "Krämpfe",
+    "Wadenkrampf"
+  ],
+  "holDirHilfe": [
+    "Dazu kommen Atemnot oder Schmerzen in der Brust: sofort Notruf.",
+    "Der Schmerz bleibt, oder das Bein ist geschwollen, spannt oder wird bläulich: ruf sofort an. Das kann eine Thrombose sein.",
+    "Die Krämpfe kommen oft und rauben dir den Schlaf: sprich mit deiner Ärztin oder Hebamme."
+  ],
+  "kannGuttun": [
+    "Streck im Krampf das Bein und zieh die Zehen zu dir.",
+    "Steh auf und geh ein paar Schritte.",
+    "Massier die Wade sanft oder wärm sie.",
+    "Dehn die Waden vor dem Schlafen."
+  ],
+  "lieberLassenOderFragen": [
+    "Magnesium und andere Präparate: Frag zuerst deine Ärztin oder Apotheke.",
+    "Massier das Bein nicht, wenn es geschwollen ist oder anhaltend schmerzt."
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "stand": "2020",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: Thrombosen (Wochenbett)",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/thrombosen/",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Zeichen der Thrombose stammen von einer Seite zum Wochenbett. „Nicht massieren“ und der dritte Punkt unter „Hol dir Hilfe“ sind von uns.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

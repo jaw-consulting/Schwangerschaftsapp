@@ -1,0 +1,48 @@
+{
+  "nr": "H8",
+  "beschwerde": "Husten und Halsweh",
+  "stichworte": [
+    "Halsschmerzen",
+    "Hals"
+  ],
+  "holDirHilfe": [
+    "Du bekommst schlecht Luft oder hast Schmerzen in der Brust: sofort Notruf.",
+    "Du hustest Blut, hast 38 Grad Fieber oder mehr oder fühlst dich richtig krank: ruf noch heute deine Ärztin an.",
+    "Das Halsweh ist stark, die Mandeln sind eitrig, oder der Husten ist nach zwei Wochen nicht besser: ruf deine Ärztin an."
+  ],
+  "kannGuttun": [
+    "Schon dich und lass Sport ausfallen.",
+    "Trink Warmes, zum Beispiel Tee oder Brühe.",
+    "Ein Löffel Honig kann den Husten etwas lindern.",
+    "Leg einen warmen Wickel um den Hals."
+  ],
+  "lieberLassenOderFragen": [
+    "Hustensaft, Lutschtabletten und Tropfen, auch pflanzliche: Frag deine Ärztin oder Apotheke.",
+    "Ätherische Öle zum Einreiben oder Inhalieren: Frag deine Hebamme oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheitsinformation.de: Akute Bronchitis",
+      "url": "https://www.gesundheitsinformation.de/akute-bronchitis.html",
+      "stand": "2023",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheitsinformation.de: Schnupfen, Husten und Halsschmerzen lindern",
+      "url": "https://www.gesundheitsinformation.de/schnupfen-husten-und-halsschmerzen-lindern.html",
+      "stand": "2023",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "TK: Erkältung in der Schwangerschaft",
+      "url": "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/infektionen/erkaeltung-in-der-schwangerschaft-tipps-fuer-werdende-eltern-2194152",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Die Quellen gelten für Erwachsene allgemein, nicht für Schwangere. Sie nennen beim Husten acht Wochen, wir raten nach zwei Wochen zum Anruf. Notruf ist unsere strengere Fassung. Honig gehört nie in die Karten für Babys.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

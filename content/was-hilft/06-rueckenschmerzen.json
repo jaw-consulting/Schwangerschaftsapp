@@ -1,0 +1,49 @@
+{
+  "nr": "H6",
+  "beschwerde": "Rückenschmerzen",
+  "stichworte": [
+    "Rücken",
+    "Kreuzschmerzen",
+    "Ischias"
+  ],
+  "holDirHilfe": [
+    "Du spürst deine Beine, den Po oder den Bereich zwischen den Beinen nicht mehr richtig: sofort Notruf.",
+    "Der Schmerz ist stark, kommt in Wellen, oder dein Bauch wird vor der 37. Woche regelmässig hart: ruf sofort an. Das können Wehen sein.",
+    "Du hast dazu Fieber, Blutungen, Brennen beim Wasserlassen oder Schmerzen seitlich unter den Rippen: ruf sofort an. Bei starker Blutung wähl den Notruf."
+  ],
+  "kannGuttun": [
+    "Wärme tut vielen gut: ein warmes, nicht heisses Bad oder eine Wärmflasche am Rücken.",
+    "Beweg dich sanft, zum Beispiel beim Schwimmen, Walken oder Schwangerschaftsyoga.",
+    "Trag flache, bequeme Schuhe.",
+    "Lass dir den Rücken sanft massieren."
+  ],
+  "lieberLassenOderFragen": [
+    "Schwer heben und lange stehen.",
+    "Schmerzmittel, Wärmepflaster und Salben: Frag deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "NHS: Back pain in pregnancy (englisch)",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/back-pain/",
+      "stand": "2024",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "stand": "2020",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Der NHS rät im zweiten und dritten Drittel bei jedem Rückenschmerz zum raschen Anruf. Wir beschränken das auf starke oder wellenartige Schmerzen. Ist das richtig? „Vor der 37. Woche“ gleich wie überall lösen (offene Frage im grossen Paket). Wärmepflaster nennt keine Quelle.",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

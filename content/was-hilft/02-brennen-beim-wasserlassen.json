@@ -1,0 +1,33 @@
+{
+  "nr": "H2",
+  "beschwerde": "Brennen beim Wasserlassen",
+  "stichworte": [
+    "Blasenentzündung",
+    "Harnwegsinfekt",
+    "Pinkeln",
+    "Blase"
+  ],
+  "holDirHilfe": [
+    "Du hast Fieber oder Schmerzen in der Seite oder im Rücken: ruf sofort deine Ärztin oder Klinik an.",
+    "Es brennt beim Wasserlassen, du musst ständig oder siehst Blut im Urin: ruf noch heute an. Eine Blasenentzündung muss in der Schwangerschaft fast immer behandelt werden."
+  ],
+  "kannGuttun": [
+    "Kein Hausmittel ersetzt die Behandlung. Bis zum Termin: Trink genug und geh zur Toilette, sobald du musst."
+  ],
+  "lieberLassenOderFragen": [
+    "Blasentee, Cranberry und andere Mittel: Frag zuerst deine Ärztin oder Apotheke."
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Blasenentzündung",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/blaseninfektion-blasenentzuendung/",
+      "stand": "2025",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "pruefnotiz": "Bitte zuerst lesen. Die Quelle nennt keine Frist, „noch heute“ und „sofort“ sind von uns. Lektion 17-4 sagt beim Brennen „bald abklären“. Welche Fassung soll überall gelten?",
+  "land": "alle",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
