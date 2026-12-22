@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich tanzen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, wenn es dir guttut und deine Schwangerschaft ohne Komplikationen verläuft. Lass Sprünge, Hebefiguren und wildes Gedränge weg. Mach Pausen und trink genug. Du solltest dich dabei noch unterhalten können.",
+  "kategorie": "bewegung",
+  "stichworte": [
+    "Tanz",
+    "Zumba",
+    "Party",
+    "Club",
+    "Disco"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

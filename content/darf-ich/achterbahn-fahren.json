@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich Achterbahn fahren?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser auf später verschieben, wegen der Stösse und des plötzlichen Bremsens. Das gilt auch für andere wilde Bahnen. Bist du schon gefahren und es geht dir gut, bleib ruhig. Bei Schmerzen oder Blutungen ruf sofort an.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Freizeitpark",
+    "Chilbi",
+    "Kirmes",
+    "Karussell",
+    "Rutschbahn"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "American Pregnancy Association: Roller coasters",
+      "url": "https://americanpregnancy.org/pregnancy/roller-coasters/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

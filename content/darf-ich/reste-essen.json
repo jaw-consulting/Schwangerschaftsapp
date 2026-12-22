@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich Reste essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Ja, wenn du sie rasch kühlst, innerhalb eines Tages isst und vorher richtig heiss machst, auch in der Mitte. Wärme sie nur einmal auf. Was lange auf dem Tisch stand, besser weglassen.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Essensreste",
+    "aufwärmen",
+    "Resten",
+    "Mikrowelle",
+    "vorkochen",
+    "Meal Prep"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

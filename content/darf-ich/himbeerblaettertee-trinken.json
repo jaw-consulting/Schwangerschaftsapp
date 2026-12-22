@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Himbeerblättertee trinken?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Sprich zuerst mit deiner Hebamme. Fachleute halten das Risiko für klein, es gibt aber nur wenige Studien. Dass er die Geburt leichter macht, ist nicht sicher belegt.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Himbeerblätter",
+    "Tee",
+    "Wehentee",
+    "Geburtsvorbereitung"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "UK Committee on Toxicity: Raspberry leaf tea in the maternal diet",
+      "url": "https://www.gov.uk/government/publications/raspberry-leaf-tea/statement-on-the-potential-health-effects-of-raspberry-leaf-tea-in-the-maternal-diet",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

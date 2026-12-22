@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich klettern?",
+  "kurzantwort": "nein",
+  "erklaerung": "Sportarten, bei denen du stürzen oder dir den Bauch stossen kannst, besser meiden. Dazu gehören Klettern, Bouldern und Mountainbiken. Wandern auf sicheren Wegen oder Schwimmen sind gute Alternativen.",
+  "kategorie": "bewegung",
+  "stichworte": [
+    "Bouldern",
+    "Kletterhalle",
+    "Mountainbike",
+    "Sturz",
+    "Sport"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "NHS: Exercise in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

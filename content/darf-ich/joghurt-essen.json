@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich Joghurt essen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, aus pasteurisierter Milch ist Joghurt eine gute Wahl. Das gilt auch für Buttermilch. Nur Produkte aus Rohmilch, zum Beispiel direkt vom Hof, besser meiden.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Jogurt",
+    "Naturjoghurt",
+    "Buttermilch",
+    "Rahm",
+    "Milchprodukte"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
