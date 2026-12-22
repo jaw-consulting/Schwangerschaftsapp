@@ -1,0 +1,30 @@
+{
+  "frage": "Darf ich alkoholfreies Bier trinken?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Nimm nur Sorten, auf denen 0,0 Prozent steht. «Alkoholfrei» darf trotzdem bis zu 0,5 Prozent Alkohol enthalten, auch bei Wein und Sekt. Steht nichts Genaues da, frag nach oder wähl etwas anderes.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Bier",
+    "alkoholfrei",
+    "Sekt",
+    "Wein",
+    "Restalkohol",
+    "Mocktail"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Alkohol in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/alkohol/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "aponet.de: Warum «alkoholfrei» in der Schwangerschaft riskant sein kann",
+      "url": "https://www.aponet.de/artikel/schwangerschaft-warum-alkoholfrei-riskant-sein-kann-33801",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

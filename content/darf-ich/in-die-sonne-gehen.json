@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich in die Sonne gehen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Ja, am besten im Schatten und nicht über Mittag. Deine Haut bekommt jetzt leichter dunkle Flecken. Sonnencreme mit hohem Schutz, Hut und leichte Kleider helfen. Trink genug und geh in die Kühle, wenn dir schwindlig wird.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Sonnencreme",
+    "sonnenbaden",
+    "Sonnenschutz",
+    "Hitze",
+    "Strand",
+    "Pigmentflecken"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Apotheken Umschau: Sonnenschutz in der Schwangerschaft",
+      "url": "https://www.apotheken-umschau.de/familie/schwangerschaft/babybauch-vor-strahlung-schuetzen-sonnenschutz-in-der-schwangerschaft-961357.html",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich meine Nägel lackieren?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Ab und zu ist es meist okay. Wähl Lack und Entferner ohne Aceton und lüfte gut. Gel- und Acrylnägel und lange Aufenthalte im Nagelstudio besser meiden, weil dort mehr Chemikalien in der Luft sind.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Nagellack",
+    "Gelnägel",
+    "Shellac",
+    "Maniküre",
+    "Nagelstudio",
+    "Kosmetik"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Umweltberatung Österreich: Gesunder Start ins Leben",
+      "url": "https://konsumentenfragen.at/konsumentenfragen/Zentrale_Elemente/Materialien/Gesunder_Start_ins_Leben.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

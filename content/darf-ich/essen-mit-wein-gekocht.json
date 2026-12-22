@@ -1,0 +1,30 @@
+{
+  "frage": "Darf ich Essen mit Wein essen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser weglassen. Beim Kochen verdampft Alkohol nicht immer ganz. Frag im Restaurant bei Saucen, Risotto und Desserts nach. Zu Hause gehen Bouillon, Traubensaft oder ein Spritzer Essig. Hast du es schon gegessen, mach dir keine Vorwürfe.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Wein im Essen",
+    "Weinsauce",
+    "Risotto",
+    "Kochwein",
+    "Rotweinsauce",
+    "Alkohol"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Verbraucherzentrale: Alkohol in Lebensmitteln",
+      "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/kennzeichnung-und-inhaltsstoffe/alkohol-in-lebensmitteln-worauf-eltern-achten-koennen-59477",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Richtig essen von Anfang an (AT): Was meiden oder einschränken",
+      "url": "https://www.richtigessenvonanfangan.at/en/was-sollten-sie-in-der-schwangerschaft-meiden-oder-einschraenken/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

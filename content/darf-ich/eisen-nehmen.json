@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich Eisen nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Eisentabletten nur, wenn ein Mangel festgestellt wurde. Dein Bedarf ist jetzt höher, darum wird dein Blut kontrolliert. Hülsenfrüchte, Vollkorn und durchgegartes Fleisch liefern Eisen. Frag deine Ärztin, Hebamme oder Apotheke, ob du mehr brauchst.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Eisentabletten",
+    "Eisenmangel",
+    "Eisenpräparat",
+    "Blutarmut",
+    "Nahrungsergänzung"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Ernährung in der Schwangerschaft",
+      "url": "https://gesund.bund.de/schwangerschaft-ernaehrung",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

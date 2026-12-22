@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich Döner essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Mit heissem, ganz durchgegartem Fleisch ist er meist okay. Lass Salat und kalte Saucen weg, wenn du nicht weisst, wie frisch sie sind. Falafel, frisch und heiss frittiert, sind eine gute Alternative.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Kebab",
+    "Dürüm",
+    "Falafel",
+    "Imbiss",
+    "Shawarma"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Gesund ins Leben: Schutz vor Infektionen durch Lebensmittel",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/schutz-vor-infektionen-durch-lebensmittel-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

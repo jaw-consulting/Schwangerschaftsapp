@@ -1,0 +1,30 @@
+{
+  "frage": "Darf ich mich röntgen lassen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Sag vor jeder Untersuchung, dass du schwanger bist oder es sein könntest. Dann wird geprüft, ob das Röntgen warten kann oder eine andere Methode reicht. An den Zähnen ist es meist möglich. Wurdest du schon geröntgt, sprich mit deiner Ärztin.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Röntgenbild",
+    "CT",
+    "Strahlen",
+    "Zahnröntgen",
+    "MRI",
+    "MRT"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Strahlenschutzkommission/BfS: Strahlen und Schwangerschaft",
+      "url": "https://archiv.bge.de/archiv/www.asse.bund.de/SharedDocs/Downloads/BfS/DE/broschueren/ion/stko-schwangerschaft0d31.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Pregnancy, Birth and Baby (AU): Things to avoid during pregnancy",
+      "url": "https://www.pregnancybirthbaby.org.au/things-to-avoid-during-pregnancy",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

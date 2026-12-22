@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich fasten?",
+  "kurzantwort": "nein",
+  "erklaerung": "Vom Fasten und von Diäten wird Schwangeren abgeraten, auch im Ramadan. Du und dein Baby braucht regelmässig Essen und Trinken. Ist dir das Fasten wichtig, sprich mit deiner Ärztin oder Hebamme und auch mit deiner Gemeinde über andere Wege.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Ramadan",
+    "Diät",
+    "Intervallfasten",
+    "abnehmen",
+    "Heilfasten"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Schwangere im Ramadan",
+      "url": "https://www.gesund-ins-Leben.de/fileadmin/resources/import/pdf/meldung_schwangere_im_ramadan.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Richtig essen von Anfang an (AT): Was meiden oder einschränken",
+      "url": "https://www.richtigessenvonanfangan.at/en/was-sollten-sie-in-der-schwangerschaft-meiden-oder-einschraenken/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,28 @@
+{
+  "frage": "Darf ich schwer heben?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Schweres besser anderen überlassen. Bei der Arbeit sind in Deutschland regelmässig höchstens 5 und ab und zu höchstens 10 Kilo erlaubt. Dein Kleinkind hochnehmen? Geh in die Knie, halte es nah am Körper, oder setz dich zum Kuscheln. Bei Schmerzen oder Blutungen ruf sofort deine Ärztin oder Hebamme an.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Kleinkind tragen",
+    "Kind tragen",
+    "Heben",
+    "Tragen",
+    "Einkauf",
+    "Einkaufstasche",
+    "Kisten",
+    "Umzug",
+    "Getränkekiste"
+  ],
+  "land": "DE",
+  "quellen": [
+    {
+      "titel": "Mutterschutzgesetz (DE), § 11",
+      "url": "https://www.gesetze-im-internet.de/muschg_2018/__11.html",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

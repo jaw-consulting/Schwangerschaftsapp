@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich an ein Konzert gehen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Meist ja. Such dir einen Platz weit weg von den Boxen, am besten zum Sitzen, und geh hinaus, wenn es dir zu viel wird. Ohrstöpsel schützen dich, dein Baby aber nicht. Extrem laute Orte besser meiden.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Lärm",
+    "Musik",
+    "Festival",
+    "laut",
+    "Lautstärke",
+    "Kino"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "CDC/NIOSH: Noise and Reproductive Health",
+      "url": "https://www.cdc.gov/niosh/reproductive-health/prevention/noise.html",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

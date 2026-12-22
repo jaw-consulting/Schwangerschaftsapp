@@ -1,0 +1,35 @@
+{
+  "frage": "Darf ich das Zimmer streichen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Am besten macht das jemand anderes. Greifst du selbst zum Pinsel, nimm Farbe ohne Lösungsmittel und lüfte gut. Alte Farbe nicht abschleifen, sie kann Blei enthalten. Lass den Raum vor dem Einzug lange auslüften.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Farbe",
+    "Renovieren",
+    "Kinderzimmer",
+    "Malern",
+    "Wandfarbe",
+    "Lack"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Umweltberatung Österreich: Gesunder Start ins Leben",
+      "url": "https://konsumentenfragen.at/konsumentenfragen/Zentrale_Elemente/Materialien/Gesunder_Start_ins_Leben.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Umweltbundesamt: Gesund und umweltfreundlich renovieren",
+      "url": "https://umweltbundesamt.de/sites/default/files/medien/479/publikationen/uba_rg_gesund_und_umweltfreundlich_renovieren_bf.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Pregnancy, Birth and Baby (AU): Things to avoid during pregnancy",
+      "url": "https://www.pregnancybirthbaby.org.au/things-to-avoid-during-pregnancy",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

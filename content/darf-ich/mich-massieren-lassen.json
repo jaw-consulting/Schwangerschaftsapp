@@ -1,0 +1,35 @@
+{
+  "frage": "Darf ich mich massieren lassen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, sanfte Massagen können bei Rückenschmerzen guttun. Sag vorher, dass du schwanger bist, am besten jemandem mit Erfahrung mit Schwangeren. Ist ein Bein geschwollen, warm und schmerzt es, nicht massieren, sondern gleich ärztlich abklären.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Massage",
+    "Rücken",
+    "Physiotherapie",
+    "Verspannung",
+    "Wellness",
+    "Fussmassage"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Pregnancy, Birth and Baby (AU): Things to avoid during pregnancy",
+      "url": "https://www.pregnancybirthbaby.org.au/things-to-avoid-during-pregnancy",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: Thrombosen im Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/thrombosen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

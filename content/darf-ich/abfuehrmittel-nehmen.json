@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich Abführmittel nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Nicht auf eigene Faust, die meisten werden Schwangeren nicht empfohlen. Viel trinken, Bewegung, eingeweichte Trockenfrüchte, Leinsamen oder Flohsamenschalen helfen oft. Frag deine Ärztin, Hebamme oder Apotheke, wenn das nicht reicht.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Verstopfung",
+    "Stuhlgang",
+    "Leinsamen",
+    "Flohsamen",
+    "Pflaumen",
+    "Medikament"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

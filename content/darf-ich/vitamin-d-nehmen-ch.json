@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Vitamin D nehmen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, in der Schweiz ist es für die ganze Schwangerschaft empfohlen, meist als Tropfen. Frag deine Ärztin, Hebamme oder Apotheke, wie viel für dich passt. Nimm nicht mehrere Präparate gleichzeitig ohne Rat.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Vitamine",
+    "Vitamin-D-Tropfen",
+    "Nahrungsergänzung"
+  ],
+  "land": "CH",
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

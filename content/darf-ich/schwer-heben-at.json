@@ -1,0 +1,28 @@
+{
+  "frage": "Darf ich schwer heben?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Schweres besser anderen überlassen. Bei der Arbeit ist Schwangeren in Österreich das Heben und Tragen schwerer Lasten verboten. Dein Kleinkind hochnehmen? Geh in die Knie, halte es nah am Körper, oder setz dich zum Kuscheln. Bei Schmerzen oder Blutungen ruf sofort deine Ärztin oder Hebamme an.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Kleinkind tragen",
+    "Kind tragen",
+    "Heben",
+    "Tragen",
+    "Einkauf",
+    "Einkaufstasche",
+    "Kisten",
+    "Umzug",
+    "Getränkekiste"
+  ],
+  "land": "AT",
+  "quellen": [
+    {
+      "titel": "Arbeiterkammer OÖ: Beschäftigungsverbot",
+      "url": "https://ooe.arbeiterkammer.at/beratung/berufundfamilie/schwangerschaft/Beschaeftigungsverbot.html",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
