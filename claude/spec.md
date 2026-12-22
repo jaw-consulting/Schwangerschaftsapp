@@ -62,7 +62,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **A-6 Geburt (bestätigt 04.12.):** Button "Baby ist da" → Gratulation → Eingabe Babyname und Geburtsdatum → Urkunde für beide Eltern → Angebot Folgekurs mit Rabatt. Läuft der Termin ohne Meldung ab, fragt die App nach einigen Tagen sanft nach.
 
 ## 6. Sonderfälle — bestätigt (05.12.2026)
-- **S-1 Fehlgeburt, Totgeburt, Abbruch:** Eintrag "Schwangerschaft beendet" jederzeit leicht erreichbar (Einstellungen und Wochenseite), neutral formuliert. Danach sofort: keine Baby-Inhalte, keine Abzeichen, keine Erinnerungen, nie ein Verkaufsangebot. Stattdessen ruhige Seite mit Hilfsangeboten je Land (Hebamme, Beratungsstellen zu Kindsverlust). Verknüpfte:r Partner:in wird schonend umgestellt (gleiche Ruhe-Ansicht, ohne Details). Wahl: Daten löschen, behalten oder später neu starten. Bezahlter Kurs kann bei einer neuen Schwangerschaft wieder genutzt werden.
+- **S-1 Fehlgeburt, Totgeburt, Abbruch:** Eintrag "Schwangerschaft beendet" jederzeit leicht erreichbar (Einstellungen und Wochenseite), neutral formuliert. Danach sofort: keine Baby-Inhalte, keine Abzeichen, keine Erinnerungen, nie ein Verkaufsangebot. Stattdessen ruhige Seite mit Hilfsangeboten je Land (Hebamme, Beratungsstellen zu Kindsverlust). Verknüpfte:r Partner:in wird schonend umgestellt (gleiche Ruhe-Ansicht, ohne Details). Wahl: Daten löschen, behalten oder später neu starten. Bezahlter Kurs kann bei einer neuen Schwangerschaft wieder genutzt werden (Laufzeit siehe P-9).
 - **S-2 Frühgeburt:** "Baby ist da" vor dem Termin → Gratulation, Urkunde, Hinweis auf Infos zu Frühchen; restliche Lektionen bleiben freiwillig lesbar.
 - **S-3 Terminkorrektur:** Termin jederzeit änderbar (Ärztin korrigiert oft). Wochen verschieben sich, abgeschlossene Lektionen bleiben erhalten.
 - **S-4 Mehrlinge:** MVP-Inhalte für Einlinge. Bei Angabe "Mehrlinge" klarer Hinweis, dass einiges abweicht, und Empfehlung zur engen ärztlichen Begleitung.
@@ -88,7 +88,8 @@ Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat
 - **P-3 DLC-Kurse:** Einmalkauf je Kurs (Wochenbett/Rückbildung, Erziehung, Ernährung ...). Auch ohne Pass kaufbar, für Käufer:innen des Passes und Absolvent:innen vergünstigt. (bestätigt 05.12., Rabatthöhe offen; "Abonnent:innen" am 22.12. auf den Pass übertragen)
 - **P-4 Monatliche Zahlung:** nicht zum Start (Entscheid 22.12.), kann später dazukommen. Abklärung in offenem Punkt 33.
 - **P-7 Laufzeit zeigen:** Vor dem Kauf steht gut sichtbar "12 Monate ab Kauf, verlängert sich nicht automatisch". Nie "für immer" oder "unbegrenzt" schreiben. Umsetzung: bei Apple ein nicht verlängerbares Abonnement (die App berechnet das Ablaufdatum selbst und muss Käufe wiederherstellen können), bei Google voraussichtlich ein Prepaid-Tarif, da die Miete bei Google höchstens 60 Tage dauert.
-- **P-8 Nach Ablauf (Vorschlag, noch nicht bestätigt):** siehe offene Punkte 31 und 32.
+- **P-8 Nach Ablauf (bestätigt 22.12.):** Der bezahlte Kurs endet. Offen bleiben Album, eigene Einträge, Urkunde, Datenexport, Gratis-Teil, Notfallseite und Ruheseite.
+- **P-9 Neue Schwangerschaft nach einem Verlust (CPO-Lesart von S-1, umstossbar):** Wer den Pass gekauft hat, bekommt für die neue Schwangerschaft wieder 12 Monate, ohne neu zu zahlen.
 - **P-5 Zahlung:** Apple/Google In-App-Kauf (15 % im Small-Business-Programm, sonst 30 %).
 - **P-6 Später prüfen:** Kostenübernahme durch Krankenkassen (wie keleya).
 - CPO-Hinweis: Bei 39 statt 79 braucht es gut doppelt so viele Käufe für denselben Umsatz. Preis im ersten Nutzertest abfragen. Vor dem Kauf klar zeigen, was der Pass enthält und dass Folgekurse extra kosten.
