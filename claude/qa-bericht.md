@@ -384,3 +384,19 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 | # | Spec-Stelle | Ist | Schweregrad |
 |---|---|---|---|
 | Q-51 | Barrierefreiheit (Vorlesen) | Offene, noch nicht gesammelte Karten im Album werden nur als "SSW 15" vorgelesen. Wer nicht sieht, erkennt nicht, dass sie blass bzw. noch offen sind. Soll: "SSW 15, noch nicht gesammelt". | niedrig |
+
+---
+
+## Prüfung 21 (22.12.2026): Partner-Lektionen SSW 4–42 (PR 8 db0f550)
+
+**Geprüfter Stand:** PR 8 db0f550, 84 Lektionsdateien `-p1`/`-p2` (2 pro Woche, Länderfassungen in SSW 17, 24, 38), Leseliste `/mnt/project-files/sproessling/partner-lektionen-entwurf.md`. 172 Tests grün. Alle Dateien per Prüfskript gegen den Leitfaden, die Warnzeichen- und Anruf-Stellen sowie die Länderfassungen von Hand gelesen.
+
+**Ergebnis:** Bestanden, ohne neue Befunde. Das schliesst die Lücke "Partner-Lektionen fehlen" aus Prüfung 12 und Q-29.
+- **Warnzeichen (SSW 5, 20, 24, 27, 35, 39):** ohne Quiz und als Warnzeichen markiert, damit erscheint die Notfallnummer des Landes. Gut für die Rolle: "Bleib bei ihr und übernimm das Telefon", "Vielleicht möchte sie abwarten. Du darfst trotzdem zum Telefon greifen". SSW 39 deckt das Wochenbett ab, auch Suizidgedanken ("bleib bei ihr und hol sofort Hilfe") und Warnzeichen beim Baby.
+- **Anruf in Lektionen ohne Kennzeichen (SSW 6, 14, 28, 31, 34, 37, 40):** Bei Gefahr steht jeweils der Notruf (28: Atemnot in Ruhe; 31: Schütteln → Klinik). Bei weniger Bewegungen (40) und Wehen vor der 37. Woche (37) steht "sofort in der Klinik anrufen", das ist der richtige Weg. Keine Quizfrage macht ein Warnzeichen zur "falschen" Antwort.
+- **S-7:** Die Partnerperson wird mit "du" angesprochen, ohne Geschlecht. Zwei Mütter und unverheiratete Paare sind in allen Rechtsfassungen genannt, mit Verweis auf die Beratung. "Der Papamonat ist nur für Männer → falsch" ist ein gutes Beispiel.
+- **Länder (17, 24, 38):** Papamonat und Familienzeitbonus (AT), 2 Wochen Urlaub für den anderen Elternteil (CH), Elternzeit (DE), Anerkennung/Obsorge/Sorgeerklärung und Geburtsmeldung je Land sind stimmig und mit amtlichen Quellen belegt.
+
+### Hinweise
+- Die schwangere Person heisst in den Texten "deine Partnerin", "die Mutter" oder "sie". Die App selbst sagt neutral "Mein:e Partner:in ist schwanger". Für die allermeisten passt das. Falls Sprössling auch schwangere Männer ansprechen soll, wäre das ein Produktentscheid (nicht dringend).
+- Die offenen Fachpunkte vorne in der Leseliste (Wehen-Faustregel, Blasensprung, Toxoplasmose-Test, Keuchhusten AT, Autositz-Quelle) gehören zur Gegenlese durch die Hebamme.
