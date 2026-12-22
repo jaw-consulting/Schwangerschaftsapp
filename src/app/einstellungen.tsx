@@ -1,8 +1,10 @@
 import { useRouter } from "expo-router";
 import { Alert, View } from "react-native";
+import { standAm } from "../logik/schwangerschaft";
+import { AB_WOCHE_GEBURT_EINTRAG } from "../logik/geburt";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
-import { alsText } from "../logik/datum";
+import { alsText, heute } from "../logik/datum";
 import { uhrzeitText } from "../logik/erinnerung";
 import { endeEintrag, geburtTexte, verlustTexte } from "../logik/texte";
 import { APP_NAME } from "../marke";
@@ -81,11 +83,19 @@ export default function Einstellungen() {
         <Listenzeile titel="Meine Daten exportieren" onPress={exportieren ?? undefined} />
         <View style={s.linie} />
         {profil.geburt ? (
-          <Listenzeile titel="Urkunde" onPress={() => router.push("/urkunde")} />
+          <>
+            <Listenzeile titel="Urkunde" onPress={() => router.push("/urkunde")} />
+            <View style={s.linie} />
+          </>
         ) : (
-          <Listenzeile titel={geburtTexte(profil.mehrlinge).eintrag} onPress={() => router.push("/geburt")} />
+          // QA Q-47: erst ab 22+0, vorher wäre es ein Verlust (S-1).
+          standAm(profil.termin, heute()).woche >= AB_WOCHE_GEBURT_EINTRAG && (
+            <>
+              <Listenzeile titel={geburtTexte(profil.mehrlinge).eintrag} onPress={() => router.push("/geburt")} />
+              <View style={s.linie} />
+            </>
+          )
         )}
-        <View style={s.linie} />
         <Listenzeile titel={profil.geburt ? verlustTexte(profil.mehrlinge).eintrag : endeEintrag(profil.rolle)} onPress={() => router.push("/beenden")} />
       </Karte>
 
