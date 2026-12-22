@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Honig essen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, als gesunde Erwachsene darfst du Honig essen. Nur Babys unter einem Jahr bekommen keinen, weil ihr Darm mit bestimmten Keimen noch nicht umgehen kann.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Bienenhonig",
+    "süssen",
+    "Brotaufstrich"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Cleveland Clinic: Can I Eat Honey While Breastfeeding?",
+      "url": "https://health.clevelandclinic.org/can-i-eat-honey-while-breastfeeding",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

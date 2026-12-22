@@ -1,0 +1,31 @@
+{
+  "frage": "Darf ich Mückenschutz benutzen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Zuerst helfen lange, helle Kleider und ein Mückennetz. Bei Sprays gibt es Wirkstoffe, die unterschiedlich gut vertragen werden. Frag in der Apotheke nach einem, der jetzt passt, und sprüh nur wenig auf. Vor Reisen in die Tropen lass dich ärztlich beraten.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Mücken",
+    "Insektenschutz",
+    "DEET",
+    "Icaridin",
+    "Repellent",
+    "Gelsen",
+    "Spray"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BfR: Fragen und Antworten zu Repellentien",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/abwehr-von-muecken-zecken-und-fliegen-gibt-es-gesundheitliche-risiken-bei-der-verwendung-von-repellentien/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Umweltberatung Österreich: Gesunder Start ins Leben",
+      "url": "https://konsumentenfragen.at/konsumentenfragen/Zentrale_Elemente/Materialien/Gesunder_Start_ins_Leben.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

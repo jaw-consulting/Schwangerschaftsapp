@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich mich tätowieren lassen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser auf die Zeit nach dem Stillen verschieben. Farbstoffe können sich im Körper verteilen und die Haut kann sich entzünden. Auch das Entfernen mit Laser sollte warten.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Tattoo",
+    "Tätowierung",
+    "Laser",
+    "stechen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BfR: Fragen und Antworten zu Tätowiermitteln",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-taetowiermitteln/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

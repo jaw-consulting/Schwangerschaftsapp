@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich Magnesium nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Lass dich vorher beraten. Gute Quellen im Essen sind Vollkorn, Nüsse, Bananen und grünes Gemüse. Bei Wadenkrämpfen helfen oft Dehnen und Wärme. Frag deine Ärztin, Hebamme oder Apotheke, ob ein Präparat für dich sinnvoll ist.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Wadenkrämpfe",
+    "Krämpfe",
+    "Mineralstoffe",
+    "Nahrungsergänzung",
+    "Brausetablette"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

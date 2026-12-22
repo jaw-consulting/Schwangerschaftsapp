@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Ananas essen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, frisch und geschält in normalen Mengen. Oft hört man, Ananas löse Wehen aus. Dafür haben wir keinen guten Beleg gefunden. Brennt sie im Mund oder bekommst du Sodbrennen, iss weniger davon.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Obst",
+    "Bromelain",
+    "Wehen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

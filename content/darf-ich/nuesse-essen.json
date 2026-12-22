@@ -1,0 +1,36 @@
+{
+  "frage": "Darf ich Nüsse essen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, eine kleine Handvoll am Tag ist sogar empfohlen. Das gilt auch für Erdnüsse. Nur wenn du selbst allergisch bist oder dir deine Ärztin davon abrät, lass sie weg.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Erdnüsse",
+    "Mandeln",
+    "Baumnüsse",
+    "Walnüsse",
+    "Haselnüsse",
+    "Cashew",
+    "Erdnussbutter"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Gesund ins Leben: Ernährungsweise und Getränke",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/ernaehrung/ernaehrungsweise-und-getraenke-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "NHS: Foods to avoid in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

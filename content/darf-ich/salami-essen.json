@@ -7,7 +7,12 @@
     "Wurst",
     "Rohschinken",
     "Landjäger",
-    "Toxoplasmose"
+    "Toxoplasmose",
+    "Schinken",
+    "Parmaschinken",
+    "Mettwurst",
+    "Chorizo",
+    "Speck"
   ],
   "land": "alle",
   "quellen": [

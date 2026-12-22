@@ -1,0 +1,26 @@
+{
+  "frage": "Darf ich schwer heben?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Schweres besser anderen überlassen, vor allem gegen Ende. Bei der Arbeit gilt in der Schweiz schon Bewegen von mehr als 5 Kilo als beschwerlich. Dein Kleinkind hochnehmen? Geh in die Knie, halte es nah am Körper, setz dich lieber zum Kuscheln. Bei Schmerzen oder Blutungen ruf sofort deine Ärztin oder Hebamme an.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Kleinkind tragen",
+    "Heben",
+    "Tragen",
+    "Einkauf",
+    "Kisten",
+    "Umzug",
+    "Getränkekiste"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "SECO: Mutterschutz",
+      "url": "https://www.seco.admin.ch/de/mutterschutz",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

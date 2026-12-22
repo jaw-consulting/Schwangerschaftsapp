@@ -8,7 +8,11 @@
     "Pfefferminz",
     "Fenchel",
     "Kamille",
-    "Salbei"
+    "Salbei",
+    "Kamillentee",
+    "Pfefferminztee",
+    "Fencheltee",
+    "Salbeitee"
   ],
   "land": "alle",
   "quellen": [

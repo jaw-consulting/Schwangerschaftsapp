@@ -1,0 +1,33 @@
+{
+  "frage": "Darf ich Hackfleisch essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Ganz durchgegart ja, zum Beispiel als Bolognese, Frikadelle oder Bratwurst. Innen darf nichts mehr rosa sein. Rohes Hackfleisch wie Mett oder Tatar besser meiden, weil es Toxoplasmen und andere Keime enthalten kann.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Mett",
+    "Hack",
+    "Faschiertes",
+    "Gehacktes",
+    "Bratwurst",
+    "Frikadelle",
+    "Burger",
+    "Bolognese",
+    "Tatar"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

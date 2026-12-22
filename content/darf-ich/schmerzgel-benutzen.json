@@ -1,0 +1,30 @@
+{
+  "frage": "Darf ich Schmerzgel benutzen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Gele mit Diclofenac in den letzten drei Monaten nicht anwenden, vorher nur nach Rücksprache. Auch über die Haut gelangt etwas in den Körper. Wärme oder eine sanfte Massage können helfen. Frag deine Ärztin, Hebamme oder Apotheke, was bei deinen Schmerzen passt.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Voltaren",
+    "Diclofenac",
+    "Salbe",
+    "Gel",
+    "Rückenschmerzen",
+    "Schmerzcreme"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "EMA/CMDh: Diclofenac zum Auftragen, Änderung der Produktinformation",
+      "url": "https://ema.europa.eu/de/documents/psusa/diclofenac-topical-formulations-cmdh-scientific-conclusions-grounds-variation-amendments-product-information-timetable-implementation-psusa-00010342-202309_de.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

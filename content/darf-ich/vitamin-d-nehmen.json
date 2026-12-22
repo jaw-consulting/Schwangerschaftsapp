@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich Vitamin D nehmen?",
+  "kurzantwort": "ja",
+  "erklaerung": "In der Schweiz wird es für die ganze Schwangerschaft empfohlen. In Deutschland und Österreich kommt es auf deine Situation an. Frag deine Ärztin, Hebamme oder Apotheke, ob und wie viel du brauchst. Nimm nicht mehrere Präparate gleichzeitig ohne Rat.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Vitamine",
+    "Vitamin-D-Tropfen",
+    "Sonne",
+    "Nahrungsergänzung"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
