@@ -517,3 +517,14 @@ Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé
 **Für die Hebamme / Gynäkologin (gesammelt):** H4, H5 und H9 nennen Oberbauchschmerzen und plötzliche Schwellung von Gesicht und Händen als Präeklampsie-Zeichen, wie Lektion 20-3; auf der Notfallseite stehen sie nicht (offene Frage seit Prüfung 22). H3 "über der 20. Woche jeden Kopfschmerz melden" ist strenger als Notfallseite ("starke Kopfschmerzen"). "Vor der 37. Woche" wie Q-54.
 
 **Nachprüfung Q-59 bis Q-62 (Karten Fassung 2, PR 14 4aab13c, PR 17 f92b600):** H11 nennt bei starker Blutung den Notruf und weist auf mögliches Blut aus der Scheide hin. H1, H6 und H10 sind gleich ergänzt. S-9 ist präzisiert (Ausruhen und Trinken nur als Überbrückung), H1 und H2 formulieren es so. Alle Quellen haben einen Stand, für Fieber gibt es neu die NHS-Seite für Schwangere. Lektion 17-4 sagt beim Brennen jetzt "noch heute" und stimmt damit mit H2 überein (PR 17, Tests grün). **Q-59, Q-60, Q-61 und Q-62 behoben.** Die Fragen an die Fachpersonen stehen in der Word-Datei Fassung 2.
+
+## Prüfung 29 (23.12.2026): F-14 "Was hilft bei …?" (Branch was-hilft-bei 5e23488)
+
+**Geprüfter Stand:** 5e23488 auf main c5b8acf. 219 Tests, tsc und eslint grün. Die 14 Dateien in content/was-hilft stimmen wörtlich mit karten.json Fassung 2 überein (Hilfe, Kann guttun, Lieber lassen). Im Browser bei 320×568 mit AT (hell), DE (dunkel) und CH (hell).
+
+**Ergebnis:** Bestanden, keine Befunde. Gegen S-9 geprüft:
+- "Was hilft bei …?" steht unter "Häufig gefragt", dazu gibt es den Filter "Beschwerden" mit allen 14 Karten, jede als Entwurf markiert.
+- Die gemeinsame Suche findet Umgangswörter (kopfweh, brechreiz, wadenkrampf, hämorrhoiden). "fieber" zeigt die Karte und den Eintrag Paracetamol. Ohne Treffer kommt der Hinweis auf die Ärztin und die Notfallseite.
+- Auf der Karte steht "Hol dir Hilfe, wenn …" zuoberst, mit Knopf zur Notfallseite und Notruf je Land (CH/AT "144 oder 112", DE "112"). Darunter folgen "Das kann guttun", "Lieber lassen", Quellen mit Stand und Abrufdatum, die sich in einem neuen Fenster öffnen, sowie "Noch nicht von einer Hebamme geprüft". Keine Prüfnotiz sichtbar.
+- Suchen ändern den Gerätespeicher nicht (D-1), eine unbekannte Karten-Adresse führt zur Wochenseite. Nach S-1 sind Suche und Karten durch die Ruheseite ersetzt.
+- axe ohne Befund, keine Konsolenfehler.
