@@ -39,7 +39,7 @@
       "typ": "wahrfalsch",
       "aussage": "Auch Grosseltern sollten ihren Schutz prüfen.",
       "wahr": true,
-      "erklaerung": "Wer oft nahe beim Baby ist, kann es mit einer aktuellen Impfung mitschützen."
+      "erklaerung": "Wer oft nahe beim Baby ist, kann es mit einer aktuellen Impfung mitschützen. In Österreich wird die Auffrischung ab 60 alle fünf Jahre empfohlen."
     }
   ],
   "quellen": [
@@ -51,6 +51,11 @@
     {
       "titel": "LGL Bayern: Pertussis",
       "url": "https://www.lgl.bayern.de/gesundheit/praevention/impfen/schutzimpfungen/pertussis.htm",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "impfen.gv.at: Pertussis (Keuchhusten)",
+      "url": "https://impfen.gv.at/impfungen/pertussis",
       "abgerufenAm": "2026-12-22"
     }
   ],
