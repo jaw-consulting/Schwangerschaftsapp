@@ -615,3 +615,21 @@ Hinweis: Die Anzeige je Rolle ist noch nicht gebaut. Nach dem Einbau prüfe ich,
 **Nachprüfung Q-67 (PR 18 d8f5a5e):** Nach der Geburt zeigt der Hinweis in "Warnzeichen nach der Geburt" je Rolle "Bei starken Blutungen, starken Schmerzen oder Fieber: sofort … Notruf 144 oder 112" mit Link zur Notfallseite. Vor der Geburt (14-5) bleibt die Schwangerschafts-Fassung, auf der Ruheseite ändert sich nichts. 220 Tests grün. **Q-67 behoben** (Wortlaut Entwurf, Hebamme).
 
 **Nachprüfung Q-68 bis Q-70 (PR 17 1e341ea):** Kräutertee nennt Salbei unter "vorher fragen". Salami unterscheidet roh und ganz durchgebraten. "Schwer heben" gibt es je Land: CH 5 kg beschwerlich (SECO), DE regelmässig 5 kg und gelegentlich 10 kg (MuSchG), AT Verbot schwerer Lasten (AK). "Vitamin D" gibt es je Land: CH "Ja", DE und AT "Mit Vorsicht" mit Bedingungen. Honig stützt sich auf das BfR, Antibiotika zusätzlich auf familienplanung.de. 215 Tests grün. **Q-68 und Q-70 behoben**, Q-69 teilweise (Achterbahn, Bauchlage, Kleintiere, Husten und Heuschnupfen ohne Behördenquelle, in der Leseliste). Die 40 Grad beim Baden prüft die Hebamme.
+
+## Prüfung 35 (23.12.2026): F-13 Brief ans Baby, Branch brief-ans-baby (e0bba60)
+
+Grundlage: spec F-13 (pro Woche eine freiwillige Frage, nur auf dem Gerät, im Album, PDF, Hinweis vor Löschen), S-1 (Verlust), D-1/D-5. Der Branch baut auf testkunden-1 auf. Geprüft: 341 Tests, tsc und Lint grün, Web-Export im Browser (320 px), je Rolle schwanger und Partner:in, keine Konsolenfehler.
+
+- Liste ab Einstiegswoche bis heute mit Entwurf-Hinweis und Satz "bleibt nur auf diesem Gerät". Schreiben, Speichern, Neuladen und direkter Aufruf zeigen den Text wieder. Mehr als 600 Zeichen lassen sich nicht eingeben. Jede Woche liegt unter eigenem Schlüssel (app.brief.12), sonst nichts Neues im Speicher.
+- Album hat die Zeile "Brief ans Baby". Im PDF und im Export werden Sonderzeichen sicher umgewandelt (Test mit `<b>` und Anführungszeichen).
+- "Alle Daten löschen" nennt die Briefe und rät zum PDF vorher (Text im Code, der Dialog ist im Web stumm).
+- Nach dem Verlust: keine Wochenfrage, die Ruheseite zeigt unten leise "Deine Einträge sind noch da", erst nach dem Antippen "Ansehen" und "Als PDF sichern". Liste und Einzelseite sind nur zum Lesen.
+- Mitgeprüft aus testkunden-1: T-24 (alle Warnzeichen-Wörter führen zum Notfall), T-25 (kein Fehlalarm bei Bauchlage, Bewegung, Blutorange, Blutzucker, Blutabnahme), T-26, T-28 (Krisennummer 143 bei "selbstmord", "ich will nicht mehr", "ich kann nicht mehr"; "kann nicht mehr schlafen" führt zur Schlafkarte) und T-31 ("1462027" wird 14.06.2027) sind behoben.
+- Noch nicht prüfbar: Die Brief-Karte auf der Wochenseite baut die Gestaltung ein.
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-71 | F-13 "pro Woche eine Frage" | Über die Adresse /brief/30 lässt sich in SSW 12 schon die Frage von SSW 30 beantworten. Die Liste zeigt nur bis heute, darum ist das kaum erreichbar. Besser auf heute begrenzen oder bewusst so lassen. | niedrig |
+| Q-72 | F-13 "passend zu Rolle" (Inhalt PR 17) | 14 von 39 Wochenfragen sind für Schwangere und Partner:innen gleich (z. B. SSW 12, 30, 38). Das passt, wenn die Frage für beide gilt; die Autorin sollte es beim Gegenlesen bewusst bestätigen. | niedrig |
+
+Ergebnis: **bestanden**, keine Befunde hoch oder mittel.
