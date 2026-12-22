@@ -174,6 +174,7 @@ collections:
       - { label: "Länge ca. (cm)", name: laengeCm, widget: number, value_type: float, required: false }
       - { label: "Gewicht ca. (g)", name: gewichtG, widget: number, value_type: int, required: false }
       - { label: Wochenüberblick, name: ueberblick, widget: text, hint: "2–3 Sätze" }
+      - { label: "Wochenüberblick für Partner:innen", name: ueberblickPartner, widget: text, hint: "2–4 Sätze an die Partnerperson, gleiche Fakten, dazu eine kleine Idee für die Woche. Rat zum Anrufen nie weglassen." }
       - { label: Sammelkarte, name: sammelkarte, widget: string, hint: "1 Satz, liebevoll" }
       - label: Quellen
         name: quellen

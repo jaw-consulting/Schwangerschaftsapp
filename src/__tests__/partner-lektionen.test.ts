@@ -45,3 +45,22 @@ describe("Lektionen für Partner:innen", () => {
     }
   });
 });
+
+describe("Wochentexte für Partner:innen", () => {
+  const wochen = dateiQuelle.wochen().map((w) => [w.woche, w.ueberblick, w.ueberblickPartner] as const);
+  test.each(wochen)("SSW %i spricht die Partnerperson an, nicht die Schwangere", (_, schwanger, partnertext) => {
+    expect(partnertext).not.toBe("");
+    expect(partnertext).not.toBe(schwanger);
+    expect(woerter(partnertext)).toBeLessThanOrEqual(60);
+    expect(partnertext).not.toMatch(/ß|dein(e|em|en|er)? (Baby|Bauch|Körper|Brüste|Gebärmutter|Blutzucker|Blutdruck|Haut|Termin|Hebamme|Ärztin)\b|spürst du|du spürst|bei dir\b/i);
+    // S-7: gilt für alle Partnerpersonen.
+    expect(partnertext).not.toMatch(/\b(Vater|Papa|Mann)\b/);
+  });
+  test("Rat zum Anrufen bleibt auch in der Partnerfassung stehen", () => {
+    const rat = /ruf(t)? (sofort )?(deine|die) Hebamme oder Ärztin an/;
+    const mitRat = wochen.filter(([, schwanger]) => rat.test(schwanger));
+    expect(mitRat.map(([w]) => w)).toEqual([32, 35]);
+    for (const [w, , partnertext] of mitRat) expect([w, rat.test(partnertext)]).toEqual([w, true]);
+    expect(wochen.find(([w]) => w === 35)?.[2]).toMatch(/sofort/);
+  });
+});
