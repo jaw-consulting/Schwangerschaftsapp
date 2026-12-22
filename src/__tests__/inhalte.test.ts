@@ -1,6 +1,6 @@
 import { dateiQuelle, ERSTE_WOCHE, inhaltsfehler, LETZTE_WOCHE, landinfo, wocheninhalt, wochenpaket } from "../inhalte/quelle";
 import { Inhaltsquelle, LAENDER, Lektion, Wocheninhalt } from "../inhalte/typen";
-import { masseText, naechstesPaketText, terminText, wochenErklaerung } from "../logik/anzeige";
+import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../logik/anzeige";
 
 const mit = (aenderung: Partial<Inhaltsquelle>): Inhaltsquelle => ({ ...dateiQuelle, ...aenderung });
 const ersteLektion = () => dateiQuelle.lektionen()[0];
@@ -109,6 +109,12 @@ describe("Anzeige", () => {
     expect(masseText({ woche: 13, laengeCm: 7.4, gewichtG: 23 })).toBe("ca. 7,4 cm (Scheitel bis Po) · ca. 23 g");
     expect(masseText({ woche: 40, laengeCm: 51.2, gewichtG: 3400 })).toBe("ca. 51 cm (Kopf bis Fuss) · ca. 3,4 kg");
     expect(masseText({ woche: 4, laengeCm: 0.1, gewichtG: null })).toBe("ca. 0,1 cm (Scheitel bis Po)");
+  });
+  test("Wochentext in der Ansprache der Rolle, sonst der gemeinsame Text", () => {
+    const w = { ueberblick: "dein Bauch", ueberblickPartner: "ihr Bauch" };
+    expect(wochentext(w, "schwanger")).toBe("dein Bauch");
+    expect(wochentext(w, "partner")).toBe("ihr Bauch");
+    expect(wochentext({ ueberblick: "dein Bauch" }, "partner")).toBe("dein Bauch");
   });
   test("SSW in Worten und nächstes Paket", () => {
     expect(wochenErklaerung(8, 3)).toBe("SSW heisst Schwangerschaftswoche. 8+3 bedeutet: 8 Wochen und 3 Tage sind vorbei, jetzt läuft die 9. Woche.");

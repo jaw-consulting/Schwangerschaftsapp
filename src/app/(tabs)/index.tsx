@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-na
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { entwicklungsstufe, ERSTE_WOCHE, inhalte, wochenfakten, wocheninhalt, wochenpaket } from "../../inhalte";
-import { masseText, naechstesPaketText, terminText, wochenErklaerung } from "../../logik/anzeige";
+import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../../logik/anzeige";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { dauerMinuten } from "../../logik/lektion";
@@ -163,7 +163,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
 
             <Karte>
               <Zwischentitel>Diese Woche</Zwischentitel>
-              <Absatz>{inhalt.ueberblick}</Absatz>
+              <Absatz>{wochentext(inhalt, p.rolle)}</Absatz>
               {inhalt.status === "entwurf" ? (
                 !alleEntwurf && <EntwurfHinweis />
               ) : (

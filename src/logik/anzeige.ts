@@ -1,3 +1,4 @@
+import { Rolle } from "../daten/profil";
 import { Wocheninhalt } from "../inhalte/typen";
 
 function zahl(n: number): string {
@@ -28,6 +29,11 @@ export function wochenErklaerung(woche: number, tag: number): string {
 export function naechstesPaketText(woche: number, tag: number): string {
   const tage = 7 - tag;
   return `Das nächste Paket öffnet sich ${tage === 1 ? "morgen" : `in ${tage} Tagen`}, mit SSW ${woche + 1}.`;
+}
+
+/** Wochentext in passender Ansprache (T-4). Ohne Partnerfassung gilt der gemeinsame Text. */
+export function wochentext(w: Pick<Wocheninhalt, "ueberblick"> & { ueberblickPartner?: string }, rolle: Rolle): string {
+  return (rolle === "partner" && w.ueberblickPartner) || w.ueberblick;
 }
 
 export function terminText(tageBisTermin: number): string {
