@@ -484,3 +484,15 @@ Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage 
 **Ergebnis:** Bestanden, keine Befunde. Ohne Suche und Filter steht "Häufig gefragt" mit sechs Einträgen (2× Ja, 3× Mit Vorsicht, 1× Besser meiden), darunter "Alle von A bis Z". Die Länderfassung stimmt: Hartkäse in AT "Mit Vorsicht" mit AT-Text, in DE und CH "Ja" mit eigenem Text. Ein Eintrag, der oben und in der Liste steht, klappt nur dort auf, wo man tippt. Bei Suche oder Filter verschwindet "Häufig gefragt". Keine Konsolenfehler.
 
 **Nachprüfung Q-57 (PR 10 2e9a33f):** Wochenseite ("0 von 5 Lektionen gemacht", 0–5), Einstieg ("Schritt 3 von 5", 1–5) und Lektion ("Schritt 1 von 7", Wert in Prozent) haben die Rolle progressbar mit Name und Werten. axe meldet auf der Wochenseite nichts mehr. 215 Tests, tsc und eslint grün, keine Konsolenfehler. **Q-57 behoben.** Gerätetest-Prüfpunkt: wie VoiceOver und TalkBack den Balken vorlesen. Offen bleibt nur scrollable-region-focusable auf Album und Notfallseite (nur Web).
+
+## Prüfung 27 (22.12.2026): Farbwelt Rosenholz (PR 10 cfb06b1)
+
+**Geprüfter Stand:** cfb06b1 auf 2e9a33f. 215 Tests (inkl. Kontrasttest mit gut/gutFlaeche), tsc und eslint grün. Im Browser bei 360×740 hell und dunkel: Start, Einstieg, Termin, Wochenseite, Warnzeichen-Lektion 14-5, Notfallseite, "Darf ich …?" und Einstellungen. axe color-contrast ohne Befund, keine Konsolenfehler. Icon (Spross auf Rosé), Startbild-Farben, Benachrichtigungsfarbe und Urkunden-CSS gelesen.
+
+**Ergebnis:** Bestanden. Notfallkasten, Anruf-Knopf und "Besser meiden" heben sich hell wie dunkel klar vom Rosé ab (Farbabstand ΔE2000 Notfall zu Akzent: hell 22, dunkel 14; Notruf-Knopf zu Akzent: 21/35). "Ja" ist grün und eindeutig von "Mit Vorsicht" getrennt.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-58 | S-5 (Warnzeichen klar erkennbar), Gestaltung | Hell: notfallFlaeche #FDDCCF ist fast gleich wie felder.pfirsich #FAE0D3 (ΔE 2,5); das Etikett "Mutter" bei den Wochenfakten hat damit die Farbe des Warnkastens. Dunkel: Notfall-Schrift #FFB59F liegt nah am Akzent #EDB4C3 (ΔE 14), der Link "Warnzeichen & Notfall" im Einstieg wirkt fast wie ein normaler Link. Vorschlag: pfirsich gelblicher oder notfallFlaeche röter machen, Notfall-Schrift dunkel kräftiger orange-rot. Nicht blockierend. | niedrig |
+
+Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé.
