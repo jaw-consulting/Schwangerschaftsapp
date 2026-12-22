@@ -578,3 +578,16 @@ Hinweis: Die Anzeige je Rolle ist noch nicht gebaut. Nach dem Einbau prüfe ich,
 |---|---|---|---|
 | Q-65 | T-4, Rolle Partner:in | Auf testkunden-1 sieht die Partnerin in SSW 24 weiterhin "wird bei dir meist ein Test … angeboten". `wochentext()` ist gebaut, aber die Wochenseite liest noch `inhalt.ueberblick` (index.tsx:150). Die Anzeige kommt mit PR 18 (852c314). Beim Zusammenführen bitte darauf achten, dass beide Teile in main landen. Ich prüfe danach. | hoch (bis zum Zusammenführen) |
 | Q-66 | T-1 | "Grüntee" zeigt "Meintest du … Kaffee trinken" und darunter "Genau dazu haben wir noch keinen Eintrag", obwohl der Kaffee-Eintrag Grüntee ausdrücklich nennt. Soll: als direkter Treffer (Stichwort). "reis" findet nur "Fliegen" und "Lange Auto fahren" (Reisen). Avocado, Honig, Bad, Hund, Eisen und Vitamin D fehlen noch, kommen aber mit PR 17. | niedrig |
+
+## Prüfung 33 (23.12.2026): PR 18 nach der Geburt (4a6a2a4)
+
+**Geprüfter Stand:** PR 18 4a6a2a4. 220 Tests, tsc und eslint grün. Im Browser bei 320×568 für beide Rollen: Geburt in SSW 30 (früh), Startseite danach, Notfallseite, Lektion SSW 36, dann Tod nach der Geburt (F19) und Ruheseite.
+
+**Ergebnis:** Bestanden mit einem Befund.
+- Nach der Geburt steht "Notfall" oben. Der Knopf "Warnzeichen nach der Geburt" führt je Rolle zur passenden Lektion (39-2 bzw. 39-p1), von der Startseite und von der Notfallseite.
+- Spätere Lektionen (SSW 36) sind nach einer frühen Geburt offen (S-2, F18.3). Der Frühchen-Hinweis erscheint.
+- Nach dem Tod des Babys zeigen Ruheseite und Notfallseite weder den Wochenbett-Knopf noch "Notfall" oben. Keine Konsolenfehler.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-67 | S-5, Leitfaden 5 (Hinweis passend zur Lage) | Wer nach der Geburt "Warnzeichen nach der Geburt" öffnet, sieht oben in der Lektion den Notfall-Hinweis der Schwangerschaft ("Fruchtwasserabgang, weniger Kindsbewegungen, … Bauch vor der 37. Woche"). Nach der Geburt passt das nicht und verwirrt im Ernstfall. Soll: Nach der Geburt eine Wochenbett-Fassung des Hinweises, zum Beispiel wie die Ruheseite "starke Blutungen, starke Schmerzen, Fieber" mit Notruf. Den genauen Wortlaut legt die Hebamme fest (T-27). | mittel |
