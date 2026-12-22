@@ -1,4 +1,5 @@
 import { Link, useRouter } from "expo-router";
+import { useState } from "react";
 import { Alert, Linking, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
@@ -16,7 +17,8 @@ import { stile } from "./thema";
  */
 export function Ruheseite() {
   const s = useStile();
-  const { profil, datenLoeschen } = useProfil();
+  const { profil, datenLoeschen, endeZuruecknehmen } = useProfil();
+  const [versehen, setVersehen] = useState(false);
   const router = useRouter();
   const exportieren = useDatenExport();
   if (!profil) return null;
@@ -79,6 +81,32 @@ export function Ruheseite() {
           Datenschutz
         </Link>
       </View>
+
+      {/* Testkunden T-16: leiser Weg zurück, wenn das Ende aus Versehen bestätigt wurde. Keine Aufforderung. Text: Entwurf. */}
+      {versehen ? (
+        <View style={s.wahl}>
+          <Absatz leise>Dann nimmt {APP_NAME} diesen Eintrag zurück. Deine Angaben, dein Lernfortschritt und deine Erinnerungen sind wieder da wie vorher.</Absatz>
+          <Knopf
+            titel="Eintrag zurücknehmen"
+            art="neben"
+            onPress={async () => {
+              try {
+                await endeZuruecknehmen();
+                router.replace("/");
+              } catch {
+                Alert.alert("Das hat nicht geklappt", "Bitte versuch es noch einmal.");
+              }
+            }}
+          />
+          <Text style={s.link} accessibilityRole="button" onPress={() => setVersehen(false)}>
+            Abbrechen
+          </Text>
+        </View>
+      ) : (
+        <Text style={s.leise} accessibilityRole="button" onPress={() => setVersehen(true)}>
+          Das war ein Versehen
+        </Text>
+      )}
     </Seite>
   );
 }
@@ -88,4 +116,5 @@ const useStile = stile(({ farben, text: textstil }) => ({
   link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, paddingVertical: 6 },
   wahl: { gap: 10, marginTop: 12 },
   wahlTitel: textstil.betont,
+  leise: { ...textstil.klein, textDecorationLine: "underline", paddingVertical: 10, alignSelf: "flex-start" },
 }));

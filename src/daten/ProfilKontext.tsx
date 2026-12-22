@@ -45,6 +45,8 @@ type ProfilWert = {
   datenLoeschen(): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
   schwangerschaftBeenden(): Promise<void>;
+  /** Testkunden T-16: ein versehentlich bestätigtes Ende zurücknehmen. Alles andere bleibt, wie es war. */
+  endeZuruecknehmen(): Promise<void>;
   lektionSchritt(id: string, schritt: number): void;
   lektionAbschliessen(l: Lektion, paket: Lektion[]): Promise<Ereignisse>;
   meilensteine(woche: number): Promise<AbzeichenId[]>;
@@ -186,6 +188,14 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setProfil(neu);
   }, [profil]);
 
+  const endeZuruecknehmen = useCallback(async () => {
+    if (!profil?.beendetAm) return;
+    const neu = { ...profil, beendetAm: null };
+    await profilSpeichern(geraeteSpeicher, neu);
+    // Die Erinnerungen plant die App beim nächsten Neuberechnen wieder, wie vorher eingestellt.
+    setProfil(neu);
+  }, [profil]);
+
   const datenLoeschen = useCallback(async () => {
     await benachrichtigungen.allesAbsagen().catch(() => {});
     await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
@@ -225,8 +235,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }
