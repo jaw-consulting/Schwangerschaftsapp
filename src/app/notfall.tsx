@@ -17,8 +17,8 @@ export default function Notfall() {
       <View style={s.box}>
         <Titel>Sofort Hilfe holen</Titel>
         <Text style={s.wichtig}>
-          Bei Blutungen, starken Schmerzen, Fruchtwasserabgang oder weniger Kindsbewegungen: Melde dich sofort bei deiner Ärztin, deinem Arzt oder
-          deiner Hebamme, oder ruf den Notruf.
+          Bei Blutungen, starken Schmerzen, Fruchtwasserabgang, weniger Kindsbewegungen, starken Kopfschmerzen oder Sehstörungen wie Flimmern:
+          Melde dich sofort bei deiner Ärztin, deinem Arzt oder deiner Hebamme, oder ruf den Notruf.
         </Text>
       </View>
       {anzeigen.map((l) => (

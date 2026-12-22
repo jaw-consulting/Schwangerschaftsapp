@@ -19,7 +19,7 @@ export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnd
       ) : (
         <>
           <Text style={s.text}>
-            Bei Blutungen, starken Schmerzen, Fruchtwasserabgang oder weniger Kindsbewegungen: sofort Ärztin, Hebamme oder Notruf {nummern}.
+            Bei Blutungen, starken Schmerzen, Fruchtwasserabgang, weniger Kindsbewegungen, starken Kopfschmerzen oder Sehstörungen wie Flimmern: sofort Ärztin, Hebamme oder Notruf {nummern}.
           </Text>
           <Link href="/notfall" style={s.link}>
             Warnzeichen & Notfall
