@@ -56,7 +56,7 @@ Medikamente: nie Dosierungen, immer "Frag deine Ärztin, Hebamme oder Apotheke".
 ## 5. Grenzen (wichtig für Haftung, D-6)
 - Nur allgemeine Information pro Woche. Keine Diagnosen, keine persönlichen Empfehlungen.
 - Bei Beschwerden immer: "Sprich mit deiner Ärztin oder Hebamme."
-- Warnzeichen (Blutung, starke Schmerzen, Fruchtwasser, weniger Kindsbewegungen, starke Kopfschmerzen/Sehstörungen) nie als Quiz mit "falsch", immer mit Notfall-Hinweis (CH 144 oder 112, DE/AT 112).
+- Warnzeichen (Blutung, starke Schmerzen, Fruchtwasser, weniger Kindsbewegungen, starke Kopfschmerzen/Sehstörungen, regelmässige Wehen vor der 37. Woche; die beiden letzten ergänzt bzw. bestätigt am 22.12., für die Hebamme besonders wichtig) nie als Quiz mit "falsch", immer mit Notfall-Hinweis (CH 144 oder 112, DE/AT 112).
 - Keine Produktempfehlungen, keine Werbung.
 
 ## 6. Länderunterschiede
