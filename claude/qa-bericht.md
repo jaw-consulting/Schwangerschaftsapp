@@ -334,3 +334,34 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 
 ### Hinweis
 - Der Vater-Fakt SSW 41 spricht von "frisch gewordenen Vätern". Mit Auftrag 5 erscheint ab 41+0 die Nachfrage, die Fakten laufen aber weiter. Das ist vertretbar, könnte aber "werdende Väter" heissen.
+
+---
+
+## Prüfung 17 (22.12.2026): Lektionen und Geburt neu gestaltet, Nachträge Auftrag 5 (PR 7 1eb7376, auftrag-5-geburt d87219d)
+
+**Geprüfter Stand:** PR 7 9a27df4 (Lektionen: Wischen, Rückmeldung, Vibration, Blätterregen; Geburt: Gratulation, Urkunde) und 1eb7376 (mit auftrag-5-geburt 21932af: Q-44, Q-45, F18.2, PDF-Urkunde F18.5, Tod nach der Geburt F19). Dazu auftrag-5-geburt d87219d (Frühchen-Stellen F18.4). 102 bzw. 108 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser: alle 10 Lektionen SSW 13/14 durchgespielt, einmal normal und einmal mit "Bewegung reduzieren", das Wochenpaket SSW 13 absichtlich mit der Warnzeichen-Lektion abgeschlossen. Dazu Geburt mit Urkunde, Startseite danach, "Mein Baby ist gestorben" → Ruheseite, Direktaufruf /urkunde danach. Keine Konsolenfehler.
+
+**Gesamturteil:** Bestanden. Blätterregen und Vibration gibt es nur beim fertigen Wochenpaket. Wird das Paket mit einer Warnzeichen-Lektion beendet, gibt es keinen Regen, keine Vibration und nur ein ruhiges Einblenden. Bei "Bewegung reduzieren" gibt es nie Regen. Eine falsche Antwort gibt nur ein leises Ticken. Nach einer Frühgeburt bleibt die Urkunde ohne Regen (S-2). **Q-44 behoben** ("Noch schwanger"). **Q-45 behoben** (auf der Wochenseite erst ab 22+0). Tod nach der Geburt: Der Eintrag "Mein Baby ist gestorben" ist auf der Startseite leise und in den Einstellungen erreichbar. Die Bestätigung sagt "Es tut uns unendlich leid", ohne Glückwunsch, und betont, dass nichts gelöscht wird. Die Ruheseite hat ihren eigenen ersten Satz, und die Urkunde ist danach gesperrt. Der Babyname wird im PDF maskiert. Die Frühchen-Stellen erscheinen erst bei geprüften Länderinhalten (F18.4).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-47 | A-6/S-2, Q-45 | Über die Einstellungen lässt sich "Das Baby ist da" weiterhin in jeder Woche wählen. Geprüft in SSW 20: Gratulation, Urkunde, "Dein Baby ist früher gekommen". Meine Empfehlung in Q-45 ("Einstellungen immer") war zu kurz gedacht. Soll: auch in den Einstellungen erst ab 22+0, und die Datumsprüfung weist ein Geburtsdatum vor 22+0 sanft ab (z. B. mit Hinweis auf den S-1-Eintrag). | niedrig |
+| Q-48 | F19, S-4 | Bei Mehrlingen heisst der Eintrag "Mein Baby oder meine Babys sind gestorben" (Verb passt nicht zu "Mein Baby"). Stirbt nur eines von Zwillingen, sperrt die Bestätigung auch die Urkunde und alles für das lebende Kind. Wortlaut und dieser Fall gehören zur Gegenlese durch Autorin und Hebamme (F19). | niedrig |
+| Q-49 | D-1, D-5 (alles löschen) | `printToFileAsync` legt das PDF mit dem Babynamen im Cache ab. Es bleibt nach dem Teilen liegen, und "Alle Daten löschen" erfasst es nicht. Soll: Datei nach dem Teilen löschen (z. B. `File`/`deleteAsync`). | niedrig |
+
+### Hinweise
+- Wird das Wochenpaket mit einer Warnzeichen-Lektion beendet, steht weiterhin "Wochenpaket geschafft!" mit Karte. Das ist ruhig und ohne Feier, also vertretbar.
+- Die Frühchen-Stellen erscheinen erst bei geprüftem Land, die Hilfsangebote der Ruheseite stehen schon als Entwurf. Beides ist bewusst so (Ruheseite braucht immer Hilfe), soll aber vor dem Test gegengelesen werden.
+- **Gerät:** Vibration, Wischgefühl, Teilen/Drucken des PDFs.
+
+---
+
+## Prüfung 18 (22.12.2026): Kurs SSW 21–27, Q-46 (PR 6 c6087c7)
+
+**Geprüfter Stand:** `claude/project-thread-u02uy8` c6087c7 (136 Lektionsdateien, SSW 4–27). Prüfskript und die genannten Stellen von Hand gelesen.
+
+**Ergebnis:** Bestanden. **Q-46 behoben.** 23-3 (Übungswehen), 24-2 (Kindsbewegungen, "Warte nicht bis zum nächsten Tag", kein Heim-Doppler) und 27-3 (Frühgeburt-Zeichen) sind Warnzeichen-Lektionen ohne Quiz und klar formuliert. 26-3 (Atemnot) nennt den Notruf bei plötzlicher Atemnot und Brustschmerz richtig, die Fragen betreffen nur das Harmlose. 27-4 (Rhesus) ist sachlich und nicht beunruhigend. 23-2 (Zuckertest) unterscheidet die Länder richtig (DE zweistufig, CH nüchtern, AT im Eltern-Kind-Pass) und hält mit "ist selbst schuld → falsch" ohne Schuld. 24-4 (Anerkennung, Sorgerecht, Obsorge) ist je Land stimmig und nennt zwei Mütter. Die Frühchen-Stellen in laender.json haben alle eine Quelle.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-50 | Leitfaden 7 | 26-3: Der Notruf-Satz hat noch keine Quelle. 23-2 CH stützt sich nur auf rosenfluh.ch (Fachverlag, keine offizielle Stelle). 27-4 hat nur eine deutsche Quelle für alle Länder. Bitte ergänzen (z. B. SGGG/BAG für CH). | niedrig |
