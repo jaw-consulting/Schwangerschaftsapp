@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, inhalte } from "../../inhalte";
-import { BRIEF_MAX } from "../../logik/brief";
+import { BRIEF_MAX, briefBisWoche } from "../../logik/brief";
 import { alsText, heute } from "../../logik/datum";
+import { standAm } from "../../logik/schwangerschaft";
 import { Absatz, Knopf, Seite, Titel } from "../../ui/bausteine";
 import { radius, schrift } from "../../ui/stil";
 import { stile, useThema } from "../../ui/thema";
@@ -23,7 +24,9 @@ export default function BriefWoche() {
   const [loeschenFragen, setLoeschenFragen] = useState(false);
   const erledigt = useRef(false);
   const vorlage = briefFrage(inhalte, w);
-  const frage = eintrag?.frage ?? (vorlage && profil ? briefFrageText(vorlage, profil.rolle, profil.mehrlinge) : null);
+  // QA Q-71, Testkunden T-39: ohne Eintrag nur bis heute (nach der Geburt bis zur Geburtswoche) und nie nach einem Verlust.
+  const offeneWoche = !!profil && !profil.beendetAm && w <= briefBisWoche(profil, standAm(profil.termin, heute()).woche);
+  const frage = eintrag?.frage ?? (vorlage && profil && offeneWoche ? briefFrageText(vorlage, profil.rolle, profil.mehrlinge) : null);
   const offen = !!profil && !profil.beendetAm && !!frage && text.trim() !== "" && text !== (eintrag?.text ?? "");
 
   // Wer mit dem Pfeil oder der Zurück-Geste geht, verliert nichts: Ungespeichertes wird beim Verlassen still gesichert.
@@ -41,7 +44,7 @@ export default function BriefWoche() {
 
   if (!profil) return <ZumEinstieg />;
   const zurueck = () => (router.canGoBack() ? router.back() : router.replace("/brief"));
-  if (!frage) return <Seite><Absatz>Für diese Woche gibt es keine Frage.</Absatz></Seite>;
+  if (!frage) return <Seite><Absatz>{profil.beendetAm ? "Zu dieser Woche gibt es keinen Eintrag." : "Für diese Woche gibt es noch keine Frage."}</Absatz></Seite>;
 
   const speichern = async (neu: string) => {
     try {

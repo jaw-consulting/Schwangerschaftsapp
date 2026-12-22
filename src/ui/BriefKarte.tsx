@@ -8,14 +8,25 @@ import { Absatz, EntwurfHinweis, Karte, Knopf, Zwischentitel } from "./bausteine
 import { useThema } from "./thema";
 
 /**
- * F-13: Wochenfrage für die Wochenseite. Nicht nach einem Verlust (S-1) und nicht nach der Geburt.
+ * F-13: Wochenfrage für die Wochenseite. Nicht nach einem Verlust (S-1); nach der Geburt nur der Weg zu den Einträgen.
  * Antworten ist freiwillig; die Karte drängt nicht und zählt keine Punkte.
  */
 export function BriefKarte({ ohneEntwurf }: { /** Der Hinweis steht schon für die ganze Seite. */ ohneEntwurf?: boolean }) {
   const { text } = useThema();
   const router = useRouter();
   const { profil, briefe } = useProfil();
-  if (!profil || profil.beendetAm || profil.geburt) return null;
+  if (!profil || profil.beendetAm) return null;
+  // Testkunden T-35: nach der Geburt keine neuen Fragen, aber die Einträge bleiben von der Startseite aus erreichbar.
+  if (profil.geburt) {
+    if (!briefe.length) return null;
+    return (
+      <Karte>
+        <Zwischentitel>Brief ans Baby</Zwischentitel>
+        <Text style={text.klein}>{briefe.length === 1 ? "1 Eintrag" : `${briefe.length} Einträge`}, nur auf diesem Gerät.</Text>
+        <Knopf titel="Ansehen" art="neben" onPress={() => router.push("/brief")} />
+      </Karte>
+    );
+  }
   const woche = standAm(profil.termin, heute()).woche;
   const vorlage = briefFrage(inhalte, woche);
   if (!vorlage) return null;

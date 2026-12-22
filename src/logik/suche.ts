@@ -204,7 +204,7 @@ const WARN_WORTANFAENGE = ["blutung", "blutet", "bluten", "blutig", "schmierblut
 /** Wortenden für Zusammensetzungen: "Zwischenblutung", "Autounfall", "Oberbauchschmerzen" (T-24). */
 const WARN_WORTENDEN = ["blutung", "blutungen", "unfall", "bauchschmerz", "bauchschmerzen", "bauchkraempfe"];
 /** "Blut" allein ist ein Warnzeichen, "Blutorange" oder "Blutzucker" nicht. */
-const BLUT_ALLTAG = ["blutorange", "blutzucker", "blutabnahme", "blutdruck", "blutgruppe", "blutwert", "blutbild", "blutwurst", "blutspende"];
+const BLUT_ALLTAG = ["blutorange", "blutzucker", "blutabnahme", "blutdruck", "blutgruppe", "blutwert", "blutbild", "blutwurst", "blutspende", "blutarmut"];
 /** Wortgruppen: alle Teile müssen vorkommen (als Wortanfang). */
 const WARN_GRUPPEN = [
   ["stark", "schmerz"],
@@ -222,6 +222,8 @@ const WARN_GRUPPEN = [
   ["ziehen", "unterbauch"],
   ["bauch", "krampf"],
   ["bauch", "gefallen"],
+  ["bin", "gefallen"],
+  ["gefallen", "treppe"],
   ["runtergefallen"],
   ["umgekippt"],
   ["schwall", "wasser"],
@@ -254,6 +256,8 @@ const KRISE_GRUPPEN = [
   ["mir", "was", "antun"],
   ["mich", "verletzen"],
   ["tot", "sein"],
+  ["alles", "sinnlos"],
+  ["leben", "sinnlos"],
 ];
 /** Genau diese Sätze (ohne weiteres Wort): "ich kann nicht mehr" ja, "kann nicht mehr schlafen" nicht. */
 const KRISE_GENAU = ["ich kann nicht mehr", "kann nicht mehr", "ich mag nicht mehr", "ich will sterben"];

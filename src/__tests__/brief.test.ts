@@ -2,7 +2,7 @@ import { alleBriefeLoeschen, briefeLaden, briefLoeschen, briefSpeichern } from "
 import { allesLoeschen, Speicher } from "../daten/profil";
 import { briefFrage, briefFrageText, inhalte } from "../inhalte";
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
-import { BRIEF_MAX, briefBereinigen, briefExportZeilen, briefHtml, briefSchluessel, briefWochen, deserialisiereBrief, serialisiereBrief } from "../logik/brief";
+import { BRIEF_MAX, briefBisWoche, briefBereinigen, briefExportZeilen, briefHtml, briefSchluessel, briefWochen, deserialisiereBrief, serialisiereBrief } from "../logik/brief";
 
 const speicher = (): Speicher & { daten: Map<string, string> } => {
   const daten = new Map<string, string>();
@@ -65,5 +65,15 @@ describe("F-13 Brief ans Baby", () => {
     expect(html.indexOf("SSW 8")).toBeLessThan(html.indexOf("SSW 20"));
     expect(briefExportZeilen([eintrag(9)], () => "23.12.2026").join("\n")).toContain("SSW 9: Frage 9");
     expect(briefExportZeilen([], () => "")).toEqual([]);
+  });
+});
+
+describe("F-13 Runde 5 (T-34, T-39, Q-71)", () => {
+
+  test("Fragen enden heute, nach der Geburt bei der Geburtswoche", () => {
+    const termin = { jahr: 2027, monat: 1, tag: 10 };
+    expect(briefBisWoche({ termin, geburt: null }, 20)).toBe(20);
+    // Geburt 2 Tage nach Termin = 40+2
+    expect(briefBisWoche({ termin, geburt: { am: { jahr: 2027, monat: 1, tag: 12 } } }, 44)).toBe(40);
   });
 });

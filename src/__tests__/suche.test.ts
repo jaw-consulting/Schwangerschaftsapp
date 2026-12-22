@@ -128,3 +128,14 @@ describe("Warnzeichen- und Krisensuche (T-19, T-24, T-25, T-28)", () => {
   test.each(["selbstmord", "Suizid", "ich will nicht mehr", "ich will nicht mehr leben", "mich verletzen", "sterben", "will sterben", "ich möchte tot sein", "ich kann nicht mehr"])("Krise: %s", (w) => expect(warnung(w)).toBe("krise"));
   test("istWarnzeichenSuche", () => expect(istWarnzeichenSuche("Blutung")).toBe(true));
 });
+
+describe("Testkunden Runde 5", () => {
+  test("Sturz und Sinnlosigkeit lösen aus, Blutarmut und Gefallen nicht", () => {
+    expect(warnung("bin gefallen")).toBe("notfall");
+    expect(warnung("ich bin die Treppe runter gefallen")).toBe("notfall");
+    expect(warnung("alles sinnlos")).toBe("krise");
+    expect(warnung("mein Leben ist sinnlos")).toBe("krise");
+    expect(warnung("Blutarmut")).toBeNull();
+    expect(warnung("hat mir gut gefallen")).toBeNull();
+  });
+});

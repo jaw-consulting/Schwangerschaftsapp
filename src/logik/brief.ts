@@ -1,3 +1,6 @@
+import { Kalenderdatum } from "./datum";
+import { standAm } from "./schwangerschaft";
+
 /**
  * F-13 "Brief ans Baby": Antworten auf die freiwillige Wochenfrage. Nur auf dem Gerät (D-1), nie geteilt
  * (vorläufiger CPO-Entscheid F20.3). Jede Woche liegt unter einem eigenen Schlüssel, damit ein Eintrag klein bleibt.
@@ -71,4 +74,12 @@ export function briefExportZeilen(eintraege: BriefEintrag[], datum: (iso: string
   if (!eintraege.length) return [];
   const reihe = [...eintraege].sort((a, b) => a.woche - b.woche);
   return ["", "Brief ans Baby", ...reihe.flatMap((e) => [`- SSW ${e.woche}: ${e.frage}`, `  ${e.text.replace(/\n/g, "\n  ")}`, `  (${datum(e.am)})`])];
+}
+
+/**
+ * Bis zu welcher Woche Fragen offen sind: heute, nach der Geburt die Geburtswoche (Testkunden T-34).
+ * Künftige Wochen bleiben zu (QA Q-71, T-39).
+ */
+export function briefBisWoche(p: { termin: Kalenderdatum; geburt: { am: Kalenderdatum } | null }, aktuell: number): number {
+  return p.geburt ? Math.min(aktuell, standAm(p.termin, p.geburt.am).woche) : aktuell;
 }

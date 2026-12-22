@@ -21,6 +21,7 @@ export function Ruheseite() {
   const { profil, datenLoeschen, endeZuruecknehmen, briefe } = useProfil();
   const [versehen, setVersehen] = useState(false);
   const [eintraegeOffen, setEintraegeOffen] = useState(false);
+  const [neuMitBriefen, setNeuMitBriefen] = useState(false);
   const briefPdf = useBriefPdf();
   // F-13 / T-17: Wer löscht oder neu beginnt, erfährt vorher, dass auch die Briefe gehen.
   const briefHinweis = briefe.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : "";
@@ -29,21 +30,19 @@ export function Ruheseite() {
   if (!profil) return null;
   const land = landinfo(inhalte, profil.land);
 
+  const loeschenJetzt = async () => {
+    try {
+      await datenLoeschen();
+      if (router.canDismiss()) router.dismissAll();
+      router.replace("/einstieg");
+    } catch {
+      Alert.alert("Das hat nicht geklappt", "Bitte versuch es noch einmal.");
+    }
+  };
   const loeschen = (titel: string, text: string) =>
     Alert.alert(titel, text, [
       { text: "Abbrechen", style: "cancel" },
-      {
-        text: "Ja",
-        onPress: async () => {
-          try {
-            await datenLoeschen();
-            if (router.canDismiss()) router.dismissAll();
-            router.replace("/einstieg");
-          } catch {
-            Alert.alert("Das hat nicht geklappt", "Bitte versuch es noch einmal.");
-          }
-        },
-      },
+      { text: "Ja", onPress: loeschenJetzt },
     ]);
 
   return (
@@ -71,11 +70,28 @@ export function Ruheseite() {
       <View style={s.wahl}>
         <Text style={s.wahlTitel}>Deine Daten</Text>
         <Absatz leise>Deine Daten bleiben auf diesem Gerät, solange du nichts anderes wählst. Du kannst jederzeit hierher zurückkommen und entscheiden.</Absatz>
-        <Knopf
-          titel="Neue Schwangerschaft beginnen"
-          art="neben"
-          onPress={() => loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.${briefHinweis}`)}
-        />
+        {neuMitBriefen ? (
+          // Testkunden T-32 / F20.2: Die Briefe gehen nur mit einer eigenen, ausdrücklichen Wahl. Mitnehmen in eine neue
+          // Schwangerschaft gibt es noch nicht (Frage F22), darum zuerst Sichern anbieten.
+          <View style={s.wahl}>
+            <Absatz>
+              Beim Neubeginn startet {APP_NAME} leer. Deine Einträge im Brief ans Baby kann {APP_NAME} noch nicht mitnehmen. Sichere sie zuerst als PDF, wenn du sie behalten möchtest.
+            </Absatz>
+            {briefPdf && <Knopf titel="Einträge als PDF sichern" art="neben" onPress={briefPdf} />}
+            <Knopf titel="Einträge löschen und neu beginnen" art="gefahr" onPress={loeschenJetzt} />
+            <Text style={s.link} accessibilityRole="button" onPress={() => setNeuMitBriefen(false)}>
+              Abbrechen
+            </Text>
+          </View>
+        ) : (
+          <Knopf
+            titel="Neue Schwangerschaft beginnen"
+            art="neben"
+            onPress={() =>
+              briefe.length ? setNeuMitBriefen(true) : loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.`)
+            }
+          />
+        )}
         {exportieren && <Knopf titel="Daten exportieren" art="neben" onPress={exportieren} />}
         <Knopf
           titel="Alle Daten löschen"

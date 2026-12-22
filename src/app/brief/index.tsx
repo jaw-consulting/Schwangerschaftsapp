@@ -1,8 +1,8 @@
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, ERSTE_WOCHE, inhalte, LETZTE_WOCHE } from "../../inhalte";
-import { briefWochen } from "../../logik/brief";
+import { briefBisWoche, briefWochen } from "../../logik/brief";
 import { heute } from "../../logik/datum";
 import { einstiegswoche, standAm } from "../../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Knopf, Seite, Titel } from "../../ui/bausteine";
@@ -28,13 +28,15 @@ export default function Briefe() {
   const geschrieben = new Map(briefe.map((b) => [b.woche, b]));
   const wochen = ruhe
     ? [...geschrieben.keys()].sort((a, b) => b - a)
-    : briefWochen(einstiegswoche(profil.termin, profil.einwilligungAm), profil.geburt ? LETZTE_WOCHE : aktuell, [...geschrieben.keys()], ERSTE_WOCHE, LETZTE_WOCHE);
+    : briefWochen(einstiegswoche(profil.termin, profil.einwilligungAm), briefBisWoche(profil, aktuell), [...geschrieben.keys()], ERSTE_WOCHE, LETZTE_WOCHE);
 
   return (
     <Seite>
+      {/* Testkunden T-37: nach einem Verlust auch die Kopfzeile ohne "Baby". */}
+      <Stack.Screen options={{ title: ruhe ? "Deine Einträge" : "Brief ans Baby" }} />
       <Titel>{ruhe ? "Deine Einträge" : "Brief ans Baby"}</Titel>
       {!ruhe && <Absatz>Jede Woche eine Frage an dich. Antworten ist freiwillig, auch ein Satz genügt.</Absatz>}
-      <Absatz leise>Was du hier schreibst, bleibt nur auf diesem Gerät.</Absatz>
+      <Absatz leise>{ruhe ? "Deine Einträge liegen nur auf diesem Gerät." : "Was du hier schreibst, bleibt nur auf diesem Gerät."}</Absatz>
       {!ruhe && <EntwurfHinweis text="Entwurf: Die Fragen sind noch nicht gegengelesen" />}
 
       <View style={s.liste}>
