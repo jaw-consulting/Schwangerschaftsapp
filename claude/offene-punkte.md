@@ -25,8 +25,11 @@
 | 21 | Abläufe | Einstieg mitten in der Schwangerschaft: frühere Wochen nachholen? Lektionen pro Tag oder Wochenpaket? | erledigt: nachholbar, Wochenpaket |
 | 22 | Abläufe | Partner-Verknüpfung: was sieht wer? Erinnerungen-Standard? Wie erfährt die App von der Geburt? | erledigt: A-4 bis A-6 |
 | 23 | Sonderfälle/Datenschutz/Erfolgsmessung | Entwürfe S-1–S-8, D-1–D-7, E-1–E-7 von Jamal bestätigen lassen | erledigt 05.12. |
-| 24 | Preis | Preismodell: Jamal will Abo 12.90 CHF/Monat + DLC einmalig. Bestätigt 05.12.: Abo = Kugelzeit komplett inkl. Partner; Pass 79 CHF; DLC auch ohne Abo, mit Abo günstiger. EUR gleich, 2 Wochen gratis bestätigt 05.12. Offen: Rabatthöhe (Vorschlag 30 %) | offen, nicht blockierend |
+| 24 | Preis | Preismodell: seit 22.12. nur Pass, siehe Punkt 29. Folgekurse als Einmalkauf, für Käufer:innen des Passes günstiger. 2 Wochen gratis bestätigt 05.12. Offen: Rabatthöhe (Vorschlag 30 %) | offen, nicht blockierend |
 | 25 | Inhalte/Recht | Wer prüft fachlich (Hebamme je Land), wer macht die rechtliche Prüfung, Budget dafür | Annahme: kein Kontakt, Budget einplanen; Personen noch suchen |
 | 26 | Funktionen | Ideen aus Liven-Screenshots: I-1 Wachstumskarten-Album, I-2 Kurs verschenken, I-3 Brief ans Baby, I-4 Atemübungen (Phase 2); KI-Begleiter bewusst nicht | erledigt: F-11–F-13 im MVP, I-4 Phase 2, kein KI-Begleiter |
 | 27 | Inhalte | Wer erstellt die Inhalte (ca. 40 Wochen × 5–7 Lektionen, PDFs, Länderfassungen)? Vorschlag: Entwurf aus offiziellen Quellen (BAG, BZgA/familienplanung.de, AT-Gesundheitsportal), Prüfung durch Hebamme | 05.12.: Inhalte schreibt eine Autorin aus Jamals Team. Autorin ist Fachfrau Gesundheit (FaGe) mit BMS, keine Hebamme. Bestätigt 05.12.: Autorin schreibt, freischaffende Hebamme liest blockweise (ca. 10 Wochen) gegen, auf Stundenbasis; Hebamme noch suchen. Redaktionsleitfaden: claude/redaktionsleitfaden.md |
 | 28 | Validierung | Auftrag 1 als testbarer Prototyp für 5–10 Erstgebärende (E-7): Jamal 05.12.: 'wir testen alles selbst'. CPO-Einwand: Selbsttest prüft Technik, nicht ob Erstgebärende sich sicherer fühlen. Vorschlag: zusätzlich kleine geschlossene Beta vor öffentlichem Start | Kompromiss gefragt |
+
+| 29 | Preis | Preis der ganzen Schwangerschaft nach Marktvergleich | erledigt 22.12. (Jamal): Pass 39 CHF / 39 € einmalig, kein Abo |
+| 30 | Sprache | Schreibweise mit ß für Deutschland und Österreich (die App schreibt heute überall "ss") | Vorschlag, offen |
