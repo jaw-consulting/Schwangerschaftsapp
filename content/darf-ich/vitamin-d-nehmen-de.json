@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Vitamin D nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "In Deutschland wird es empfohlen, wenn dir ein Mangel droht, zum Beispiel weil du selten draussen bist, deine Haut bedeckst oder dunkle Haut hast. Frag deine Ärztin, Hebamme oder Apotheke, bevor du etwas nimmst. Zeit im Freien tut auch gut.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Vitamine",
+    "Vitamin-D-Tropfen",
+    "Nahrungsergänzung"
+  ],
+  "land": "DE",
+  "quellen": [
+    {
+      "titel": "Verbraucherzentrale: Welche Nahrungsergänzungen brauchen Schwangere?",
+      "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/jod-folsaeure-eisen-welche-nahrungsergaenzungen-brauchen-schwangere-13324",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

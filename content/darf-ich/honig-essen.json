@@ -11,6 +11,11 @@
   "land": "alle",
   "quellen": [
     {
+      "titel": "BfR: Hinweise für Verbraucher zum Botulismus durch Lebensmittel",
+      "url": "https://www.bfr.bund.de/cm/350/hinweise_fuer_verbraucher_zum_botulismus_durch_lebensmittel.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
       "titel": "Cleveland Clinic: Can I Eat Honey While Breastfeeding?",
       "url": "https://health.clevelandclinic.org/can-i-eat-honey-while-breastfeeding",
       "abgerufenAm": "2026-12-22"
