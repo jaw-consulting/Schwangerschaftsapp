@@ -400,3 +400,9 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 ### Hinweise
 - Die schwangere Person heisst in den Texten "deine Partnerin", "die Mutter" oder "sie". Die App selbst sagt neutral "Mein:e Partner:in ist schwanger". Für die allermeisten passt das. Falls Sprössling auch schwangere Männer ansprechen soll, wäre das ein Produktentscheid (nicht dringend).
 - Die offenen Fachpunkte vorne in der Leseliste (Wehen-Faustregel, Blasensprung, Toxoplasmose-Test, Keuchhusten AT, Autositz-Quelle) gehören zur Gegenlese durch die Hebamme.
+
+**Nachtrag 22.12. (PR 8 1a99449):** Die drei geänderten Lektionen sind ok. P23-1 ergänzt die Auffrischung "ab 60 alle fünf Jahre" (AT, impfen.gv.at), das stimmt mit dem österreichischen Impfplan überein. P24-2 AT nennt zwei Mütter nach § 144 ABGB (Fassung ab 2024). Der Satz lässt jetzt die Bedingungen weg, wie das Kind entstanden ist. Bitte bei der rechtlichen Gegenlese prüfen, ob "verheiratet oder verpartnert genügt" so allgemein stimmt. P32-1 hat nur zusätzliche Quellen.
+
+**Gegenlese-Paket (Texte-zum-Gegenlesen.docx):** Teil A und B decken alle Warnzeichen-Lektionen, die Sicherheits-Lektionen, Notrufnummern, Anlaufstellen und alle Medikamente ab. Nicht in A/B, obwohl ein Fehler dort gefährlich wäre:
+1. **Texte aus dem App-Code** (nicht in `content/`): Notfallseite ("Sofort Hilfe holen …" mit der Liste der Warnzeichen), der Notfall-Hinweis in Warnzeichen-Lektionen, Ruheseite (S-1) und die Texte zum Tod nach der Geburt (F19), der Mehrlinge-Hinweis (S-4), der Frühchen-Hinweis (S-2) und die Nachfrage nach dem Termin bzw. ab 42+0 (A-6). Am wichtigsten ist die Notfallseite.
+2. **"Darf ich …?" mit Sicherheitsbezug, heute in Teil E:** Tauchen, Fliegen (Fristen, Mehrlinge), Lange Auto fahren (Thrombose), Sauna, Auf dem Rücken schlafen, Reiten, Ski fahren, Ballsport/Kampfsport. Diese gehören zu "Weitere Texte, bei denen Sicherheit zählt" in Teil A.
