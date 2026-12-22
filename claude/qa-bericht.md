@@ -528,3 +528,18 @@ Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé
 - Auf der Karte steht "Hol dir Hilfe, wenn …" zuoberst, mit Knopf zur Notfallseite und Notruf je Land (CH/AT "144 oder 112", DE "112"). Darunter folgen "Das kann guttun", "Lieber lassen", Quellen mit Stand und Abrufdatum, die sich in einem neuen Fenster öffnen, sowie "Noch nicht von einer Hebamme geprüft". Keine Prüfnotiz sichtbar.
 - Suchen ändern den Gerätespeicher nicht (D-1), eine unbekannte Karten-Adresse führt zur Wochenseite. Nach S-1 sind Suche und Karten durch die Ruheseite ersetzt.
 - axe ohne Befund, keine Konsolenfehler.
+
+## Prüfung 30 (23.12.2026): PR 18 Wochenseite und Lektion nach Testkunden Runde 1 (426ac93)
+
+**Geprüfter Stand:** PR 18 426ac93 auf main c5b8acf. 218 Tests, tsc und eslint grün. Im Browser bei 320×568 mit SSW 20+0, 21+6, 22+0, 36+6 (dunkel) und 37+0.
+
+**Ergebnis:** Bestanden.
+- Der Entwurf-Hinweis steht auf der Wochenseite einmal. "Notfall" steht oben rechts in der Kopfzeile, "Warnzeichen & Notfall" zusätzlich unten.
+- "Das Baby ist da" fehlt bis 21+6, erscheint ab 22+0 bis 36+6 als Link unten und ab 37+0 als Knopf unter "Lektion starten" (F18, S-2).
+- In der Lektion kann man zurückblättern. Eine beantwortete Frage bleibt mit Rückmeldung beantwortet, und nach dem Neuladen bleibt der weiteste Stand erhalten. Die Anzeige "Lektion 1 von 5 · etwa 1 Minute" ersetzt den Balken.
+- Das neue "?" bei der SSW erklärt "20+0 heisst: 20 Wochen sind vorbei. Jetzt läuft die 21. Woche." Gut verständlich.
+- axe auf der Wochenseite ohne Befund, keine Konsolenfehler. In der Lektion meldet axe bei Wahr/Falsch aria-required-attr (bekannte Web-Eigenheit: aria-checked fehlt im Web, siehe frühere Prüfungen).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-63 | Barrierefreiheit (WCAG 4.1.2) | Der Erklär-Knopf bei der SSW heisst für Vorleseprogramme nur "SSW 20+0". Dass er eine Erklärung auf- und zuklappt, hört man nicht. Soll: Label "SSW 20+0, was heisst das?" mit Zustand aufgeklappt/zugeklappt (accessibilityState expanded). | niedrig |
