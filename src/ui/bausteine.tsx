@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { Pressable, ScrollView, StyleProp, Switch, Text, View, ViewStyle } from "react-native";
+import { ReactNode, Ref } from "react";
+import { Pressable, ScrollView, ScrollViewInstance, StyleProp, Switch, Text, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { APP_NAME } from "../marke";
 import { Zeichen, Symbolname } from "./Bild";
@@ -7,12 +7,12 @@ import { abstand, radius, schrift } from "./stil";
 import { stile, useThema } from "./thema";
 
 /** Grundgerüst einer Seite. `fuss` bleibt unten stehen, damit die Hauptaktion ohne Scrollen erreichbar ist. */
-export function Seite({ children, kopf, fuss, inTabs }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean }) {
+export function Seite({ children, kopf, fuss, inTabs, rolle }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean; /** Zugriff auf die Rollfläche, um an eine Stelle zu springen. */ rolle?: Ref<ScrollViewInstance> }) {
   const s = useStile();
   return (
     <SafeAreaView style={s.seite} edges={[...(kopf ? (["top"] as const) : []), ...(inTabs || fuss ? [] : (["bottom"] as const)), "left", "right"]}>
       {kopf}
-      <ScrollView style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={rolle} style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       {fuss}

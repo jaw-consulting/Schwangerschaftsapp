@@ -43,6 +43,7 @@ describe("Fortschritt", () => {
   test("angefangene Lektion merkt sich den Schritt und vergisst ihn nach Abschluss", () => {
     const f = schrittMerken(LEER, paket[0].id, 3);
     expect(f.angefangen[paket[0].id]).toBe(3);
+    expect(schrittMerken(f, paket[0].id, 1).angefangen[paket[0].id]).toBe(3);
     const fertig = lektionAbschliessen(f, paket[0], paket, am).fortschritt;
     expect(fertig.angefangen[paket[0].id]).toBeUndefined();
     expect(schrittMerken(fertig, paket[0].id, 1)).toBe(fertig);
