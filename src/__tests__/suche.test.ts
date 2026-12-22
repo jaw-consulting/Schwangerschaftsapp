@@ -107,6 +107,7 @@ describe("Testkunden Runde 1 und 2", () => {
     expect(b("kotzen")).toEqual(["Übelkeit und Erbrechen"]);
     expect(b("rücken tut weh")).toEqual(["Rückenschmerzen"]);
     expect(b("wasser in den beinen")).toEqual(["Geschwollene Beine und Füsse"]);
+    expect(b("kann nicht mehr schlafen")).toEqual(["Schlafprobleme"]);
   });
 });
 
@@ -115,11 +116,13 @@ describe("Warnzeichen- und Krisensuche (T-19, T-24, T-25, T-28)", () => {
     "blutung", "Blut", "schmierblutung", "bauchschmerzen", "Fruchtwasser", "weniger Kindsbewegungen", "Sehstörungen", "Wehen",
     "baby bewegt sich nicht", "baby bewegt sich weniger", "starke schmerzen", "starke kopfschmerzen", "brustschmerzen",
     "sterne sehen", "wasser läuft", "hingefallen", "harter bauch", "bauch wird hart", "keine luft",
+    "fruchtblase geplatzt", "baby ist so ruhig", "zwischenblutung", "bauchweh", "bauchkrämpfe", "starke krämpfe", "oberbauchschmerzen",
+    "starkes kopfweh", "schlimme kopfschmerzen", "ohnmächtig", "geschwollenes gesicht", "autounfall", "notfall", "notruf",
   ])("löst aus: %s", (w) => expect(warnung(w)).toBe("notfall"));
-  test.each(["Kaffee", "Sushi", "Rücken", "Wadenkrämpfe", "auf dem bauch schlafen", "bewegung", "blutorange", "blutzucker", "blutabnahme", "kopfschmerzen", "tut weh", "Reisen", "Wehwehchen"])(
+  test.each(["Kaffee", "Sushi", "Rücken", "Wadenkrämpfe", "auf dem bauch schlafen", "bewegung", "blutorange", "blutzucker", "blutabnahme", "kopfschmerzen", "tut weh", "Reisen", "Wehwehchen", "kann nicht mehr schlafen", "Sterne"])(
     "löst nicht aus: %s",
     (w) => expect(warnung(w)).toBeNull(),
   );
-  test.each(["selbstmord", "Suizid", "ich will nicht mehr", "ich will nicht mehr leben", "mich verletzen"])("Krise: %s", (w) => expect(warnung(w)).toBe("krise"));
+  test.each(["selbstmord", "Suizid", "ich will nicht mehr", "ich will nicht mehr leben", "mich verletzen", "sterben", "will sterben", "ich möchte tot sein", "ich kann nicht mehr"])("Krise: %s", (w) => expect(warnung(w)).toBe("krise"));
   test("istWarnzeichenSuche", () => expect(istWarnzeichenSuche("Blutung")).toBe(true));
 });

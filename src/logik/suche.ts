@@ -117,7 +117,7 @@ export function wasHilftSuchen(karten: WasHilft[], text: string, land: Land): Wa
   return liste.filter((k) => passtAuf(woerter, [k.beschwerde, ...k.stichworte].join(" ")));
 }
 
-const HILFE_FUELLWOERTER = new Set(["was", "hilft", "bei", "gegen", "habe", "hab", "tun"]);
+const HILFE_FUELLWOERTER = new Set(["was", "hilft", "bei", "gegen", "habe", "hab", "tun", "nicht", "mehr", "gut", "kaum"]);
 
 export function suchen(eintraege: DarfIch[], text: string, land: Land): DarfIch[] {
   const passend = eintraege.filter((e) => e.land === "alle" || e.land === land);
@@ -200,13 +200,21 @@ export function haeufigGefragt(liste: DarfIch[]): DarfIch[] {
  * den Notfall-Hinweis, nie "kein Eintrag". Keine Deutung, nur der Hinweis. Im Zweifel lieber ein Fehlalarm als
  * eine Lücke. Entwurf: Die Liste liest die Hebamme mit (dev-fragen F21).
  */
-const WARN_WORTANFAENGE = ["blutung", "blutet", "bluten", "blutig", "schmierblut", "bauchschmerz", "unterleib", "brustschmerz", "fruchtwasser", "blasensprung", "kindsbewegung", "sehstoerung", "flimmer", "wehen", "kontraktion", "ohnmacht", "bewusstlos", "atemnot", "krampfanfall", "hingefallen", "gestuerzt", "sturz", "unfall"];
+const WARN_WORTANFAENGE = ["blutung", "blutet", "bluten", "blutig", "schmierblut", "bauchschmerz", "bauchweh", "bauchkraempf", "oberbauch", "unterleib", "brustschmerz", "fruchtwasser", "fruchtblase", "blasensprung", "kindsbewegung", "sehstoerung", "flimmer", "wehen", "kontraktion", "ohnmacht", "ohnmaechtig", "bewusstlos", "atemnot", "krampfanfall", "hingefallen", "gestuerzt", "sturz", "unfall", "notfall", "notruf"];
+/** Wortenden für Zusammensetzungen: "Zwischenblutung", "Autounfall", "Oberbauchschmerzen" (T-24). */
+const WARN_WORTENDEN = ["blutung", "blutungen", "unfall", "bauchschmerz", "bauchschmerzen", "bauchkraempfe"];
 /** "Blut" allein ist ein Warnzeichen, "Blutorange" oder "Blutzucker" nicht. */
 const BLUT_ALLTAG = ["blutorange", "blutzucker", "blutabnahme", "blutdruck", "blutgruppe", "blutwert", "blutbild", "blutwurst", "blutspende"];
 /** Wortgruppen: alle Teile müssen vorkommen (als Wortanfang). */
 const WARN_GRUPPEN = [
   ["stark", "schmerz"],
   ["stark", "kopfschmerz"],
+  ["stark", "kopfweh"],
+  ["stark", "kraempf"],
+  ["schlimm", "schmerz"],
+  ["schlimm", "kopfschmerz"],
+  ["baby", "ruhig"],
+  ["geschwollen", "gesicht"],
   ["bewegt", "nicht"],
   ["bewegt", "weniger"],
   ["bewegt", "kaum"],
@@ -226,17 +234,20 @@ const WARN_GRUPPEN = [
 ];
 
 /** Suchen, bei denen die Krisennummer des Landes zuoberst steht (T-28). Entwurf für die Fachprüfung (F21). */
-const KRISE_WORTANFAENGE = ["selbstmord", "suizid", "umbringen", "ritzen", "lebensmued"];
+const KRISE_WORTANFAENGE = ["selbstmord", "suizid", "umbringen", "ritzen", "lebensmued", "sterben"];
 const KRISE_GRUPPEN = [
   ["nicht", "mehr", "leben"],
   ["will", "nicht", "mehr"],
   ["mir", "etwas", "antun"],
   ["mir", "was", "antun"],
   ["mich", "verletzen"],
+  ["tot", "sein"],
 ];
+/** Genau diese Sätze (ohne weiteres Wort): "ich kann nicht mehr" ja, "kann nicht mehr schlafen" nicht. */
+const KRISE_GENAU = ["ich kann nicht mehr", "kann nicht mehr", "ich mag nicht mehr", "ich will sterben"];
 
-function trifftAuf(woerter: string[], anfaenge: string[], gruppen: string[][]): boolean {
-  if (woerter.some((w) => anfaenge.some((a) => w.startsWith(a)))) return true;
+function trifftAuf(woerter: string[], anfaenge: string[], gruppen: string[][], enden: string[] = []): boolean {
+  if (woerter.some((w) => anfaenge.some((a) => w.startsWith(a)) || enden.some((e) => w.length > e.length && w.endsWith(e)))) return true;
   return gruppen.some((g) => g.every((teil) => woerter.some((w) => w.startsWith(teil))));
 }
 
@@ -245,9 +256,9 @@ export type Warnung = "notfall" | "krise" | null;
 export function warnung(text: string): Warnung {
   const woerter = normalisieren(text).split(" ").filter(Boolean);
   if (!woerter.length) return null;
-  if (trifftAuf(woerter, KRISE_WORTANFAENGE, KRISE_GRUPPEN)) return "krise";
+  if (KRISE_GENAU.includes(woerter.join(" ")) || trifftAuf(woerter, KRISE_WORTANFAENGE, KRISE_GRUPPEN)) return "krise";
   const blut = woerter.some((w) => w.startsWith("blut") && !BLUT_ALLTAG.some((b) => w.startsWith(b)));
-  return blut || trifftAuf(woerter, WARN_WORTANFAENGE, WARN_GRUPPEN) ? "notfall" : null;
+  return blut || trifftAuf(woerter, WARN_WORTANFAENGE, WARN_GRUPPEN, WARN_WORTENDEN) ? "notfall" : null;
 }
 
 export function istWarnzeichenSuche(text: string): boolean {
