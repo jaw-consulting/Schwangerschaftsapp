@@ -543,3 +543,15 @@ Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé
 | # | Spec-Stelle | Ist | Schweregrad |
 |---|---|---|---|
 | Q-63 | Barrierefreiheit (WCAG 4.1.2) | Der Erklär-Knopf bei der SSW heisst für Vorleseprogramme nur "SSW 20+0". Dass er eine Erklärung auf- und zuklappt, hört man nicht. Soll: Label "SSW 20+0, was heisst das?" mit Zustand aufgeklappt/zugeklappt (accessibilityState expanded). | niedrig |
+
+## Prüfung 31 (23.12.2026): PR 19 Wochentexte für Partner:innen (b8d6620)
+
+**Geprüfter Stand:** PR 19 b8d6620 auf main c5b8acf. 255 Tests, tsc und eslint grün. Alle 39 Texte `ueberblickPartner` neben dem bestehenden `ueberblick` gelesen, dazu die 13 geänderten Partner-Lektionen.
+
+**Ergebnis:** Bestanden. Die Fakten sind in allen Wochen gleich wie im bestehenden Text: Grössen, Entwicklung, 200 g pro Woche, 37+0 nicht mehr Frühgeburt, Zuckertest, Ultraschall. Die Vorschläge für die Woche sind konkret, freundlich und drängen nicht (Massage nur "anbieten", Hand auflegen "wenn sie mag"). SSW 10 (Schwindel) stimmt, SSW 35 ("Wird es deutlich ruhiger, ruft sofort …") ebenfalls. In den 13 Lektionen ersetzt "deine Partnerin" das unklare "sie" sauber, ohne Sinnänderung.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-64 | S-5 (CPO 22.12.: regelmässige Wehen vor SSW 37) | SSW 32, beide Fassungen: "Der Bauch kann ab und zu kurz hart werden … Wenn das oft kommt oder in Ruhe nicht nachlässt, ruf(t) die Hebamme oder Ärztin an." Ohne "sofort" und ohne den Bezug zur 37. Woche, anders als die Notfallseite und Lektion 27-3. Vorschlag: "Wird er vor der 37. Woche regelmässig hart, ruf(t) sofort an." | niedrig |
+
+Hinweis: Die Anzeige je Rolle ist noch nicht gebaut. Nach dem Einbau prüfe ich, dass Partner:innen den Partnertext sehen und Schwangere den bisherigen.
