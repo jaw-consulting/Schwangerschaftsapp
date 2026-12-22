@@ -31,5 +31,7 @@
 | 27 | Inhalte | Wer erstellt die Inhalte (ca. 40 Wochen × 5–7 Lektionen, PDFs, Länderfassungen)? Vorschlag: Entwurf aus offiziellen Quellen (BAG, BZgA/familienplanung.de, AT-Gesundheitsportal), Prüfung durch Hebamme | 05.12.: Inhalte schreibt eine Autorin aus Jamals Team. Autorin ist Fachfrau Gesundheit (FaGe) mit BMS, keine Hebamme. Bestätigt 05.12.: Autorin schreibt, freischaffende Hebamme liest blockweise (ca. 10 Wochen) gegen, auf Stundenbasis; Hebamme noch suchen. Redaktionsleitfaden: claude/redaktionsleitfaden.md |
 | 28 | Validierung | Auftrag 1 als testbarer Prototyp für 5–10 Erstgebärende (E-7): Jamal 05.12.: 'wir testen alles selbst'. CPO-Einwand: Selbsttest prüft Technik, nicht ob Erstgebärende sich sicherer fühlen. Vorschlag: zusätzlich kleine geschlossene Beta vor öffentlichem Start | Kompromiss gefragt |
 
-| 29 | Preis | Preis der ganzen Schwangerschaft nach Marktvergleich | erledigt 22.12. (Jamal): Pass 39 CHF / 39 € einmalig, kein Abo |
+| 29 | Preis | Preis der ganzen Schwangerschaft nach Marktvergleich | erledigt 22.12. (Jamal): Jahrespass 39 CHF / 39 €, 12 Monate ab Kauf, kein Abo |
 | 30 | Sprache | Schreibweise mit ß für Deutschland und Österreich (die App schreibt heute überall "ss"), ebenso Schweizer Wörter wie "Velo" | Vorschlag, offen |
+| 31 | Preis | Was bleibt nach Ablauf des Jahrespasses offen? Vorschlag CPO: Kurs endet; Album, eigene Einträge, Urkunde, Datenexport, Gratis-Teil, Notfallseite und Ruheseite bleiben | offen, bei Jamal |
+| 32 | Preis/Sonderfälle | S-1 erlaubt, den bezahlten Kurs bei einer neuen Schwangerschaft wieder zu nutzen. Mit dem Jahrespass kann er dann abgelaufen sein. Vorschlag: neue 12 Monate gratis | offen, bei Jamal |

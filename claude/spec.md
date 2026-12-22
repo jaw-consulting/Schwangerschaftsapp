@@ -82,11 +82,13 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 
 ## 8. Preis — bestätigt (05.12.2026, Pass 39 am 22.12.2026); offen: Rabatthöhe Zusatzkurse
 Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.
-**Entscheid Jamal (22.12.):** Ein Einmalkauf für die ganze Schwangerschaft, 39 CHF bzw. 39 €. Kein Abo. Ersetzt die Vorgabe vom 04.12. (Abo 12.90/Monat, Pass 79). Zusätzliche Kurse ("DLC") bleiben Einmalkäufe. Grundlage: Marktvergleich in "Verkaufsauftritt Sprössling" (https://claude.ai/artifact/Deb87GAQP24gwey1NFqCuc).
+**Entscheid Jamal (22.12.):** Ein Jahrespass, 39 CHF bzw. 39 €, einmal bezahlt. Der Kurs gehört einem nicht für immer. Kein Abo. Ersetzt die Vorgabe vom 04.12. (Abo 12.90/Monat, Pass 79). Zusätzliche Kurse ("DLC") bleiben Einmalkäufe. Grundlage: Marktvergleich in "Verkaufsauftritt Sprössling" (https://claude.ai/artifact/Deb87GAQP24gwey1NFqCuc).
 - **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete. Von Anfang an klar sichtbar, was kostet. (bestätigt 05.12.)
-- **P-2 Schwangerschafts-Pass:** 39 CHF bzw. 39 € (DE/AT), einmalig, für die ganze Schwangerschaft. Inhalt: Schwangerschaftskurs Kugelzeit komplett inkl. Partner:in und alle Funktionen. (bestätigt 22.12.)
+- **P-2 Schwangerschafts-Pass (Jahrespass):** 39 CHF bzw. 39 € (DE/AT), einmal bezahlt, gültig 12 Monate ab Kauf. Keine automatische Verlängerung (folgt aus "kein Abo"). Das reicht auch bei einem Kauf in SSW 4 über die Geburt hinaus. Inhalt: Schwangerschaftskurs Kugelzeit komplett inkl. Partner:in und alle Funktionen. (bestätigt 22.12.)
 - **P-3 DLC-Kurse:** Einmalkauf je Kurs (Wochenbett/Rückbildung, Erziehung, Ernährung ...). Auch ohne Pass kaufbar, für Käufer:innen des Passes und Absolvent:innen vergünstigt. (bestätigt 05.12., Rabatthöhe offen; "Abonnent:innen" am 22.12. auf den Pass übertragen)
 - **P-4 Abo:** entfällt (Entscheid 22.12.).
+- **P-7 Laufzeit zeigen:** Vor dem Kauf steht gut sichtbar "12 Monate ab Kauf, verlängert sich nicht automatisch". Nie "für immer" oder "unbegrenzt" schreiben. Umsetzung: bei Apple ein nicht verlängerbares Abonnement (die App berechnet das Ablaufdatum selbst und muss Käufe wiederherstellen können), bei Google voraussichtlich ein Prepaid-Tarif, da die Miete bei Google höchstens 60 Tage dauert.
+- **P-8 Nach Ablauf (Vorschlag, noch nicht bestätigt):** siehe offene Punkte 31 und 32.
 - **P-5 Zahlung:** Apple/Google In-App-Kauf (15 % im Small-Business-Programm, sonst 30 %).
 - **P-6 Später prüfen:** Kostenübernahme durch Krankenkassen (wie keleya).
 - CPO-Hinweis: Bei 39 statt 79 braucht es gut doppelt so viele Käufe für denselben Umsatz. Preis im ersten Nutzertest abfragen. Vor dem Kauf klar zeigen, was der Pass enthält und dass Folgekurse extra kosten.
