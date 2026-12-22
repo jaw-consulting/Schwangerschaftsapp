@@ -15,6 +15,7 @@ export function datenExport(
   namen: { land: string; lektion: (id: string) => string | undefined; app: string },
   erstelltAm: Date,
   briefe: BriefEintrag[] = [],
+  fruehere: { abgelegtAm: string; eintraege: BriefEintrag[] }[] = [],
 ): string {
   // Ortszeit des Geräts, nicht UTC (QA Q-35).
   const datum = (iso: string) => alsText(heute(new Date(iso)));
@@ -42,6 +43,10 @@ export function datenExport(
   if (f.karten.length) zeilen.push("", "Wachstumskarten", `- SSW ${[...f.karten].sort((a, b) => a - b).join(", ")}`);
 
   zeilen.push(...briefExportZeilen(briefe, datum));
+  for (const a of fruehere) {
+    const z = briefExportZeilen(a.eintraege, datum);
+    if (z.length) zeilen.push("", `Frühere Einträge (abgelegt am ${datum(a.abgelegtAm)})`, ...z.slice(2));
+  }
 
   const maschinenlesbar = {
     format: "sproessling-export-1",
@@ -50,6 +55,7 @@ export function datenExport(
     erinnerung: e,
     fortschritt: { lektionen: f.lektionen, angefangen: f.angefangen, karten: f.karten, abzeichen: f.abzeichen },
     briefe: [...briefe].sort((a, b) => a.woche - b.woche),
+    fruehereBriefe: fruehere.map((a) => ({ abgelegtAm: a.abgelegtAm, eintraege: [...a.eintraege].sort((x, y) => x.woche - y.woche) })),
   };
   zeilen.push("", "Dieselben Daten maschinenlesbar (JSON):", JSON.stringify(maschinenlesbar));
   return zeilen.join("\n");

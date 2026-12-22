@@ -6,7 +6,7 @@ import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import { einstiegswoche } from "../logik/schwangerschaft";
 import { BriefEintrag, briefBereinigen } from "../logik/brief";
-import { briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
+import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
   AbzeichenId,
   Ereignisse,
@@ -46,6 +46,10 @@ type ProfilWert = {
   mehrlingeAendern(ja: boolean): Promise<void>;
   landRolleAendern(land: Land, rolle: Rolle): Promise<void>;
   datenLoeschen(): Promise<void>;
+  /** F22.1: neu beginnen, die Einträge ans Baby wandern ins Archiv "Frühere Einträge". */
+  neuBeginnenMitEintraegen(): Promise<void>;
+  fruehere: BriefArchiv[];
+  fruehereLoeschen(nr: number): Promise<void>;
   /** S-1: Schwangerschaft beendet. Daten bleiben, bis die Person etwas anderes wählt. */
   schwangerschaftBeenden(): Promise<void>;
   /** Testkunden T-16: ein versehentlich bestätigtes Ende zurücknehmen. Alles andere bleibt, wie es war. */
@@ -71,6 +75,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [fortschritt, setFortschritt] = useState<Fortschritt>(LEER);
   const [erinnerung, setErinnerung] = useState<Erinnerung>(ERINNERUNG_AUS);
   const [briefe, setBriefe] = useState<BriefEintrag[]>([]);
+  const [fruehere, setFruehere] = useState<BriefArchiv[]>([]);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
@@ -82,9 +87,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt),
           geraeteSpeicher.lesen(ERINNERUNG_SCHLUESSEL).then(deserialisiereErinnerung),
           briefeLaden(geraeteSpeicher).catch(() => [] as BriefEintrag[]),
+          archivLaden(geraeteSpeicher).catch(() => [] as BriefArchiv[]),
         ]),
       )
-      .then(([p, f, e, b]) => {
+      .then(([p, f, e, b, a]) => {
+        setFruehere(a);
         setProfil(p);
         setErinnerung(e);
         setBriefe(b);
@@ -234,9 +241,28 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
     setErinnerung(ERINNERUNG_AUS);
     setBriefe([]);
+    setFruehere([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
+  }, []);
+
+  const neuBeginnenMitEintraegen = useCallback(async () => {
+    // Erst ablegen und prüfen (wirft bei Problemen, dann bleibt alles wie es war), danach den Rest löschen.
+    await briefeArchivieren(geraeteSpeicher, briefe, profil?.beendetAm ?? null, new Date());
+    await benachrichtigungen.allesAbsagen().catch(() => {});
+    await allesLoeschen(geraeteSpeicher, fortschrittSpeicher, { archivBehalten: true });
+    setFruehere(await archivLaden(geraeteSpeicher).catch(() => [] as BriefArchiv[]));
+    setErinnerung(ERINNERUNG_AUS);
+    setBriefe([]);
+    aktuell.current = LEER;
+    setFortschritt(LEER);
+    setProfil(null);
+  }, [briefe, profil]);
+
+  const fruehereLoeschen = useCallback(async (nr: number) => {
+    await archivLoeschen(geraeteSpeicher, nr);
+    setFruehere((alt) => alt.filter((a) => a.nr !== nr));
   }, []);
 
   const lektionSchritt = useCallback(
@@ -269,8 +295,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

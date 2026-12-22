@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
+import { rollenText } from "../logik/rolle";
 import { Absatz, Auswahl, Knopf, Seite } from "../ui/bausteine";
 import { abstand } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
@@ -38,8 +39,8 @@ export default function LandRolleAendern() {
         <Text style={text.betont}>Wer bist du?</Text>
         <Auswahl<Rolle>
           optionen={[
-            { wert: "schwanger", titel: "Ich bin schwanger" },
-            { wert: "partner", titel: "Mein:e Partner:in ist schwanger" },
+            { wert: "schwanger", titel: rollenText("schwanger", !!profil.geburt) },
+            { wert: "partner", titel: rollenText("partner", !!profil.geburt) },
           ]}
           wert={rolle}
           onWahl={setRolle}

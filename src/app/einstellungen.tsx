@@ -10,6 +10,7 @@ import { endeEintrag, geburtTexte, verlustTexte } from "../logik/texte";
 import { APP_NAME } from "../marke";
 import { Absatz, Karte, Knopf, Listenzeile, Schalter, Seite } from "../ui/bausteine";
 import { abstand } from "../ui/stil";
+import { rollenText } from "../logik/rolle";
 import { useDatenExport } from "../ui/datenExport";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { stile, useThema } from "../ui/thema";
@@ -17,7 +18,7 @@ import { stile, useThema } from "../ui/thema";
 export default function Einstellungen() {
   const { farben } = useThema();
   const s = useStile();
-  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern, briefe } = useProfil();
+  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern, briefe, fruehere } = useProfil();
   const exportieren = useDatenExport();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
@@ -31,7 +32,7 @@ export default function Einstellungen() {
     Alert.alert(
       "Alle Daten löschen?",
       `Land, Rolle, Geburtstermin, Erinnerungen und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.${
-        briefe.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : ""
+        briefe.length || fruehere.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht, auch frühere. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : ""
       }`,
       [
         { text: "Abbrechen", style: "cancel" },
@@ -58,7 +59,7 @@ export default function Einstellungen() {
         <View style={s.linie} />
         <Listenzeile titel="Land" wert={landinfo(inhalte, profil.land).name} onPress={() => router.push("/land-rolle")} />
         <View style={s.linie} />
-        <Listenzeile titel="Rolle" wert={profil.rolle === "schwanger" ? "Ich bin schwanger" : "Mein:e Partner:in ist schwanger"} onPress={() => router.push("/land-rolle")} />
+        <Listenzeile titel="Rolle" wert={rollenText(profil.rolle, !!profil.geburt)} onPress={() => router.push("/land-rolle")} />
         <View style={s.linie} />
         <Schalter titel="Wochenfakten auch zum Vater" an={profil.vaterFakten} onAenderung={vaterFaktenUmschalten} />
         <View style={s.linie} />
@@ -81,6 +82,13 @@ export default function Einstellungen() {
         <Listenzeile titel="Warnzeichen & Notfall" farbe={farben.notfall} onPress={() => router.push("/notfall")} />
         <View style={s.linie} />
         <Listenzeile titel="Datenschutz" onPress={() => router.push("/datenschutz")} />
+        {/* F22.1: unauffällig, nur wenn es abgelegte Einträge gibt. */}
+        {fruehere.length > 0 && (
+          <>
+            <View style={s.linie} />
+            <Listenzeile titel="Frühere Einträge" onPress={() => router.push("/brief/frueher")} />
+          </>
+        )}
         <View style={s.linie} />
         <Listenzeile titel="Meine Daten exportieren" onPress={exportieren ?? undefined} />
         <View style={s.linie} />
