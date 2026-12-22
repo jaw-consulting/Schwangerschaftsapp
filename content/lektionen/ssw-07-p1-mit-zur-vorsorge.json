@@ -1,0 +1,61 @@
+{
+  "ssw": 7,
+  "reihenfolge": 1,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Mit zur Vorsorge",
+  "lernziel": "Ich weiss, was ich bei einem Vorsorgetermin beitragen kann.",
+  "karten": [
+    {
+      "text": "Du darfst in der Regel mitkommen, wenn deine Partnerin das möchte. Praxis und Hebamme beantworten auch deine Fragen."
+    },
+    {
+      "text": "Schreibt eure Fragen vorher auf. Vor Ort hörst du mit zu, das hilft beim Erinnern."
+    },
+    {
+      "text": "Nicht jeder Termin passt in deinen Kalender. Fragt, welche ihr am wichtigsten sind. Der erste Ultraschall ist für viele ein besonderer Moment."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wer entscheidet, ob du mitkommst?",
+      "antworten": [
+        "Deine Partnerin",
+        "Die Praxis allein",
+        "Du allein"
+      ],
+      "richtig": 1,
+      "erklaerung": "Es ist ihre Untersuchung. Frag sie, was sie sich wünscht, auch vor Ort."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei der Vorsorge dürfen auch Partnerpersonen Fragen stellen.",
+      "wahr": true,
+      "erklaerung": "Praxen und Hebammen beantworten auch die Fragen der Begleitperson."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer nicht an jeden Termin mitkommt, ist nicht richtig dabei.",
+      "wahr": false,
+      "erklaerung": "Es zählt nicht jeder einzelne Termin. Du kannst dir danach alles in Ruhe erzählen lassen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Vorsorge zur Sicherheit",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

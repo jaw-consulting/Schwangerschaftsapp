@@ -1,0 +1,61 @@
+{
+  "ssw": 24,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "AT",
+  "titel": "Vor dem Gesetz Eltern werden",
+  "lernziel": "Ich weiss, wie ich in Österreich rechtlich Elternteil werde.",
+  "karten": [
+    {
+      "text": "Seid ihr nicht verheiratet, braucht es ein Anerkenntnis der Vaterschaft, zum Beispiel beim Standesamt. Meist macht man das nach der Geburt, grundsätzlich geht es auch vorher."
+    },
+    {
+      "text": "Dort könnt ihr auch die gemeinsame Obsorge regeln. So heisst in Österreich das Sorgerecht."
+    },
+    {
+      "text": "Seid ihr zwei Frauen und verheiratet oder verpartnert, bist du ab der Geburt vor dem Gesetz Elternteil. Sonst kannst du die Elternschaft anerkennen, auch schon vorher. Das Standesamt sagt euch, was ihr braucht."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie heisst das Sorgerecht in Österreich?",
+      "antworten": [
+        "Vormundschaft",
+        "Patenschaft",
+        "Obsorge"
+      ],
+      "richtig": 3,
+      "erklaerung": "Verheiratete Eltern haben sie gemeinsam. Unverheiratete können sie beim Standesamt gemeinsam erklären."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Anerkenntnis ist erst nach der Geburt möglich.",
+      "wahr": false,
+      "erklaerung": "Grundsätzlich geht es auch vorher. Fragt beim Standesamt nach dem Ablauf."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ihr könnt beides beim Standesamt klären.",
+      "wahr": true,
+      "erklaerung": "Fragt vor dem Termin, welche Dokumente nötig sind."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "oesterreich.gv.at: Vaterschaftsanerkenntnis",
+      "url": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/1/Seite.082400",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "RIS: § 144 ABGB, Abstammung vom Vater und vom anderen Elternteil",
+      "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258355/NOR40258355.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

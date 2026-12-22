@@ -1,0 +1,61 @@
+{
+  "ssw": 37,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Bereit, ohne zu drängen",
+  "lernziel": "Ich weiss, wie ich in den letzten Wochen bereit bin.",
+  "karten": [
+    {
+      "text": "Ab jetzt kann es jederzeit losgehen. Vielleicht dauert es auch noch Wochen. Beides ist normal."
+    },
+    {
+      "text": "Lass das Handy laut, tank den Wagen, sag im Betrieb Bescheid, dass du plötzlich weg sein kannst. Plane keine weiten Reisen."
+    },
+    {
+      "text": "Zeichen, dass es bald losgeht: Druck nach unten, Ziehen im Rücken, unregelmässige Vorwehen. Frag nicht jede Stunde nach. Ein Spaziergang zu zweit hilft mehr."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was hilft ihr jetzt am meisten?",
+      "antworten": [
+        "Stündlich fragen, ob es losgeht",
+        "Ruhige, schöne Stunden",
+        "Ein grosses Umbauprojekt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Kraft sammeln ist die beste Vorbereitung, für euch beide."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ab jetzt musst du immer zu Hause sein.",
+      "wahr": false,
+      "erklaerung": "Es reicht, wenn du gut erreichbar bist und rasch zurückkommen kannst."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Im Betrieb eine Vertretung abmachen",
+      "okay": true,
+      "erklaerung": "Dann kannst du losgehen, ohne noch vieles erklären zu müssen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie verläuft eine Geburt?",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wie-verlaeuft-eine-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 37. bis 40. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/37-bis-40-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

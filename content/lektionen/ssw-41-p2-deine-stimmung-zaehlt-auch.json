@@ -1,0 +1,61 @@
+{
+  "ssw": 41,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Deine Stimmung zählt auch",
+  "lernziel": "Ich weiss, woran ich merke, dass ich selbst Hilfe brauche.",
+  "karten": [
+    {
+      "text": "Nach der Geburt geraten auch viele Väter in ein Tief, etwa jeder zehnte bis fünfte. Für andere Partnerpersonen ist es noch kaum erforscht, treffen kann es sie genauso."
+    },
+    {
+      "text": "Achte auf dich: Bist du ständig gereizt, erschöpft, ohne Freude? Kommst du nicht zur Ruhe, auch wenn das Baby schläft?"
+    },
+    {
+      "text": "Hält das an, hol dir Hilfe bei der Hausärztin oder einer Beratungsstelle. Damit tust du auch deiner Familie etwas Gutes."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nur Mütter können nach der Geburt in ein Tief geraten.",
+      "wahr": false,
+      "erklaerung": "Es trifft auch andere Eltern. Darüber zu reden ist der erste Schritt."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was kann dich entlasten?",
+      "antworten": [
+        "Alles allein schaffen",
+        "Weniger schlafen",
+        "Reden und Pausen einplanen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Auch ein Gespräch über die Geburt hilft, wenn dich etwas daran nicht loslässt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit der Hebamme kannst du auch über dich reden.",
+      "wahr": true,
+      "erklaerung": "Sie ist für die ganze Familie da und kennt gute Anlaufstellen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Stress und Stimmungstiefs nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/vaeter-und-co-muetter-stress-und-stimmungstiefs-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wochenbett-Betreuung durch die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/hebammen-nachsorge/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

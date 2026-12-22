@@ -1,0 +1,61 @@
+{
+  "ssw": 39,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Babyblues oder mehr?",
+  "lernziel": "Ich weiss, wie ich sie nach der Geburt seelisch unterstütze.",
+  "karten": [
+    {
+      "text": "In den ersten Tagen nach der Geburt weinen viele Mütter, auch ohne Grund. Das ist der Babyblues. Er geht meist nach Stunden oder Tagen vorbei."
+    },
+    {
+      "text": "Jetzt helfen Ruhe, Essen, Schlaf und ein Mensch, der zuhört. Du musst nichts lösen."
+    },
+    {
+      "text": "Dauert das Tief länger als ein bis zwei Wochen, kann es eine Wochenbettdepression sein. Sie ist behandelbar. Ruf Hebamme oder Ärztin an und geh mit."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Sie weint am dritten Tag und weiss nicht warum. Was hilft?",
+      "antworten": [
+        "„Freu dich doch!“",
+        "Sie allein lassen",
+        "In den Arm nehmen und da sein"
+      ],
+      "richtig": 3,
+      "erklaerung": "Das ist sehr oft der Babyblues. Nähe tut gut, Erklärungen braucht es keine."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Babyblues zeigt, dass sie das Kind nicht liebt.",
+      "wahr": false,
+      "erklaerung": "Vermutlich spielen die Hormone, wenig Schlaf und die neue Lage zusammen. Mit Liebe hat es nichts zu tun."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Wochenbettdepression lässt sich behandeln.",
+      "wahr": true,
+      "erklaerung": "Je früher ihr Hilfe holt, desto besser. Du darfst den ersten Anruf machen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Baby-Blues",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/baby-blues/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wochenbett-Depression",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/wochenbett-depression/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

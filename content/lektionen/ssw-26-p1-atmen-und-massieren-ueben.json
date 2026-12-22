@@ -1,0 +1,61 @@
+{
+  "ssw": 26,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Atmen und massieren üben",
+  "lernziel": "Ich weiss, wie ich ihr bei Wehen beistehen kann.",
+  "karten": [
+    {
+      "text": "Ruhiges Atmen hilft vielen durch die Wehen: langsam ein, noch langsamer aus. Atme mit, dann fällt es leichter, den Rhythmus zu halten."
+    },
+    {
+      "text": "Übt auch Berührungen. Vielleicht mag sie eine warme Hand am unteren Rücken, vielleicht kräftigen Druck, vielleicht gar nichts."
+    },
+    {
+      "text": "Macht ein Zeichen für „Hör bitte auf“ ab. Während der Geburt kann sich von Minute zu Minute ändern, was guttut."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie atmet ihr zusammen?",
+      "antworten": [
+        "Schnell und flach",
+        "Langsam ein, länger aus",
+        "Möglichst lange anhalten"
+      ],
+      "richtig": 2,
+      "erklaerung": "Langes Ausatmen hilft beim Loslassen und spart Kraft."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Sie schiebt deine Hand weg. Du machst etwas falsch.",
+      "wahr": false,
+      "erklaerung": "Bei Wehen ändern sich Bedürfnisse schnell. Bleib da und frag später wieder."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Vor der Geburt ein paarmal zusammen üben",
+      "okay": true,
+      "erklaerung": "Was ihr kennt, fällt euch im Ernstfall leichter ein. Ein paar Minuten am Abend reichen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie sich Wehenschmerzen lindern lassen",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

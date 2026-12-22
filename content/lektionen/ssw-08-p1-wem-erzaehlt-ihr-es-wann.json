@@ -1,0 +1,61 @@
+{
+  "ssw": 8,
+  "reihenfolge": 1,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wem erzählt ihr es wann?",
+  "lernziel": "Ich weiss, dass wir gemeinsam entscheiden, wer es wann erfährt.",
+  "karten": [
+    {
+      "text": "Manche erzählen es sofort, andere warten bis nach der 12. Woche. Richtig ist, was für euch beide stimmt."
+    },
+    {
+      "text": "Sprecht ab, wer es wann erfährt. Sie trägt das Kind, darum hat ihr Wunsch besonderes Gewicht."
+    },
+    {
+      "text": "Such dir trotzdem jemanden zum Reden, wenn du es brauchst. Fragt euch beide: Wen hätten wir gern an unserer Seite, auch wenn es schwierig wird?"
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Vor der 12. Woche darf es niemand wissen.",
+      "wahr": false,
+      "erklaerung": "Eine solche Regel gibt es nicht. Ihr entscheidet, wem ihr es wann sagt."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Deine Eltern fragen direkt nach. Was hilft?",
+      "antworten": [
+        "Es schnell bestätigen",
+        "Das Thema deiner Partnerin überlassen",
+        "Vorher abmachen, was ihr dann sagt"
+      ],
+      "richtig": 3,
+      "erklaerung": "Mit einem abgemachten Satz kommt niemand von euch in Verlegenheit."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch du darfst jemanden haben, dem du dich anvertraust.",
+      "wahr": true,
+      "erklaerung": "Auch für dich ist das eine neue Zeit. Sprecht kurz ab, wem du es erzählst."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 9. bis 12. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

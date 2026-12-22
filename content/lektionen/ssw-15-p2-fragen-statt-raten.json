@@ -1,0 +1,56 @@
+{
+  "ssw": 15,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Fragen statt raten",
+  "lernziel": "Ich weiss, wie gute Fragen Streit vorbeugen.",
+  "karten": [
+    {
+      "text": "Was für die eine eine Hilfe ist, fühlt sich für die andere wie Einmischung an. Von aussen ist das schwer zu erkennen."
+    },
+    {
+      "text": "Frag darum offen: „Möchtest du einen Rat, oder soll ich einfach zuhören?“ Oder: „Was kann ich dir heute abnehmen?“"
+    },
+    {
+      "text": "Sag auch, was du brauchst. „Ich brauche heute eine Stunde für mich“ ist klarer als schlechte Laune."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Sie erzählt von einem schlechten Tag. Womit fängst du an?",
+      "antworten": [
+        "Mit drei Lösungen",
+        "Mit einem Vergleich",
+        "Mit Zuhören und Nachfragen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Viele möchten zuerst gehört werden. Lösungen dürfen danach kommen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Gute Partnerpersonen merken von selbst, was sie braucht.",
+      "wahr": false,
+      "erklaerung": "Niemand kann Gedanken lesen. Fragen zeigt, dass es dir wichtig ist."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch du darfst sagen, was du brauchst.",
+      "wahr": true,
+      "erklaerung": "Klare Worte beugen Missverständnissen vor, auf beiden Seiten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

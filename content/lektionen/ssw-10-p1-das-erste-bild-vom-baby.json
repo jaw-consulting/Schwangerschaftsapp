@@ -1,0 +1,66 @@
+{
+  "ssw": 10,
+  "reihenfolge": 1,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Das erste Bild vom Baby",
+  "lernziel": "Ich weiss, was beim ersten grossen Ultraschall passiert.",
+  "karten": [
+    {
+      "text": "Zwischen der 8. und 16. Woche steht meist der erste grosse Ultraschall an. Der genaue Zeitpunkt ist je Land verschieden."
+    },
+    {
+      "text": "Man schaut, ob das Herz schlägt, wie gross das Baby ist und ob es eines ist oder mehrere. Damit lässt sich der Termin genauer bestimmen."
+    },
+    {
+      "text": "Viele spüren hier zum ersten Mal: Das ist echt. Vielleicht kommen dir die Tränen, vielleicht bist du ganz ruhig. Beides ist in Ordnung."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was wird beim ersten grossen Ultraschall gemessen?",
+      "antworten": [
+        "Die Grösse des Babys",
+        "Die Augenfarbe",
+        "Das genaue Geburtsgewicht"
+      ],
+      "richtig": 1,
+      "erklaerung": "Aus der Grösse lässt sich abschätzen, wie weit die Schwangerschaft ist."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du musst beim Ultraschall gerührt sein.",
+      "wahr": false,
+      "erklaerung": "Menschen reagieren verschieden. Verbundenheit darf langsam wachsen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Ultraschall sieht man, ob es mehrere Babys sind.",
+      "wahr": true,
+      "erklaerung": "Auch das gehört zu den Dingen, auf die beim ersten Ultraschall geachtet wird."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 9. bis 12. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Vorsorge zur Sicherheit",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

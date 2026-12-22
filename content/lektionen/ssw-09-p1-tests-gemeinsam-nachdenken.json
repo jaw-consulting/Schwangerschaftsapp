@@ -1,0 +1,61 @@
+{
+  "ssw": 9,
+  "reihenfolge": 1,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Tests: gemeinsam nachdenken",
+  "lernziel": "Ich weiss, dass vorgeburtliche Tests freiwillig sind und was wir vorher klären.",
+  "karten": [
+    {
+      "text": "Bald wird deine Partnerin vielleicht gefragt, ob sie Tests auf Veränderungen im Erbgut möchte. Man nennt das Pränataldiagnostik. Diese Tests sind freiwillig."
+    },
+    {
+      "text": "Redet vorher darüber: Wollen wir das Ergebnis wissen? Was würde es für uns bedeuten? Es ist gut, wenn ihr euch Zeit nehmt."
+    },
+    {
+      "text": "Am Ende entscheidet sie, denn die Tests betreffen ihren Körper. Du hilfst, indem du zuhörst, mitdenkst und zur Beratung mitkommst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Alle Schwangeren müssen diese Tests machen.",
+      "wahr": false,
+      "erklaerung": "Sie sind freiwillig. Auch das Recht, etwas nicht zu wissen, gehört dazu."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Welche Frage hilft euch vor einem Test?",
+      "antworten": [
+        "Was machen die meisten?",
+        "Was hätten andere getan?",
+        "Was würde das Ergebnis für uns bedeuten?"
+      ],
+      "richtig": 3,
+      "erklaerung": "So findet ihr heraus, was zu euch passt. Eine Fachperson berät euch vor dem Test."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du darfst zur Beratung mitkommen, wenn sie es möchte.",
+      "wahr": true,
+      "erklaerung": "Zu zweit hört ihr mehr und könnt danach besser darüber reden."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 9. bis 12. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BAG: Faktenblatt Pränatal-Screening für Trisomie",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/mN41zLpWu2b4/faktenblatt-pr%C3%A4natal-screening-f%C3%BCr-trisomie.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

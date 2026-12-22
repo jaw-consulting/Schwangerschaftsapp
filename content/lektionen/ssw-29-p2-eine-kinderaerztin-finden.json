@@ -1,0 +1,56 @@
+{
+  "ssw": 29,
+  "reihenfolge": 2,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Eine Kinderärztin finden",
+  "lernziel": "Ich weiss, warum wir uns früh um eine Kinderarztpraxis kümmern.",
+  "karten": [
+    {
+      "text": "Nach der Geburt wird das Baby mehrmals untersucht. In der Klinik geschieht das vor Ort, später in einer Kinderarztpraxis."
+    },
+    {
+      "text": "Viele Praxen sind voll. Ruf darum schon vor der Geburt an und frag, ob sie Neugeborene aufnehmen."
+    },
+    {
+      "text": "Geht ihr kurz nach der Geburt nach Hause, braucht ihr die Praxis und eine Hebamme von Anfang an. Das ist eine gute Aufgabe für dich."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann rufst du in der Kinderarztpraxis an?",
+      "antworten": [
+        "Wenn das Baby krank ist",
+        "Nach dem Wochenbett",
+        "Schon vor der Geburt"
+      ],
+      "richtig": 3,
+      "erklaerung": "Freie Plätze sind oft knapp. Mit einer Zusage im Voraus habt ihr eine Sorge weniger."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Neugeborene wird nur untersucht, wenn es krank ist.",
+      "wahr": false,
+      "erklaerung": "Die ersten Untersuchungen sind für alle Babys gedacht."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du kannst fragen, ob die Praxis Hausbesuche macht.",
+      "wahr": true,
+      "erklaerung": "Nicht jede bietet das an. Gerade in den ersten Tagen ist es angenehm."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Die ersten Tage nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/die-ersten-tage-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

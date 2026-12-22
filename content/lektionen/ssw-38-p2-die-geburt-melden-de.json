@@ -1,0 +1,61 @@
+{
+  "ssw": 38,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "DE",
+  "titel": "Die Geburt melden",
+  "lernziel": "Ich weiss, wie wir in Deutschland die Geburt anmelden.",
+  "karten": [
+    {
+      "text": "In Deutschland muss die Geburt innerhalb einer Woche beim Standesamt am Geburtsort gemeldet sein. Klinik oder Geburtshaus schicken die Bescheinigung meist direkt hin."
+    },
+    {
+      "text": "Nach einer Hausgeburt bringt ihr die Bescheinigung der Hebamme selbst vorbei. Das kannst du übernehmen. Schau vorher auf der Website, welche Dokumente nötig sind."
+    },
+    {
+      "text": "Mit der Geburtsurkunde geht es weiter: Elterngeld, Kindergeld und Krankenkasse. Bereite die Anträge jetzt schon vor."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie viel Zeit habt ihr für die Meldung?",
+      "antworten": [
+        "Einen Tag",
+        "Eine Woche",
+        "Drei Monate"
+      ],
+      "richtig": 2,
+      "erklaerung": "Die Klinik nimmt euch viel ab. Den Namen teilt ihr dort mit."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für den Antrag auf Elterngeld braucht ihr die Geburtsurkunde.",
+      "wahr": true,
+      "erklaerung": "Alles andere im Antrag könnt ihr schon vor der Geburt ausfüllen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach einer Hausgeburt meldet das Standesamt sich von selbst.",
+      "wahr": false,
+      "erklaerung": "Dann bringt ihr die Bescheinigung der Hebamme innerhalb einer Woche hin."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal des Bundes: Kind beim Standesamt anmelden",
+      "url": "https://familienportal.de/familienportal/lebenslagen/schwangerschaft-geburt/anmeldung-standesamt/anmeldung-kind-standesamt--190402",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 33. bis 36. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/33-bis-36-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

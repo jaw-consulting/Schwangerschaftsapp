@@ -1,0 +1,56 @@
+{
+  "ssw": 33,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Kopf oder Po voran?",
+  "lernziel": "Ich weiss, was es heisst, wenn das Baby noch sitzt.",
+  "karten": [
+    {
+      "text": "Die meisten Babys drehen sich in den nächsten Wochen mit dem Kopf nach unten. Einige sitzen noch mit dem Po voran. Das nennt man Beckenendlage."
+    },
+    {
+      "text": "Es ist noch Zeit. Falls es so bleibt, gibt es mehrere Wege: eine Drehung von aussen in der Klinik, eine vaginale Geburt oder ein Kaiserschnitt."
+    },
+    {
+      "text": "Welcher Weg passt, besprecht ihr mit Fachpersonen. Schreib mit und frag nach Vor- und Nachteilen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Sitzt das Baby jetzt noch, braucht es sicher einen Kaiserschnitt.",
+      "wahr": false,
+      "erklaerung": "Viele drehen sich noch. Und auch danach gibt es mehrere Möglichkeiten."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie viele Babys sitzen kurz vor dem Termin noch mit dem Po voran?",
+      "antworten": [
+        "Etwa die Hälfte",
+        "Drei bis fünf von hundert",
+        "Keines"
+      ],
+      "richtig": 2,
+      "erklaerung": "Die Beckenendlage ist selten, kommt aber regelmässig vor. Kliniken kennen sich damit aus."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Sie hat etwas falsch gemacht, wenn sich das Baby nicht dreht.",
+      "wahr": false,
+      "erklaerung": "Warum ein Baby sitzen bleibt, lässt sich oft nicht sagen. Schuld hat niemand."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Beckenendlage",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/beckenendlage/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

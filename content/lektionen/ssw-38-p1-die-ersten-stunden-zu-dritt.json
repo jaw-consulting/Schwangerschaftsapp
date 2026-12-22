@@ -1,0 +1,66 @@
+{
+  "ssw": 38,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Die ersten Stunden zu dritt",
+  "lernziel": "Ich weiss, was direkt nach der Geburt passiert.",
+  "karten": [
+    {
+      "text": "Das Baby kommt meist gleich auf den Bauch der Mutter. Die Hebamme schaut, ob es beiden gut geht. Das Baby wird bald ein erstes Mal untersucht."
+    },
+    {
+      "text": "Vielleicht weinst du, vielleicht fühlst du erst einmal wenig. Beides kommt vor. Du musst jetzt nichts leisten."
+    },
+    {
+      "text": "Haltet die Zeit ruhig. Nachrichten können warten. Frag, ob du im Zimmer schlafen kannst und was das kostet."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Liebe zum Kind muss sofort da sein.",
+      "wahr": false,
+      "erklaerung": "Bei manchen ist sie in der ersten Sekunde da, bei anderen wächst sie in Tagen und Wochen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hat in den ersten Stunden Vorrang?",
+      "antworten": [
+        "Ruhe und Nähe",
+        "Fotos für alle",
+        "Besuch von Freunden"
+      ],
+      "richtig": 1,
+      "erklaerung": "Diese Stunden kommen nicht wieder. Die Welt erfährt es früh genug."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Baby wird bald nach der Geburt zum ersten Mal untersucht.",
+      "wahr": true,
+      "erklaerung": "Man prüft, wie es die Geburt überstanden hat. Meist kannst du dabei zuschauen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Die ersten Tage nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/die-ersten-tage-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Zu wenig Zuneigung für das Kind?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/wochenbett-zu-wenig-zuneigung-fuer-das-kind/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,66 @@
+{
+  "ssw": 35,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Haut an Haut",
+  "lernziel": "Ich weiss, warum Hautkontakt auch mit mir wertvoll ist.",
+  "karten": [
+    {
+      "text": "Neugeborene brauchen Wärme und Nähe. Liegt das Baby auf deiner nackten Brust, hört es dein Herz und wird meist ruhiger."
+    },
+    {
+      "text": "Nach der Geburt liegt es zuerst oft bei der Mutter. Braucht sie Pause oder Versorgung, kannst du übernehmen. Sag dem Team vorher, dass du das möchtest."
+    },
+    {
+      "text": "Auch zu Hause geht das: Oberteil aus, Baby in der Windel auf die Brust, Decke darüber. Wirst du müde, leg es in sein Bettchen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hautkontakt funktioniert nur bei der Mutter.",
+      "wahr": false,
+      "erklaerung": "Auch bei dir spürt das Baby Wärme, Herzschlag und Geruch. So lernt es dich kennen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Du wirst beim Kuscheln auf dem Sofa schläfrig. Was ist sicherer?",
+      "antworten": [
+        "Mit dem Baby einschlafen",
+        "Es auf ein Kissen legen",
+        "Es in sein Bettchen legen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Zum Schlafen ist das eigene Bettchen der sicherste Ort."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nähe verwöhnt ein Neugeborenes.",
+      "wahr": false,
+      "erklaerung": "Verlässliche Nähe gibt ihm Sicherheit. Zu viel davon gibt es am Anfang nicht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Känguru-Methode",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/kaenguru-methode/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Zu wenig Zuneigung für das Kind?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/wochenbett-zu-wenig-zuneigung-fuer-das-kind/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Plötzlicher Kindstod",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/ploetzlicher-kindstod/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

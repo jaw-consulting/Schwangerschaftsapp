@@ -1,0 +1,61 @@
+{
+  "ssw": 34,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Das Wochenbett vorbereiten",
+  "lernziel": "Ich weiss, was ich zu Hause vor der Geburt erledige.",
+  "karten": [
+    {
+      "text": "Koch vor und frier ein. Füll den Vorrat mit Dingen, die schnell gehen. In den ersten Wochen ist jede fertige Mahlzeit Gold wert."
+    },
+    {
+      "text": "Kauf jetzt ein, was ihr gleich braucht: Windeln, grosse Binden für die Mutter, Pflegesachen, Fläschchen, falls ihr sie nutzen wollt."
+    },
+    {
+      "text": "Regelt den Besuch. Wer darf früh kommen, wer später? Gute Gäste bleiben kurz und bringen etwas zu essen mit."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Suppen und Aufläufe einfrieren",
+      "okay": true,
+      "erklaerung": "Aufwärmen geht auch mit einer Hand und wenig Schlaf."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Den ersten Abend zu Hause mit der ganzen Familie feiern",
+      "okay": false,
+      "erklaerung": "Am Anfang tut Ruhe meist besser. Das Fest läuft euch nicht davon."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Eine Freundin fragt, was sie schenken kann. Was hilft sehr?",
+      "antworten": [
+        "Ein grosses Stofftier",
+        "Ein langer Besuch",
+        "Ein warmes Essen vor der Tür"
+      ],
+      "richtig": 3,
+      "erklaerung": "Hilfe, die satt macht, kommt im Wochenbett besonders gut an."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Die ersten Tage nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/die-ersten-tage-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Was passiert im Wochenbett?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/was-passiert-im-wochenbett/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

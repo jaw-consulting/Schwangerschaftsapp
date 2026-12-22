@@ -1,0 +1,51 @@
+{
+  "ssw": 19,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Besser schlafen, zu zweit",
+  "lernziel": "Ich weiss, wie wir die Nächte angenehmer machen.",
+  "karten": [
+    {
+      "text": "Viele Schwangere schlafen jetzt schlechter. Die Blase meldet sich, der Bauch ist im Weg, und manchmal kreisen die Gedanken."
+    },
+    {
+      "text": "Kissen helfen: eines zwischen die Knie, eines unter den Bauch, eines in den Rücken. Auf der Seite liegt sie oft am besten."
+    },
+    {
+      "text": "Bist du auch ständig wach, sucht eine Lösung ohne schlechtes Gewissen. Getrennte Decken oder einzelne Nächte in zwei Zimmern sind kein schlechtes Zeichen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Ihr das zweite Kissen überlassen",
+      "okay": true,
+      "erklaerung": "Mehr Kissen bedeuten oft mehr Schlaf, für sie und für dich."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Pflanzliche Schlaftropfen für sie besorgen",
+      "okay": false,
+      "erklaerung": "Manche Tropfen enthalten Alkohol. Fragt zuerst in der Praxis oder Apotheke nach."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Einzelne Nächte in getrennten Zimmern schaden der Beziehung.",
+      "wahr": false,
+      "erklaerung": "Ausgeschlafen seid ihr freundlicher zueinander. Wichtig ist, dass es für beide stimmt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 17. bis 20. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

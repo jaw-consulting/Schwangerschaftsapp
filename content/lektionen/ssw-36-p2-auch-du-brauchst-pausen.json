@@ -1,0 +1,61 @@
+{
+  "ssw": 36,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Auch du brauchst Pausen",
+  "lernziel": "Ich weiss, wie ich während der Geburt für mich sorge.",
+  "karten": [
+    {
+      "text": "Eine Geburt kann viele Stunden dauern. Iss, trink und setz dich hin, wenn es ruhig ist. Das ist nicht egoistisch."
+    },
+    {
+      "text": "Wird dir schwindlig oder zu viel, sag es der Hebamme und geh kurz hinaus. Vielleicht löst dich eine vertraute Person ab."
+    },
+    {
+      "text": "Handy aus der Hand: Macht vorher ab, wer wann eine Nachricht bekommt. Fotos nur, wenn sie das vorher erlaubt hat."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Kurz hinausgehen und durchatmen",
+      "okay": true,
+      "erklaerung": "Sag Bescheid, dann weiss sie, dass du gleich wiederkommst."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Fotos machen, ohne sie zu fragen",
+      "okay": false,
+      "erklaerung": "Klärt das vor der Geburt. Es ist ein sehr persönlicher Moment."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Dir wird im Geburtszimmer schwindlig. Was tust du zuerst?",
+      "antworten": [
+        "Es verschweigen",
+        "Schnell zum Auto laufen",
+        "Dich hinsetzen und es sagen"
+      ],
+      "richtig": 3,
+      "erklaerung": "Das kommt vor, und das Team hat Erfahrung damit. Nach ein paar Minuten geht es meist wieder."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Vater und Co-Mutter: Geburtsvorbereitung",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/vater-und-co-mutter-geburtsvorbereitung/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

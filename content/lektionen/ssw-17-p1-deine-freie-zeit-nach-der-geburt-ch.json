@@ -1,0 +1,61 @@
+{
+  "ssw": 17,
+  "reihenfolge": 1,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "CH",
+  "titel": "Deine freie Zeit nach der Geburt",
+  "lernziel": "Ich weiss, welche freie Zeit mir in der Schweiz zusteht.",
+  "karten": [
+    {
+      "text": "In der Schweiz bekommen der rechtliche Vater oder die Ehefrau der Mutter zwei Wochen bezahlten Urlaub. Nimm sie am Stück oder tageweise, innerhalb von sechs Monaten nach der Geburt."
+    },
+    {
+      "text": "Voraussetzung: Du bist bei der Geburt erwerbstätig, warst neun Monate bei der AHV versichert und hast davon fünf gearbeitet. Du bekommst 80 Prozent des Lohns, höchstens 220 Franken am Tag."
+    },
+    {
+      "text": "Seid ihr nicht verheiratet, muss der Vater das Kind zuerst anerkennen. Für zwei Frauen gelten eigene Regeln. Fragt früh beim Zivilstandsamt nach."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die zwei Wochen gehen von deinen Ferien ab.",
+      "wahr": false,
+      "erklaerung": "Der Urlaub kommt zu den Ferien dazu."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Bis wann kannst du den Urlaub nehmen?",
+      "antworten": [
+        "In der ersten Woche",
+        "Innerhalb von sechs Monaten",
+        "Bis zum ersten Geburtstag"
+      ],
+      "richtig": 2,
+      "erklaerung": "Du kannst die Tage verteilen, zum Beispiel jede Woche einen freien Tag."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Geld kommt automatisch.",
+      "wahr": false,
+      "erklaerung": "Es muss bei der Ausgleichskasse beantragt werden. Frag im Betrieb, wer das macht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BSV: Entschädigung des andern Elternteils",
+      "url": "https://www.bsv.admin.ch/de/eo-bei-vaterschaft",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Bundesamt für Justiz: Kindesanerkennung",
+      "url": "https://www.bj.admin.ch/de/faq-kindesanerkennung",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

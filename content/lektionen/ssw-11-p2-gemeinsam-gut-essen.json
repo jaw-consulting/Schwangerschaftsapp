@@ -1,0 +1,61 @@
+{
+  "ssw": 11,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Gemeinsam gut essen",
+  "lernziel": "Ich weiss, wie gemeinsames Essen sie unterstützt.",
+  "karten": [
+    {
+      "text": "Wenn du mitisst, was ihr guttut, ist es für sie leichter. Viel Gemüse, Obst, Vollkorn und genug zu trinken tun euch beiden gut."
+    },
+    {
+      "text": "Sie braucht nicht das Doppelte. Kommentare zu Menge oder Gewicht helfen nicht. Ein gutes Essen auf dem Tisch hilft sehr."
+    },
+    {
+      "text": "Isst sie vegetarisch, geht das auch jetzt gut, wenn der Speiseplan abwechslungsreich ist. Fragen zu Nährstoffen klärt sie mit Ärztin oder Hebamme."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Für beide kochen, was sie gerade mag und verträgt",
+      "okay": true,
+      "erklaerung": "Das spart Kraft und macht das Essen gemütlicher."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ihre Portionen kommentieren",
+      "okay": false,
+      "erklaerung": "Das setzt unter Druck. Fragen zum Gewicht gehören in die Vorsorge."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit vegetarischem Essen klappt eine Schwangerschaft nicht.",
+      "wahr": false,
+      "erklaerung": "Abwechslungsreich vegetarisch zu essen ist möglich. Bei einigen Nährstoffen lohnt sich Rat aus der Praxis."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 9. bis 12. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 13. bis 16. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

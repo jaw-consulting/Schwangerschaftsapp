@@ -1,0 +1,62 @@
+{
+  "ssw": 13,
+  "reihenfolge": 1,
+  "thema": "Ernährung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Einkaufen mit gutem Gefühl",
+  "lernziel": "Ich weiss, worauf ich beim Einkaufen und Kochen achte.",
+  "karten": [
+    {
+      "text": "Beim Einkauf gilt: Hartkäse statt Rohmilch-Weichkäse, Fisch zum Durchbraten statt Räucherlachs, ein ganzer Salatkopf statt fertig geschnittener Salat."
+    },
+    {
+      "text": "Fleisch und Fisch werden ganz durchgegart, also nicht rosa. Salat und Gemüse wäschst du gründlich."
+    },
+    {
+      "text": "Du bist unsicher bei einem Produkt? In der App findest du unter „Darf ich …?“ viele Antworten, passend zu eurem Land."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Räucherlachs auf dem Sonntagsbrot",
+      "okay": false,
+      "erklaerung": "Kalt geräucherter Fisch kann Listerien enthalten. Gebratener Lachs ist eine gute Wahl."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Lang gereifter Hartkäse ohne Rinde",
+      "okay": true,
+      "erklaerung": "In lang gereiftem Hartkäse können sich Listerien kaum vermehren."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Steak, in der Mitte noch rosa",
+      "okay": false,
+      "erklaerung": "Nur ganz durchgegartes Fleisch schützt vor Keimen wie Toxoplasmen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Pizza mit heissem, geschmolzenem Käse",
+      "okay": true,
+      "erklaerung": "Gut durcherhitzt ist Käse auf der Pizza in Ordnung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Toxoplasmose",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/toxoplasmose/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 17,
+  "reihenfolge": 1,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "AT",
+  "titel": "Deine freie Zeit nach der Geburt",
+  "lernziel": "Ich weiss, wie der Papamonat in Österreich funktioniert.",
+  "karten": [
+    {
+      "text": "In Österreich gibt es den Papamonat: einen Monat frei nach der Geburt, wenn du mit dem Kind zusammenwohnst. Bei zwei Müttern kann ihn das zweite Elternteil nutzen."
+    },
+    {
+      "text": "Kündige ihn spätestens drei Monate vor dem Geburtstermin schriftlich im Betrieb an. Nach der Geburt meldest du innerhalb einer Woche, wann er beginnt."
+    },
+    {
+      "text": "Der Betrieb zahlt in dieser Zeit keinen Lohn. Dafür kannst du bei der Krankenkasse den Familienzeitbonus beantragen. Die Arbeiterkammer berät dich."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann kündigst du den Papamonat an?",
+      "antworten": [
+        "Eine Woche nach der Geburt",
+        "Am Geburtstermin",
+        "Drei Monate vor dem Termin"
+      ],
+      "richtig": 3,
+      "erklaerung": "Trag dir das Datum jetzt ein. Wird es knapp, frag im Betrieb trotzdem nach."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Papamonat läuft dein Lohn weiter.",
+      "wahr": false,
+      "erklaerung": "Der Betrieb zahlt keinen Lohn. Den Familienzeitbonus beantragst du bei der Krankenkasse."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Der Papamonat ist nur für Männer.",
+      "wahr": false,
+      "erklaerung": "Bei gleichgeschlechtlichen Paaren kann ihn auch das zweite Elternteil nutzen, sagt die Arbeiterkammer."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Arbeiterkammer Wien: Papamonat",
+      "url": "https://wien.arbeiterkammer.at/beratung/berufundfamilie/karenz/Papamonat_und_Anrechnung_der_Karenzzeiten.html",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Bundeskanzleramt: papa sein 2026",
+      "url": "https://www.bundeskanzleramt.gv.at/dam/jcr:220f92e9-43fc-4199-99e7-22cd2e77957a/broschuere_papa_sein_2026.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

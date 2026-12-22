@@ -1,0 +1,61 @@
+{
+  "ssw": 16,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Bald spürt sie das Baby",
+  "lernziel": "Ich weiss, warum ich die Bewegungen später spüre als sie.",
+  "karten": [
+    {
+      "text": "In den nächsten Wochen spürt sie vielleicht ein feines Flattern. Beim ersten Kind kann das auch erst nach der 20. Woche sein."
+    },
+    {
+      "text": "Von aussen merkst du noch nichts. Das Baby ist klein und gut gepolstert. Etwas später kannst du die Tritte mit der Hand spüren."
+    },
+    {
+      "text": "Bis dahin lass es dir beschreiben. Frag nach: Wie fühlt es sich an? Wann ist es munter? So bist du von Anfang an dabei."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Warum spürst du von aussen noch nichts?",
+      "antworten": [
+        "Das Baby bewegt sich noch nicht",
+        "Du machst etwas falsch",
+        "Die Bewegungen sind noch zu fein"
+      ],
+      "richtig": 3,
+      "erklaerung": "Das Baby bewegt sich schon, aber sanft. Sie spürt es von innen zuerst."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim ersten Kind spüren alle das Baby schon in Woche 16.",
+      "wahr": false,
+      "erklaerung": "Die Spanne ist gross. Oft kommt der Moment erst nach der 20. Woche."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Verbindung zum Baby entsteht erst bei der Geburt.",
+      "wahr": false,
+      "erklaerung": "Sie kann schon jetzt wachsen, zum Beispiel wenn ihr zusammen über das Baby redet."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "NHS: Your baby's movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

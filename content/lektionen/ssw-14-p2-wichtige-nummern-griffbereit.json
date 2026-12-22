@@ -1,0 +1,61 @@
+{
+  "ssw": 14,
+  "reihenfolge": 2,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wichtige Nummern griffbereit",
+  "lernziel": "Ich weiss, welche Nummern ich jetzt im Handy speichere.",
+  "karten": [
+    {
+      "text": "Speichere heute vier Nummern: Frauenarztpraxis, Hebamme, Klinik oder Geburtshaus und eine vertraute Person, die rasch vorbeikommen kann."
+    },
+    {
+      "text": "Die Notrufnummer eures Landes und die Warnzeichen findest du in der App auf der Notfallseite. Schau sie dir einmal in Ruhe an."
+    },
+    {
+      "text": "Merk dir auch, wo der Schwangerschaftspass oder die Unterlagen liegen. So findest du sie, ohne zu suchen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was hilft dir im Ernstfall am meisten?",
+      "antworten": [
+        "Nummern, die schon gespeichert sind",
+        "Eine lange Suche im Netz",
+        "Warten, bis die Praxis öffnet"
+      ],
+      "richtig": 1,
+      "erklaerung": "Wenn es eilt, zählt ein schneller Anruf. Ausserhalb der Zeiten hilft die Klinik."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du darfst auch bei Unsicherheit anrufen.",
+      "wahr": true,
+      "erklaerung": "Praxis, Hebamme und Klinik sind dafür da. Lieber einmal zu viel als zu wenig."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es reicht, wenn nur sie die Nummern hat.",
+      "wahr": false,
+      "erklaerung": "Geht es ihr nicht gut, telefonierst vielleicht du. Darum gehören die Nummern in beide Handys."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Blutungen und Zwischenblutungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge/hebamme/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

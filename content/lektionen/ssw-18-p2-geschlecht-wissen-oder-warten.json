@@ -1,0 +1,56 @@
+{
+  "ssw": 18,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Geschlecht: wissen oder warten?",
+  "lernziel": "Ich weiss, dass wir uns vor dem Ultraschall absprechen.",
+  "karten": [
+    {
+      "text": "Beim grossen Ultraschall lässt sich oft erkennen, ob es ein Mädchen oder ein Junge wird. Manchmal liegt das Baby so, dass man nichts sieht."
+    },
+    {
+      "text": "Sprecht vorher ab: Wollen wir es wissen? Und sagt es gleich zu Beginn der Untersuchung."
+    },
+    {
+      "text": "Will eine Person es wissen und die andere nicht, findet ihr einen Weg. Zum Beispiel lasst ihr es auf einen Zettel schreiben und entscheidet später."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Geschlecht ist beim Ultraschall immer sicher zu sehen.",
+      "wahr": false,
+      "erklaerung": "Es kommt darauf an, wie das Baby liegt. Darum lohnt sich etwas Gelassenheit."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann sprecht ihr über diese Frage?",
+      "antworten": [
+        "Während des Ultraschalls",
+        "Bei der Geburt",
+        "Vor dem Termin"
+      ],
+      "richtig": 3,
+      "erklaerung": "So wird niemand überrascht, der es lieber nicht wissen möchte."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ihr müsst es der Familie sagen, sobald ihr es wisst.",
+      "wahr": false,
+      "erklaerung": "Ihr entscheidet, was ihr erzählt. Eine kurze Antwort wie „Das bleibt unser Geheimnis“ genügt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 17. bis 20. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

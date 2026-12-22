@@ -1,0 +1,61 @@
+{
+  "ssw": 25,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Bei der Geburt dabei sein?",
+  "lernziel": "Ich weiss, dass ich mich frei entscheiden darf.",
+  "karten": [
+    {
+      "text": "Viele Partnerpersonen sind bei der Geburt dabei. Das ist schön, wenn beide es wollen. Eine Pflicht ist es nicht."
+    },
+    {
+      "text": "Frag dich ehrlich: Will ich das, oder glaube ich, ich müsse? Und frag sie: Wen hättest du gern bei dir?"
+    },
+    {
+      "text": "Es gibt auch Zwischenwege: dabei sein bis kurz vor Schluss, sich mit einer vertrauten Person abwechseln oder nahe beim Zimmer warten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer nicht dabei ist, wird kein guter Elternteil.",
+      "wahr": false,
+      "erklaerung": "Eine gute Beziehung zum Kind hängt nicht an diesem einen Tag."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Du bist unsicher. Was hilft?",
+      "antworten": [
+        "Bis zur Geburt schweigen",
+        "Früh mit ihr und der Hebamme reden",
+        "Einfach absagen"
+      ],
+      "richtig": 2,
+      "erklaerung": "So habt ihr Zeit, einen Weg zu finden, der für euch beide stimmt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ihr könnt eure Abmachung während der Geburt noch ändern.",
+      "wahr": true,
+      "erklaerung": "Vieles zeigt sich erst im Moment. Sagt der Hebamme, was ihr braucht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Vater und Co-Mutter: Geburtsvorbereitung",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/vater-und-co-mutter-geburtsvorbereitung/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

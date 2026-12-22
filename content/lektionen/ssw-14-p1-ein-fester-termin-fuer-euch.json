@@ -1,0 +1,56 @@
+{
+  "ssw": 14,
+  "reihenfolge": 1,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Ein fester Termin für euch",
+  "lernziel": "Ich weiss, wie wir im Alltag Zeit für wichtige Themen finden.",
+  "karten": [
+    {
+      "text": "Name, Geld, Geburt, Elternzeit: Vieles will besprochen werden. Zwischen Tür und Angel klappt das selten."
+    },
+    {
+      "text": "Macht einen festen Termin ab, zum Beispiel jeden Sonntag beim Frühstück. Ein Notizheft sammelt, was euch in der Woche einfällt."
+    },
+    {
+      "text": "Eine halbe Stunde reicht. Fangt mit der Frage an: „Wie geht es dir?“ Erst danach kommen die Listen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie beginnt ihr euren Termin am besten?",
+      "antworten": [
+        "Mit der längsten Liste",
+        "Mit dem, was schiefläuft",
+        "Mit „Wie geht es dir?“"
+      ],
+      "richtig": 3,
+      "erklaerung": "Wer zuerst zuhört, plant danach leichter zusammen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Alle Entscheidungen müssen jetzt fallen.",
+      "wahr": false,
+      "erklaerung": "Vieles hat Zeit. Es reicht, wenn ihr wisst, was als Nächstes dran ist."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Notizheft kann euch entlasten.",
+      "wahr": true,
+      "erklaerung": "Was aufgeschrieben ist, müsst ihr nicht im Kopf behalten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 22,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn das Tief bleibt",
+  "lernziel": "Ich weiss, woran ich merke, dass sie Hilfe braucht.",
+  "karten": [
+    {
+      "text": "Stimmungstiefs gehören bei fast allen dazu. Bleibt sie aber über zwei Wochen niedergeschlagen, ohne Freude und Antrieb, kann es eine Depression sein."
+    },
+    {
+      "text": "Das ist eine Krankheit, keine Schwäche, und sie lässt sich behandeln. Du kannst sie nicht heilen, aber du kannst da sein."
+    },
+    {
+      "text": "Sag, was dir auffällt: „Ich mache mir Sorgen um dich.“ Biete an, bei Ärztin, Hebamme oder Beratungsstelle anzurufen und mitzukommen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Welcher Satz kann ein Anfang sein?",
+      "antworten": [
+        "„Ich mache mir Sorgen um dich.“",
+        "„Reiss dich zusammen.“",
+        "„Andere haben es schwerer.“"
+      ],
+      "richtig": 1,
+      "erklaerung": "Ein Satz über deine eigene Sorge macht keinen Vorwurf und öffnet das Gespräch."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Depression geht mit gutem Willen von selbst weg.",
+      "wahr": false,
+      "erklaerung": "Sie ist eine Krankheit und braucht Behandlung. Früh Hilfe zu holen lohnt sich."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du darfst dir auch selbst Unterstützung holen.",
+      "wahr": true,
+      "erklaerung": "Jemanden zu begleiten kostet Kraft. Beratungsstellen sind auch für Angehörige da."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Depressionen in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/depressionen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 21. bis 24. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
