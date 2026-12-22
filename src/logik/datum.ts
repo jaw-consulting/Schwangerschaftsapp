@@ -76,6 +76,11 @@ export function eingabeFormatieren(text: string): string {
     if (/\d/.test(z)) {
       if (i < 2 && teile[i].length === 2) i++;
       if (i === 2 && teile[2].length === 4) break;
+      // Ohne Punkte: Ein zweiter Ziffer, die keinen Tag (über 31) oder Monat (über 12) ergibt, gehört schon zum nächsten Teil (T-31).
+      if (i < 2 && teile[i].length === 1 && Number(teile[i] + z) > (i === 0 ? 31 : 12)) {
+        teile[i] = teile[i].padStart(2, "0");
+        i++;
+      }
       teile[i] += z;
     } else if (z === "." || z === "," || z === "/" || z === "-" || z === " ") {
       if (i < 2 && teile[i].length > 0) {

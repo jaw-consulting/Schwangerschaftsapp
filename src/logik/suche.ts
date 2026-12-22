@@ -196,29 +196,60 @@ export function haeufigGefragt(liste: DarfIch[]): DarfIch[] {
 }
 
 /**
- * Suchwörter zu Warnzeichen (S-5, Redaktionsleitfaden 5, Testkunden T-19). Wer danach sucht, sieht zuoberst den
- * Notfall-Hinweis, nie "kein Eintrag". Keine Deutung, nur der Hinweis. Entwurf: Die Liste liest die Hebamme mit.
+ * Suchen zu Warnzeichen (S-5, Redaktionsleitfaden 5, Testkunden T-19, T-24, T-25). Wer so sucht, sieht zuoberst
+ * den Notfall-Hinweis, nie "kein Eintrag". Keine Deutung, nur der Hinweis. Im Zweifel lieber ein Fehlalarm als
+ * eine Lücke. Entwurf: Die Liste liest die Hebamme mit (dev-fragen F21).
  */
-const WARNZEICHEN_WORTANFAENGE = [
-  "blut",
-  "bauchschmerz",
-  "unterleib",
-  "fruchtwasser",
-  "blasensprung",
-  "kindsbewegung",
-  "bewegungen",
-  "sehstoerung",
-  "flimmer",
-  "augenflimmer",
-  "wehe",
-  "kontraktion",
-  "ohnmacht",
-  "bewusstlos",
-  "atemnot",
-  "krampfanfall",
+const WARN_WORTANFAENGE = ["blutung", "blutet", "bluten", "blutig", "schmierblut", "bauchschmerz", "unterleib", "brustschmerz", "fruchtwasser", "blasensprung", "kindsbewegung", "sehstoerung", "flimmer", "wehen", "kontraktion", "ohnmacht", "bewusstlos", "atemnot", "krampfanfall", "hingefallen", "gestuerzt", "sturz", "unfall"];
+/** "Blut" allein ist ein Warnzeichen, "Blutorange" oder "Blutzucker" nicht. */
+const BLUT_ALLTAG = ["blutorange", "blutzucker", "blutabnahme", "blutdruck", "blutgruppe", "blutwert", "blutbild", "blutwurst", "blutspende"];
+/** Wortgruppen: alle Teile müssen vorkommen (als Wortanfang). */
+const WARN_GRUPPEN = [
+  ["stark", "schmerz"],
+  ["stark", "kopfschmerz"],
+  ["bewegt", "nicht"],
+  ["bewegt", "weniger"],
+  ["bewegt", "kaum"],
+  ["weniger", "bewegung"],
+  ["keine", "bewegung"],
+  ["spuer", "nicht"],
+  ["spuer", "kein"],
+  ["sterne", "sehen"],
+  ["verschwommen"],
+  ["doppelt", "sehen"],
+  ["wasser", "laeuft"],
+  ["wasser", "verlier"],
+  ["wasser", "verloren"],
+  ["bauch", "hart"],
+  ["harter", "bauch"],
+  ["keine", "luft"],
 ];
 
+/** Suchen, bei denen die Krisennummer des Landes zuoberst steht (T-28). Entwurf für die Fachprüfung (F21). */
+const KRISE_WORTANFAENGE = ["selbstmord", "suizid", "umbringen", "ritzen", "lebensmued"];
+const KRISE_GRUPPEN = [
+  ["nicht", "mehr", "leben"],
+  ["will", "nicht", "mehr"],
+  ["mir", "etwas", "antun"],
+  ["mir", "was", "antun"],
+  ["mich", "verletzen"],
+];
+
+function trifftAuf(woerter: string[], anfaenge: string[], gruppen: string[][]): boolean {
+  if (woerter.some((w) => anfaenge.some((a) => w.startsWith(a)))) return true;
+  return gruppen.some((g) => g.every((teil) => woerter.some((w) => w.startsWith(teil))));
+}
+
+export type Warnung = "notfall" | "krise" | null;
+
+export function warnung(text: string): Warnung {
+  const woerter = normalisieren(text).split(" ").filter(Boolean);
+  if (!woerter.length) return null;
+  if (trifftAuf(woerter, KRISE_WORTANFAENGE, KRISE_GRUPPEN)) return "krise";
+  const blut = woerter.some((w) => w.startsWith("blut") && !BLUT_ALLTAG.some((b) => w.startsWith(b)));
+  return blut || trifftAuf(woerter, WARN_WORTANFAENGE, WARN_GRUPPEN) ? "notfall" : null;
+}
+
 export function istWarnzeichenSuche(text: string): boolean {
-  const woerter = normalisieren(text).split(" ");
-  return woerter.some((w) => w.length >= 4 && WARNZEICHEN_WORTANFAENGE.some((a) => w.startsWith(a) || (w.length >= 5 && a.startsWith(w))));
+  return warnung(text) !== null;
 }

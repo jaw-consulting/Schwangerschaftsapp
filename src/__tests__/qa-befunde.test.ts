@@ -33,5 +33,9 @@ test("Testkunden T-9: getippte Punkte schliessen Tag und Monat ab, zweistellige 
   expect(eingabeFormatieren("14")).toBe("14");
   expect(eingabeFormatieren("14.0")).toBe("14.0");
   expect(eingabeFormatieren("1/6/2027")).toBe("01.06.2027");
+  // T-31: ohne Punkte, Monat einstellig
+  expect(eingabeFormatieren("1462027")).toBe("14.06.2027");
+  expect(eingabeFormatieren("14062027")).toBe("14.06.2027");
+  expect(eingabeFormatieren("3")).toBe("3");
   expect(ausEingabe("14.06.27")).toEqual({ tag: 14, monat: 6, jahr: 2027 });
 });

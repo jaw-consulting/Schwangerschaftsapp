@@ -3,9 +3,10 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort, WasHilft } from "../../inhalte";
-import { haeufigGefragt, istWarnzeichenSuche, kurzfrage, sichererTreffer, suchen, vorschlaege, wasHilftSuchen } from "../../logik/suche";
+import { haeufigGefragt, kurzfrage, warnung, sichererTreffer, suchen, vorschlaege, wasHilftSuchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
+import { KrisenHinweis } from "../../ui/KrisenHinweis";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
 import { Farben } from "../../ui/farben";
 import { abstand, radius, schrift } from "../../ui/stil";
@@ -59,7 +60,7 @@ export default function Suche() {
   const vonSelbstOffen = (e: DarfIch) => sucht && treffer.length <= SOFORT_OFFEN && sichererTreffer(e, text);
   // T-1/T-3: Tippfehler und Wörter aus der Erklärung nur als "Meintest du …?", immer zugeklappt.
   const vielleicht = sucht && treffer.length === 0 && hilfe.length === 0 ? vorschlaege(inhalte.darfIch(), text, profil.land) : [];
-  const warnzeichen = sucht && istWarnzeichenSuche(text);
+  const warnart = sucht ? warnung(text) : null;
   const eingeben = (t: string) => {
     setText(t);
     setGeklappt({});
@@ -124,7 +125,8 @@ export default function Suche() {
       }
     >
       {/* T-19: Bei Suchwörtern zu Warnzeichen steht zuerst der Notfall-Hinweis, nie nur "kein Eintrag". */}
-      {warnzeichen && <NotfallHinweis land={profil.land} />}
+      {warnart === "krise" && <KrisenHinweis land={profil.land} />}
+      {warnart === "notfall" && <NotfallHinweis land={profil.land} />}
       {hilfe.length > 0 && (
         <>
           <Zwischentitel>Was hilft bei …?</Zwischentitel>
@@ -146,11 +148,16 @@ export default function Suche() {
               {liste(vielleicht, "vielleicht-")}
             </>
           )}
-          <Absatz>
+          {/* T-26: Unter einem Notfall- oder Krisenhinweis kein "kein Eintrag". */}
+          {!warnart && <Absatz>
             {vielleicht.length > 0 ? "Genau dazu haben wir noch keinen Eintrag." : "Dazu haben wir noch keinen Eintrag."} Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.
-          </Absatz>
-          <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
-          <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
+          </Absatz>}
+          {warnart !== "krise" && (
+            <>
+              <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
+              <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
+            </>
+          )}
         </>
       ) : treffer.length === 0 ? null : (
         <>

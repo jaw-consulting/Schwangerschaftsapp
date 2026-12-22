@@ -1,6 +1,6 @@
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
 import { DarfIch, Inhaltsquelle } from "../inhalte/typen";
-import { HAEUFIG_GEFRAGT, haeufigGefragt, istWarnzeichenSuche, kurzfrage, normalisieren, sichererTreffer, suchen, vorschlaege, wasHilftSuchen, wortformen } from "../logik/suche";
+import { HAEUFIG_GEFRAGT, haeufigGefragt, istWarnzeichenSuche, kurzfrage, warnung, normalisieren, sichererTreffer, suchen, vorschlaege, wasHilftSuchen, wortformen } from "../logik/suche";
 
 const alle = dateiQuelle.darfIch();
 const fragen = (text: string, land: "CH" | "DE" | "AT" = "CH") => suchen(alle, text, land).map((e) => e.frage);
@@ -108,4 +108,18 @@ describe("Testkunden Runde 1 und 2", () => {
     expect(b("rücken tut weh")).toEqual(["Rückenschmerzen"]);
     expect(b("wasser in den beinen")).toEqual(["Geschwollene Beine und Füsse"]);
   });
+});
+
+describe("Warnzeichen- und Krisensuche (T-19, T-24, T-25, T-28)", () => {
+  test.each([
+    "blutung", "Blut", "schmierblutung", "bauchschmerzen", "Fruchtwasser", "weniger Kindsbewegungen", "Sehstörungen", "Wehen",
+    "baby bewegt sich nicht", "baby bewegt sich weniger", "starke schmerzen", "starke kopfschmerzen", "brustschmerzen",
+    "sterne sehen", "wasser läuft", "hingefallen", "harter bauch", "bauch wird hart", "keine luft",
+  ])("löst aus: %s", (w) => expect(warnung(w)).toBe("notfall"));
+  test.each(["Kaffee", "Sushi", "Rücken", "Wadenkrämpfe", "auf dem bauch schlafen", "bewegung", "blutorange", "blutzucker", "blutabnahme", "kopfschmerzen", "tut weh", "Reisen", "Wehwehchen"])(
+    "löst nicht aus: %s",
+    (w) => expect(warnung(w)).toBeNull(),
+  );
+  test.each(["selbstmord", "Suizid", "ich will nicht mehr", "ich will nicht mehr leben", "mich verletzen"])("Krise: %s", (w) => expect(warnung(w)).toBe("krise"));
+  test("istWarnzeichenSuche", () => expect(istWarnzeichenSuche("Blutung")).toBe(true));
 });
