@@ -1,0 +1,61 @@
+{
+  "ssw": 18,
+  "reihenfolge": 1,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Der zweite grosse Ultraschall",
+  "lernziel": "Ich weiss, worum es beim zweiten grossen Ultraschall geht.",
+  "karten": [
+    {
+      "text": "Etwa in der Mitte der Schwangerschaft gibt es wieder einen grossen Ultraschall. Der genaue Zeitraum ist je Land verschieden."
+    },
+    {
+      "text": "Gemessen werden zum Beispiel Kopf, Bauch und Oberschenkel. Man schaut auch auf das Herz, das Fruchtwasser und die Lage der Plazenta."
+    },
+    {
+      "text": "Meist ist alles in Ordnung. Manchmal wird etwas genauer angeschaut. Dann ist es gut, wenn du dabei bist, mithörst und nachfragst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was wird unter anderem gemessen?",
+      "antworten": [
+        "Der Oberschenkelknochen",
+        "Die Haarlänge",
+        "Die Schuhgrösse"
+      ],
+      "richtig": 1,
+      "erklaerung": "Mit den Massen von Kopf, Bauch und Oberschenkel lässt sich das Wachstum einschätzen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine weitere Untersuchung bedeutet, dass etwas Schlimmes gefunden wurde.",
+      "wahr": false,
+      "erklaerung": "Oft geht es nur darum, etwas besser zu sehen. Fragt nach, was genau geprüft wird und warum."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du darfst nachfragen, wenn du ein Wort nicht verstehst.",
+      "wahr": true,
+      "erklaerung": "Fachwörter gehören erklärt. Fragt so lange, bis es für euch beide klar ist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 17. bis 20. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Vorsorge zur Sicherheit",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 4,
+  "reihenfolge": 1,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Ihr erwartet ein Baby",
+  "lernziel": "Ich weiss, dass gemischte Gefühle auch bei mir normal sind.",
+  "karten": [
+    {
+      "text": "Vielleicht freust du dich riesig. Vielleicht bist du überrumpelt oder zweifelst. Vielleicht alles am gleichen Tag. Das gehört zu grossen Veränderungen dazu."
+    },
+    {
+      "text": "Deine Partnerin kann gerade etwas ganz anderes fühlen als du. Ihr müsst nicht gleich empfinden, um das gemeinsam zu schaffen."
+    },
+    {
+      "text": "Sag ihr, was dich bewegt, und frag, wie es ihr geht. Wenn ihr nicht weiterkommt, sind Schwangerschaftsberatungsstellen auch für dich da."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Zweifel bedeuten, dass du dich nicht auf das Kind freust.",
+      "wahr": false,
+      "erklaerung": "Freude und Zweifel können nebeneinander bestehen. Vielen werdenden Eltern geht es so."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft, wenn ihr gerade verschieden fühlt?",
+      "antworten": [
+        "Abwarten, bis es vorbei ist",
+        "So tun, als wäre alles klar",
+        "Einander erzählen, was euch bewegt"
+      ],
+      "richtig": 3,
+      "erklaerung": "Wer ausspricht, was in ihm vorgeht, beugt Missverständnissen vor. Eine Lösung braucht es dafür nicht sofort."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beratungsstellen sind auch für die Partnerperson da.",
+      "wahr": true,
+      "erklaerung": "Viele Schwangerschaftsberatungsstellen beraten einzeln oder als Paar."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 1. bis 4. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/1-bis-4-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

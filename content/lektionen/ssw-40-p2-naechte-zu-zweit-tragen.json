@@ -1,0 +1,61 @@
+{
+  "ssw": 40,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Nächte zu zweit tragen",
+  "lernziel": "Ich weiss, wie wir die ersten Nächte aufteilen.",
+  "karten": [
+    {
+      "text": "Neugeborene schlafen viel, aber in kleinen Stücken. Sie wachen nachts mehrmals auf. Das ist normal und geht vorbei."
+    },
+    {
+      "text": "Teilt die Nacht: Auch wenn sie stillt, kannst du das Baby holen, wickeln und wieder in den Schlaf wiegen."
+    },
+    {
+      "text": "Schlaft, wann es geht, auch am Tag. Haushalt darf liegen bleiben. Merkst du, dass du reizbar wirst, sag es und tauscht euch ab."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Sie stillt nachts. Was kannst du tun?",
+      "antworten": [
+        "Weiterschlafen, du kannst nicht helfen",
+        "Wickeln und das Baby beruhigen",
+        "Tipps geben"
+      ],
+      "richtig": 2,
+      "erklaerung": "Jede Stunde Schlaf mehr hilft ihr, sich zu erholen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Neugeborenes sollte in der ersten Woche durchschlafen.",
+      "wahr": false,
+      "erklaerung": "Es wacht nachts mehrmals auf. Ein eigener Rhythmus kommt erst mit der Zeit."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Am Nachmittag zusammen hinlegen, während das Baby schläft",
+      "okay": true,
+      "erklaerung": "Kurze Pausen am Tag gleichen nachts verlorenen Schlaf etwas aus. Das Baby liegt in seinem Bettchen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Schlafen",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/schlafen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Ist Stillen etwas für mich?",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/ist-stillen-etwas-fuer-mich/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

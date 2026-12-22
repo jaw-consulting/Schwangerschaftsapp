@@ -1,16 +1,11 @@
 {
   "woche": 39,
   "mutter": {
-    "text": "Die Gebärmutter wiegt jetzt mehr als ein Kilogramm. Vor der Schwangerschaft waren es nur etwa 50 bis 70 Gramm.",
+    "text": "Am Ende der Schwangerschaft wiegt die Gebärmutter rund 1,5 Kilogramm. Vorher waren es nur etwa 50 Gramm.",
     "quellen": [
       {
         "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
         "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
-        "abgerufenAm": "2026-12-21"
-      },
-      {
-        "titel": "StatPearls: Physiology, Maternal Changes",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
         "abgerufenAm": "2026-12-21"
       }
     ]
@@ -26,7 +21,7 @@
     ]
   },
   "kind": {
-    "text": "Was die Mutter isst, gibt dem Fruchtwasser Geschmack. In einer Studie mochten Babys später Karottenbrei lieber, wenn die Mutter in der Schwangerschaft Karottensaft getrunken hatte.",
+    "text": "Was die Mutter isst, gibt dem Fruchtwasser Geschmack. In einer Studie mochten Babys später Brei mit Karottengeschmack lieber, wenn die Mutter am Ende der Schwangerschaft Karottensaft getrunken hatte.",
     "quellen": [
       {
         "titel": "Übersichtsarbeit zu Geschmack in Schwangerschaft und Kindheit (PMC3202923)",

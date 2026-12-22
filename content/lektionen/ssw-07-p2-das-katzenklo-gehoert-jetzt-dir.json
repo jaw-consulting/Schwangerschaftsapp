@@ -1,0 +1,67 @@
+{
+  "ssw": 7,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Das Katzenklo gehört jetzt dir",
+  "lernziel": "Ich weiss, wie ich vor Toxoplasmose schützen kann.",
+  "karten": [
+    {
+      "text": "Toxoplasmose wird durch einen Parasiten ausgelöst. Er kann in Katzenkot, Erde und rohem Fleisch stecken. Neu angesteckt in der Schwangerschaft kann er dem Baby schaden."
+    },
+    {
+      "text": "Eure Katze kann bleiben. Übernimm das Katzenklo und wasch dir danach die Hände."
+    },
+    {
+      "text": "Wasch Gemüse, Salat und Obst gut und gare Fleisch ganz durch. Für die Gartenarbeit bekommt sie Handschuhe, oder du machst sie."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Das Katzenklo selbst reinigen, damit sie es nicht muss",
+      "okay": true,
+      "erklaerung": "So kommt sie nicht mit Katzenkot in Kontakt."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Salat nur kurz abschütteln",
+      "okay": false,
+      "erklaerung": "Erde kann den Erreger enthalten. Darum Salat und Gemüse gründlich waschen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wegen der Schwangerschaft müsst ihr die Katze weggeben.",
+      "wahr": false,
+      "erklaerung": "Das ist nicht nötig. Wichtig ist, dass jemand anderes das Katzenklo macht und ihr auf Hygiene achtet."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie findet sie heraus, ob sie Toxoplasmose schon hatte?",
+      "antworten": [
+        "Mit dem Blutdruck",
+        "Mit einem Bluttest",
+        "Das merkt man immer selbst"
+      ],
+      "richtig": 2,
+      "erklaerung": "Die meisten haben die Ansteckung nie bemerkt. Ob ein Test sinnvoll ist, wird je Land verschieden beurteilt. Fragt in der Praxis nach."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Toxoplasmose",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/toxoplasmose/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BAG: Toxoplasmose",
+      "url": "https://www.bag.admin.ch/de/toxoplasmose-de",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

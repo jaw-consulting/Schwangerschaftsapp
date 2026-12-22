@@ -1,0 +1,61 @@
+{
+  "ssw": 20,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Die Hand auf dem Bauch",
+  "lernziel": "Ich weiss, wie ich mit dem Baby Kontakt aufnehmen kann.",
+  "karten": [
+    {
+      "text": "Etwa ab jetzt kannst du die Bewegungen vielleicht auch von aussen spüren. Leg deine Hand ruhig auf den Bauch, wenn sie es mag, und warte ein wenig."
+    },
+    {
+      "text": "Oft ist das Baby munter, wenn sie abends zur Ruhe kommt. Es kann aber auch genau dann schlafen, wenn du da bist."
+    },
+    {
+      "text": "Mach daraus ein kleines Ritual, zum Beispiel fünf Minuten vor dem Einschlafen. Ihr beide habt etwas davon."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann stehen die Chancen gut, etwas zu spüren?",
+      "antworten": [
+        "Wenn sie abends ruhig liegt",
+        "Wenn sie eilig unterwegs ist",
+        "Nur am Morgen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Tagsüber wiegt ihre Bewegung das Baby oft in den Schlaf."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Spürst du nichts, mag dich das Baby nicht.",
+      "wahr": false,
+      "erklaerung": "Es schläft vielleicht gerade oder liegt mit den Füssen nach innen. Versuch es ein anderes Mal wieder."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Einfach so an den Bauch fassen",
+      "okay": false,
+      "erklaerung": "Frag zuerst, auch in der Partnerschaft. Nicht jeder Moment passt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 21. bis 24. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

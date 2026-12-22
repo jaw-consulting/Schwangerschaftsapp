@@ -1,0 +1,66 @@
+{
+  "ssw": 37,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Sind das echte Wehen?",
+  "lernziel": "Ich weiss, woran wir den Beginn der Geburt erkennen.",
+  "karten": [
+    {
+      "text": "Vorwehen kommen unregelmässig und sind eher kurz. Sie lassen wieder nach, oft auch in einem warmen Bad."
+    },
+    {
+      "text": "Geburtswehen kommen regelmässig, werden stärker und dauern etwa eine Minute. Dabei zu reden, fällt ihr schwer."
+    },
+    {
+      "text": "Faustregel beim ersten Kind: Kommen sie eine Stunde lang alle fünf Minuten, ist es Zeit zu gehen. Ihr dürft aber jederzeit vorher anrufen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Woran erkennst du Geburtswehen eher?",
+      "antworten": [
+        "Sie kommen regelmässig und werden stärker",
+        "Sie hören nach kurzer Zeit auf",
+        "Sie sind jedes Mal anders"
+      ],
+      "richtig": 1,
+      "erklaerung": "Schreib auf, wann sie beginnen und wie lange sie dauern. So siehst du den Rhythmus."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ihr dürft auch anrufen, wenn ihr unsicher seid.",
+      "wahr": true,
+      "erklaerung": "Die Hebamme hört am Telefon oft schon viel heraus. Kommen die Wehen vor der 37. Woche, ruft gleich an."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Vorwehen bedeuten, dass das Baby heute noch kommt.",
+      "wahr": false,
+      "erklaerung": "Sie können Tage oder Wochen vorher auftreten. Der Körper übt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie verläuft eine Geburt?",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wie-verlaeuft-eine-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wie fühlen sich Wehen an?",
+      "url": "https://www.familienplanung.de/geburt/wie-fuehlen-sich-wehen-an/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Vorzeitige Wehen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/vorzeitige-wehen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

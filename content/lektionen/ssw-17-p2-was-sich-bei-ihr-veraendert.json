@@ -1,0 +1,56 @@
+{
+  "ssw": 17,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Was sich bei ihr verändert",
+  "lernziel": "Ich weiss, was der wachsende Bauch mit sich bringt.",
+  "karten": [
+    {
+      "text": "Der Bauch wird jetzt sichtbar. Er drückt auf die Blase, darum muss sie öfter zur Toilette. Plant unterwegs Pausen ein."
+    },
+    {
+      "text": "An Bauch, Brust und Hüfte können Streifen entstehen. Sie verblassen nach der Geburt. Ein liebes Wort über ihren Körper tut gut, ein Vergleich nicht."
+    },
+    {
+      "text": "Vielleicht schmerzt das Becken beim Gehen oder Treppensteigen. Dann helfen Entlastung und ein Gespräch mit Hebamme oder Ärztin."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Ihr plant einen Ausflug. Woran denkst du?",
+      "antworten": [
+        "An möglichst viel Programm",
+        "An Pausen und Toiletten",
+        "An schwere Rucksäcke für beide"
+      ],
+      "richtig": 2,
+      "erklaerung": "So kann sie den Tag geniessen und muss nicht um jede Pause bitten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dehnungsstreifen verblassen nach der Geburt.",
+      "wahr": true,
+      "erklaerung": "Ganz verschwinden sie nicht, sie werden aber heller und unauffälliger."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Den Bauch mit anderen Schwangeren vergleichen",
+      "okay": false,
+      "erklaerung": "Jeder Bauch wächst anders. Vergleiche verunsichern leicht."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 17. bis 20. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

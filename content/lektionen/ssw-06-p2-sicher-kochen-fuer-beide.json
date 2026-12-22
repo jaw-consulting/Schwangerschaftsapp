@@ -1,0 +1,67 @@
+{
+  "ssw": 6,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Sicher kochen für beide",
+  "lernziel": "Ich weiss, wie ich in der Küche vor Listerien schütze.",
+  "karten": [
+    {
+      "text": "Listerien sind Bakterien, die in rohen tierischen Lebensmitteln vorkommen können. Eine Ansteckung ist sehr selten. Für das Baby kann sie aber gefährlich sein."
+    },
+    {
+      "text": "Deshalb isst sie jetzt keinen Rohmilchkäse, keine rohe Wurst und keinen geräucherten Fisch. Richtig durchgegart ist Fleisch und Fisch wieder gut."
+    },
+    {
+      "text": "Kochst du? Wasch dir die Hände, schneide Rohes auf einem eigenen Brett und brauche Offenes bald auf."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Rohes Fleisch und Salat auf demselben Brett schneiden",
+      "okay": false,
+      "erklaerung": "So können Keime vom Fleisch auf den Salat kommen. Ein zweites Brett löst das."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Geflügel ganz durchbraten",
+      "okay": true,
+      "erklaerung": "Hitze tötet Listerien und andere Keime ab."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Tatar zum Abendessen",
+      "okay": false,
+      "erklaerung": "Rohes Fleisch kann Keime enthalten. Gut durchgebraten ist Fleisch die bessere Wahl."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Woran erkennst du Listerien in Lebensmitteln?",
+      "antworten": [
+        "Am Geruch",
+        "An der Farbe",
+        "Meist gar nicht"
+      ],
+      "richtig": 3,
+      "erklaerung": "Belastete Lebensmittel sehen meist ganz normal aus. Darum zählt, was ihr auswählt und wie ihr es zubereitet."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Listeriose",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/listeriose/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

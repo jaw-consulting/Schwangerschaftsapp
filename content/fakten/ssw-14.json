@@ -1,11 +1,11 @@
 {
   "woche": 14,
   "mutter": {
-    "text": "Mütter atmen in der Schwangerschaft tiefer: Mit jedem Atemzug strömt etwa ein Drittel mehr Luft in die Lunge als sonst.",
+    "text": "Mütter atmen in der Schwangerschaft pro Minute 40 bis 50 Prozent mehr Luft. Das liegt vor allem daran, dass jeder Atemzug tiefer wird.",
     "quellen": [
       {
-        "titel": "StatPearls: Physiology, Maternal Changes",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "titel": "Soma-Pillay u. a.: Physiological changes in pregnancy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4928162",
         "abgerufenAm": "2026-12-21"
       }
     ]
@@ -15,7 +15,7 @@
     "quellen": [
       {
         "titel": "OpenStax Anatomy and Physiology: Heart Anatomy",
-        "url": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/04%3A_Fluids_and_Transport/19%3A_The_Cardiovascular_System_-_The_Heart/19.02%3A_Heart_Anatomy",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
         "abgerufenAm": "2026-12-21"
       }
     ]

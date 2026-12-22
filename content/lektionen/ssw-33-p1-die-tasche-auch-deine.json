@@ -1,0 +1,61 @@
+{
+  "ssw": 33,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Die Tasche, auch deine",
+  "lernziel": "Ich weiss, was in die Tasche für die Geburt gehört.",
+  "karten": [
+    {
+      "text": "Packt in den nächsten Wochen. Für sie: bequeme Kleidung, dicke Socken, Waschzeug, Ladekabel. Für das Baby: Kleidung, Mütze und eine Decke für die Heimfahrt."
+    },
+    {
+      "text": "Für dich: etwas zu essen und zu trinken, leichte Kleidung, denn im Geburtszimmer ist es warm, und ein frisches Shirt."
+    },
+    {
+      "text": "Oben drauf kommen die Papiere: Ausweise, Krankenkassenkarte, Schwangerschaftspass, Unterlagen zur Elternschaft. Merk dir, wo die Tasche steht."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Snacks und Wasser für dich einpacken",
+      "okay": true,
+      "erklaerung": "Eine Geburt kann lange dauern. Wer isst und trinkt, bleibt eine gute Stütze."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Die Papiere am Tag selbst suchen",
+      "okay": false,
+      "erklaerung": "Dann ist keine Ruhe dafür. In der Tasche sind sie sicher dabei."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Welche Kleidung passt für dich im Geburtszimmer?",
+      "antworten": [
+        "Ein dicker Pullover",
+        "Etwas Leichtes und Bequemes",
+        "Festliche Kleidung"
+      ],
+      "richtig": 2,
+      "erklaerung": "Im Geburtszimmer ist es meist sehr warm."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal NRW: Checkliste Kliniktasche",
+      "url": "https://www.familienportal.nrw/sites/default/files/2026-04/02_Checkliste_Was_gehoert_in_die_Kliniktasche_0.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

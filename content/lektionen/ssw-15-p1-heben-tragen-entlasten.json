@@ -1,0 +1,61 @@
+{
+  "ssw": 15,
+  "reihenfolge": 1,
+  "thema": "Bewegung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Heben, tragen, entlasten",
+  "lernziel": "Ich weiss, wie ich ihren Rücken im Alltag entlaste.",
+  "karten": [
+    {
+      "text": "Der Bauch wächst, und mit ihm die Last für den Rücken. Langes Stehen und schweres Heben strengen jetzt mehr an."
+    },
+    {
+      "text": "Trag du die Einkäufe, die Wäsche und das Altglas. Stell Dinge, die sie oft braucht, auf eine gute Höhe."
+    },
+    {
+      "text": "Eine sanfte Massage am unteren Rücken oder an den Schultern tut vielen gut. Frag, wo und wie fest. Bleiben Schmerzen, sprecht mit Ärztin oder Hebamme."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Die Getränkekisten selbst hochtragen",
+      "okay": true,
+      "erklaerung": "Schweres Heben belastet sie jetzt stärker. Für dich ist es ein kleiner Weg."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Beim Kochen für sie einen Hocker hinstellen",
+      "okay": true,
+      "erklaerung": "Langes Stehen ermüdet. Gemüse schneiden geht auch im Sitzen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was ist bei einer Massage am wichtigsten?",
+      "antworten": [
+        "Möglichst fest drücken",
+        "Fragen, was sich gut anfühlt",
+        "Immer gleich lang massieren"
+      ],
+      "richtig": 2,
+      "erklaerung": "Was guttut, ist jeden Tag anders. Sanft anfangen und nachfragen passt immer."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 13. bis 16. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

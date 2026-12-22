@@ -1,0 +1,70 @@
+{
+  "ssw": 6,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn ihr übel ist",
+  "lernziel": "Ich weiss, wie ich bei Übelkeit helfen kann.",
+  "karten": [
+    {
+      "text": "Vielen Schwangeren ist am Anfang übel, nicht nur am Morgen. Schuld ist niemand. Meist wird es im vierten Monat besser."
+    },
+    {
+      "text": "Stell ihr etwas Kleines ans Bett, zum Beispiel Zwieback. Viele kleine Mahlzeiten gehen oft besser als wenige grosse."
+    },
+    {
+      "text": "Gerüche können plötzlich stören: Kaffee, Parfüm, Bratfett. Lüfte, koch nach Absprache und bring den Abfall hinaus."
+    },
+    {
+      "text": "Erbricht sie oft, nimmt ab oder kann kaum noch trinken, ruft die Ärztin oder Hebamme an. Das lässt sich behandeln."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Vor dem Aufstehen Zwieback ans Bett bringen",
+      "okay": true,
+      "erklaerung": "Eine Kleinigkeit im Magen hilft vielen, bevor sie aufstehen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Sie überreden, den Teller leer zu essen",
+      "okay": false,
+      "erklaerung": "Druck hilft bei Übelkeit nicht. Kleine Portionen, auf die sie Lust hat, sind besser."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Übelkeit gibt es in der Schwangerschaft nur am Morgen.",
+      "wahr": false,
+      "erklaerung": "Sie kann zu jeder Tageszeit kommen, bei manchen den ganzen Tag."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft bei empfindlicher Nase?",
+      "antworten": [
+        "Räume lüften",
+        "Duftkerzen anzünden",
+        "Mehr Parfüm"
+      ],
+      "richtig": 1,
+      "erklaerung": "Frische Luft und wenig Gerüche sind für viele am angenehmsten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Übelkeit und Erbrechen",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/uebelkeit-und-erbrechen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 5. bis 8. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/5-bis-8-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

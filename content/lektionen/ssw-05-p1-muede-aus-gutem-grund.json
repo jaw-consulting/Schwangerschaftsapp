@@ -1,0 +1,61 @@
+{
+  "ssw": 5,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Müde aus gutem Grund",
+  "lernziel": "Ich weiss, warum sie so müde ist und was ihr hilft.",
+  "karten": [
+    {
+      "text": "Von aussen sieht man noch nichts. Innen arbeitet ihr Körper auf Hochtouren. Darum sind viele Schwangere in den ersten Wochen sehr müde."
+    },
+    {
+      "text": "Übernimm von dir aus etwas: einkaufen, kochen, Wäsche. Es hilft am meisten, wenn sie nicht erst darum bitten muss."
+    },
+    {
+      "text": "Frag nach, was guttut. Die eine möchte Ruhe, die andere Gesellschaft. Beides kann sich von Tag zu Tag ändern."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Müdigkeit am Anfang ist ein Zeichen, dass sie sich zu wenig bewegt.",
+      "wahr": false,
+      "erklaerung": "Der Körper stellt sich gerade stark um. Müdigkeit kommt in den ersten Wochen sehr oft vor."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was entlastet sie am besten?",
+      "antworten": [
+        "Du wartest auf eine Liste",
+        "Du siehst selbst, was zu tun ist",
+        "Du verschiebst alles aufs Wochenende"
+      ],
+      "richtig": 2,
+      "erklaerung": "Auch das Mitdenken kostet Kraft. Wer eine Aufgabe ganz übernimmt, nimmt beides ab."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Was ihr heute guttut, kann morgen anders sein.",
+      "wahr": true,
+      "erklaerung": "Befinden und Bedürfnisse wechseln. Kurz nachfragen ist besser als raten."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 5. bis 8. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/5-bis-8-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

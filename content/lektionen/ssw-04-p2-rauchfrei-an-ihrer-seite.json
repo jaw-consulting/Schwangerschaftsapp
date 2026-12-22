@@ -1,0 +1,67 @@
+{
+  "ssw": 4,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Rauchfrei an ihrer Seite",
+  "lernziel": "Ich weiss, wie ich Mutter und Kind vor Rauch schütze.",
+  "karten": [
+    {
+      "text": "Auch Rauch, den andere ausatmen oder der von der Zigarette aufsteigt, enthält viele Schadstoffe. Er kann deiner Partnerin und dem Baby schaden."
+    },
+    {
+      "text": "Rauchst du? Halt Wohnung und Auto rauchfrei. Lass auch keine Zigaretten herumliegen, wenn sie selbst gerade aufhört."
+    },
+    {
+      "text": "Zu zweit fällt Aufhören oft leichter. Jeder rauchfreie Tag zählt, und ein Rückfall ist kein Grund, aufzugeben. Rauchstopp-Beratungen helfen dir dabei."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Die Wohnung zur rauchfreien Zone machen",
+      "okay": true,
+      "erklaerung": "Das schützt vor Passivrauch. Es gilt am besten auch für Besuch."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Im Auto rauchen, wenn das Fenster offen ist",
+      "okay": false,
+      "erklaerung": "Auch mit offenem Fenster atmet deine Partnerin Rauch ein. Ein rauchfreies Auto schützt sie besser."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "E-Zigaretten sind in der Schwangerschaft harmlos.",
+      "wahr": false,
+      "erklaerung": "Auch der Dampf enthält Stoffe, die schaden können, oft auch Nikotin."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was macht es leichter, gemeinsam aufzuhören?",
+      "antworten": [
+        "Ein fester Tag, an dem ihr startet",
+        "Zigaretten für den Notfall bereitlegen",
+        "Mit niemandem darüber reden"
+      ],
+      "richtig": 1,
+      "erklaerung": "Ein Datum gibt euch Zeit, euch vorzubereiten und Versuchungen wegzuräumen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Rauchfrei in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/rauchen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Rauchstopp",
+      "url": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/rauchstopp-jetzt-oder-nie/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

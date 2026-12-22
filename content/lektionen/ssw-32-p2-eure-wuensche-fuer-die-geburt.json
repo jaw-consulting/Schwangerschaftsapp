@@ -1,0 +1,66 @@
+{
+  "ssw": 32,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Eure Wünsche für die Geburt",
+  "lernziel": "Ich weiss, was ihr bei der Geburt wichtig ist.",
+  "karten": [
+    {
+      "text": "Setzt euch hin und schreibt eine Seite: Was gibt ihr Ruhe? Was möchte sie auf keinen Fall? Wie steht sie zu Schmerzmitteln?"
+    },
+    {
+      "text": "Schreibt auch auf, was dich betrifft: Wo möchtest du stehen, was möchtest du lieber nicht sehen?"
+    },
+    {
+      "text": "Nehmt die Liste zum nächsten Gespräch mit. Es ist eine Wunschliste, kein Vertrag. Geburten verlaufen oft anders als gedacht."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie lang ist eine gute Wunschliste?",
+      "antworten": [
+        "Etwa eine Seite",
+        "Mindestens zehn Seiten",
+        "Sie gehört nur in den Kopf"
+      ],
+      "richtig": 1,
+      "erklaerung": "Eine kurze Liste kann das Team rasch lesen, auch wenn es eilt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du darfst sagen, was du bei der Geburt nicht sehen möchtest.",
+      "wahr": true,
+      "erklaerung": "Die Hebamme findet einen guten Platz für dich, meist am Kopfende."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Kommt es anders als gewünscht, habt ihr schlecht geplant.",
+      "wahr": false,
+      "erklaerung": "Nur wenige Geburten laufen genau wie vorgestellt. Die Liste hilft trotzdem, weil ihr euch kennt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Vater und Co-Mutter: Geburtsvorbereitung",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/vater-und-co-mutter-geburtsvorbereitung/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Wie sich Wehenschmerzen lindern lassen",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

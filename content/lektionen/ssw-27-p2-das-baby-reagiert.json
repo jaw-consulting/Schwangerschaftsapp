@@ -1,0 +1,61 @@
+{
+  "ssw": 27,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Das Baby reagiert",
+  "lernziel": "Ich weiss, was das Baby jetzt schon alles kann.",
+  "karten": [
+    {
+      "text": "Dein Baby kann jetzt die Augen öffnen und blinzeln. Es hört Geräusche und bewegt sich oft so kräftig, dass man es von aussen sieht."
+    },
+    {
+      "text": "Manchmal zeichnet sich ein Fuss oder ein Ellbogen unter der Haut ab. Leg die Hand hin, wenn deine Partnerin es mag."
+    },
+    {
+      "text": "Hat es Schluckauf, spürt sie ein regelmässiges Zucken. Das ist harmlos und klingt von selbst ab."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Schluckauf im Bauch ist ein Grund zur Sorge.",
+      "wahr": false,
+      "erklaerung": "Er kommt oft vor. Fachleute vermuten, dass das Baby dabei das Atmen übt."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was kann das Baby jetzt schon?",
+      "antworten": [
+        "Lachen und winken",
+        "Farben unterscheiden",
+        "Blinzeln und Geräusche hören"
+      ],
+      "richtig": 3,
+      "erklaerung": "Die Augenlider öffnen sich, und das Gehör wird immer feiner."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Tritte kannst du jetzt manchmal von aussen sehen.",
+      "wahr": true,
+      "erklaerung": "Mit etwas Geduld siehst du eine kleine Beule wandern."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 25. bis 28. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/25-bis-28-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 29. bis 32. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/29-bis-32-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

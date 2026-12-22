@@ -1,0 +1,56 @@
+{
+  "ssw": 36,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Deine Rolle bei der Geburt",
+  "lernziel": "Ich weiss, wie ich bei der Geburt eine gute Stütze bin.",
+  "karten": [
+    {
+      "text": "Das Wichtigste ist, dass du da bist. Hand halten, ein ruhiges Wort, ein Schluck Wasser: Kleine Dinge zählen."
+    },
+    {
+      "text": "Manchmal will sie gar nichts, auch nicht dich. Nimm es nicht persönlich. Bleib in der Nähe und frag die Hebamme, was gerade hilft."
+    },
+    {
+      "text": "Du kennst ihre Wünsche. Sag sie dem Team, wenn sie selbst nicht reden mag. Bleib dabei freundlich, streiten hilft gerade niemandem."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Sie faucht dich während einer Wehe an. Was machst du?",
+      "antworten": [
+        "Beleidigt hinausgehen",
+        "Ruhig bleiben und da sein",
+        "Mit ihr diskutieren"
+      ],
+      "richtig": 2,
+      "erklaerung": "Eine Geburt ist Höchstleistung. Danach ist so ein Satz schnell vergessen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du darfst nachfragen, was gerade passiert.",
+      "wahr": true,
+      "erklaerung": "Wenn es eilt, warte einen passenden Moment ab. Danach erklärt es dir das Team."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Als Begleitperson kannst du bei der Geburt nichts beitragen.",
+      "wahr": false,
+      "erklaerung": "Viele Mütter sagen später, wie wichtig ihnen diese Nähe war."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

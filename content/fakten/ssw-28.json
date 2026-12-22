@@ -4,18 +4,23 @@
     "text": "Die wachsende Gebärmutter schiebt den Magen nach oben. Ausserdem leert er sich langsamer als sonst.",
     "quellen": [
       {
-        "titel": "StatPearls: Physiology, Maternal Changes",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "titel": "gesundheit.gv.at: Körperliche Veränderungen in der Schwangerschaft",
+        "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/info/koerperliche-veraenderungen-schwangerschaft.html",
+        "abgerufenAm": "2026-12-21"
+      },
+      {
+        "titel": "Soma-Pillay u. a.: Physiological changes in pregnancy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4928162",
         "abgerufenAm": "2026-12-21"
       }
     ]
   },
   "vater": {
-    "text": "Auch der Vater war einmal so klein: Bei Jungen wandern die Hoden etwa im siebten Monat vor der Geburt vom Bauch in den Hodensack.",
+    "text": "Männer haben im Verhältnis zum Gewicht etwas mehr Blut. In einer Studie waren es rund 93 Milliliter pro Kilogramm, bei Frauen rund 86.",
     "quellen": [
       {
-        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
-        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "titel": "Differences in Cardiac Output and Aerobic Capacity Between Sexes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8970825",
         "abgerufenAm": "2026-12-21"
       }
     ]

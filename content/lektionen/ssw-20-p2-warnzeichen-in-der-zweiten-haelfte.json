@@ -1,0 +1,40 @@
+{
+  "ssw": 20,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Warnzeichen in der zweiten Hälfte",
+  "lernziel": "Ich weiss, bei welchen Zeichen wir sofort anrufen.",
+  "karten": [
+    {
+      "text": "Ruft sofort in der Klinik an bei Blutungen, starken oder anhaltenden Bauchschmerzen oder wenn Flüssigkeit aus der Scheide läuft. Ist die Blutung stark, wählt den Notruf."
+    },
+    {
+      "text": "Auch das gehört sofort abgeklärt: starke Kopfschmerzen, Sehstörungen wie Flimmern, Schmerzen im Oberbauch oder plötzlich geschwollene Hände und Gesicht. Dahinter kann ein hoher Blutdruck stecken."
+    },
+    {
+      "text": "Vielleicht möchte sie abwarten. Du darfst trotzdem zum Telefon greifen. Bleib ruhig, ruf an und fahr mit."
+    },
+    {
+      "text": "Lieber einmal zu viel anrufen als einmal zu wenig. Niemand wird euch das übel nehmen."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Blutungen und Zwischenblutungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Hoher Blutdruck in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/hypertensive-schwangerschaftserkrankungen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

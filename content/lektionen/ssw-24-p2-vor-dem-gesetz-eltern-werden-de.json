@@ -1,0 +1,61 @@
+{
+  "ssw": 24,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "DE",
+  "titel": "Vor dem Gesetz Eltern werden",
+  "lernziel": "Ich weiss, wie ich in Deutschland rechtlich Elternteil werde.",
+  "karten": [
+    {
+      "text": "Seid ihr verheiratet, giltst du als Ehemann automatisch als Vater. Sonst erkennst du die Vaterschaft an, etwa beim Jugendamt oder Standesamt. Das geht schon vor der Geburt."
+    },
+    {
+      "text": "Die Mutter muss zustimmen. Für das gemeinsame Sorgerecht gebt ihr zusätzlich eine Sorgeerklärung ab, zum Beispiel beim Jugendamt."
+    },
+    {
+      "text": "Bist du als Frau die Partnerin der Mutter, wirst du bisher über eine Stiefkindadoption rechtlich Elternteil. Lasst euch früh beraten, dann ist vieles schon vorbereitet."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Anerkennung geht auch vor der Geburt.",
+      "wahr": true,
+      "erklaerung": "Dann stehst du nach der Geburt gleich in der Geburtsurkunde."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit der Anerkennung habt ihr das Sorgerecht automatisch gemeinsam.",
+      "wahr": false,
+      "erklaerung": "Unverheiratete Eltern brauchen dafür eine eigene Sorgeerklärung."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer muss der Anerkennung zustimmen?",
+      "antworten": [
+        "Der Betrieb",
+        "Die Grosseltern",
+        "Die Mutter"
+      ],
+      "richtig": 3,
+      "erklaerung": "Sie erklärt ihre Zustimmung ebenfalls bei der Behörde."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal des Bundes: Vaterschaftsanerkennung",
+      "url": "https://familienportal.de/familienportal/lebenslagen/schwangerschaft-geburt/vaterschaftanerkennung",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Als unverheiratetes Paar ein Kind erwarten",
+      "url": "https://www.familienplanung.de/schwangerschaft/rechtliches-und-finanzielle-hilfen/wenn-sie-als-unverheiratetes-paar-ein-kind-erwarten/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

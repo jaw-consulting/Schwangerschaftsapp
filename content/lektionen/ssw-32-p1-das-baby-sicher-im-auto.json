@@ -1,0 +1,66 @@
+{
+  "ssw": 32,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Das Baby sicher im Auto",
+  "lernziel": "Ich weiss, wie das Baby sicher nach Hause fährt.",
+  "karten": [
+    {
+      "text": "Für die erste Fahrt braucht ihr eine Babyschale. Sie wird immer gegen die Fahrtrichtung eingebaut."
+    },
+    {
+      "text": "Der beste Platz ist hinten. Kommt sie nach vorne, muss der Airbag auf dieser Seite unbedingt ausgeschaltet sein."
+    },
+    {
+      "text": "Kauft ihr gebraucht, achtet auf Prüfzeichen, Anleitung und Schäden. Üb den Einbau ein paarmal, bevor es ernst wird. Ohne Auto klärt ihr, wie ihr heimkommt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "In welche Richtung schaut das Baby?",
+      "antworten": [
+        "Nach hinten, gegen die Fahrtrichtung",
+        "Nach vorne",
+        "Zur Seite"
+      ],
+      "richtig": 1,
+      "erklaerung": "So sind Kopf und Nacken bei einem Aufprall besser geschützt."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Babyschale vorne, Airbag eingeschaltet",
+      "okay": false,
+      "erklaerung": "Der Airbag kann das Baby lebensgefährlich verletzen. Hinten ist der bessere Platz."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Den Einbau vor der Geburt üben",
+      "okay": true,
+      "erklaerung": "Am Tag der Heimfahrt seid ihr müde. Dann sitzt jeder Handgriff."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BFU: Kindersitz",
+      "url": "https://www.bfu.ch/de/ratgeber/kindersitz",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, kindergesundheit-info.de: Kindersitze fürs Auto",
+      "url": "https://www.kindergesundheit-info.de/themen/sicher-aufwachsen/alltagstipps/sicher-im-alltag/auto-kindersitze/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "ÖAMTC: Der richtige Kindersitz",
+      "url": "https://www.oeamtc.at/thema/kindersicherheit/der-richtige-kindersitz-fuer-jedes-alter-kinderrueckhaltesysteme-im-vergleich-17153192",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

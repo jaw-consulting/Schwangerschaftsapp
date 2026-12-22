@@ -1,0 +1,61 @@
+{
+  "ssw": 9,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Der Haushalt neu verteilt",
+  "lernziel": "Ich weiss, wie wir Aufgaben zu Hause fair verteilen.",
+  "karten": [
+    {
+      "text": "Eine Schwangerschaft braucht Kraft. Jetzt ist ein guter Moment, die Hausarbeit neu aufzuteilen. Die Hälfte oder mehr darf es bei dir ruhig sein."
+    },
+    {
+      "text": "Schreibt auf, was in einer Woche anfällt, auch das Unsichtbare: Termine, Einkaufsliste, Geschenke. Dann nimmst du ganze Aufgaben, vom Planen bis zum Erledigen."
+    },
+    {
+      "text": "Später soll sie nichts Schweres heben und nicht lange stehen. Was ihr jetzt einübt, hilft euch auch nach der Geburt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was heisst „eine Aufgabe ganz übernehmen“?",
+      "antworten": [
+        "Helfen, wenn sie dich ruft",
+        "Planen, erledigen und daran denken",
+        "Sie erledigen und danach melden"
+      ],
+      "richtig": 2,
+      "erklaerung": "Auch das Planen und Drandenken ist Arbeit. Erst wenn beides bei dir liegt, ist ihr Kopf frei."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eure Aufteilung gilt für die ganze Schwangerschaft.",
+      "wahr": false,
+      "erklaerung": "Was geht, ändert sich von Monat zu Monat. Schaut die Liste immer wieder zusammen an."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Schwere Einkäufe tragen",
+      "okay": true,
+      "erklaerung": "Schweres Heben belastet sie jetzt stärker. Du nimmst ihr damit viel ab."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: 13. bis 16. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

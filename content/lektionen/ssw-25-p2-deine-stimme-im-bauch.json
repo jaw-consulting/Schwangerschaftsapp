@@ -1,0 +1,56 @@
+{
+  "ssw": 25,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Deine Stimme im Bauch",
+  "lernziel": "Ich weiss, dass das Baby Geräusche von aussen hören kann.",
+  "karten": [
+    {
+      "text": "Dein Baby hört jetzt immer besser. Zuerst das, was im Bauch gluckert, mit der Zeit auch Geräusche von aussen."
+    },
+    {
+      "text": "Red mit ihm, lies vor oder sing. Es muss nicht schön klingen, und es muss nichts Kluges sein. Der Wetterbericht geht auch."
+    },
+    {
+      "text": "Fühlt sich das komisch an? Das geht vielen so. Erzähl einfach deiner Partnerin von deinem Tag, dann hört das Baby mit."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was hört das Baby zuerst?",
+      "antworten": [
+        "Musik aus dem Nebenzimmer",
+        "Den Verkehr",
+        "Geräusche aus dem Bauch der Mutter"
+      ],
+      "richtig": 3,
+      "erklaerung": "Magen und Darm sind ganz nah. Töne von aussen kommen später dazu."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Du musst täglich vorlesen, sonst kennt dich das Baby nicht.",
+      "wahr": false,
+      "erklaerung": "Es gibt kein Pflichtprogramm. Nähe wächst auch nach der Geburt jeden Tag."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Laute Kopfhörer auf den Bauch legen",
+      "okay": false,
+      "erklaerung": "Das braucht es nicht. Deine normale Stimme genügt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 25. bis 28. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/25-bis-28-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

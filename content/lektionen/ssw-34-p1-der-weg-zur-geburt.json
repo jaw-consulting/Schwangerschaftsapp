@@ -1,0 +1,61 @@
+{
+  "ssw": 34,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Der Weg zur Geburt",
+  "lernziel": "Ich weiss, wie wir ohne Hektik zum Geburtsort kommen.",
+  "karten": [
+    {
+      "text": "Fahr die Strecke einmal ab. Wo ist der Eingang nachts? Wo kannst du halten, und wo kann das Auto länger stehen?"
+    },
+    {
+      "text": "Klär auch Plan B: Wer fährt, wenn du nicht da bist? Welche Taxinummer habt ihr? Wer kümmert sich um Kinder oder Haustiere?"
+    },
+    {
+      "text": "Plant ihr eine Hausgeburt, gehört auch dazu, wie die Hebamme zu euch findet und wie ihr im Notfall in die Klinik kommt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was gehört zu Plan B?",
+      "antworten": [
+        "Eine Person, die einspringen kann",
+        "Ein zweiter Kinderwagen",
+        "Ein Hotelzimmer"
+      ],
+      "richtig": 1,
+      "erklaerung": "Es kann losgehen, wenn du bei der Arbeit bist. Dann ist gut, wenn jemand Bescheid weiss."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Rund um den Termin heisst jede Wehe: sofort losrasen.",
+      "wahr": false,
+      "erklaerung": "Beim ersten Kind bleibt dann meist genug Zeit. Kommen Wehen regelmässig vor der 37. Woche, ruft ihr gleich an."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Den Nachteingang vorher anschauen",
+      "okay": true,
+      "erklaerung": "Nachts sind Haupteingänge oft geschlossen. So sucht ihr nicht im Dunkeln."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Wie verläuft eine Geburt?",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/wie-verlaeuft-eine-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Klinik, Geburtshaus oder Hausgeburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/klinik-geburtshaus-oder-hausgeburt/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

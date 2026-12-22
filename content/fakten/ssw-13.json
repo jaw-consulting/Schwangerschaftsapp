@@ -1,21 +1,21 @@
 {
   "woche": 13,
   "mutter": {
-    "text": "Zwischen der 12. und 16. Woche entfaltet sich der untere Teil der Gebärmutter. Sie wird dadurch runder, fast wie eine Kugel.",
+    "text": "Im Kopf sitzt eine kleine Hormondrüse, die Hypophyse. Ihr vorderer Teil wird in der Schwangerschaft grösser und bildet mehr Hormone.",
     "quellen": [
       {
-        "titel": "StatPearls: Physiology, Maternal Changes",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+        "titel": "OpenStax Anatomy and Physiology 28.4: Changes During Pregnancy",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth",
         "abgerufenAm": "2026-12-21"
       }
     ]
   },
   "vater": {
-    "text": "Die Hoden liegen aus gutem Grund ausserhalb des Bauchs: Samenzellen entstehen am besten, wenn es 2 bis 4 Grad kühler ist als im Körper.",
+    "text": "Eine Hand hat 27 Knochen: 8 in der Handwurzel, 5 in der Mittelhand und 14 in den Fingern.",
     "quellen": [
       {
-        "titel": "OpenStax Anatomy and Physiology 27.1: Testicular Reproductive System",
-        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+        "titel": "OpenStax Anatomy and Physiology: Bones of the Upper Limb",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
         "abgerufenAm": "2026-12-21"
       }
     ]

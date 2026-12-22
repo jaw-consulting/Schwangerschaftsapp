@@ -1,0 +1,61 @@
+{
+  "ssw": 12,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Das erste Drittel ist geschafft",
+  "lernziel": "Ich weiss, was sich für sie jetzt oft verändert.",
+  "karten": [
+    {
+      "text": "Die ersten Wochen sind bald vorbei. Bei vielen lassen Übelkeit und Müdigkeit in der nächsten Zeit nach. Bei manchen dauert es länger, auch das ist normal."
+    },
+    {
+      "text": "Vielleicht wird aus der Schwangerschaft jetzt langsam etwas, das ihr zeigen und feiern möchtet. Oder ihr behaltet es noch für euch."
+    },
+    {
+      "text": "Schaut kurz zurück: Was war schwer? Was hat gutgetan? Ein ehrliches „Danke“ kommt nach solchen Wochen gut an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ab Woche 12 ist die Übelkeit bei allen weg.",
+      "wahr": false,
+      "erklaerung": "Bei den meisten wird es im vierten Monat besser. Bei manchen dauert es länger."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie startet ihr gut ins nächste Drittel?",
+      "antworten": [
+        "Alles machen wie bisher",
+        "Alles auf später verschieben",
+        "Kurz besprechen, was gutgetan hat"
+      ],
+      "richtig": 3,
+      "erklaerung": "So wisst ihr, was ihr beibehalten und was ihr ändern wollt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Schwangerschaft dürft ihr auch jetzt noch für euch behalten.",
+      "wahr": true,
+      "erklaerung": "Wann ihr es erzählt, bleibt eure Entscheidung."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: 9. bis 12. Schwangerschaftswoche",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Übelkeit und Erbrechen",
+      "url": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/uebelkeit-und-erbrechen/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

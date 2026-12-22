@@ -1,0 +1,66 @@
+{
+  "ssw": 30,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Fristen im Blick",
+  "lernziel": "Ich weiss, welche Unterlagen und Fristen ich jetzt prüfe.",
+  "karten": [
+    {
+      "text": "Schau diese Woche nach: Hast du deine freie Zeit nach der Geburt im Betrieb angemeldet? Je nach Land gelten Fristen von mehreren Wochen bis Monaten."
+    },
+    {
+      "text": "Leg eine Mappe an, auf Papier oder digital: Ausweise, Unterlagen zur Elternschaft, Krankenkasse, Anträge."
+    },
+    {
+      "text": "Fehlt etwas oder ist eine Frist vorbei, frag trotzdem nach. Vieles lässt sich mit dem Betrieb noch lösen, und Beratungsstellen helfen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was machst du mit einer verpassten Frist?",
+      "antworten": [
+        "Nichts mehr",
+        "Im Betrieb nachfragen",
+        "Bis nach der Geburt warten"
+      ],
+      "richtig": 2,
+      "erklaerung": "Oft ist eine gemeinsame Lösung möglich. Je früher du fragst, desto besser."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Mappe mit allen Unterlagen spart nach der Geburt Zeit.",
+      "wahr": true,
+      "erklaerung": "Dann liegt alles bereit, wenn ihr müde seid und wenig Kopf für Papier habt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Alle Anträge müssen vor der Geburt fertig sein.",
+      "wahr": false,
+      "erklaerung": "Für manche braucht ihr zuerst die Geburtsurkunde. Vorbereiten könnt ihr sie aber schon."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal des Bundes: Elternzeit",
+      "url": "https://familienportal.de/familienportal/familienleistungen/elternzeit/faq",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "Arbeiterkammer Wien: Papamonat",
+      "url": "https://wien.arbeiterkammer.at/beratung/berufundfamilie/karenz/Papamonat_und_Anrechnung_der_Karenzzeiten.html",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BSV: Entschädigung des andern Elternteils",
+      "url": "https://www.bsv.admin.ch/de/eo-bei-vaterschaft",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

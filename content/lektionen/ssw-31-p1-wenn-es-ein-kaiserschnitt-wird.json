@@ -1,0 +1,61 @@
+{
+  "ssw": 31,
+  "reihenfolge": 1,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Wenn es ein Kaiserschnitt wird",
+  "lernziel": "Ich weiss, was beim Kaiserschnitt passiert und wo mein Platz ist.",
+  "karten": [
+    {
+      "text": "Manche Babys kommen per Kaiserschnitt zur Welt, geplant oder weil es während der Geburt nötig wird. Beides ist eine richtige Geburt."
+    },
+    {
+      "text": "Meist bleibt sie wach und spürt keinen Schmerz. In vielen Kliniken darfst du dabei sein, am Kopfende, hinter einem Tuch."
+    },
+    {
+      "text": "Muss es sehr schnell gehen, bekommt sie eine Vollnarkose. Dann wartest du draussen. Das Team kümmert sich um beide und informiert dich, sobald es geht."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wo sitzt du beim Kaiserschnitt meistens?",
+      "antworten": [
+        "Am Kopf deiner Partnerin",
+        "Beim Bauch",
+        "Immer im Wartezimmer"
+      ],
+      "richtig": 1,
+      "erklaerung": "Dort kannst du mit ihr reden und ihre Hand halten. Den Eingriff siehst du nicht."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Das Baby ist beim Kaiserschnitt meist in wenigen Minuten da.",
+      "wahr": true,
+      "erklaerung": "Das Nähen danach dauert länger. In dieser Zeit könnt ihr das Baby oft schon begrüssen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wird dir schlecht, darfst du das nicht sagen.",
+      "wahr": false,
+      "erklaerung": "Sag es sofort. Das Team kennt das und hilft dir."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Was passiert beim Kaiserschnitt?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/kaiserschnitt/was-passiert-beim-kaiserschnitt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Bei der Geburt dabei sein",
+      "url": "https://www.familienplanung.de/geburt/rund-um-die-geburt/vaeter-und-co-muetter-bei-der-geburt-dabei-sein/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

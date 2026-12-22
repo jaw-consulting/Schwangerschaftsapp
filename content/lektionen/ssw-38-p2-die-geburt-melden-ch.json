@@ -1,0 +1,61 @@
+{
+  "ssw": 38,
+  "reihenfolge": 2,
+  "thema": "Recht & Geld",
+  "zielgruppe": "partner",
+  "land": "CH",
+  "titel": "Die Geburt melden",
+  "lernziel": "Ich weiss, wer in der Schweiz die Geburt meldet.",
+  "karten": [
+    {
+      "text": "In der Schweiz meldet das Spital oder Geburtshaus die Geburt beim Zivilstandsamt. Bei einer Hausgeburt macht das die Hebamme. Die Frist ist drei Tage."
+    },
+    {
+      "text": "Ihr entscheidet vorher über Vornamen und Familiennamen. Fragt am Geburtsort, welche Dokumente ihr mitbringen sollt."
+    },
+    {
+      "text": "Danach meldest du das Baby bei einer Krankenkasse an und beantragst dein Taggeld bei der Ausgleichskasse. Frag beim Betrieb nach dem Formular."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wer meldet eine Geburt im Spital?",
+      "antworten": [
+        "Das Spital",
+        "Die Grosseltern",
+        "Die Krankenkasse"
+      ],
+      "richtig": 1,
+      "erklaerung": "Selbst melden müsst ihr nur, wenn keine Fachperson bei der Geburt war."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Über den Namen könnt ihr schon vor der Geburt entscheiden.",
+      "wahr": true,
+      "erklaerung": "So ist alles klar, wenn ihr am Geburtsort danach gefragt werdet."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dein Taggeld kommt ohne Antrag.",
+      "wahr": false,
+      "erklaerung": "Es muss bei der Ausgleichskasse beantragt werden, oft über den Betrieb."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "ch.ch: Geburt anmelden",
+      "url": "https://www.ch.ch/de/geburt-anmelden",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BSV: Entschädigung des andern Elternteils",
+      "url": "https://www.bsv.admin.ch/de/eo-bei-vaterschaft",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

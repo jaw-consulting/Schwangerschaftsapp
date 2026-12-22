@@ -1,0 +1,61 @@
+{
+  "ssw": 42,
+  "reihenfolge": 2,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "partner",
+  "land": "alle",
+  "titel": "Ein Paar bleiben",
+  "lernziel": "Ich weiss, wie wir uns als Paar nicht aus den Augen verlieren.",
+  "karten": [
+    {
+      "text": "Mit einem Baby dreht sich alles um das Kleine. Fünf Minuten am Tag nur für euch halten die Verbindung: ein Tee, eine Umarmung, ein ehrliches „Wie geht es dir?“."
+    },
+    {
+      "text": "Lasst euch mit Sex Zeit. Der Körper muss heilen, und Müdigkeit hilft nicht. Wann es wieder passt, bestimmt vor allem sie."
+    },
+    {
+      "text": "Sagt euch, was der andere gut macht. Und lasst euch helfen, bevor es zu viel wird."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach sechs Wochen muss es beim Sex wieder sein wie früher.",
+      "wahr": false,
+      "erklaerung": "Einen festen Zeitpunkt gibt es nicht. Viele Paare brauchen länger, manche viele Monate."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft euch als Paar im Alltag?",
+      "antworten": [
+        "Kleine gemeinsame Momente",
+        "Warten, bis das Kind gross ist",
+        "Zählen, wer mehr tut"
+      ],
+      "richtig": 1,
+      "erklaerung": "Schon wenige Minuten am Tag machen einen Unterschied."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein „Danke“ zählt auch bei Selbstverständlichem.",
+      "wahr": true,
+      "erklaerung": "Anerkennung tut gut, gerade wenn beide müde sind."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BIÖG, familienplanung.de: Sex nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/sexualitaet-und-verhuetung/sex-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "BIÖG, familienplanung.de: Stress und Stimmungstiefs nach der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/vaeter-und-co-muetter-stress-und-stimmungstiefs-nach-der-geburt/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
