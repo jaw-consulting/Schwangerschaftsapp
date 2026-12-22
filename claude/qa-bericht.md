@@ -555,3 +555,26 @@ Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé
 | Q-64 | S-5 (CPO 22.12.: regelmässige Wehen vor SSW 37) | SSW 32, beide Fassungen: "Der Bauch kann ab und zu kurz hart werden … Wenn das oft kommt oder in Ruhe nicht nachlässt, ruf(t) die Hebamme oder Ärztin an." Ohne "sofort" und ohne den Bezug zur 37. Woche, anders als die Notfallseite und Lektion 27-3. Vorschlag: "Wird er vor der 37. Woche regelmässig hart, ruf(t) sofort an." | niedrig |
 
 Hinweis: Die Anzeige je Rolle ist noch nicht gebaut. Nach dem Einbau prüfe ich, dass Partner:innen den Partnertext sehen und Schwangere den bisherigen.
+
+**Nachprüfung Q-64 (PR 19 5813813):** SSW 32 sagt in beiden Fassungen "Wird er vor der 37. Woche regelmässig hart … ruf(t) sofort …". Ein Test sichert "sofort" in SSW 32 und 35 für beide Rollen, 255 Tests sind grün. **Q-64 behoben.**
+
+**Nachträge PR 18 (bis 852c314):** Der Erklär-Knopf heisst "SSW 20+0, was heisst das?" und erklärt die Abkürzung. Im Web fehlt aria-expanded, das ist bei echten Geräten erneut zu prüfen. /entwicklung öffnet bei der aktuellen Stufe (SSW 8, 18–21, 36–42), der Hinweis "Ungefähre Zeichnung" und der Entwurf-Hinweis stehen fest unten. 219 Tests grün. **Q-63 behoben.**
+
+## Prüfung 32 (23.12.2026): Testkunden-Befunde, Branch testkunden-1 (0d02d93)
+
+**Geprüfter Stand:** testkunden-1 0d02d93 (auf was-hilft-bei, mit PR 19). 266 Tests, tsc und eslint grün. Im Browser bei 320×568 mit 26 Suchwörtern aus den Testkunden-Berichten, Datumseingabe, Rolle Partner:in und Einstieg in SSW 14, 31 und 40.
+
+**Ergebnis:** Weitgehend behoben.
+- T-2: Falsche Treffer klappen nicht mehr auf, bei keinem Suchwort ist ein Eintrag von selbst offen.
+- T-3: Tippfehler wie "Kafee", "mozarella" und "sushii" ergeben "Meintest du …?".
+- T-19: "blut", "blutung", "bauchschmerzen", "wehen", "fruchtwasser" und "sehstörung" zeigen zuerst den Notfall-Satz.
+- T-20: "mir ist schlecht", "kotzen", "rücken tut weh" und "wasser in den beinen" finden die passende "Was hilft"-Karte.
+- T-9: "14.6.27" wird zu "14.06.27", "1.6.2027" zu "01.06.2027".
+- T-10: Die Partnerin sieht "Ich kenne nur die letzte Periode".
+- T-11: Wer in SSW 31 oder 40 einsteigt, wird nicht mehr zum Trimester begrüsst.
+- T-21: Der Hilfe-Kasten zeigt den Anruf-Knopf klar. axe meldet auf der Karte nichts.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-65 | T-4, Rolle Partner:in | Auf testkunden-1 sieht die Partnerin in SSW 24 weiterhin "wird bei dir meist ein Test … angeboten". `wochentext()` ist gebaut, aber die Wochenseite liest noch `inhalt.ueberblick` (index.tsx:150). Die Anzeige kommt mit PR 18 (852c314). Beim Zusammenführen bitte darauf achten, dass beide Teile in main landen. Ich prüfe danach. | hoch (bis zum Zusammenführen) |
+| Q-66 | T-1 | "Grüntee" zeigt "Meintest du … Kaffee trinken" und darunter "Genau dazu haben wir noch keinen Eintrag", obwohl der Kaffee-Eintrag Grüntee ausdrücklich nennt. Soll: als direkter Treffer (Stichwort). "reis" findet nur "Fliegen" und "Lange Auto fahren" (Reisen). Avocado, Honig, Bad, Hund, Eisen und Vitamin D fehlen noch, kommen aber mit PR 17. | niedrig |
