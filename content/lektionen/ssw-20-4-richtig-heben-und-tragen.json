@@ -1,0 +1,61 @@
+{
+  "ssw": 20,
+  "reihenfolge": 4,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Richtig heben und tragen",
+  "lernziel": "Ich weiss, wie ich meinen Rücken im Alltag schone.",
+  "karten": [
+    {
+      "text": "Geh in die Knie, wenn du etwas aufhebst, und halt den Rücken gerade. Schwere Dinge überlässt du anderen."
+    },
+    {
+      "text": "Verteil Einkäufe auf zwei Taschen. Dreh dich mit den Füssen mit, statt nur den Rücken zu verdrehen. Flache Schuhe geben dir Halt."
+    },
+    {
+      "text": "Beim Sitzen stützt ein Kissen im Kreuz. Steh zwischendurch auf und geh ein paar Schritte."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie hebst du etwas vom Boden auf?",
+      "antworten": [
+        "Mit geraden Beinen und rundem Rücken",
+        "In die Knie gehen, Rücken gerade",
+        "Mit Schwung"
+      ],
+      "richtig": 2,
+      "erklaerung": "So arbeiten die Beine, und der Rücken bleibt geschont."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Zwei leichte Taschen statt einer schweren",
+      "okay": true,
+      "erklaerung": "So ist das Gewicht gleichmässig verteilt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf andere bitten, Schweres für mich zu tragen.",
+      "wahr": true,
+      "erklaerung": "Das ist jetzt genau richtig."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "NHS: Back pain in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/back-pain/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

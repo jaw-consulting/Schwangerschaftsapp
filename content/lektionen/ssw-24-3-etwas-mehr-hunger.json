@@ -1,0 +1,56 @@
+{
+  "ssw": 24,
+  "reihenfolge": 3,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Etwas mehr Hunger?",
+  "lernziel": "Ich weiss, wie ich den grösseren Bedarf gut decke.",
+  "karten": [
+    {
+      "text": "Mit deinem Baby wächst auch der Appetit. Du brauchst nach und nach etwas mehr Energie, aber nicht das Doppelte."
+    },
+    {
+      "text": "Oft reicht eine Zwischenmahlzeit mehr am Tag: ein Joghurt mit Nüssen, ein Käsebrot mit gereiftem Hartkäse oder Hummus mit Gemüse."
+    },
+    {
+      "text": "Dein Hunger ist ein guter Ratgeber. Machst du dir Gedanken über dein Gewicht, sprich mit deiner Hebamme oder Ärztin, statt weniger zu essen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine zusätzliche Zwischenmahlzeit reicht oft aus.",
+      "wahr": true,
+      "erklaerung": "Der Bedarf steigt nach und nach, nicht auf einen Schlag."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Vollkornbrot mit Hummus und Gemüse",
+      "okay": true,
+      "erklaerung": "Das hält satt und liefert viele Nährstoffe."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Diät ist jetzt eine gute Idee.",
+      "wahr": false,
+      "erklaerung": "Dein Körper und dein Baby brauchen die Nährstoffe. Hol dir lieber Rat."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Essen und Trinken in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/essen-und-trinken-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

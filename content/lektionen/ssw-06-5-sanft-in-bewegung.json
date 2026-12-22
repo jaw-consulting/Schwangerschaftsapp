@@ -1,0 +1,56 @@
+{
+  "ssw": 6,
+  "reihenfolge": 5,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Sanft in Bewegung",
+  "lernziel": "Ich weiss, wie viel Bewegung mir jetzt guttut.",
+  "karten": [
+    {
+      "text": "Verläuft deine Schwangerschaft ohne Komplikationen, darfst und sollst du dich bewegen. Empfohlen werden 30 Minuten an fünf Tagen pro Woche."
+    },
+    {
+      "text": "Das muss kein Training sein. Spazieren, Treppen und Velofahren zählen auch. Du solltest dabei noch reden können."
+    },
+    {
+      "text": "Dir ist übel oder du bist erschöpft? Dann darf es weniger sein. Bei Schmerzen oder Blutungen hör auf und ruf sofort deine Ärztin oder Hebamme an. Bei starken Beschwerden ruf den Notruf."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wenn ich beim Sport noch reden kann, ist das Tempo gut.",
+      "wahr": true,
+      "erklaerung": "Das ist eine einfache Faustregel für die richtige Anstrengung."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein Spaziergang in der Mittagspause",
+      "okay": true,
+      "erklaerung": "Auch kurze Wege zählen und tun dir gut."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im ersten Drittel darf ich mich nicht bewegen.",
+      "wahr": false,
+      "erklaerung": "Ohne Komplikationen tut Bewegung von Anfang an gut. Frag nach, wenn du unsicher bist."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

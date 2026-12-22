@@ -1,0 +1,66 @@
+{
+  "ssw": 22,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Augenbrauen und Haare",
+  "lernziel": "Ich weiss, was man an meinem Baby jetzt erkennt.",
+  "karten": [
+    {
+      "text": "Jetzt sieht man Augenbrauen und Haare. Dein Baby wiegt knapp ein Pfund."
+    },
+    {
+      "text": "Seine Tritte und Stösse antworten oft auf deine Bewegungen. Vielleicht wird es gerade dann munter, wenn du dich hinlegst."
+    },
+    {
+      "text": "Du musst nicht mitzählen. Lern einfach nach und nach kennen, wann dein Baby wach ist und wann es schläft."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was sieht man jetzt am Kopf deines Babys?",
+      "antworten": [
+        "Die ersten Zähne",
+        "Brillenabdrücke",
+        "Augenbrauen und Haare"
+      ],
+      "richtig": 3,
+      "erklaerung": "Beides ist nun zu erkennen, auch wenn vieles noch fein ist."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dein Baby reagiert manchmal auf deine Bewegungen.",
+      "wahr": true,
+      "erklaerung": "Viele Schwangere merken das an Stupsern und Tritten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Jedes Baby bewegt sich gleich oft.",
+      "wahr": false,
+      "erklaerung": "Jedes hat seinen eigenen Rhythmus."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 2nd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 21. bis 24. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/21-bis-24-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "NHS: Your baby’s movements",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

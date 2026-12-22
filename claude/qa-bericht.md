@@ -365,3 +365,22 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 | # | Spec-Stelle | Ist | Schweregrad |
 |---|---|---|---|
 | Q-50 | Leitfaden 7 | 26-3: Der Notruf-Satz hat noch keine Quelle. 23-2 CH stützt sich nur auf rosenfluh.ch (Fachverlag, keine offizielle Stelle). 27-4 hat nur eine deutsche Quelle für alle Länder. Bitte ergänzen (z. B. SGGG/BAG für CH). | niedrig |
+
+---
+
+## Prüfung 19 (22.12.2026): Nachprüfung Q-47 bis Q-49 (auftrag-5-geburt 8ff23da/ce557b3, PR 7 f9a87f1)
+
+**Ergebnis:** Bestanden. **Q-47 behoben:** "Das Baby ist da" erscheint auch in den Einstellungen erst ab 22+0. Ein Geburtsdatum vor 22+0 wird in ruhiger Schrift (nicht rot) abgewiesen, mit einem Knopf zum S-1-Eintrag. **Q-48** steht als offener Punkt für Autorin und Hebamme in dev-fragen F19 (main 273acb2), so ist es richtig. **Q-49 behoben:** Das PDF wird nach dem Teilen gelöscht, auf Android erst 5 Sekunden nach der Rückkehr in den Vordergrund, damit Mail-Apps die Datei noch lesen können. 109 Tests (auftrag-5-geburt) bzw. 103 Tests (PR 7) grün, Typprüfung und Lint ohne Fehler.
+- **Gerät:** Teilen der Urkunde an eine Mail-App auf Android, Löschen der Datei.
+
+---
+
+## Prüfung 20 (22.12.2026): "Darf ich …?" und Album neu gestaltet (Patch auf PR 7)
+
+**Geprüfter Stand:** Patch `/mnt/project-files/sproessling/darf-ich-und-album-2026-12-22/` (340c8a0) auf 1eb7376, mit den 72 Einträgen aus PR 6 eingespielt. Typprüfung und Lint ohne Fehler. Im Browser bei 320×568 (CH, SSW 13): Suche nach "sushi", "ibuprofen", "käse", "feta", "Kaffee trinken", "camembert" und einem unbekannten Wort, Bereichs-Knöpfe, Album, /karte/13 ohne Karte, /karte/abc, S-1 → /karte/13 und /suche. Keine Konsolenfehler. (Mit den Inhalten aus PR 6 schlagen 6 Tests fehl, weil deren Test-Anpassungen noch nicht in PR 7 sind. Beim Zusammenführen beides zusammen nehmen.)
+
+**Ergebnis:** Bestanden. Bis drei Treffer steht die Antwort sofort offen. Die Länderfassung gewinnt (Feta CH: "Besser meiden" mit Schweizer Text), Ibuprofen zeigt "Besser meiden" mit dem SSW-27-Satz, und bei Medikamenten steht der Satz zu Ärztin, Hebamme und Apotheke. Ohne Treffer kommt der Satz "Frag am besten deine Ärztin …", dazu "Alle Einträge ansehen" und "Warnzeichen & Notfall" (F-05, S-5). Treffer in der Frage stehen vor Stichwort-Treffern. Das Album beginnt bei der Einstiegswoche (F-11), Abzeichen stehen oben. Ungültige oder nicht gesammelte Karten führen ins Album, und nach S-1 führen /karte und /suche auf die Ruheseite (S-1 dicht).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-51 | Barrierefreiheit (Vorlesen) | Offene, noch nicht gesammelte Karten im Album werden nur als "SSW 15" vorgelesen. Wer nicht sieht, erkennt nicht, dass sie blass bzw. noch offen sind. Soll: "SSW 15, noch nicht gesammelt". | niedrig |

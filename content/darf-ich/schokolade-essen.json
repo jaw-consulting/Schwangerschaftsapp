@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Schokolade essen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, geniess sie. In Schokolade steckt etwas Koffein, in dunkler mehr als in Milchschokolade. Rechne das mit, wenn du auch Kaffee oder Tee trinkst.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Kakao",
+    "Süssigkeiten",
+    "Pralinen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Kaffee und Koffein in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/kaffee-und-koffein-in-der-schwangerschaft-wie-viel-darf-es-sein/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
