@@ -214,7 +214,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
       </View>
 
       {/* S-5: immer oben, damit niemand am Hinweis vorbeitippt (QA Q-16). */}
-      {l.warnzeichen && <NotfallHinweis land={p.land} />}
+      {l.warnzeichen && <NotfallHinweis land={p.land} nachGeburt={p.geburt !== null} />}
 
       {schritt.art === "karte" && (
         <>
