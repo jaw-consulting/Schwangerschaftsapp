@@ -633,3 +633,17 @@ Grundlage: spec F-13 (pro Woche eine freiwillige Frage, nur auf dem Gerät, im A
 | Q-72 | F-13 "passend zu Rolle" (Inhalt PR 17) | 14 von 39 Wochenfragen sind für Schwangere und Partner:innen gleich (z. B. SSW 12, 30, 38). Das passt, wenn die Frage für beide gilt; die Autorin sollte es beim Gegenlesen bewusst bestätigen. | niedrig |
 
 Ergebnis: **bestanden**, keine Befunde hoch oder mittel.
+
+**Nachprüfung Q-71 (brief-ans-baby 223bf84):** /brief/30 zeigt in SSW 12 "Für diese Woche gibt es noch keine Frage" und kein Textfeld; die aktuelle Woche bleibt beschreibbar. **Q-71 behoben.** Spec D-1 nennt jetzt die Briefe (F-13).
+
+## Prüfung 36 (23.12.2026): Gesamtdurchlauf Testfassung testfassung-23-12 (0c6e792)
+
+Inhalt: main + land-rolle-aendern (c938ca6) + PR 17, 18, 19 + brief-ans-baby + Brief-Karte der Gestaltung. 348 Tests, tsc und Lint grün, Web-Export im Browser (320 px), keine Konsolenfehler. axe meldet nur "region" (Web-Hülle).
+
+- **Q-65 behoben:** Partner:in sieht in SSW 24 und 32 den Partner-Wochentext ("deiner Partnerin …", SSW 32 mit "ruft sofort die Hebamme oder Ärztin an"). Nach einem Rollenwechsel in den Einstellungen wechseln Wochentext und Lektionen ("Die Hand auf dem Bauch").
+- **Q-66 behoben:** "Grüntee" zeigt direkt "Kaffee trinken" (Grüntee steht im Text). "reis" führt zu Fliegen und Lange Auto fahren, das passt zu "Reise".
+- Suche: "hingefallen", "bin gefallen" führen zum Notfall, "alles sinnlos" zur Krisennummer 143, "Blutarmut" zu Eisen ohne Alarm, "Blutorange" ohne Alarm.
+- Brief-Karte steht auf der Wochenseite; Brief ans Baby im Album mit Zahl der Einträge.
+- Rolle und Land ändern (Einstellungen → "Rolle und Land"): Wechsel CH → DE zeigt auf der Notfallseite "Deutschland: Notruf 112". Brief und Album bleiben nach Land- und Rollenwechsel erhalten.
+
+Ergebnis: **bestanden**, keine neuen Befunde. Die Testfassung kann aus QA-Sicht an Jamal.
