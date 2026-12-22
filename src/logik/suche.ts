@@ -60,3 +60,21 @@ export function wortformen(w: string): string[] {
   }
   return [...formen];
 }
+
+/**
+ * Auswahl für den Einstieg in "Darf ich …?" (CPO-Entscheid 22.12.): Alltagsfragen mit gemischten Antworten,
+ * weil die alphabetische Liste fast nur mit "Besser meiden" beginnt. Die ganze Liste steht immer darunter.
+ */
+export const HAEUFIG_GEFRAGT = [
+  "Darf ich Kaffee trinken?",
+  "Darf ich Hartkäse essen?",
+  "Darf ich Sushi essen?",
+  "Darf ich schwimmen gehen?",
+  "Darf ich Salami essen?",
+  "Darf ich fliegen?",
+];
+
+/** Erwartet das Ergebnis von suchen(), damit die Fassung des Landes gilt. */
+export function haeufigGefragt(liste: DarfIch[]): DarfIch[] {
+  return HAEUFIG_GEFRAGT.flatMap((f) => liste.find((e) => e.frage === f) ?? []);
+}

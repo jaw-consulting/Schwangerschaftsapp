@@ -1,6 +1,6 @@
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
 import { DarfIch, Inhaltsquelle } from "../inhalte/typen";
-import { kurzfrage, normalisieren, suchen, wortformen } from "../logik/suche";
+import { HAEUFIG_GEFRAGT, haeufigGefragt, kurzfrage, normalisieren, suchen, wortformen } from "../logik/suche";
 
 const alle = dateiQuelle.darfIch();
 const fragen = (text: string, land: "CH" | "DE" | "AT" = "CH") => suchen(alle, text, land).map((e) => e.frage);
@@ -63,6 +63,12 @@ describe("Suche 'Darf ich …?' (F-05)", () => {
   test("Kurzfrage ohne 'Darf ich'", () => {
     expect(kurzfrage("Darf ich mit der Katze kuscheln?")).toBe("Mit der Katze kuscheln");
     expect(kurzfrage("Ist Sushi okay?")).toBe("Ist Sushi okay?");
+  });
+  test.each(["CH", "DE", "AT"] as const)("Häufig gefragt in %s: vollständig, gemischt, beginnt nicht mit Meiden", (land) => {
+    const auswahl = haeufigGefragt(suchen(alle, "", land));
+    expect(auswahl.map((e) => e.frage)).toEqual(HAEUFIG_GEFRAGT);
+    expect(new Set(auswahl.map((e) => e.kurzantwort))).toEqual(new Set(["ja", "vorsicht", "nein"]));
+    expect(auswahl[0].kurzantwort).not.toBe("nein");
   });
   test("normalisieren", () => {
     expect(normalisieren("Darf ich Brie & Camembert?")).toBe("darf ich brie camembert");

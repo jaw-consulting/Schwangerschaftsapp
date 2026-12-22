@@ -139,6 +139,8 @@ export function Schalter({ titel, beschreibung, an, onAenderung }: { titel: stri
         onValueChange={onAenderung}
         trackColor={{ false: farben.rahmen, true: farben.spross }}
         thumbColor={farben.schalterKnopf}
+        // Nur im Web: sonst wird der eingeschaltete Knopf türkis.
+        {...{ activeThumbColor: farben.schalterKnopf }}
         ios_backgroundColor={farben.rahmen}
       />
     </View>

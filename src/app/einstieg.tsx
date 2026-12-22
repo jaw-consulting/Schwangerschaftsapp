@@ -69,7 +69,15 @@ export default function Einstieg() {
       kopf={
         <View style={s.kopf}>
           {nr > 0 ? <SymbolKnopf name="zurueck" titel="Zurück" onPress={zurueck} /> : <View style={s.platz} />}
-          <View style={s.schritte} accessible accessibilityLabel={`Schritt ${nr + 1} von ${REIHENFOLGE.length}`}>
+          <View
+            style={s.schritte}
+            accessible
+            accessibilityRole="progressbar"
+            accessibilityLabel={`Schritt ${nr + 1} von ${REIHENFOLGE.length}`}
+            aria-valuemin={1}
+            aria-valuemax={REIHENFOLGE.length}
+            aria-valuenow={nr + 1}
+          >
             {REIHENFOLGE.map((r, i) => (
               <View key={r} style={[s.schritt, i <= nr && s.schrittDa]} />
             ))}

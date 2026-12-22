@@ -114,7 +114,7 @@ const useStile = stile(({ farben, text }) => ({
   mittig: { ...text.normal, textAlign: "center" },
   zentriert: { textAlign: "center" },
   label: { ...text.betont, marginTop: 6 },
-  feld: { borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.m, padding: 14, fontFamily: schrift.titel, fontSize: 22, backgroundColor: farben.flaeche, color: farben.text },
+  feld: { borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.m, padding: 14, fontFamily: schrift.titel, fontSize: 22, backgroundColor: farben.flaeche, color: farben.text, outlineColor: farben.akzent },
   fehler: { ...text.betont, color: farben.notfall },
   knoepfe: { marginTop: 8 },
 }));

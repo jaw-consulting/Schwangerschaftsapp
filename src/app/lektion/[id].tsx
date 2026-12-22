@@ -53,7 +53,7 @@ function Kopf({ anteil, beschreibung }: { anteil?: number; beschreibung?: string
     <View style={s.kopf}>
       <SymbolKnopf name="kreuz" titel="Lektion schliessen" onPress={() => (router.canGoBack() ? router.back() : router.replace("/pfad"))} />
       {anteil != null && (
-        <View style={s.balken} accessible accessibilityRole="progressbar" accessibilityLabel={beschreibung}>
+        <View style={s.balken} accessible accessibilityRole="progressbar" accessibilityLabel={beschreibung} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(anteil * 100)}>
           <Animated.View style={[s.fuellung, breite]} />
         </View>
       )}
@@ -168,7 +168,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
           frage &&
           antwort != null && (
             <Animated.View entering={FadeInDown.duration(220)}>
-              <Fuss farbe={richtig ? farben.akzentFlaeche : farben.entwurfFlaeche}>
+              <Fuss farbe={richtig ? farben.gutFlaeche : farben.entwurfFlaeche}>
                 <View accessibilityRole="alert" style={s.antwort}>
                   <View style={s.antwortKopf}>
                     <Text style={[text.abschnitt, s.antwortTitel]}>{rueckmeldung(richtig)}</Text>

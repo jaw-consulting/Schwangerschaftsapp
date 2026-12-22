@@ -91,6 +91,6 @@ const useStile = stile(({ farben, text: textstil }) => ({
   label: textstil.betont,
   treffer: { ...textstil.betont, color: farben.akzent },
   wechsel: { ...textstil.betont, color: farben.akzent, textDecorationLine: "underline", paddingVertical: 6 },
-  feld: { borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.m, borderCurve: "continuous", padding: 14, fontFamily: schrift.titel, fontSize: 24, backgroundColor: farben.flaeche, color: farben.text },
+  feld: { borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.m, borderCurve: "continuous", padding: 14, fontFamily: schrift.titel, fontSize: 24, backgroundColor: farben.flaeche, color: farben.text, outlineColor: farben.akzent },
   fehler: { fontFamily: schrift.textFett, color: farben.notfall, fontSize: 15, lineHeight: 21 },
 }));
