@@ -61,6 +61,7 @@ export function Knopf({
   art = "haupt",
   deaktiviert,
   symbol,
+  ansage,
 }: {
   titel: string;
   onPress: () => void;
@@ -68,6 +69,8 @@ export function Knopf({
   art?: "haupt" | "neben" | "gefahr" | "notruf";
   deaktiviert?: boolean;
   symbol?: Symbolname;
+  /** Vorlesetext, wenn der Titel allein zu knapp ist. */
+  ansage?: string;
 }) {
   const { farben } = useThema();
   const s = useStile();
@@ -75,6 +78,7 @@ export function Knopf({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={ansage}
       accessibilityState={{ disabled: !!deaktiviert }}
       disabled={deaktiviert}
       onPress={onPress}

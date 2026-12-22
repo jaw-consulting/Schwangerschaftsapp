@@ -20,20 +20,32 @@ export default function Notfall() {
   const s = useStile();
   const { profil } = useProfil();
   const laender = inhalte.laender();
-  // Eigenes Land zuerst; vor dem Einstieg alle Länder.
-  const anzeigen = profil ? laender.filter((l) => l.code === profil.land) : laender;
+  const land = profil && laender.find((l) => l.code === profil.land);
 
   return (
-    // Ist das Land bekannt, bleibt der Anruf unten fest, damit er auch auf kleinen Handys ohne Scrollen da ist.
+    // Der Anruf bleibt unten fest, damit er auch auf kleinen Handys und vor dem Einstieg ohne Scrollen da ist.
     <Seite
       fuss={
-        profil && (
-          <Fuss>
-            {anzeigen.map((l) => (
-              <Notruf key={l.code} l={l} />
-            ))}
-          </Fuss>
-        )
+        <Fuss>
+          {land ? (
+            <>
+              <Angaben l={land} />
+              <Knopf titel={`${land.notruf} anrufen`} art="notruf" symbol="telefon" onPress={() => anrufen(land.notruf)} />
+            </>
+          ) : (
+            <View style={s.nummern}>
+              {[...new Set(laender.map((l) => l.notruf))].map((nummer) => {
+                const orte = laender.filter((l) => l.notruf === nummer).map((l) => l.name).join(", ");
+                return (
+                  <View key={nummer} style={s.nummer}>
+                    <Text style={s.orte}>{orte}</Text>
+                    <Knopf titel={nummer} ansage={`${nummer} anrufen, ${orte}`} art="notruf" symbol="telefon" onPress={() => anrufen(nummer)} />
+                  </View>
+                );
+              })}
+            </View>
+          )}
+        </Fuss>
       }
     >
       <View style={s.box}>
@@ -46,21 +58,21 @@ export default function Notfall() {
           </View>
         ))}
       </View>
-      {!profil && anzeigen.map((l) => <Notruf key={l.code} l={l} />)}
+      {!land && laender.map((l) => <Angaben key={l.code} l={l} />)}
       <Absatz leise>Wenn du unsicher bist, ruf lieber einmal zu viel an. Dafür sind Ärztinnen, Ärzte und Hebammen da.</Absatz>
     </Seite>
   );
 }
 
-function Notruf({ l }: { l: Landinfo }) {
-  const s = useStile();
+const anrufen = (nummer: string) => Linking.openURL(`tel:${nummer}`);
+
+function Angaben({ l }: { l: Landinfo }) {
   return (
-    <View style={s.land}>
+    <View>
       <Absatz>
         {l.name}: {l.notrufName} {l.notruf}
       </Absatz>
       {l.notrufAlternativ && <Absatz leise>oder {l.notrufAlternativ} (europäischer Notruf)</Absatz>}
-      <Knopf titel={`${l.notruf} anrufen`} art="notruf" symbol="telefon" onPress={() => Linking.openURL(`tel:${l.notruf}`)} />
     </View>
   );
 }
@@ -71,5 +83,7 @@ const useStile = stile(({ farben, text }) => ({
   zeile: { flexDirection: "row", gap: 10 },
   punkt: { width: 7, height: 7, borderRadius: 4, backgroundColor: farben.notfall, marginTop: 9 },
   zeichen: { ...text.betont, flex: 1 },
-  land: { gap: 8 },
+  nummern: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
+  nummer: { flex: 1, gap: 6 },
+  orte: { ...text.kleinBetont, textAlign: "center" },
 }));
