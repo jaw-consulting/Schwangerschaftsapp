@@ -208,3 +208,261 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 | Q-24 | behoben: Auftrag 4 (b592e4b) ist eingemergt. Der Einstieg hat die Schritte "vaterfakt" und "erinnerung", und Einwilligung und Datenschutz nennen beide Angaben. Q-16, Q-17 und Q-19 sind weiterhin vorhanden. |
 | Q-25 | behoben. |
 | Q-26 | teilweise: Die Vater-Fakten wechseln jetzt besser ab. In SSW 24–33 stehen aber weiterhin mehrere Fakten zu Prostata und Hoden. Das bleibt ein Hinweis für die Redaktion beim Überarbeiten der Inhalte, ein Korrekturauftrag ist nicht nötig. |
+
+---
+
+## Prüfung 10 (21.12.2026): Gesamttest main im Browser
+
+**Geprüfter Stand:** main da9b5bc (PR 3 mit PR 2, Aufträgen 1, 2, 4, Babybildern, Wochenfakten). Web-Export, automatisierte Durchläufe mit Playwright bei 360×640 und 320×568 (iPhone SE). Durchgespielt: Einstieg SSW 6 DE ohne Vater-Fakten; später Einstieg SSW 30 CH als Partner:in mit Vater-Fakten; SSW 13 AT mit allen 5 Lektionen inkl. Warnzeichen-Lektion, Wochenpaket, Karte und Abzeichen; Erinnerungen ein; S-1 in DE mit Direktaufrufen aller Seiten; Termin ändern; vor SSW 4; über SSW 42 (Uhr vorgestellt); Notfallseite je Land. Barrierefreiheit: Kontraste aus `farben.ts` nachgerechnet (alle Textfarben ≥ 4,78:1), axe-Prüfung WCAG 2 AA auf den Hauptseiten. Keine Konsolenfehler.
+
+**Gesamturteil:** Die bestätigten Abläufe funktionieren von Anfang bis Ende. S-1 ist dicht: Nach "beendet" führen alle Seiten ausser Notfall und Datenschutz auf die Ruheseite, die geplanten Erinnerungen fallen von 27 auf 0. Die Notrufnummern stimmen für alle drei Länder, und die Ansprache "dein/euer" passt je Rolle. 2 Befunde mittel (beide Umfang/Inhalt, nicht Code), 6 niedrig.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-27 | A-6 Geburt (bestätigt, noch nicht beauftragt) | Nach dem Termin läuft die App unverändert weiter: "Der Geburtstermin war vor 27 Tagen", "Dein Baby ist etwa so gross wie eine grosse Wassermelone", Vater-Fakten über Neugeborene. Es gibt weder "Baby ist da" noch die sanfte Nachfrage. Für Testerinnen im 3. Trimester fehlt so das Ende. Empfehlung: mindestens "Baby ist da" und die Nachfrage nach Ablauf des Termins vor einem Test mit Schwangeren beauftragen. | mittel |
+| Q-28 | A-3 "pro Woche ein Paket mit 5–7 Lektionen", P-1 "die ersten 2 Wochenpakete gratis" | Lektionen gibt es nur für SSW 12–14. Wer früher oder später einsteigt, sieht überall "Für diese Woche entstehen die Lektionen gerade", und der Lernpfad ist leer. Das betrifft die Inhalte, nicht den Code: Für einen Test braucht es mindestens die Wochen der Testerinnen. | mittel |
+| Q-29 | F-03, F17.4 | Ohne Lektionen in der Woche sagt die Wochenseite "Schau im Lernpfad, was du schon machen kannst". Für die Partner-Rolle und für Wochen ohne frühere Pakete ist der Lernpfad aber leer, man läuft also ins Leere. Soll: Text nur zeigen, wenn es frühere Lektionen gibt. | niedrig |
+| Q-30 | F-01 Begrüssung (Nutzen) | Auf 320×568 liegt der Begrüssungstext unter dem angehefteten Knopf "Los geht's". Wer nicht scrollt, sieht nur Maskottchen, Titel und Knopf. Soll: Bild auf kleinen Bildschirmen verkleinern. | niedrig |
+| Q-31 | Einstellungen | Auf 320 px Breite läuft "Meine Schwangerschaft hat geendet" über den rechten Kartenrand hinaus (kein Umbruch, Pfeil fehlt). | niedrig |
+| Q-32 | F-08, Q-6 "kurz feiern" | Die Trimester-Gratulation steht auf der Wochenseite erst nach Babybild und Wochenfakten, weit unten. Viele sehen sie nie. Soll: direkt unter dem Wochenpaket. | niedrig |
+| Q-33 | F15.3 "vor SSW 4 Inhalt von SSW 4 mit Hinweis" | Bei SSW 2 steht oben "Dein Baby ist etwa so gross wie ein Mohnsamen" und das Bild "SSW 4". Der Hinweis "Die Wocheninhalte beginnen mit SSW 4" steht erst weit unten. Soll: Hinweis direkt unter der SSW-Anzeige. | niedrig |
+| Q-34 | Barrierefreiheit (grosse Schrift) | Die untere Leiste hat eine feste Höhe (60 pt). Bei grosser Systemschrift können die Beschriftungen abgeschnitten werden. Im Browser nicht prüfbar, beim Gerätetest ansehen. Knöpfe und Zeilen nutzen sonst Mindesthöhen, das ist gut. | niedrig |
+
+### Hinweise
+- **Im Browser nicht prüfbar:** "Alle Daten löschen" und "Neue Schwangerschaft beginnen" nutzen den System-Dialog, der im Web nichts anzeigt. Auf dem Gerät prüfen.
+- **axe (nur Web):** `aria-label` an Fortschrittspunkten ohne Rolle und scrollbare Bereiche ohne Fokus. Auf iOS/Android lesen VoiceOver und TalkBack die Labels korrekt vor. Für die App ist nichts zu tun.
+- **Vorlesen:** Alle Symbolknöpfe haben Beschriftungen, Antworten sind als Auswahl ausgezeichnet, und es gibt Knöpfe als Alternative zum Wischen. Auf dem Gerät mit VoiceOver/TalkBack gegenprüfen.
+
+---
+
+## Prüfung 11 (22.12.2026): Datenexport, Mehrlinge, Testbuild-Vorbereitung
+
+**Geprüfter Stand:** Branch `mehrlinge` af00a1a (enthält `datenexport` 4670256) und Branch `testbuilds-vorbereiten` 24d2203, beide von main da9b5bc. 88 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser bei 320×568 durchgespielt: Einstieg mit "Zwillinge oder mehr", Wochenseite, Einstellungen, Export über das Teilen-Menü (abgefangen und gelesen).
+
+**Gesamturteil:** Bestanden. D-5 und S-4 sind wie in der Spec umgesetzt. Der Export enthält alles, was die App speichert (Profil, Erinnerungen, Lernfortschritt), lesbar und darunter als JSON, und er läuft ohne Server über das Teilen-Menü. Er steht in den Einstellungen und auf der Ruheseite (S-1). Die Mehrlinge-Angabe ist freiwillig, mit "nein" voreingestellt und lässt sich in den Einstellungen ändern. Einwilligungstext und Datenschutzseite nennen sie. Die Hinweiskarte steht auf der Wochenseite vor Notfall, und ihr Text deckt S-4 ab: Es weicht einiges ab, und eine enge ärztliche Begleitung wird empfohlen. Die Testbuild-Vorbereitung behält `allowBackup: false`, sperrt unnötige Berechtigungen und erzeugt die Inhalte vor dem Build (`eas-build-post-install`).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-35 | D-5 (Export richtig und verständlich) | Alle Daten im Export (Erstellt am, Einwilligung, Lektionen, Abzeichen) werden aus der UTC-Zeit abgeschnitten (`toISOString().slice`). In der Schweiz steht zwischen Mitternacht und 1 Uhr (Sommer 2 Uhr) der Vortag. Soll: das Datum in Ortszeit. | niedrig |
+
+### Hinweise
+- **Redaktion:** Den Text der Mehrlinge-Karte zur Liste "Hebamme liest gegen" nehmen (steht so im Code).
+- **Für A-6 (Q-27):** "Baby ist da" muss bei "Zwillinge oder mehr" in der Mehrzahl sprechen ("Eure Babys sind da").
+- **Hell/dunkel:** `app.json` hat `userInterfaceStyle: "light"`. Wenn die Gestaltung einen dunklen Modus baut, muss das auf `"automatic"` stehen, sonst bleibt die App auf dem Handy hell.
+- **Gerät:** Teilen-Menü und Speichern des Exports (z. B. in Notizen oder per Mail) auf iOS und Android prüfen, sobald es Testbuilds gibt.
+
+---
+
+## Prüfung 12 (22.12.2026): Kurs-Entwürfe (PR 6)
+
+**Geprüfter Stand:** Branch `claude/project-thread-u02uy8` 896cdb8 (Thread "Kurs Kugelzeit mit Inhalten füllen"): Wochentexte SSW 4–42, 61 Lektionsdateien SSW 4–14 (5 pro Woche, Länderfassungen für Vorsorge, Job, Geld), 72 "Darf ich …?"-Einträge, Hilfsangebote der Ruheseite. Inhalte bündeln ok, 89 Tests grün. Alle Dateien per Skript gegen den Redaktionsleitfaden geprüft (Titel ≤ 6 Wörter, 2–4 Karten à ≤ 40 Wörter, 3–5 Fragen, Erklärung 1–2 Sätze, "Darf ich" ≤ 60 Wörter, Quellen, Dosierungen, Warnwörter ausserhalb von Warnzeichen-Lektionen). Bei jeder Quizfrage die richtige Antwort nachgelesen, Ton nach "darfst nicht", "musst", "verboten" durchsucht.
+
+**Gesamturteil:** Sehr gute Grundlage. Die Warnzeichen-Lektionen 5-5, 13-3 und 14-5 haben keine Fragen, decken die Warnzeichen aus Leitfaden 5 ab und sind als `warnzeichen` markiert, damit erscheint der Notfall-Hinweis mit der Nummer des Landes. Kein Medikamenten-Eintrag nennt eine Dosierung, und alle verweisen auf Ärztin, Hebamme oder Apotheke. Alle Quizlösungen stimmen. Der Ton ist ruhig, ohne Drohungen, und Verbote stehen nur dort, wo es um Recht oder Medikamente geht. Die Länderfassungen bei Käse, Vorsorge, Job und Geld greifen über die Suche bzw. den Lernpfad richtig. 2 Befunde mittel, 6 niedrig. Alles bleibt "Entwurf" bis zum Gegenlesen durch die Hebamme (D-7).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-36 | F-05, D-6 (Sicherheit) | "Darf ich Ibuprofen nehmen?" hat die Kurzantwort "Mit Vorsicht" für die ganze Schwangerschaft. Ab SSW 28 ist Ibuprofen laut Text aber nicht erlaubt. Die Suche kennt die Woche nicht, wer in SSW 30 nur die Kurzantwort liest, wird falsch beruhigt. Soll: Kurzantwort "Nein" mit dem ersten Satz "Bis SSW 27 nur nach Rücksprache", oder die Kurzantwort nach Woche (dann Auftrag an die Entwicklung). | mittel |
+| Q-37 | S-1, Leitfaden 7 (offizielle Quellen) | Hilfsangebot DE "fehlgeburt.info" ist keine amtliche oder Verbands-Stelle, und "per Telefon, Chat oder E-Mail" ist ohne Nummer und Quelle angegeben. Gerade auf der Ruheseite muss jede Angabe stimmen. Soll: belegen oder eine offizielle Stelle nehmen (z. B. Schwangerschaftsberatungsstellen über familienplanung.de, die auch nach einem Verlust beraten). Telefonzeiten CH (Fachstelle Kindsverlust) vor dem Test gegenprüfen. | mittel |
+| Q-38 | Leitfaden 2 (3–5 Fragen) | Sechs Lektionen haben nur 2 Fragen: 12-4, 12-5, 13-4, 14-1, 14-2, 14-4. | niedrig |
+| Q-39 | Leitfaden 2/4 (Erklärung gilt für richtig und falsch) | Drei Erklärungen beginnen mit "Genau" und passen so nur zur richtigen Antwort: 7-4, 12-1, 13-4. | niedrig |
+| Q-40 | Leitfaden 5 (Warnzeichen immer mit Notfall-Hinweis) | Lektion 6-5 (Bewegung) schreibt "Bei Schmerzen oder Blutungen hör auf und ruf deine Ärztin oder Hebamme an", aber ohne Notfall-Hinweis, weil die Lektion kein Warnzeichen-Inhalt ist. Soll: z. B. "Bei starker Blutung oder starken Schmerzen ruf den Notruf" ergänzen oder auf "Warnzeichen & Notfall" verweisen. | niedrig |
+| Q-41 | Aktualität | Lektion 7-3 CH: "Bis Ende 2026 gilt das erst ab der 13. Woche" ist in 10 Tagen veraltet. Der Satz sollte vor dem ersten Test raus. Die Regel ab 1.1.2027 vorher an der Quelle (BAG) bestätigen. | niedrig |
+| Q-42 | Leitfaden 1 (Wochenüberblick 2–3 Sätze) | SSW 13, 38 und 39 haben je 4 Sätze. | niedrig |
+| Q-43 | Leitfaden 7 (bevorzugte Quellen DACH) | 45 Belege von Mayo Clinic (USA), dazu NHS und die Websites von Swiss und Lufthansa (Fliegen). Für Grösse und Gewicht ist das vertretbar, für Ratschläge sollten es CH/DE/AT-Stellen sein. Bitte beim Überarbeiten wo möglich ersetzen. | niedrig |
+
+### Hinweise
+- **Partner-Lektionen fehlen ganz** (alle 61 für Schwangere). Wer als Partner:in einsteigt, hat keinen Lernpfad (siehe Q-29). Leitfaden 9 plant sie erst später. Ob das vor einem Test mit Paaren nötig ist, ist eine Produktfrage an Jamal.
+- **Leber ("alle")** begründet mit Vitamin A und nennt Österreich im Text. Der Grund ist laut Entwurfsliste unbelegt: entweder belegen oder Länderfassungen.
+- Die Widersprüche zwischen den Quellen sind vorne in `/mnt/project-files/sproessling/kurs-inhalte-entwurf.md` offen aufgelistet. Das ist gut für die Hebamme, bitte so beibehalten.
+
+---
+
+## Prüfung 13 (22.12.2026): Neuer Einstieg, dunkle Fassung, Q-29 bis Q-34 (PR 7)
+
+**Geprüfter Stand:** Branch `claude/project-thread-92llna` 5d3b515 (Thread "App hübsch und einfach machen", enthält `mehrlinge` bis af00a1a). 91 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser bei 320×568 hell und dunkel durchgespielt: Einstieg als Partner:in mit Zeitzone Wien, SSW 30, Wochenseite, Einstellungen, Notfall. axe (WCAG 2 AA, inkl. Kontrast) auf Wochenseite, Einstellungen und Notfall in beiden Fassungen: keine Verstösse. Keine Konsolenfehler.
+
+**Gesamturteil:** Bestanden, keine neuen Befunde.
+- **D-1/D-2:** Die Einwilligung nennt in vier Punkten weiterhin alle gespeicherten Angaben (Land, Rolle, Termin; Vater-Fakten, Mehrlinge, Erinnerungszeit; Lektionen; Ende der Schwangerschaft) und dass es Gesundheitsdaten sind. Die Knöpfe stehen am Textende (Q-17 bleibt behoben).
+- **F-02/S-7:** Vater-Fakten als Schalter "Wochenfakten auch zum Vater", aus voreingestellt, mit dem Satz "Fakten zu Mutter und Kind siehst du immer". Das entspricht dem Entscheid "Vater nur bei Bedarf".
+- **Land aus Zeitzone:** Es wird nur ein Vorschlag berechnet, nichts gespeichert und kein Standort abgefragt. Der Vorschlag wird erst nach der Einwilligung angezeigt und lässt sich ändern. Wien schlägt Österreich vor, die Notfallseite zeigt dann 144 und 112.
+- **Q-29** behoben (der Satz zum Lernpfad und der Knopf erscheinen nur, wenn es frühere Lektionen gibt). **Q-30** behoben (Text endet bei y=375 über dem Knopf bei 474). **Q-31** behoben. **Q-32** behoben (Gratulation direkt nach dem Wochenpaket). **Q-33** behoben (Hinweis direkt unter der SSW-Anzeige). **Q-34** im Code behoben: Die Leiste wächst mit der Schriftgrösse. Auf dem Gerät noch ansehen.
+- **Dunkle Fassung:** `userInterfaceStyle: "automatic"` ist gesetzt (Hinweis aus Prüfung 11 erledigt), die Kontraste sind per Test und axe geprüft.
+
+### Hinweise
+- **Nur Web:** Die Auswahl-Knöpfe geben im Browser kein `aria-checked` aus. Auf iOS/Android liest VoiceOver bzw. TalkBack den Zustand über `accessibilityState` vor. Beim Gerätetest gegenprüfen.
+- **Gerät:** dunkles Startbild, grosse Schrift (Q-34) und Wechsel hell/dunkel bei offener App.
+
+---
+
+## Prüfung 14 (22.12.2026): Auftrag 5 Geburt (A-6, S-2) und Q-35
+
+**Geprüfter Stand:** Branch `auftrag-5-geburt` f3c3f2a (auf PR 7 und mehrlinge). 100 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser mit gestellter Uhr (Zeitzone Zürich) durchgespielt: Termin vor 8 Tagen → Nachfrage, "Wir warten noch" → 3 Tage Ruhe → wieder Nachfrage → ab 42+0 nur noch die Nachfrage; Partner:in mit Zwillingen in SSW 30 → "Die Babys sind da", Namen, Urkunde, Startseite nach der Geburt, Einstellungen, Erinnerungsplan; Datumsprüfung (Zukunft, vor Beginn) und Geburt kurz vor dem Termin. Keine Konsolenfehler.
+
+**Gesamturteil:** Bestanden. Der Ton ist ruhig. Die Nachfrage gratuliert nicht, sagt "Nur wenn du magst" und bietet "Das Baby ist da", "Wir warten noch" und den S-1-Eintrag gleichwertig an. Ab 42+0 verschwinden die Baby-Grösse und die Wocheninhalte, Notfall und Terminkorrektur bleiben. Gratuliert wird erst nach "Das Baby ist da". Bei Zwillingen spricht alles in der Mehrzahl, und die Frühgeburt (SSW 30) zeigt auf Urkunde und Startseite den Frühchen-Hinweis, eine Geburt bei 39+5 nicht. Nach der Geburt fällt der Erinnerungsplan auf 0. Der Babyname steht in Einwilligung, Datenschutz und Export und wird mit "Alle Daten löschen" gelöscht. Eine S-1-Meldung nach der Geburt blendet die Urkunde aus. **Q-35 behoben** (Export in Ortszeit, mit Test).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-44 | S-7, A-6 (Auftrag 5: "Noch schwanger") | Der Knopf heisst "Wir warten noch", obwohl sonst bewusst "du" gilt, damit es auch für Alleinerziehende passt. Soll: "Noch schwanger" (für beide Rollen passend). | niedrig |
+| Q-45 | A-6, S-1/S-2 (Ton) | "Das Baby ist da" steht ab SSW 4 unten auf der Wochenseite. Vor etwa SSW 22 ist eine Geburt medizinisch ein Verlust, nicht eine Frühgeburt. Wer dann tippt, landet bei "Herzlichen Glückwunsch!". Empfehlung: Auf der Wochenseite erst ab SSW 22+0 zeigen, in den Einstellungen wie bisher immer. Die genaue Grenze bitte mit F18 bestätigen lassen. | niedrig |
+
+### Hinweise
+- **Tod nach der Geburt:** Nach der Geburt bleibt in den Einstellungen nur "Die/Meine Schwangerschaft hat geendet". Stirbt ein Baby nach der Geburt, passt diese Bezeichnung nicht. Der Weg zur Ruheseite funktioniert aber. Bezeichnung und Ruheseiten-Text für diesen Fall sollten Autorin und Hebamme formulieren (Frage an Jamal gesammelt).
+- **Termin ändern nach der Geburt** ist weiter möglich und verschiebt die Frühchen-Einordnung. Das ist harmlos, wäre aber nach der Geburt verzichtbar.
+- **Gerät:** Abbestellen der geplanten Erinnerungen nach "Baby ist da" auf iOS/Android prüfen.
+
+---
+
+## Prüfung 15 (22.12.2026): Kurs-Nachprüfung und Lektionen SSW 15–20 (PR 6)
+
+**Geprüfter Stand:** `claude/project-thread-u02uy8` 6d835df. 97 Lektionsdateien (SSW 4–20, je 5), 89 Tests grün. Gleiches Prüfskript wie in Prüfung 12, dazu die vom Kurs-Thread genannten Stellen von Hand gelesen.
+
+**Nachprüfung:** Q-36 behoben (Ibuprofen "Nein", erster Satz "Bis SSW 27 nur nach Rücksprache, ab SSW 28 gar nicht mehr"). Q-37 behoben: Die Beratungsstellensuche von familienplanung.de steht jetzt vorne. fehlgeburt.info bleibt, weil das Familienportal des Bundes es empfiehlt, und die Angaben der Fachstelle Kindsverlust CH sind an deren Seite geprüft. Q-38 bis Q-42 behoben. Q-43 bleibt bewusst offen (Mayo Clinic für die Entwicklung je Woche, bis eine gleich genaue DACH-Quelle da ist). Das ist ok, solange die Hebamme die Zahlen gegenliest.
+
+**Neue Lektionen:** Die Warnzeichen-Lektionen 17-4 (Ausfluss, Fruchtwasser, Niere) und 20-3 (Präeklampsie, alle Warnzeichen, "Du störst niemanden") sind ohne Quiz und gut. 16-4 (Juckreiz) nennt starkes Jucken an Händen und Füssen mit "noch am selben Tag anrufen" richtig als Abklärung, nicht als Notfall. Die Länderfassungen 16-3 (Kurskosten), 18-3 (zweiter Ultraschall) und 19-4 (Papamonat AT, Vaterschaftsurlaub CH, Elternzeit DE) sind je Land stimmig und belegt.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-46 | Leitfaden 5 (wie Q-40) | Lektion 15-3 (Rücken): "Starke Rückenschmerzen, Fieber, Blutungen … Ruf dann deine Ärztin oder Hebamme an", ohne Notruf. Soll wie in 6-5: "Bei starken Beschwerden ruf den Notruf." | niedrig |
+
+---
+
+## Prüfung 16 (22.12.2026): Wochenfakten am Original geprüft, Q-26 (PR 8)
+
+**Geprüfter Stand:** PR 8, 4843f02, nur `content/fakten/`. 85 Tests grün, alle 117 Fakten haben eine Quelle.
+
+**Ergebnis:** Bestanden, **Q-26 behoben**. Bei den Vater-Fakten geht es nur noch fünfmal um Fortpflanzung (Erbanlagen, Samenzelle, Geschlecht, Hormone). Der Rest sind Körperfakten (Knochen, Lunge, Darm, Nieren, Blut, Muskeln) und Studien zu werdenden Vätern (Schlaf, Gehirn, Haut an Haut). Der Ton ist sachlich und freundlich. Nichts wertet, und nichts setzt eine bestimmte Familienform voraus (S-7). Studien sind als "in einer Studie" eingeordnet. S-5 ist nicht betroffen (keine Warnzeichen in den Fakten).
+
+### Hinweis
+- Der Vater-Fakt SSW 41 spricht von "frisch gewordenen Vätern". Mit Auftrag 5 erscheint ab 41+0 die Nachfrage, die Fakten laufen aber weiter. Das ist vertretbar, könnte aber "werdende Väter" heissen.
+
+---
+
+## Prüfung 17 (22.12.2026): Lektionen und Geburt neu gestaltet, Nachträge Auftrag 5 (PR 7 1eb7376, auftrag-5-geburt d87219d)
+
+**Geprüfter Stand:** PR 7 9a27df4 (Lektionen: Wischen, Rückmeldung, Vibration, Blätterregen; Geburt: Gratulation, Urkunde) und 1eb7376 (mit auftrag-5-geburt 21932af: Q-44, Q-45, F18.2, PDF-Urkunde F18.5, Tod nach der Geburt F19). Dazu auftrag-5-geburt d87219d (Frühchen-Stellen F18.4). 102 bzw. 108 Tests grün, Typprüfung und Lint ohne Fehler. Im Browser: alle 10 Lektionen SSW 13/14 durchgespielt, einmal normal und einmal mit "Bewegung reduzieren", das Wochenpaket SSW 13 absichtlich mit der Warnzeichen-Lektion abgeschlossen. Dazu Geburt mit Urkunde, Startseite danach, "Mein Baby ist gestorben" → Ruheseite, Direktaufruf /urkunde danach. Keine Konsolenfehler.
+
+**Gesamturteil:** Bestanden. Blätterregen und Vibration gibt es nur beim fertigen Wochenpaket. Wird das Paket mit einer Warnzeichen-Lektion beendet, gibt es keinen Regen, keine Vibration und nur ein ruhiges Einblenden. Bei "Bewegung reduzieren" gibt es nie Regen. Eine falsche Antwort gibt nur ein leises Ticken. Nach einer Frühgeburt bleibt die Urkunde ohne Regen (S-2). **Q-44 behoben** ("Noch schwanger"). **Q-45 behoben** (auf der Wochenseite erst ab 22+0). Tod nach der Geburt: Der Eintrag "Mein Baby ist gestorben" ist auf der Startseite leise und in den Einstellungen erreichbar. Die Bestätigung sagt "Es tut uns unendlich leid", ohne Glückwunsch, und betont, dass nichts gelöscht wird. Die Ruheseite hat ihren eigenen ersten Satz, und die Urkunde ist danach gesperrt. Der Babyname wird im PDF maskiert. Die Frühchen-Stellen erscheinen erst bei geprüften Länderinhalten (F18.4).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-47 | A-6/S-2, Q-45 | Über die Einstellungen lässt sich "Das Baby ist da" weiterhin in jeder Woche wählen. Geprüft in SSW 20: Gratulation, Urkunde, "Dein Baby ist früher gekommen". Meine Empfehlung in Q-45 ("Einstellungen immer") war zu kurz gedacht. Soll: auch in den Einstellungen erst ab 22+0, und die Datumsprüfung weist ein Geburtsdatum vor 22+0 sanft ab (z. B. mit Hinweis auf den S-1-Eintrag). | niedrig |
+| Q-48 | F19, S-4 | Bei Mehrlingen heisst der Eintrag "Mein Baby oder meine Babys sind gestorben" (Verb passt nicht zu "Mein Baby"). Stirbt nur eines von Zwillingen, sperrt die Bestätigung auch die Urkunde und alles für das lebende Kind. Wortlaut und dieser Fall gehören zur Gegenlese durch Autorin und Hebamme (F19). | niedrig |
+| Q-49 | D-1, D-5 (alles löschen) | `printToFileAsync` legt das PDF mit dem Babynamen im Cache ab. Es bleibt nach dem Teilen liegen, und "Alle Daten löschen" erfasst es nicht. Soll: Datei nach dem Teilen löschen (z. B. `File`/`deleteAsync`). | niedrig |
+
+### Hinweise
+- Wird das Wochenpaket mit einer Warnzeichen-Lektion beendet, steht weiterhin "Wochenpaket geschafft!" mit Karte. Das ist ruhig und ohne Feier, also vertretbar.
+- Die Frühchen-Stellen erscheinen erst bei geprüftem Land, die Hilfsangebote der Ruheseite stehen schon als Entwurf. Beides ist bewusst so (Ruheseite braucht immer Hilfe), soll aber vor dem Test gegengelesen werden.
+- **Gerät:** Vibration, Wischgefühl, Teilen/Drucken des PDFs.
+
+---
+
+## Prüfung 18 (22.12.2026): Kurs SSW 21–27, Q-46 (PR 6 c6087c7)
+
+**Geprüfter Stand:** `claude/project-thread-u02uy8` c6087c7 (136 Lektionsdateien, SSW 4–27). Prüfskript und die genannten Stellen von Hand gelesen.
+
+**Ergebnis:** Bestanden. **Q-46 behoben.** 23-3 (Übungswehen), 24-2 (Kindsbewegungen, "Warte nicht bis zum nächsten Tag", kein Heim-Doppler) und 27-3 (Frühgeburt-Zeichen) sind Warnzeichen-Lektionen ohne Quiz und klar formuliert. 26-3 (Atemnot) nennt den Notruf bei plötzlicher Atemnot und Brustschmerz richtig, die Fragen betreffen nur das Harmlose. 27-4 (Rhesus) ist sachlich und nicht beunruhigend. 23-2 (Zuckertest) unterscheidet die Länder richtig (DE zweistufig, CH nüchtern, AT im Eltern-Kind-Pass) und hält mit "ist selbst schuld → falsch" ohne Schuld. 24-4 (Anerkennung, Sorgerecht, Obsorge) ist je Land stimmig und nennt zwei Mütter. Die Frühchen-Stellen in laender.json haben alle eine Quelle.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-50 | Leitfaden 7 | 26-3: Der Notruf-Satz hat noch keine Quelle. 23-2 CH stützt sich nur auf rosenfluh.ch (Fachverlag, keine offizielle Stelle). 27-4 hat nur eine deutsche Quelle für alle Länder. Bitte ergänzen (z. B. SGGG/BAG für CH). | niedrig |
+
+---
+
+## Prüfung 19 (22.12.2026): Nachprüfung Q-47 bis Q-49 (auftrag-5-geburt 8ff23da/ce557b3, PR 7 f9a87f1)
+
+**Ergebnis:** Bestanden. **Q-47 behoben:** "Das Baby ist da" erscheint auch in den Einstellungen erst ab 22+0. Ein Geburtsdatum vor 22+0 wird in ruhiger Schrift (nicht rot) abgewiesen, mit einem Knopf zum S-1-Eintrag. **Q-48** steht als offener Punkt für Autorin und Hebamme in dev-fragen F19 (main 273acb2), so ist es richtig. **Q-49 behoben:** Das PDF wird nach dem Teilen gelöscht, auf Android erst 5 Sekunden nach der Rückkehr in den Vordergrund, damit Mail-Apps die Datei noch lesen können. 109 Tests (auftrag-5-geburt) bzw. 103 Tests (PR 7) grün, Typprüfung und Lint ohne Fehler.
+- **Gerät:** Teilen der Urkunde an eine Mail-App auf Android, Löschen der Datei.
+
+---
+
+## Prüfung 20 (22.12.2026): "Darf ich …?" und Album neu gestaltet (Patch auf PR 7)
+
+**Geprüfter Stand:** Patch `/mnt/project-files/sproessling/darf-ich-und-album-2026-12-22/` (340c8a0) auf 1eb7376, mit den 72 Einträgen aus PR 6 eingespielt. Typprüfung und Lint ohne Fehler. Im Browser bei 320×568 (CH, SSW 13): Suche nach "sushi", "ibuprofen", "käse", "feta", "Kaffee trinken", "camembert" und einem unbekannten Wort, Bereichs-Knöpfe, Album, /karte/13 ohne Karte, /karte/abc, S-1 → /karte/13 und /suche. Keine Konsolenfehler. (Mit den Inhalten aus PR 6 schlagen 6 Tests fehl, weil deren Test-Anpassungen noch nicht in PR 7 sind. Beim Zusammenführen beides zusammen nehmen.)
+
+**Ergebnis:** Bestanden. Bis drei Treffer steht die Antwort sofort offen. Die Länderfassung gewinnt (Feta CH: "Besser meiden" mit Schweizer Text), Ibuprofen zeigt "Besser meiden" mit dem SSW-27-Satz, und bei Medikamenten steht der Satz zu Ärztin, Hebamme und Apotheke. Ohne Treffer kommt der Satz "Frag am besten deine Ärztin …", dazu "Alle Einträge ansehen" und "Warnzeichen & Notfall" (F-05, S-5). Treffer in der Frage stehen vor Stichwort-Treffern. Das Album beginnt bei der Einstiegswoche (F-11), Abzeichen stehen oben. Ungültige oder nicht gesammelte Karten führen ins Album, und nach S-1 führen /karte und /suche auf die Ruheseite (S-1 dicht).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-51 | Barrierefreiheit (Vorlesen) | Offene, noch nicht gesammelte Karten im Album werden nur als "SSW 15" vorgelesen. Wer nicht sieht, erkennt nicht, dass sie blass bzw. noch offen sind. Soll: "SSW 15, noch nicht gesammelt". | niedrig |
+
+---
+
+## Prüfung 21 (22.12.2026): Partner-Lektionen SSW 4–42 (PR 8 db0f550)
+
+**Geprüfter Stand:** PR 8 db0f550, 84 Lektionsdateien `-p1`/`-p2` (2 pro Woche, Länderfassungen in SSW 17, 24, 38), Leseliste `/mnt/project-files/sproessling/partner-lektionen-entwurf.md`. 172 Tests grün. Alle Dateien per Prüfskript gegen den Leitfaden, die Warnzeichen- und Anruf-Stellen sowie die Länderfassungen von Hand gelesen.
+
+**Ergebnis:** Bestanden, ohne neue Befunde. Das schliesst die Lücke "Partner-Lektionen fehlen" aus Prüfung 12 und Q-29.
+- **Warnzeichen (SSW 5, 20, 24, 27, 35, 39):** ohne Quiz und als Warnzeichen markiert, damit erscheint die Notfallnummer des Landes. Gut für die Rolle: "Bleib bei ihr und übernimm das Telefon", "Vielleicht möchte sie abwarten. Du darfst trotzdem zum Telefon greifen". SSW 39 deckt das Wochenbett ab, auch Suizidgedanken ("bleib bei ihr und hol sofort Hilfe") und Warnzeichen beim Baby.
+- **Anruf in Lektionen ohne Kennzeichen (SSW 6, 14, 28, 31, 34, 37, 40):** Bei Gefahr steht jeweils der Notruf (28: Atemnot in Ruhe; 31: Schütteln → Klinik). Bei weniger Bewegungen (40) und Wehen vor der 37. Woche (37) steht "sofort in der Klinik anrufen", das ist der richtige Weg. Keine Quizfrage macht ein Warnzeichen zur "falschen" Antwort.
+- **S-7:** Die Partnerperson wird mit "du" angesprochen, ohne Geschlecht. Zwei Mütter und unverheiratete Paare sind in allen Rechtsfassungen genannt, mit Verweis auf die Beratung. "Der Papamonat ist nur für Männer → falsch" ist ein gutes Beispiel.
+- **Länder (17, 24, 38):** Papamonat und Familienzeitbonus (AT), 2 Wochen Urlaub für den anderen Elternteil (CH), Elternzeit (DE), Anerkennung/Obsorge/Sorgeerklärung und Geburtsmeldung je Land sind stimmig und mit amtlichen Quellen belegt.
+
+### Hinweise
+- Die schwangere Person heisst in den Texten "deine Partnerin", "die Mutter" oder "sie". Die App selbst sagt neutral "Mein:e Partner:in ist schwanger". Für die allermeisten passt das. Falls Sprössling auch schwangere Männer ansprechen soll, wäre das ein Produktentscheid (nicht dringend).
+- Die offenen Fachpunkte vorne in der Leseliste (Wehen-Faustregel, Blasensprung, Toxoplasmose-Test, Keuchhusten AT, Autositz-Quelle) gehören zur Gegenlese durch die Hebamme.
+
+**Nachtrag 22.12. (PR 8 1a99449):** Die drei geänderten Lektionen sind ok. P23-1 ergänzt die Auffrischung "ab 60 alle fünf Jahre" (AT, impfen.gv.at), das stimmt mit dem österreichischen Impfplan überein. P24-2 AT nennt zwei Mütter nach § 144 ABGB (Fassung ab 2024). Der Satz lässt jetzt die Bedingungen weg, wie das Kind entstanden ist. Bitte bei der rechtlichen Gegenlese prüfen, ob "verheiratet oder verpartnert genügt" so allgemein stimmt. P32-1 hat nur zusätzliche Quellen.
+
+**Gegenlese-Paket (Texte-zum-Gegenlesen.docx):** Teil A und B decken alle Warnzeichen-Lektionen, die Sicherheits-Lektionen, Notrufnummern, Anlaufstellen und alle Medikamente ab. Nicht in A/B, obwohl ein Fehler dort gefährlich wäre:
+1. **Texte aus dem App-Code** (nicht in `content/`): Notfallseite ("Sofort Hilfe holen …" mit der Liste der Warnzeichen), der Notfall-Hinweis in Warnzeichen-Lektionen, Ruheseite (S-1) und die Texte zum Tod nach der Geburt (F19), der Mehrlinge-Hinweis (S-4), der Frühchen-Hinweis (S-2) und die Nachfrage nach dem Termin bzw. ab 42+0 (A-6). Am wichtigsten ist die Notfallseite.
+2. **"Darf ich …?" mit Sicherheitsbezug, heute in Teil E:** Tauchen, Fliegen (Fristen, Mehrlinge), Lange Auto fahren (Thrombose), Sauna, Auf dem Rücken schlafen, Reiten, Ski fahren, Ballsport/Kampfsport. Diese gehören zu "Weitere Texte, bei denen Sicherheit zählt" in Teil A.
+
+---
+
+## Prüfung 22 (22.12.2026): Warnzeichen überall gleich? (Notfallseite, Hinweis, Leitfaden, Lektionen)
+
+**Anlass:** CPO-Entscheid 22.12.: starke Kopfschmerzen und Sehstörungen gehören zu den Warnzeichen (in spec.md S-5 nachgetragen, Bestätigung durch Jamal offen). Verglichen: Leitfaden Abschnitt 5, `src/app/notfall.tsx` und `src/ui/NotfallHinweis.tsx` (main, PR 7, auftrag-5-geburt), Ruheseite, alle Warnzeichen-Lektionen aus PR 6 und PR 8.
+
+| Zeichen | Leitfaden 5 | Notfallseite | Notfall-Hinweis | Lektionen (Warnzeichen) |
+|---|---|---|---|---|
+| Blutung | ja | ja | ja | 5-5, P5-2, 13-3, 14-5, 20-3, P20-2, 23-3, 27-3, P27-1, P35-2, P39-1 |
+| starke (Bauch-)Schmerzen | ja | ja | ja | dieselben |
+| Fruchtwasser | ja | ja | ja | 14-5, 17-4, 20-3, P20-2, 23-3, 27-3, P27-1, P35-2 |
+| weniger Kindsbewegungen | ja | ja | ja | 14-5, 20-3, 24-2, P24-1, 27-3 |
+| starke Kopfschmerzen, Sehstörungen | ja | **nein** | **nein** | 14-5, 20-3, P20-2, P39-1 |
+| regelmässige Wehen vor SSW 37 | **nein** | **nein** | **nein** | 20-3, 23-3, 27-3, P27-1 |
+| Oberbauchschmerz, plötzliche Schwellung (Präeklampsie) | nein | nein | nein | 20-3, P20-2 |
+
+**Ergebnis:**
+- Kopfschmerzen und Sehstörungen fehlen auf Notfallseite und Hinweis. Die Entwicklung ergänzt sie (Auftrag der Koordination), Nachprüfung folgt.
+- **Q-52 (mittel):** Regelmässige oder schmerzhafte Wehen vor SSW 37 stehen in vier Warnzeichen-Lektionen, aber weder im Leitfaden noch auf Notfallseite oder Hinweis. Wer die Notfallseite öffnet, findet das häufigste Zeichen einer Frühgeburt nicht. Empfehlung: in Leitfaden 5, S-5, Notfallseite und Hinweis aufnehmen ("regelmässige Wehen vor der 37. Woche"). Oberbauchschmerz und plötzliche Schwellungen können als Teil von "starke Kopfschmerzen, Sehstörungen" in der Lektion bleiben.
+- Die Ruheseite nennt nach dem Ende bewusst nur Blutung, starke Schmerzen und Fieber, das passt. Nach einem Tod nach der Geburt wären die Wochenbett-Zeichen aus P39-1 (Atemnot, Brustschmerz, geschwollenes Bein) ebenfalls wichtig. Das sollen Autorin und Hebamme mit F19 entscheiden.
+- Die Lektionen decken je ihr Thema ab, die Übersichtslektionen 14-5 und 20-3 enthalten alle Zeichen. P20-2 nennt die Kindsbewegungen nicht, die folgen in P24-1. Das ist vertretbar.
+
+**Nachprüfung Warnzeichen (notfall-warnzeichen a815170):** Kopfschmerzen/Sehstörungen und "Bauch vor der 37. Woche regelmässig hart" stehen auf Notfallseite und Hinweis, die Ruheseiten-Fassung ist unverändert, und ein neuer Test prüft alle Zeichen aus Leitfaden 5 (117 Tests grün). Ok, mit zwei Punkten:
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-53 | S-5 ("klarer Hinweis … mit Nummer") | Durch den längeren Text rutscht der Knopf "144 anrufen" auf 320×568 unter den Bildschirmrand (y=553–576). Wer im Notfall die Seite öffnet, sieht den Anruf-Knopf nicht ohne Scrollen. Bei 375×667 ist er sichtbar (y=481). Soll: Anruf-Knopf über oder direkt unter "Sofort Hilfe holen", die Liste darunter. | mittel |
+| Q-54 | S-5, Verständlichkeit | "vor der 37. Woche" ist doppeldeutig: Die App zählt vollendete Wochen (36+6 ist noch "vor 37+0"). Wer "die 37. Woche" als 36+0 bis 36+6 liest, ruft in dieser Woche vielleicht nicht an (Hinweis aus dem Wochenfakten-Thread, im Gegenlese-Paket markiert). Vorschlag: "vor SSW 37+0", passend zur Anzeige "SSW 36+2" auf der Wochenseite, und dieselbe Schreibweise in 20-3, 27-3 und P27-1. Entscheid mit der Hebamme. | niedrig |
+
+Die zusätzlichen Präeklampsie-Zeichen aus 20-3 (Oberbauchschmerz, plötzliche Schwellungen) gehören zur Entscheidung von Autorin und Hebamme, ob sie auf die Notfallseite kommen. Das ist bewusst noch nicht ergänzt.
+
+## Prüfung 23: PR 7 auf 7ecbc22 (Unterschied zu f9a87f1), 22.12.2026
+
+Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Knopf unten fest, wenn das Land bekannt ist. 117 Tests, tsc und eslint grün, keine Konsolenfehler, hell und dunkel im Browser bei 320×568 angesehen.
+
+- Liste (Notfallseite) und Satz (Hinweis) nennen dieselben sieben Zeichen wie Leitfaden 5 und S-5. Der Test warnzeichen.test.ts sichert das für beide Dateien.
+- Mit Profil: "144 anrufen" ist bei 320×568 ohne Scrollen sichtbar (y=514–537). **Q-53 für diesen Fall behoben.**
+- **Q-53 bleibt offen für den Fall ohne Profil** (mittel): Der Einstieg verlinkt "Warnzeichen & Notfall" (einstieg.tsx:99). Ohne Land stehen alle drei Länder unter der Liste, der erste Anruf-Knopf liegt bei y=647, also unter dem Bildschirmrand. Wer vor dem Einrichten in Not ist, sieht keinen Knopf. Vorschlag: auch ohne Land einen festen Fuss mit zwei kompakten Knöpfen "144 anrufen (CH, AT)" und "112 anrufen (DE, EU)", die Länderdetails darunter.
+- Q-54 ("vor der 37. Woche") bleibt bewusst wie in den Lektionen; Frage an die Hebamme steht im Gegenlese-Paket.
+- axe (hell): region 4, scrollable-region-focusable 1 (Bildlaufbereich nicht per Tastatur fokussierbar). Niedrig, gleiche Ursache wie auf den anderen Seiten mit festem Fuss; nur bei Web/Tastatur relevant.
+
+**Nachprüfung Q-53 (PR 7 bdeb877):** Ohne Profil stehen unten fest "144" (Schweiz, Österreich) und "112" (Deutschland), bei 320×568 ohne Scrollen sichtbar (y=498–552), hell und dunkel, Vorlesetexte "144 anrufen, Schweiz, Österreich" und "112 anrufen, Deutschland". 117 Tests, tsc und eslint grün, keine Konsolenfehler. **Q-53 behoben.**
+
+**Nachprüfung Patch "Darf ich …?" und Album (neu auf PR 7 bdeb877):** Patch lässt sich sauber einspielen, 119 Tests, tsc und eslint grün, keine Konsolenfehler. Offene Albumkarten werden als "SSW 13, noch nicht gesammelt" vorgelesen. **Q-51 behoben.** Suche, Kartenlinks und Verhalten nach S-1 wie in Prüfung 20.
+
+## Prüfung 24 (22.12.2026): Kurs SSW 28–42 und Q-50 (PR 6 f2e9c20)
+
+**Geprüfter Stand:** `claude/project-thread-u02uy8` f2e9c20 (90 Dateien neu oder geändert, 221 Lektionsdateien). 89 Tests, tsc und eslint grün. Prüfskript über alle Lektionen, die genannten Schwerpunkte (35-2, 39-2, 28-5, 30-4, 41-2, 42-2) und alle Länderfassungen (28-3, 30-3, 31-4, 36-3, 38-2) sowie "Darf ich mich impfen lassen?" (AT) von Hand gelesen. Im Browser (320×568, SSW 35, Schweiz): Lernpfad zeigt die fünf Lektionen, 35-2 mit Notfall-Hinweis 144/112, Abschluss mit Punkten, 42-2 bleibt gesperrt, keine Konsolenfehler.
+
+**Ergebnis:** Inhaltlich stark und ruhig im Ton. **Q-50 behoben** (26-3 NHS, 27-4 AT-Quelle, 23-2 AT nüchtern/8 Stunden; CH-Behördenseite fehlt, in der Leseliste vermerkt). 35-2, 39-2 und 28-5 sind Warnzeichen-Lektionen ohne Quiz, mit Notruf und Krisennummern (CH 143, DE 0800 111 0 111, AT 142). 30-4 entspricht den Empfehlungen zum sicheren Babyschlaf. 41-2 lässt die Entscheidung bei der Frau. Länderfassungen Mutterschutz, Papiere und Geburtsmeldung stimmen (AT 12 Wochen nach Kaiserschnitt/Frühgeburt/Mehrlingen, CH Meldung innert 3 Tagen, DE Vorname bis 1 Monat).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-55 | Leitfaden 5 ("nie als Quiz mit falsch, immer mit Notfall-Hinweis"), S-5 | Warnzeichen stehen in Lektionen ohne Warnzeichen-Kennzeichen, dort erscheint kein Notfall-Hinweis: 34-3 K3 (Wehen vor der 37. Woche, Blutung, Flüssigkeit), 35-1 K3 (weniger Bewegungen), 37-2 K3 (starke Blutung, Notruf), 37-3 K3 (Blutung, vor der 37. Woche), 40-2 K3 (weniger Bewegungen). 34-3, 35-1, 37-3 und 40-2 nennen keinen Notruf. 40-2 F3 fragt das Warnzeichen als Wahr/Falsch ab ("Bei weniger Bewegungen warte ich … → falsch"), 37-3 F2 streift es ("Bei mehr Blut ruf sofort an"). Soll: Warnsatz in der normalen Lektion ersetzen durch einen Verweis ("Wann du sofort anrufen solltest, steht unter Warnzeichen & Notfall") oder die Lektion als Warnzeichen-Lektion ohne Quiz führen; 40-2 F3 und 37-3 F2 durch harmlose Fragen ersetzen. | mittel |
+| Q-56 | Leitfaden 2 (sachlich richtig) | 30-3 CH K2/F2: "ab dem achten Monat nachts nicht arbeiten". Das Arbeitsgesetz (Art. 35a Abs. 4 ArG) sagt "in den acht Wochen vor der Niederkunft". Darf-ich AT Impfen: "Lebendimpfstoffe … sind nicht erlaubt", besser "werden in der Schwangerschaft nicht gegeben". | niedrig |
+
+Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage für die Ruheseite nach einem Tod nach der Geburt (siehe Prüfung 22). 42-2 ist geschrieben, aber nach F18 ab 42+0 nicht erreichbar.
+
+**Nachprüfung Q-55/Q-56 (PR 6 c998ef6):** 34-3, 37-2, 37-3 und 40-2 verweisen jetzt auf «Warnzeichen & Notfall», statt Warnzeichen selbst zu nennen. Ihre Fragen betreffen nur Harmloses. 35-1 ist eine Warnzeichen-Lektion ohne Quiz und nennt den Notruf. 30-3 CH sagt "in den acht Wochen vor dem Termin", die vier Impf-Einträge sagen "werden jetzt nicht gegeben". 89 Tests grün. **Q-55 und Q-56 behoben.**
