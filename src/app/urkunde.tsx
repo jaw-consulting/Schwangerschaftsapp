@@ -3,6 +3,7 @@ import { useState } from "react";
 import { urkundeTeilen } from "../daten/urkundePdf";
 import { urkundeHtml, urkundeText, urkundeTitel } from "../logik/urkunde";
 import { Text, View } from "react-native";
+import { FruehgeborenenHinweis } from "../ui/Fruehgeborene";
 import { stile } from "../ui/thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { datumLang } from "../logik/datum";
@@ -10,7 +11,7 @@ import { punkte } from "../logik/fortschritt";
 import { istFruehgeburt } from "../logik/geburt";
 import { geburtTexte } from "../logik/texte";
 import { APP_NAME, KURS_NAME } from "../marke";
-import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
+import { Absatz, Knopf, Seite } from "../ui/bausteine";
 import { Blaetterregen } from "../ui/Blaetterregen";
 import { Fruchtbild, Sproessling } from "../ui/Bild";
 import { abstand, radius } from "../ui/stil";
@@ -71,9 +72,7 @@ export default function Urkunde() {
         </View>
 
         {zuFrueh && (
-          <Karte>
-            <Absatz>{t.fruehchen}</Absatz>
-          </Karte>
+          <FruehgeborenenHinweis land={profil.land} text={t.fruehchen} />
         )}
 
         <Knopf titel="Als PDF teilen oder drucken" art="neben" onPress={teilen} />

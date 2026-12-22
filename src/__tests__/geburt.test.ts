@@ -1,3 +1,5 @@
+import { dateiQuelle, fruehgeborenenStellen, inhaltsfehler } from "../inhalte/quelle";
+import { urkundeHtml } from "../logik/urkunde";
 import { deserialisiere, serialisiere, Profil } from "../daten/profil";
 import { plusTage } from "../logik/datum";
 import { erinnerungsplan } from "../logik/erinnerung";
@@ -5,7 +7,6 @@ import { datenExport } from "../logik/export";
 import { LEER } from "../logik/fortschritt";
 import { istFruehgeburt, nameBereinigen, phase, pruefeGeburtsdatum, spaeterFragen } from "../logik/geburt";
 
-import { urkundeHtml } from "../logik/urkunde";
 
 const termin = { jahr: 2027, monat: 6, tag: 26 };
 const nach = (tage: number) => plusTage(termin, tage);
@@ -82,4 +83,20 @@ test("Q-47: Geburtsdatum vor 22+0 wird sanft abgewiesen, mit Verweis auf S-1", (
   expect(r.ok).toBe(false);
   expect(!r.ok && r.vorWoche22).toBe(true);
   expect(pruefeGeburtsdatum(termin, plusTage(termin, -(280 - 22 * 7)), plusTage(termin, 0)).ok).toBe(true);
+});
+
+describe("Frühgeborene je Land (F18.4)", () => {
+  const basis = dateiQuelle;
+  const mit = (status: "entwurf" | "geprueft", quellen: { titel: string; url: string | null; abgerufenAm: string | null }[]) => ({
+    ...basis,
+    laender: () =>
+      basis.laender().map((l) => (l.code === "CH" ? { ...l, status, geprueftVon: "Test", geprueftAm: "2026-12-21", fruehgeborene: [{ name: "Stelle", beschreibung: "Hilfe", telefon: "000", url: null, quellen }] } : l)),
+  });
+  test("erst sichtbar, wenn das Land fachlich geprüft ist", () => {
+    expect(fruehgeborenenStellen(mit("entwurf", [{ titel: "Q", url: "https://x.ch", abgerufenAm: null }]), "CH")).toEqual([]);
+    expect(fruehgeborenenStellen(mit("geprueft", [{ titel: "Q", url: "https://x.ch", abgerufenAm: null }]), "CH")).toHaveLength(1);
+  });
+  test("ohne Quelle mit Link meldet die Prüfung einen Fehler", () => {
+    expect(inhaltsfehler(mit("entwurf", [{ titel: "Q", url: null, abgerufenAm: null }])).join("\n")).toContain("Quelle mit Link fehlt");
+  });
 });
