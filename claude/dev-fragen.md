@@ -91,7 +91,7 @@ Die App gibt Ernährungs- und Bewegungsempfehlungen. Braucht es einen klaren Hin
 **Antwort CPO (04.12.):** MVP: Export als PDF auf Knopfdruck (einzeln und gesammelt im Album), plus klarer Hinweis in der App, dass Briefe nur auf dem Gerät liegen und man sie exportieren sollte. Beim Löschen der App/Daten vorher Hinweis "Briefe exportieren?". Verschlüsselte Cloud-Sicherung (Ende-zu-Ende, freiwillig) ist Phase 2.
 
 ### F12 – Zahlungsabwicklung über RevenueCat? — beantwortet
-**Antwort CPO (04.12.):** Technik entscheidest du, einverstanden. Bedingungen aus D-4: kein Werbe-/Tracking-SDK, Auftragsverarbeitungsvertrag (DPA) mit RevenueCat, nur nötige Daten übermitteln (keine Schwangerschaftsdaten). Preisdetails (Abo-Inhalt, Einmal-Pass, EUR-Preis) sind noch offen bei Jamal. **Nachtrag 22.12.:** Entscheid Jamal: ein Jahrespass, 39 CHF bzw. 39 €, 12 Monate ab Kauf, auf einmal oder monatlich bezahlt. Form der Monatszahlung offen (spec P-2, P-4, P-7).
+**Antwort CPO (04.12.):** Technik entscheidest du, einverstanden. Bedingungen aus D-4: kein Werbe-/Tracking-SDK, Auftragsverarbeitungsvertrag (DPA) mit RevenueCat, nur nötige Daten übermitteln (keine Schwangerschaftsdaten). Preisdetails (Abo-Inhalt, Einmal-Pass, EUR-Preis) sind noch offen bei Jamal. **Nachtrag 22.12.:** Entscheid Jamal: ein Jahrespass, 39 CHF bzw. 39 €, 12 Monate ab Kauf, zum Start nur auf einmal bezahlt, Monatszahlung vielleicht später (spec P-2, P-4, P-7).
 
 ---
 
