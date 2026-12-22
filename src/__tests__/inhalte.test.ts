@@ -111,8 +111,8 @@ describe("Anzeige", () => {
     expect(masseText({ woche: 4, laengeCm: 0.1, gewichtG: null })).toBe("ca. 0,1 cm (Scheitel bis Po)");
   });
   test("SSW in Worten und nächstes Paket", () => {
-    expect(wochenErklaerung(8, 3)).toBe("8+3 heisst: 8 Wochen und 3 Tage sind vorbei. Jetzt läuft die 9. Woche.");
-    expect(wochenErklaerung(20, 0)).toBe("20+0 heisst: 20 Wochen sind vorbei. Jetzt läuft die 21. Woche.");
+    expect(wochenErklaerung(8, 3)).toBe("SSW heisst Schwangerschaftswoche. 8+3 bedeutet: 8 Wochen und 3 Tage sind vorbei, jetzt läuft die 9. Woche.");
+    expect(wochenErklaerung(20, 0)).toBe("SSW heisst Schwangerschaftswoche. 20+0 bedeutet: 20 Wochen sind vorbei, jetzt läuft die 21. Woche.");
     expect(naechstesPaketText(13, 6)).toBe("Das nächste Paket öffnet sich morgen, mit SSW 14.");
     expect(naechstesPaketText(13, 0)).toBe("Das nächste Paket öffnet sich in 7 Tagen, mit SSW 14.");
   });

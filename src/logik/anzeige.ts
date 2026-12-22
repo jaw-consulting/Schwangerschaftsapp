@@ -21,7 +21,7 @@ export function masseText(w: Pick<Wocheninhalt, "woche" | "laengeCm" | "gewichtG
 export function wochenErklaerung(woche: number, tag: number): string {
   const wochen = woche === 1 ? "1 Woche" : `${woche} Wochen`;
   const tage = tag === 1 ? "1 Tag" : `${tag} Tage`;
-  return `${woche}+${tag} heisst: ${tag === 0 ? wochen : `${wochen} und ${tage}`} sind vorbei. Jetzt läuft die ${woche + 1}. Woche.`;
+  return `SSW heisst Schwangerschaftswoche. ${woche}+${tag} bedeutet: ${tag === 0 ? wochen : `${wochen} und ${tage}`} sind vorbei, jetzt läuft die ${woche + 1}. Woche.`;
 }
 
 /** "Das nächste Paket öffnet sich morgen, mit SSW 14." Ohne Zählzwang, nur zur Orientierung. */
