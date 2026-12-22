@@ -14,7 +14,7 @@
       "text": "Das ist ein Zeichen, dass sich dein Körper vorbereitet. Bis zur Geburt können noch Stunden oder viele Tage vergehen. Du musst nicht gleich los."
     },
     {
-      "text": "Blutet es mehr als ein wenig, fühlst du dich krank oder ist es vor der 37. Woche, ruf sofort in der Klinik an."
+      "text": "Bist du unsicher, was du siehst, ruf deine Hebamme oder Klinik an. Alle Warnzeichen findest du unter «Warnzeichen & Notfall»."
     }
   ],
   "fragen": [
@@ -26,9 +26,9 @@
     },
     {
       "typ": "wahrfalsch",
-      "aussage": "Etwas Blut im Schleim kann normal sein.",
+      "aussage": "Der Schleimpfropf löst sich oft gegen Ende der Schwangerschaft.",
       "wahr": true,
-      "erklaerung": "Kleine Spuren kommen oft vor. Bei mehr Blut ruf sofort an."
+      "erklaerung": "Manche bemerken es gar nicht."
     },
     {
       "typ": "quiz",

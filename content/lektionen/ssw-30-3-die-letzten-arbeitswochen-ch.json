@@ -11,7 +11,7 @@
       "text": "In der Schweiz beginnt der bezahlte Mutterschaftsurlaub mit der Geburt und dauert mindestens 14 Wochen. Einen festen bezahlten Urlaub vor der Geburt gibt es nicht."
     },
     {
-      "text": "Zwischen 20 und 6 Uhr darfst du ab dem achten Monat nicht mehr arbeiten. Stehst du viel, sind ab dem sechsten Monat höchstens vier Stunden am Tag erlaubt."
+      "text": "In den acht Wochen vor dem Termin darfst du zwischen 20 und 6 Uhr nicht mehr arbeiten. Stehst du viel, sind ab dem sechsten Monat höchstens vier Stunden am Tag erlaubt."
     },
     {
       "text": "Geht es nicht mehr, sprich mit deiner Ärztin. Kläre mit dem Betrieb früh, wer dich vertritt und wie lange du wegbleibst."
@@ -31,7 +31,7 @@
     },
     {
       "typ": "wahrfalsch",
-      "aussage": "Ab dem achten Monat darf ich nachts nicht mehr arbeiten.",
+      "aussage": "In den acht Wochen vor dem Termin darf ich nachts nicht arbeiten.",
       "wahr": true,
       "erklaerung": "Zwischen 20 und 6 Uhr ist Arbeit dann nicht erlaubt."
     },

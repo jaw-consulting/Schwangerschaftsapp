@@ -14,7 +14,7 @@
       "text": "Frag bei jedem Termin: Wie geht es meinem Baby? Wie lange können wir noch warten? Was schlagen Sie als Nächstes vor?"
     },
     {
-      "text": "Achte weiter auf die Bewegungen. Werden sie deutlich weniger, ruf sofort an, auch wenn die nächste Kontrolle schon morgen ist."
+      "text": "Ist zwischen zwei Kontrollen etwas anders als sonst, warte nicht, sondern ruf sofort an. Alle Warnzeichen findest du unter «Warnzeichen & Notfall»."
     }
   ],
   "fragen": [
@@ -37,9 +37,9 @@
     },
     {
       "typ": "wahrfalsch",
-      "aussage": "Bei weniger Bewegungen warte ich auf die nächste Kontrolle.",
+      "aussage": "Mehr Kontrollen heissen, dass etwas nicht stimmt.",
       "wahr": false,
-      "erklaerung": "Ruf sofort an, zu jeder Uhrzeit."
+      "erklaerung": "Nach dem Termin sind sie für alle üblich."
     }
   ],
   "quellen": [

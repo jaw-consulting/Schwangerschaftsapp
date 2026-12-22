@@ -14,34 +14,10 @@
       "text": "Es bewegt sich aber weiterhin regelmässig, bis zur Geburt. Die Bewegungen fühlen sich anders an, sie sollen nicht weniger werden."
     },
     {
-      "text": "Bewegt sich dein Baby deutlich weniger oder anders als sonst, ruf sofort deine Klinik oder Hebamme an. Warte nicht bis morgen."
+      "text": "Bewegt sich dein Baby deutlich weniger oder anders als sonst, ruf sofort deine Klinik oder Hebamme an. Warte nicht bis morgen. Hast du dazu eine starke Blutung oder starke Schmerzen, wähl den Notruf."
     }
   ],
-  "fragen": [
-    {
-      "typ": "wahrfalsch",
-      "aussage": "Kurz vor der Geburt hören die Bewegungen auf.",
-      "wahr": false,
-      "erklaerung": "Dein Baby bewegt sich bis zum Schluss. Melde dich, wenn es weniger wird."
-    },
-    {
-      "typ": "quiz",
-      "frage": "Wie fühlen sich Bewegungen jetzt oft an?",
-      "antworten": [
-        "Wie Rollen und Schieben",
-        "Wie Seifenblasen",
-        "Gar nicht mehr"
-      ],
-      "richtig": 1,
-      "erklaerung": "Es bleibt weniger Platz für grosse Sprünge."
-    },
-    {
-      "typ": "wahrfalsch",
-      "aussage": "Ich darf auch nachts anrufen, wenn mir etwas anders vorkommt.",
-      "wahr": true,
-      "erklaerung": "Dafür ist die Klinik rund um die Uhr da."
-    }
-  ],
+  "fragen": [],
   "quellen": [
     {
       "titel": "Mayo Clinic: Fetal development, 3rd trimester",
@@ -54,7 +30,7 @@
       "abgerufenAm": "2026-12-21"
     }
   ],
-  "warnzeichen": false,
+  "warnzeichen": true,
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null
