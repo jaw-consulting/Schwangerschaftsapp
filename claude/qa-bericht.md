@@ -466,3 +466,19 @@ Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Kno
 Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage für die Ruheseite nach einem Tod nach der Geburt (siehe Prüfung 22). 42-2 ist geschrieben, aber nach F18 ab 42+0 nicht erreichbar.
 
 **Nachprüfung Q-55/Q-56 (PR 6 c998ef6):** 34-3, 37-2, 37-3 und 40-2 verweisen jetzt auf «Warnzeichen & Notfall», statt Warnzeichen selbst zu nennen. Ihre Fragen betreffen nur Harmloses. 35-1 ist eine Warnzeichen-Lektion ohne Quiz und nennt den Notruf. 30-3 CH sagt "in den acht Wochen vor dem Termin", die vier Impf-Einträge sagen "werden jetzt nicht gegeben". 89 Tests grün. **Q-55 und Q-56 behoben.**
+
+## Prüfung 25 (22.12.2026): main nach den Merges (527e81a)
+
+**Geprüfter Stand:** main 527e81a (PR 4–8, Testbuilds, Frühgeborenen-Anlaufstellen hinter fachlicher Prüfung, Patch "Darf ich …?" und Album). 212 Tests, tsc und eslint grün. Im Browser bei 320×568: Einstieg und alle Tabs als Schwangere (SSW 8 und 30, hell) und als Partner:in (SSW 30, dunkel), Lektion öffnen, Notfallseite und Einstellungen. Keine Konsolenfehler. Die Partner:in sieht "Euer Baby" und die Partner-Lektionen (SSW 30: 2 Lektionen).
+
+**Ergebnis:** Bestanden.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-57 | Barrierefreiheit (WCAG 4.1.2) | Wochenseite: Fortschrittsbalken `aria-label="0 von 2 Lektionen gemacht"` auf einem div ohne Rolle (axe aria-prohibited-attr), Vorleseprogramme ignorieren das Label. Soll: `accessibilityRole="progressbar"` (mit Wert) oder als Text. Ausserdem scrollable-region-focusable auf Album und Notfallseite (nur Web). | niedrig |
+
+## Prüfung 26 (22.12.2026): PR 10 "Häufig gefragt" (3fa39ef)
+
+**Geprüfter Stand:** PR 10 3fa39ef auf main 527e81a. 215 Tests, tsc und eslint grün. Im Browser mit Land Österreich (hell), Deutschland (dunkel) und Schweiz (hell).
+
+**Ergebnis:** Bestanden, keine Befunde. Ohne Suche und Filter steht "Häufig gefragt" mit sechs Einträgen (2× Ja, 3× Mit Vorsicht, 1× Besser meiden), darunter "Alle von A bis Z". Die Länderfassung stimmt: Hartkäse in AT "Mit Vorsicht" mit AT-Text, in DE und CH "Ja" mit eigenem Text. Ein Eintrag, der oben und in der Liste steht, klappt nur dort auf, wo man tippt. Bei Suche oder Filter verschwindet "Häufig gefragt". Keine Konsolenfehler.
