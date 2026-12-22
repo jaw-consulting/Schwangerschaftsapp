@@ -1,4 +1,4 @@
-import { alleBriefeLoeschen, briefeLaden, briefLoeschen, briefSpeichern } from "../daten/briefe";
+import { alleBriefeLoeschen, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "../daten/briefe";
 import { allesLoeschen, Speicher } from "../daten/profil";
 import { briefFrage, briefFrageText, inhalte } from "../inhalte";
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
@@ -75,5 +75,44 @@ describe("F-13 Runde 5 (T-34, T-39, Q-71)", () => {
     expect(briefBisWoche({ termin, geburt: null }, 20)).toBe(20);
     // Geburt 2 Tage nach Termin = 40+2
     expect(briefBisWoche({ termin, geburt: { am: { jahr: 2027, monat: 1, tag: 12 } } }, 44)).toBe(40);
+  });
+});
+
+describe("F22.1 Frühere Einträge", () => {
+  test("Neubeginn mit Behalten: nichts geht verloren, aktuelle Einträge sind danach leer", async () => {
+    const sp = speicher();
+    await briefSpeichern(sp, eintrag(12, "erste"));
+    await briefSpeichern(sp, eintrag(20, "zweite"));
+    const vorher = await briefeLaden(sp);
+    await briefeArchivieren(sp, vorher, "2026-12-20T10:00:00.000Z", new Date("2026-12-23T08:00:00Z"));
+    await allesLoeschen(sp, speicher(), { archivBehalten: true });
+    expect(await briefeLaden(sp)).toEqual([]);
+    const archiv = await archivLaden(sp);
+    expect(archiv).toHaveLength(1);
+    expect(archiv[0].eintraege.map((e) => e.text).sort()).toEqual(["erste", "zweite"]);
+    expect(archiv[0].beendetAm).toBe("2026-12-20T10:00:00.000Z");
+  });
+  test("Zweiter Neubeginn legt eine zweite Ablage an, neueste zuerst", async () => {
+    const sp = speicher();
+    await briefeArchivieren(sp, [eintrag(10, "a")], null, new Date("2026-01-01T00:00:00Z"));
+    await briefeArchivieren(sp, [eintrag(10, "b")], null, new Date("2026-06-01T00:00:00Z"));
+    expect((await archivLaden(sp)).map((a) => a.eintraege[0].text)).toEqual(["b", "a"]);
+  });
+  test("Schlägt das Ablegen fehl, bleiben die Einträge, wo sie waren", async () => {
+    const sp = speicher();
+    await briefSpeichern(sp, eintrag(15, "bleibt"));
+    const kaputt = { ...sp, schreiben: async (k: string, v: string) => void (k.startsWith("app.briefarchiv") ? undefined : sp.daten.set(k, v)) };
+    await expect(briefeArchivieren(kaputt, await briefeLaden(sp), null, new Date())).rejects.toThrow();
+    expect((await briefeLaden(sp)).map((e) => e.text)).toEqual(["bleibt"]);
+    expect(await archivLaden(sp)).toEqual([]);
+  });
+  test("Alle Daten löschen nimmt das Archiv mit, einzelne Ablage löschbar", async () => {
+    const sp = speicher();
+    await briefeArchivieren(sp, [eintrag(9)], null, new Date());
+    await briefeArchivieren(sp, [eintrag(9)], null, new Date());
+    await archivLoeschen(sp, 1);
+    expect((await archivLaden(sp)).map((a) => a.nr)).toEqual([2]);
+    await allesLoeschen(sp, speicher());
+    expect(sp.daten.size).toBe(0);
   });
 });

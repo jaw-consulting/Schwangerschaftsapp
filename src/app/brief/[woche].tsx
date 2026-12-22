@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Text, TextInput, View } from "react-native";
+import { Alert, AppState, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, inhalte } from "../../inhalte";
 import { BRIEF_MAX, briefBisWoche } from "../../logik/brief";
@@ -34,6 +34,14 @@ export default function BriefWoche() {
   useEffect(() => {
     stand.current = { offen, frage, text, briefSchreiben };
   });
+  // Testkunden Runde 5: auch sichern, wenn die App in den Hintergrund geht (Anruf, App-Wechsel).
+  useEffect(() => {
+    const abo = AppState.addEventListener("change", (zustand) => {
+      const z = stand.current;
+      if (zustand !== "active" && z.offen && z.frage && !erledigt.current) z.briefSchreiben(w, z.frage, z.text).catch(() => {});
+    });
+    return () => abo.remove();
+  }, [w]);
   useEffect(
     () => () => {
       const z = stand.current;

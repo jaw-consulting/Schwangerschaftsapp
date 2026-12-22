@@ -18,7 +18,7 @@ import { stile } from "./thema";
  */
 export function Ruheseite() {
   const s = useStile();
-  const { profil, datenLoeschen, endeZuruecknehmen, briefe } = useProfil();
+  const { profil, datenLoeschen, endeZuruecknehmen, briefe, neuBeginnenMitEintraegen } = useProfil();
   const [versehen, setVersehen] = useState(false);
   const [eintraegeOffen, setEintraegeOffen] = useState(false);
   const [neuMitBriefen, setNeuMitBriefen] = useState(false);
@@ -30,6 +30,15 @@ export function Ruheseite() {
   if (!profil) return null;
   const land = landinfo(inhalte, profil.land);
 
+  const neuBeginnen = async (behalten: boolean) => {
+    try {
+      await (behalten ? neuBeginnenMitEintraegen() : datenLoeschen());
+      if (router.canDismiss()) router.dismissAll();
+      router.replace("/einstieg");
+    } catch {
+      Alert.alert("Das hat nicht geklappt", "Deine Einträge sind noch da. Bitte versuch es noch einmal.");
+    }
+  };
   const loeschenJetzt = async () => {
     try {
       await datenLoeschen();
@@ -71,14 +80,14 @@ export function Ruheseite() {
         <Text style={s.wahlTitel}>Deine Daten</Text>
         <Absatz leise>Deine Daten bleiben auf diesem Gerät, solange du nichts anderes wählst. Du kannst jederzeit hierher zurückkommen und entscheiden.</Absatz>
         {neuMitBriefen ? (
-          // Testkunden T-32 / F20.2: Die Briefe gehen nur mit einer eigenen, ausdrücklichen Wahl. Mitnehmen in eine neue
-          // Schwangerschaft gibt es noch nicht (Frage F22), darum zuerst Sichern anbieten.
+          // Testkunden T-32 / F22.1: Die Einträge gehen nur mit eigener Wahl. Behalten legt sie unter "Frühere Einträge" ab.
           <View style={s.wahl}>
             <Absatz>
-              Beim Neubeginn startet {APP_NAME} leer. Deine Einträge im Brief ans Baby kann {APP_NAME} noch nicht mitnehmen. Sichere sie zuerst als PDF, wenn du sie behalten möchtest.
+              Beim Neubeginn startet {APP_NAME} leer. Deine Einträge im Brief ans Baby kannst du behalten. Sie liegen dann nur zum Lesen in den Einstellungen unter „Frühere Einträge“.
             </Absatz>
+            <Knopf titel="Einträge behalten und neu beginnen" onPress={() => neuBeginnen(true)} />
             {briefPdf && <Knopf titel="Einträge als PDF sichern" art="neben" onPress={briefPdf} />}
-            <Knopf titel="Einträge löschen und neu beginnen" art="gefahr" onPress={loeschenJetzt} />
+            <Knopf titel="Einträge löschen und neu beginnen" art="gefahr" onPress={() => neuBeginnen(false)} />
             <Text style={s.link} accessibilityRole="button" onPress={() => setNeuMitBriefen(false)}>
               Abbrechen
             </Text>

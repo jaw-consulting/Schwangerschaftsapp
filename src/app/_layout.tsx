@@ -60,6 +60,7 @@ function Navigation() {
       <Stack.Screen name="hilfe/[id]" options={{ title: "Was hilft bei …?" }} />
       <Stack.Screen name="brief/index" options={{ title: "Brief ans Baby" }} />
       <Stack.Screen name="brief/[woche]" options={{ title: "Brief ans Baby" }} />
+      <Stack.Screen name="brief/frueher" options={{ title: "Frühere Einträge" }} />
       <Stack.Screen name="notfall" options={{ title: "Warnzeichen & Notfall" }} />
       <Stack.Screen name="datenschutz" options={{ title: "Datenschutz" }} />
     </Stack>
