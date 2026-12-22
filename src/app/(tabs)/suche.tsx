@@ -150,12 +150,13 @@ export default function Suche() {
           )}
           {/* T-26: Unter einem Notfall- oder Krisenhinweis kein "kein Eintrag". */}
           {!warnart && <Absatz>
-            {vielleicht.length > 0 ? "Genau dazu haben wir noch keinen Eintrag." : "Dazu haben wir noch keinen Eintrag."} Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.
+            {/* Testkunden: Der Satz ohne Treffer soll nie beruhigen. Text: Entwurf. */}
+            {vielleicht.length > 0 ? "Genau dazu haben wir keinen Eintrag." : "Dazu haben wir keinen Eintrag."} Das heisst nicht, dass es harmlos ist. Wenn du Beschwerden hast oder unsicher bist, ruf deine Ärztin, deinen Arzt oder deine Hebamme an.
           </Absatz>}
           {warnart !== "krise" && (
             <>
-              <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
               <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
+              <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
             </>
           )}
         </>
