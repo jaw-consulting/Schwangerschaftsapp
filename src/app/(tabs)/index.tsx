@@ -98,7 +98,15 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
                 <>
                   <View style={s.paketKopf}>
                     <Text style={text.klein}>{erledigt === 0 ? `${paket.length} kurze Lektionen` : "Weiter, wann es dir passt"}</Text>
-                    <View style={s.schritte} accessible accessibilityLabel={`${erledigt} von ${paket.length} Lektionen gemacht`}>
+                    <View
+                      style={s.schritte}
+                      accessible
+                      accessibilityRole="progressbar"
+                      accessibilityLabel={`${erledigt} von ${paket.length} Lektionen gemacht`}
+                      aria-valuemin={0}
+                      aria-valuemax={paket.length}
+                      aria-valuenow={erledigt}
+                    >
                       {paket.map((l) => (
                         <View key={l.id} style={[s.schritt, istAbgeschlossen(fortschritt, l.id) && s.schrittFertig]} />
                       ))}
