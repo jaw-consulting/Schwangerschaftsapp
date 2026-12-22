@@ -8,7 +8,7 @@ import { stile, useThema } from "../ui/thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { alsText, ausEingabe, eingabeFormatieren, heute } from "../logik/datum";
 import { NAME_MAX, nameBereinigen, pruefeGeburtsdatum } from "../logik/geburt";
-import { geburtTexte } from "../logik/texte";
+import { endeEintrag, geburtTexte } from "../logik/texte";
 import { Absatz, Fuss, Karte, Knopf, Seite, Titel } from "../ui/bausteine";
 import { abstand, radius, schrift } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
@@ -26,6 +26,7 @@ export default function GeburtEintragen() {
   const { height } = useWindowDimensions();
   const buehne = height < 640 ? 120 : Math.min(250, Math.round(height * 0.28));
   const [fehler, setFehler] = useState<string | null>(null);
+  const [zuFrueh, setZuFrueh] = useState(false);
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
   // Nach dem Speichern (oder bei erneutem Aufruf) direkt zur Urkunde.
@@ -36,6 +37,7 @@ export default function GeburtEintragen() {
     const am = ausEingabe(datum);
     if (!am) return setFehler("Bitte gib das Datum als TT.MM.JJJJ ein.");
     const pruefung = pruefeGeburtsdatum(profil.termin, am, heute());
+    setZuFrueh(!pruefung.ok && !!pruefung.vorWoche22);
     if (!pruefung.ok) return setFehler(pruefung.grund);
     setGespeichert(true);
     try {
@@ -92,9 +94,11 @@ export default function GeburtEintragen() {
       <Absatz leise>{t.nameHinweis}</Absatz>
       {fehler && (
         <Karte>
-          <Text style={s.fehler} accessibilityRole="alert">
+          {/* Vor 22+0 geht es um einen Verlust: ruhige Schrift statt Fehlerrot. */}
+          <Text style={zuFrueh ? text.normal : s.fehler} accessibilityRole="alert">
             {fehler}
           </Text>
+          {zuFrueh && <Knopf titel={endeEintrag(profil.rolle)} art="neben" onPress={() => router.replace("/beenden")} />}
         </Karte>
       )}
       <View style={s.knoepfe}>

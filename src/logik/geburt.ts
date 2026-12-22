@@ -43,12 +43,19 @@ export function istFruehgeburt(termin: Kalenderdatum, am: Kalenderdatum): boolea
   return standAm(termin, am).woche < FRUEHGEBURT_VOR_WOCHE;
 }
 
-export type Pruefung = { ok: true } | { ok: false; grund: string };
+export type Pruefung = { ok: true } | { ok: false; grund: string; vorWoche22?: true };
 
 /** Geburtsdatum: nicht in der Zukunft und nicht vor Beginn der Schwangerschaft. */
 export function pruefeGeburtsdatum(termin: Kalenderdatum, am: Kalenderdatum, heute: Kalenderdatum): Pruefung {
   if (tagesnummer(am) > tagesnummer(heute)) return { ok: false, grund: "Dieses Datum liegt in der Zukunft. Magst du es noch einmal prüfen?" };
   if (tagesnummer(am) < tagesnummer(termin) - TRAGZEIT_TAGE) return { ok: false, grund: "Dieses Datum liegt vor Beginn der Schwangerschaft. Magst du es noch einmal prüfen?" };
+  // QA Q-47: vor 22+0 ist das keine Geburt im Sinne dieses Eintrags; sanft auf S-1 verweisen.
+  if (standAm(termin, am).woche < AB_WOCHE_GEBURT_EINTRAG)
+    return {
+      ok: false,
+      vorWoche22: true,
+      grund: "Dieses Datum liegt vor der 22. Schwangerschaftswoche. Wenn deine Schwangerschaft so früh geendet hat, ist der Eintrag „Schwangerschaft hat geendet“ für dich da.",
+    };
   return { ok: true };
 }
 

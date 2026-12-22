@@ -75,3 +75,11 @@ describe("Urkunde als PDF (F18.5)", () => {
     expect(urkundeHtml({ ...d, name: null, mehrlinge: true })).toContain("Willkommen, ihr Kleinen");
   });
 });
+
+test("Q-47: Geburtsdatum vor 22+0 wird sanft abgewiesen, mit Verweis auf S-1", () => {
+  const termin = { jahr: 2027, monat: 6, tag: 26 };
+  const r = pruefeGeburtsdatum(termin, plusTage(termin, -(280 - 21 * 7 - 6)), plusTage(termin, 0));
+  expect(r.ok).toBe(false);
+  expect(!r.ok && r.vorWoche22).toBe(true);
+  expect(pruefeGeburtsdatum(termin, plusTage(termin, -(280 - 22 * 7)), plusTage(termin, 0)).ok).toBe(true);
+});
