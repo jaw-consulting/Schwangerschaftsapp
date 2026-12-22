@@ -4,6 +4,7 @@ import { Lektion } from "../inhalte/typen";
 import { Kalenderdatum, heute } from "../logik/datum";
 import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
+import { einstiegswoche } from "../logik/schwangerschaft";
 import {
   AbzeichenId,
   Ereignisse,
@@ -212,11 +213,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
 
   const meilensteine = useCallback(
     async (woche: number) => {
-      const { fortschritt: neu, neu: ids } = meilensteinePruefen(aktuell.current, woche, jetzt());
+      const { fortschritt: neu, neu: ids } = meilensteinePruefen(aktuell.current, woche, jetzt(), profil ? einstiegswoche(profil.termin, profil.einwilligungAm) : 0);
       await fortschrittSetzen(neu);
       return ids;
     },
-    [fortschrittSetzen],
+    [fortschrittSetzen, profil],
   );
 
   const meilensteineGesehen = useCallback(() => {

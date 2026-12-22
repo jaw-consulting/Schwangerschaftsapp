@@ -33,11 +33,12 @@ export default function WasHilftSeite() {
         {k.holDirHilfe.map((t) => (
           <Punkt key={t} text={t} stark />
         ))}
-        <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
-        <Text style={s.notruf}>
-          Notruf {l.notruf}
-          {l.notrufAlternativ ? ` oder ${l.notrufAlternativ}` : ""}
-        </Text>
+        {/* Testkunden T-21: ein gefüllter Anruf-Knopf, der nicht wie Text wirkt. */}
+        <Knopf titel={`${l.notruf} anrufen`} art="notruf" symbol="telefon" onPress={() => Linking.openURL(`tel:${l.notruf}`)} />
+        {l.notrufAlternativ && <Text style={s.notruf}>{`oder ${l.notrufAlternativ} (europäischer Notruf)`}</Text>}
+        <View style={s.knopfGrund}>
+          <Knopf titel="Warnzeichen & Notfall" art="neben" onPress={() => router.push("/notfall")} />
+        </View>
       </View>
 
       <Zwischentitel>Das kann guttun</Zwischentitel>
@@ -99,6 +100,8 @@ function datum(iso: string): string {
 const useStile = stile(({ farben, text }) => ({
   hilfe: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 20, gap: abstand.m },
   hilfeTitel: text.abschnitt,
+  // Gestaltung: Im roten Kasten braucht der Nebenknopf einen eigenen Grund, sonst wirkt er wie Text.
+  knopfGrund: { backgroundColor: farben.flaeche, borderRadius: radius.voll, overflow: "hidden" },
   notruf: { ...text.klein, color: farben.text, textAlign: "center" },
   liste: { gap: abstand.m },
   punkt: { flexDirection: "row", gap: abstand.m, alignItems: "flex-start" },

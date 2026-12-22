@@ -1,6 +1,6 @@
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
 import { DarfIch, Inhaltsquelle } from "../inhalte/typen";
-import { HAEUFIG_GEFRAGT, haeufigGefragt, kurzfrage, normalisieren, suchen, wortformen } from "../logik/suche";
+import { HAEUFIG_GEFRAGT, haeufigGefragt, istWarnzeichenSuche, kurzfrage, normalisieren, sichererTreffer, suchen, vorschlaege, wasHilftSuchen, wortformen } from "../logik/suche";
 
 const alle = dateiQuelle.darfIch();
 const fragen = (text: string, land: "CH" | "DE" | "AT" = "CH") => suchen(alle, text, land).map((e) => e.frage);
@@ -72,5 +72,40 @@ describe("Suche 'Darf ich …?' (F-05)", () => {
   });
   test("normalisieren", () => {
     expect(normalisieren("Darf ich Brie & Camembert?")).toBe("darf ich brie camembert");
+  });
+});
+
+describe("Testkunden Runde 1 und 2", () => {
+  const sicher = (text: string) => suchen(alle, text, "CH").filter((e) => sichererTreffer(e, text)).map((e) => e.frage);
+  const vielleicht = (text: string) => vorschlaege(alle, text, "CH").map((e) => e.frage);
+  test("T-2: keine falschen sicheren Treffer", () => {
+    expect(fragen("eisen")).not.toContain("Darf ich Softeis essen?");
+    expect(fragen("reis")).not.toContain("Darf ich reiten?");
+    expect(fragen("vitamin d")).not.toContain("Darf ich Leber essen?");
+    expect(sicher("eis")).toEqual([]);
+    expect(sicher("reis")).toEqual([]);
+    expect(sicher("Sushi")).toEqual(["Darf ich Sushi essen?"]);
+  });
+  test("T-1: Teil eines zusammengesetzten Worts", () => {
+    expect(fragen("schinken")).toContain("Darf ich Kochschinken oder Würstchen essen?");
+  });
+  test("T-1/T-3: Tippfehler und Wörter aus der Erklärung nur als Vorschlag", () => {
+    expect(fragen("Kafee")).toEqual([]);
+    expect(vielleicht("Kafee")).toContain("Darf ich Kaffee trinken?");
+    expect(vielleicht("mozarella")).toContain("Darf ich Mozzarella essen?");
+    expect(vielleicht("sushii")).toContain("Darf ich Sushi essen?");
+    expect(vielleicht("grüntee")).toContain("Darf ich Kaffee trinken?");
+  });
+  test("T-19: Warnzeichen-Wörter", () => {
+    for (const w of ["blutung", "Blut", "bauchschmerzen", "Fruchtwasser", "weniger Kindsbewegungen", "Sehstörungen", "Wehen"]) expect(istWarnzeichenSuche(w)).toBe(true);
+    for (const w of ["Kaffee", "Sushi", "Rücken", "Wadenkrämpfe"]) expect(istWarnzeichenSuche(w)).toBe(false);
+  });
+  test("T-20: Alltagssprache findet die Karten", () => {
+    const karten = dateiQuelle.wasHilft();
+    const b = (t: string) => wasHilftSuchen(karten, t, "CH").map((k) => k.beschwerde);
+    expect(b("mir ist schlecht")).toEqual(["Übelkeit und Erbrechen"]);
+    expect(b("kotzen")).toEqual(["Übelkeit und Erbrechen"]);
+    expect(b("rücken tut weh")).toEqual(["Rückenschmerzen"]);
+    expect(b("wasser in den beinen")).toEqual(["Geschwollene Beine und Füsse"]);
   });
 });

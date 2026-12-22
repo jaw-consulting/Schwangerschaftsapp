@@ -3,9 +3,10 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort, WasHilft } from "../../inhalte";
-import { haeufigGefragt, kurzfrage, suchen, wasHilftSuchen } from "../../logik/suche";
+import { haeufigGefragt, istWarnzeichenSuche, kurzfrage, sichererTreffer, suchen, vorschlaege, wasHilftSuchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
+import { NotfallHinweis } from "../../ui/NotfallHinweis";
 import { Farben } from "../../ui/farben";
 import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
@@ -54,7 +55,11 @@ export default function Suche() {
   // F-14: dieselbe Suche findet auch die Karten "Was hilft bei ...?"; gespeichert wird keine Suche (S-9, D-1).
   const hilfe = sucht || kategorie === "beschwerden" ? wasHilftSuchen(inhalte.wasHilft(), text, profil.land) : [];
   const haeufig = sucht || kategorie ? [] : haeufigGefragt(gefunden);
-  const vonSelbstOffen = sucht && treffer.length <= SOFORT_OFFEN;
+  // Testkunden T-2: nur sichere Treffer klappen von selbst auf, "reis" öffnet nicht "Reisen".
+  const vonSelbstOffen = (e: DarfIch) => sucht && treffer.length <= SOFORT_OFFEN && sichererTreffer(e, text);
+  // T-1/T-3: Tippfehler und Wörter aus der Erklärung nur als "Meintest du …?", immer zugeklappt.
+  const vielleicht = sucht && treffer.length === 0 && hilfe.length === 0 ? vorschlaege(inhalte.darfIch(), text, profil.land) : [];
+  const warnzeichen = sucht && istWarnzeichenSuche(text);
   const eingeben = (t: string) => {
     setText(t);
     setGeklappt({});
@@ -65,7 +70,7 @@ export default function Suche() {
     <View style={s.liste}>
       {eintraege.map((e) => {
         const k = vorsatz + e.id;
-        const offen = geklappt[k] ?? vonSelbstOffen;
+        const offen = geklappt[k] ?? (vorsatz === "" && vonSelbstOffen(e));
         return <Eintrag key={k} e={e} offen={offen} onPress={() => setGeklappt({ ...geklappt, [k]: !offen })} />;
       })}
     </View>
@@ -73,6 +78,8 @@ export default function Suche() {
 
   return (
     <Seite
+      // Beim Wechsel des Filters beginnt die Liste wieder oben.
+      key={kategorie ?? "alle"}
       inTabs
       kopf={
         <View style={s.oben}>
@@ -116,12 +123,16 @@ export default function Suche() {
         </View>
       }
     >
+      {/* T-19: Bei Suchwörtern zu Warnzeichen steht zuerst der Notfall-Hinweis, nie nur "kein Eintrag". */}
+      {warnzeichen && <NotfallHinweis land={profil.land} />}
       {hilfe.length > 0 && (
         <>
           <Zwischentitel>Was hilft bei …?</Zwischentitel>
+          {/* Solange alle Karten Entwurf sind, genügt ein Hinweis über der Liste; auf der Karte steht er auch. */}
+          {hilfe.every((k) => k.status === "entwurf") && <EntwurfHinweis />}
           <View style={s.liste}>
             {hilfe.map((k) => (
-              <HilfeEintrag key={k.id} k={k} onPress={() => router.push({ pathname: "/hilfe/[id]", params: { id: k.id } })} />
+              <HilfeEintrag key={k.id} k={k} einzeln={!hilfe.every((x) => x.status === "entwurf")} onPress={() => router.push({ pathname: "/hilfe/[id]", params: { id: k.id } })} />
             ))}
           </View>
           {treffer.length > 0 && <Zwischentitel>Darf ich …?</Zwischentitel>}
@@ -129,7 +140,15 @@ export default function Suche() {
       )}
       {kategorie === "beschwerden" && !sucht ? null : treffer.length === 0 && hilfe.length === 0 ? (
         <>
-          <Absatz>Dazu haben wir noch keinen Eintrag. Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.</Absatz>
+          {vielleicht.length > 0 && (
+            <>
+              <Zwischentitel>Meintest du …?</Zwischentitel>
+              {liste(vielleicht, "vielleicht-")}
+            </>
+          )}
+          <Absatz>
+            {vielleicht.length > 0 ? "Genau dazu haben wir noch keinen Eintrag." : "Dazu haben wir noch keinen Eintrag."} Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.
+          </Absatz>
           <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
           <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
         </>
@@ -142,7 +161,7 @@ export default function Suche() {
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setKategorie("beschwerden")}
-                style={({ pressed }) => [s.eintrag, s.kopf, pressed && s.gedrueckt]}
+                style={({ pressed }) => [s.eintrag, s.zeile, pressed && s.gedrueckt]}
               >
                 <View style={s.hilfeText}>
                   <Text style={s.frage}>Was hilft bei …?</Text>
@@ -161,13 +180,13 @@ export default function Suche() {
   );
 }
 
-function HilfeEintrag({ k, onPress }: { k: WasHilft; onPress: () => void }) {
+function HilfeEintrag({ k, onPress, einzeln }: { k: WasHilft; onPress: () => void; einzeln: boolean }) {
   const { farben } = useThema();
   const s = useStile();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Was hilft bei ${k.beschwerde}?`} onPress={onPress} style={({ pressed }) => [s.eintrag, s.kopf, pressed && s.gedrueckt]}>
-      <Text style={s.frage}>{k.beschwerde}</Text>
-      {k.status === "entwurf" && <Text style={s.entwurf}>Entwurf</Text>}
+    <Pressable accessibilityRole="button" accessibilityLabel={`Was hilft bei ${k.beschwerde}?`} onPress={onPress} style={({ pressed }) => [s.eintrag, s.zeile, pressed && s.gedrueckt]}>
+      <Text style={[s.frage, s.zeileText]}>{k.beschwerde}</Text>
+      {einzeln && k.status === "entwurf" && <Text style={s.entwurf}>Entwurf</Text>}
       <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
     </Pressable>
   );
@@ -236,6 +255,8 @@ const useStile = stile(({ farben, text: textstil }) => ({
   antwort: { gap: abstand.m, paddingHorizontal: abstand.l, paddingBottom: abstand.l },
   medikament: textstil.betont,
   leise: textstil.klein,
-  hilfeText: { flexGrow: 1, flexShrink: 1, flexBasis: 150, gap: 2 },
+  zeile: { flexDirection: "row", alignItems: "center", gap: 10, padding: abstand.l },
+  zeileText: { flexBasis: "auto", flex: 1 },
+  hilfeText: { flex: 1, minWidth: 0, gap: 2 },
   entwurf: { ...textstil.kleinBetont, color: farben.entwurf, backgroundColor: farben.entwurfFlaeche, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, overflow: "hidden" },
 }));

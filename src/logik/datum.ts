@@ -31,9 +31,11 @@ export function heute(jetzt: Date = new Date()): Kalenderdatum {
 
 /** "TT.MM.JJJJ" (auch "T.M.JJJJ") → Kalenderdatum, sonst null. */
 export function ausEingabe(text: string): Kalenderdatum | null {
-  const m = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$/.exec(text);
+  const m = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})\s*$/.exec(text);
   if (!m) return null;
-  const d = { tag: Number(m[1]), monat: Number(m[2]), jahr: Number(m[3]) };
+  // Zweistellige Jahre ("14.06.27") gehören in dieses Jahrhundert (T-9).
+  const jahr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+  const d = { tag: Number(m[1]), monat: Number(m[2]), jahr };
   return istGueltig(d) ? d : null;
 }
 
@@ -62,10 +64,29 @@ export function ausIso(text: string): Kalenderdatum | null {
   return istGueltig(d) ? d : null;
 }
 
-/** Formatiert Ziffern beim Tippen zu "TT.MM.JJJJ" (Punkte kommen von selbst, QA Q-9). */
+/**
+ * Formatiert beim Tippen zu "TT.MM.JJJJ" (Punkte kommen von selbst, QA Q-9). Ein selbst getippter Punkt schliesst
+ * Tag oder Monat ab: "1.6.2027" wird "01.06.2027", "14.6.27" wird "14.06.27" (Testkunden T-9).
+ */
 export function eingabeFormatieren(text: string): string {
-  const ziffern = text.replace(/\D/g, "").slice(0, 8);
-  if (ziffern.length <= 2) return ziffern;
-  if (ziffern.length <= 4) return `${ziffern.slice(0, 2)}.${ziffern.slice(2)}`;
-  return `${ziffern.slice(0, 2)}.${ziffern.slice(2, 4)}.${ziffern.slice(4)}`;
+  const teile = ["", "", ""];
+  let i = 0;
+  let abgeschlossen = 0;
+  for (const z of text) {
+    if (/\d/.test(z)) {
+      if (i < 2 && teile[i].length === 2) i++;
+      if (i === 2 && teile[2].length === 4) break;
+      teile[i] += z;
+    } else if (z === "." || z === "," || z === "/" || z === "-" || z === " ") {
+      if (i < 2 && teile[i].length > 0) {
+        teile[i] = teile[i].padStart(2, "0");
+        i++;
+        abgeschlossen = i;
+      }
+    }
+  }
+  let aus = teile[0];
+  if (teile[1] || abgeschlossen >= 1) aus += "." + teile[1];
+  if (teile[2] || abgeschlossen >= 2) aus += "." + teile[2];
+  return aus;
 }

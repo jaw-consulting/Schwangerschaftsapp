@@ -1,4 +1,4 @@
-import { eingabeFormatieren, plusTage } from "../logik/datum";
+import { ausEingabe, eingabeFormatieren, plusTage } from "../logik/datum";
 import { anzeigewoche, standAlsText, standAm } from "../logik/schwangerschaft";
 import { endeEintrag, endeTitel } from "../logik/texte";
 
@@ -23,4 +23,15 @@ test("Q-7: Ansprache für Partner:in", () => {
   expect(endeEintrag("schwanger")).toBe("Meine Schwangerschaft hat geendet");
   expect(endeEintrag("partner")).toBe("Die Schwangerschaft hat geendet");
   expect(endeTitel("partner")).toBe("Die Schwangerschaft hat geendet");
+});
+
+test("Testkunden T-9: getippte Punkte schliessen Tag und Monat ab, zweistellige Jahre", () => {
+  expect(eingabeFormatieren("14.6.27")).toBe("14.06.27");
+  expect(eingabeFormatieren("1.6.2027")).toBe("01.06.2027");
+  expect(eingabeFormatieren("1.")).toBe("01.");
+  expect(eingabeFormatieren("14.")).toBe("14.");
+  expect(eingabeFormatieren("14")).toBe("14");
+  expect(eingabeFormatieren("14.0")).toBe("14.0");
+  expect(eingabeFormatieren("1/6/2027")).toBe("01.06.2027");
+  expect(ausEingabe("14.06.27")).toEqual({ tag: 14, monat: 6, jahr: 2027 });
 });

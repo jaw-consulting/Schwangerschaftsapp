@@ -75,7 +75,7 @@ export function lektionAbschliessen(f: Fortschritt, l: Lektion, paket: Lektion[]
 }
 
 /** Trimester-Meilensteine: feiern, dass die Zeit erreicht ist, nicht wie viel gelernt wurde. */
-export function meilensteine(f: Fortschritt, woche: number, am: string): { fortschritt: Fortschritt; neu: AbzeichenId[] } {
+export function meilensteine(f: Fortschritt, woche: number, am: string, einstieg = 0): { fortschritt: Fortschritt; neu: AbzeichenId[] } {
   const neu: AbzeichenId[] = [];
   let abzeichen = f.abzeichen;
   const pruefe = (id: AbzeichenId, ab: number) => {
@@ -88,7 +88,9 @@ export function meilensteine(f: Fortschritt, woche: number, am: string): { forts
   pruefe("trimester-3", 28);
   // Gefeiert wird nur das aktuelle Trimester; ein übersprungenes früheres Abzeichen kommt still dazu (QA Q-12).
   const aktuell: AbzeichenId | null = woche >= 28 ? "trimester-3" : woche >= 13 ? "trimester-2" : null;
-  const feiern = neu.filter((id) => id === aktuell);
+  // Testkunden T-11: Wer schon im Trimester einsteigt, bekommt das Abzeichen still; gefeiert wird nur ein Wechsel danach.
+  const ab: Record<string, number> = { "trimester-2": 13, "trimester-3": 28 };
+  const feiern = neu.filter((id) => id === aktuell && einstieg < ab[id]);
   return { fortschritt: neu.length ? { ...f, abzeichen, ungesehen: [...f.ungesehen, ...feiern] } : f, neu };
 }
 

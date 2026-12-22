@@ -133,6 +133,7 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
     if (!Number.isInteger(w.woche) || w.woche < ERSTE_WOCHE || w.woche > LETZTE_WOCHE) fehler.push(`${wo}: Woche ausserhalb ${ERSTE_WOCHE}–${LETZTE_WOCHE}`);
     if (w.land !== "alle" && !LAENDER.includes(w.land)) fehler.push(`${wo}: Land ungültig`);
     if (!w.vergleich || !w.ueberblick || !w.sammelkarte) fehler.push(`${wo}: Vergleich, Überblick oder Sammelkarte fehlt`);
+    if (!w.ueberblickPartner?.trim()) fehler.push(`${wo}: Überblick für Partner:innen fehlt (T-4)`);
     pruefePruefstatus(w, wo, fehler);
   }
   for (let woche = ERSTE_WOCHE; woche <= LETZTE_WOCHE; woche++) {
@@ -233,6 +234,11 @@ export function fruehgeborenenStellen(quelle: Inhaltsquelle, land: Land): Hilfsa
   const l = landinfo(quelle, land);
   if (l.status !== "geprueft") return [];
   return (l.fruehgeborene ?? []).map(({ name, beschreibung, telefon, url }) => ({ name, beschreibung, telefon, url }));
+}
+
+/** Wochentext passend zur Rolle (Testkunden T-4): Partner:innen lesen ihre eigene Fassung. */
+export function wochentext(inhalt: Wocheninhalt, rolle: Zielgruppe): string {
+  return rolle === "partner" ? inhalt.ueberblickPartner : inhalt.ueberblick;
 }
 
 export function wasHilftKarte(quelle: Inhaltsquelle, id: string): WasHilft | undefined {

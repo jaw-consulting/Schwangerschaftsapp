@@ -78,7 +78,7 @@ export function TerminEingabe({
           setFehler(null);
         }}
       >
-        <Text style={s.wechsel}>{art === "termin" ? "Ich kenne nur meine letzte Periode" : "Ich kenne den Geburtstermin"}</Text>
+        <Text style={s.wechsel}>{art === "termin" ? "Ich kenne nur die letzte Periode" : "Ich kenne den Geburtstermin"}</Text>
       </Pressable>
       {zusatz}
       <Knopf titel={knopfTitel} onPress={weiter} deaktiviert={text.trim().length === 0} />

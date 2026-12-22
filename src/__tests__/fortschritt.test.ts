@@ -117,3 +117,11 @@ describe("Album (F-11)", () => {
     expect(einstiegswoche({ jahr: 2027, monat: 6, tag: 8 }, "kaputt")).toBe(0);
   });
 });
+
+test("Testkunden T-11: Einstieg mitten im Trimester feiert nicht, ein späterer Wechsel schon", () => {
+  const spaet = meilensteine(LEER, 31, "2026-12-23", 31);
+  expect(spaet.fortschritt.abzeichen["trimester-3"]).toBeTruthy();
+  expect(spaet.fortschritt.ungesehen).toEqual([]);
+  const frueh = meilensteine(LEER, 28, "2026-12-23", 26);
+  expect(frueh.fortschritt.ungesehen).toEqual(["trimester-3"]);
+});

@@ -15,22 +15,89 @@ export function normalisieren(t: string): string {
     .trim();
 }
 
-const FUELLWOERTER = new Set(["darf", "ich", "kann", "man", "in", "der", "die", "das", "schwangerschaft", "schwanger", "essen", "trinken", "mit", "ein", "eine"]);
+const FUELLWOERTER = new Set(["darf", "ich", "kann", "man", "in", "der", "die", "das", "den", "dem", "mir", "mich", "ist", "tut", "weh", "sehr", "so", "habe", "hab", "hat", "und", "oder", "schwangerschaft", "schwanger", "essen", "trinken", "mit", "ein", "eine"]);
 
 /**
  * Sucht in Frage und Stichworten. Jedes sinnvolle Suchwort muss vorkommen.
  * Ohne Suchwort: alle Einträge alphabetisch nach der Kurzfrage. Länder-Einträge ersetzen gleichlautende "alle"-Einträge.
  */
-/** Die sinnvollen Suchwörter einer Eingabe. */
+/**
+ * Die sinnvollen Suchwörter einer Eingabe. Einzelne Buchstaben bleiben, wenn sie zu einem Wort gehören
+ * ("Vitamin D"), damit "Vitamin D" nicht als "Vitamin" sucht (Testkunden T-2).
+ */
 function suchwoerter(text: string): string[] {
-  return normalisieren(text)
+  const alle = normalisieren(text).split(" ").filter(Boolean);
+  const ohneFuell = alle.filter((w) => !FUELLWOERTER.has(w));
+  return ohneFuell.length === 1 && ohneFuell[0].length === 1 ? [] : ohneFuell;
+}
+
+/** Ein Suchwort passt auf ein Wort im Eintrag: gleich, Wortanfang, einfache Mehrzahl oder Ende eines zusammengesetzten Worts. */
+function passtWort(w: string, x: string): boolean {
+  // Einzelne Buchstaben nur als ganzes Wort: "Vitamin D" trifft nicht "Vitamin A" über "der".
+  if (w.length === 1) return x === w;
+  if (x.startsWith(w)) return true;
+  // Gekürzte Formen bis drei Buchstaben nur als ganzes Wort: "eis" wird nicht zu "ei…" in "eine" (T-2).
+  const gekuerzt = wortformen(w).filter((f) => f !== w);
+  // Gekürzte Formen ("Eier" → "ei") nur als ganzes Wort oder dessen Mehrzahl, nie als Wortanfang: "Reste" trifft nicht "Restalkohol".
+  if (gekuerzt.some((f) => x === f || wortformen(x).includes(f))) return true;
+  // "Schinken" findet "Kochschinken", "Lachs" findet "Räucherlachs" (T-1). Erst ab 5 Buchstaben, sonst trifft "eis" "Reis".
+  return w.length >= 5 && x.length >= w.length + 3 && x.endsWith(w);
+}
+
+/** Wort steht als ganzes Wort (oder in Einzahl) da, nicht nur als Anfang eines längeren Worts. */
+function genauWort(w: string, x: string): boolean {
+  // Rückwärts ohne "en": "Ei" ist sicher in "Eier", "Reis" aber nicht in "Reisen".
+  const rueckwaerts = wortformen(x).filter((f) => !(x.endsWith("en") && f === x.slice(0, -2)));
+  return wortformen(w).includes(x) || rueckwaerts.includes(w) || (w.length >= 5 && x.length >= w.length + 3 && x.endsWith(w));
+}
+
+/**
+ * Sicherer Treffer: Jedes Suchwort steht als ganzes Wort in Frage oder Stichwort. Nur solche Treffer klappt die
+ * Suche von selbst auf; "reis" findet zwar "Reisen", die Antwort bleibt aber zu (Testkunden T-2).
+ */
+export function sichererTreffer(e: DarfIch, text: string): boolean {
+  const woerter = suchwoerter(text);
+  const vorhanden = wortliste([e.frage, ...e.stichworte].join(" "));
+  return woerter.length > 0 && woerter.every((w) => vorhanden.some((x) => genauWort(w, x)));
+}
+
+/** Wörter eines Eintrags ohne Füllwörter: "Eine Zecke entfernen" passt nicht auf "ei…", "Feta essen" nicht auf "eisen". */
+function wortliste(t: string): string[] {
+  return normalisieren(t)
     .split(" ")
-    .filter((w) => w.length > 1 && !FUELLWOERTER.has(w));
+    .filter((x) => x && !FUELLWOERTER.has(x));
 }
 
 function passtAuf(woerter: string[], t: string): boolean {
-  const vorhanden = normalisieren(t).split(" ");
-  return woerter.every((w) => wortformen(w).some((f) => vorhanden.some((x) => x.startsWith(f))));
+  const vorhanden = wortliste(t);
+  return woerter.every((w) => vorhanden.some((x) => passtWort(w, x)));
+}
+
+/** Tippfehler-Abstand (Einfügen, Löschen, Ersetzen, Vertauschen zweier Nachbarn). */
+export function abstand(a: string, b: string): number {
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const k = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + k);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/** Ähnlich genug für "Meintest du …?": ein Fehler ab 4 Buchstaben, zwei ab 8, immer am ganzen Wort. */
+function aehnlich(w: string, x: string): boolean {
+  // Tippfehler am ersten Buchstaben sind selten; so wird "eisen" nicht zu "reisen" oder "weissen".
+  if (w.length < 4 || w[0] !== x[0]) return false;
+  const erlaubt = w.length >= 8 ? 2 : 1;
+  return abstand(w, x) <= erlaubt;
+}
+
+function passtUngefaehr(woerter: string[], t: string): boolean {
+  const vorhanden = wortliste(t);
+  return woerter.every((w) => vorhanden.some((x) => passtWort(w, x) || aehnlich(w, x)));
 }
 
 /**
@@ -62,10 +129,32 @@ export function suchen(eintraege: DarfIch[], text: string, land: Land): DarfIch[
   }
   const liste = [...proFrage.values()].sort((a, b) => kurzfrage(a.frage).localeCompare(kurzfrage(b.frage), "de"));
   const woerter = suchwoerter(text);
-  if (!woerter.length) return liste;
+  if (!woerter.length) return normalisieren(text).split(" ").some((w) => w && !FUELLWOERTER.has(w)) ? [] : liste;
   const treffer = liste.filter((e) => passtAuf(woerter, [e.frage, ...e.stichworte].join(" ")));
-  // Was schon in der Frage steht, ist fast immer gemeint. Treffer nur über ein Stichwort kommen danach.
-  return [...treffer.filter((e) => passtAuf(woerter, e.frage)), ...treffer.filter((e) => !passtAuf(woerter, e.frage))];
+  // Genaue Treffer zuerst, dann was in der Frage steht, dann Treffer nur über ein Stichwort.
+  const rang = (e: DarfIch) => (sichererTreffer(e, text) ? 0 : 2) + (passtAuf(woerter, e.frage) ? 0 : 1);
+  return treffer.map((e, i) => ({ e, i, r: rang(e) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.e);
+}
+
+/**
+ * Unsichere Treffer für "Meintest du …?" (Testkunden T-1, T-3): Tippfehler in Frage oder Stichwort, oder das Wort
+ * steht nur in der Erklärung ("Grüntee" im Kaffee-Eintrag). Die App klappt sie nie von selbst auf.
+ * Nur sinnvoll, wenn suchen() nichts findet.
+ */
+export function vorschlaege(eintraege: DarfIch[], text: string, land: Land): DarfIch[] {
+  const woerter = suchwoerter(text);
+  if (!woerter.length) return [];
+  const liste = suchen(eintraege, "", land);
+  const tippfehler = liste.filter((e) => passtUngefaehr(woerter, [e.frage, ...e.stichworte].join(" ")));
+  const genauIn = (t: string) => {
+    const vorhanden = normalisieren(t).split(" ");
+    // In der Erklärung nur ganze Wörter, ohne Wortende-Regel: sonst trifft "Eisen" auch "Speisen".
+    return woerter.every((w) => vorhanden.some((x) => wortformen(w).includes(x) || wortformen(x).includes(w)));
+  };
+  // Bei Warnzeichen keine Vorschläge: "Blutung" soll nicht zu einem Alltagseintrag führen, dort steht der Notfall-Hinweis.
+  if (istWarnzeichenSuche(text)) return [];
+  const inErklaerung = liste.filter((e) => !tippfehler.includes(e) && woerter.every((w) => w.length >= 4) && genauIn(e.erklaerung));
+  return [...tippfehler, ...inErklaerung].slice(0, 5);
 }
 
 /** "Darf ich Sushi essen?" → "Sushi essen": Der Titel der Seite fragt schon "Darf ich …?". */
@@ -80,8 +169,10 @@ export function kurzfrage(frage: string): string {
  */
 export function wortformen(w: string): string[] {
   const formen = new Set([w]);
+  // "en" und "s" erst ab 4 Buchstaben Stamm: sonst wird "eisen" zu "eis" und "reis" zu "rei…" (Testkunden T-2).
+  const mindest: Record<string, number> = { en: 4, er: 2, n: 3, e: 3, s: 4 };
   for (const endung of ["en", "er", "n", "e", "s"]) {
-    if (w.endsWith(endung) && w.length - endung.length >= 2) formen.add(w.slice(0, -endung.length));
+    if (w.endsWith(endung) && w.length - endung.length >= mindest[endung]) formen.add(w.slice(0, -endung.length));
   }
   return [...formen];
 }
@@ -102,4 +193,32 @@ export const HAEUFIG_GEFRAGT = [
 /** Erwartet das Ergebnis von suchen(), damit die Fassung des Landes gilt. */
 export function haeufigGefragt(liste: DarfIch[]): DarfIch[] {
   return HAEUFIG_GEFRAGT.flatMap((f) => liste.find((e) => e.frage === f) ?? []);
+}
+
+/**
+ * Suchwörter zu Warnzeichen (S-5, Redaktionsleitfaden 5, Testkunden T-19). Wer danach sucht, sieht zuoberst den
+ * Notfall-Hinweis, nie "kein Eintrag". Keine Deutung, nur der Hinweis. Entwurf: Die Liste liest die Hebamme mit.
+ */
+const WARNZEICHEN_WORTANFAENGE = [
+  "blut",
+  "bauchschmerz",
+  "unterleib",
+  "fruchtwasser",
+  "blasensprung",
+  "kindsbewegung",
+  "bewegungen",
+  "sehstoerung",
+  "flimmer",
+  "augenflimmer",
+  "wehe",
+  "kontraktion",
+  "ohnmacht",
+  "bewusstlos",
+  "atemnot",
+  "krampfanfall",
+];
+
+export function istWarnzeichenSuche(text: string): boolean {
+  const woerter = normalisieren(text).split(" ");
+  return woerter.some((w) => w.length >= 4 && WARNZEICHEN_WORTANFAENGE.some((a) => w.startsWith(a) || (w.length >= 5 && a.startsWith(w))));
 }
