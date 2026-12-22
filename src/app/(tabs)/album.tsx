@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wocheninhalt } from "../../inhalte";
 import { ABZEICHEN, AbzeichenId, albumWochen, punkte } from "../../logik/fortschritt";
@@ -14,8 +15,9 @@ const STUFE: Record<AbzeichenId, 1 | 2 | 3> = { "erste-lektion": 1, "erstes-woch
 
 /** F-11 Wachstumskarten-Album und F-08 Abzeichen. Offene Karten neutral, nie "verpasst". Start bei der Einstiegswoche. */
 export default function Album() {
-  const { farben, text } = useThema();
+  const { farben } = useThema();
   const s = useStile();
+  const router = useRouter();
   const { profil, fortschritt } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -32,52 +34,53 @@ export default function Album() {
         </View>
       }
     >
+      {abzeichen.length === 0 ? (
+        <Absatz leise>Dein erstes Abzeichen bekommst du nach deiner ersten Lektion.</Absatz>
+      ) : (
+        <View style={s.abzeichenReihe}>
+          {abzeichen.map((a) => (
+            <View key={a} style={s.abzeichen} accessible accessibilityLabel={`Abzeichen ${ABZEICHEN[a].titel}. ${ABZEICHEN[a].text}`}>
+              <View style={s.medaille}>
+                <Sproessling stufe={STUFE[a]} laune="froh" groesse={50} />
+              </View>
+              <Text style={s.abzeichenText}>{ABZEICHEN[a].titel}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
       <Zwischentitel>Wachstumskarten</Zwischentitel>
       <Absatz leise>Für jedes fertige Wochenpaket kommt die Karte der Woche in dein Album.</Absatz>
       <View style={s.raster}>
         {wochen.map((w) => {
           if (!fortschritt.karten.includes(w)) {
             return (
-              <View key={w} style={[s.karte, s.offen]} accessible accessibilityLabel={`SSW ${w}`}>
-                <Text style={s.offenZahl}>{w}</Text>
+              <View key={w} style={[s.karte, s.offen]} accessible accessibilityLabel={`SSW ${w}, noch nicht gesammelt`}>
+                <Text style={s.offenWoche}>SSW {w}</Text>
+                <View style={s.blass}>
+                  <Fruchtbild woche={w} groesse={64} />
+                </View>
               </View>
             );
           }
           const inhalt = wocheninhalt(inhalte, w, profil.land);
           return (
-            <View
+            <Pressable
               key={w}
-              style={[s.karte, { backgroundColor: farben.felder[wochenbild(w).feld] }]}
-              accessible
-              accessibilityLabel={`Wachstumskarte SSW ${w}: so gross wie ${inhalt.vergleich}. ${inhalt.sammelkarte}`}
+              onPress={() => router.push(`/karte/${w}`)}
+              style={({ pressed }) => [s.karte, { backgroundColor: farben.felder[wochenbild(w).feld] }, pressed && s.gedrueckt]}
+              accessibilityRole="button"
+              accessibilityLabel={`Wachstumskarte SSW ${w}: so gross wie ${inhalt.vergleich}`}
             >
               <Text style={s.kartenWoche}>SSW {w}</Text>
               <Fruchtbild woche={w} groesse={76} />
               <Text style={s.kartenName} numberOfLines={2}>
                 {inhalt.vergleich}
               </Text>
-            </View>
+            </Pressable>
           );
         })}
       </View>
-
-      <View style={s.trenner} />
-      <Zwischentitel>Abzeichen</Zwischentitel>
-      {abzeichen.length === 0 ? (
-        <Absatz leise>Dein erstes Abzeichen bekommst du nach deiner ersten Lektion.</Absatz>
-      ) : (
-        abzeichen.map((a) => (
-          <View key={a} style={s.abzeichen}>
-            <View style={s.medaille}>
-              <Sproessling stufe={STUFE[a]} laune="froh" groesse={52} />
-            </View>
-            <View style={s.abzeichenText}>
-              <Text style={text.betont}>{ABZEICHEN[a].titel}</Text>
-              <Text style={text.klein}>{ABZEICHEN[a].text}</Text>
-            </View>
-          </View>
-        ))
-      )}
     </Seite>
   );
 }
@@ -88,11 +91,14 @@ const useStile = stile(({ farben, text }) => ({
   raster: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   karte: { width: "31%", minHeight: 142, flexGrow: 1, borderRadius: 20, borderCurve: "continuous", padding: 10, justifyContent: "center", alignItems: "center", gap: 2 },
   offen: { backgroundColor: farben.leer },
-  offenZahl: { fontFamily: schrift.titel, fontSize: 26, lineHeight: 32, color: farben.textLeise },
+  offenWoche: { ...text.kleinBetont, fontSize: 13, color: farben.textLeise },
+  // Alle offenen Karten gleich blass, ob früher oder später: nichts wirkt verpasst.
+  blass: { opacity: 0.22 },
+  gedrueckt: { transform: [{ scale: 0.97 }] },
   kartenWoche: { ...text.kleinBetont, fontSize: 13 },
   kartenName: { ...text.kleinBetont, fontSize: 13, lineHeight: 16, textAlign: "center" },
-  trenner: { height: abstand.s },
-  abzeichen: { flexDirection: "row", alignItems: "center", gap: abstand.l },
+  abzeichenReihe: { flexDirection: "row", gap: abstand.s },
+  abzeichen: { flex: 1, maxWidth: 110, alignItems: "center", gap: abstand.xs },
   medaille: { width: 68, height: 68, borderRadius: 34, backgroundColor: farben.sonne, alignItems: "center", justifyContent: "center" },
-  abzeichenText: { flex: 1 },
+  abzeichenText: { ...text.kleinBetont, fontSize: 13, lineHeight: 16, textAlign: "center" },
 }));

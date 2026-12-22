@@ -1,63 +1,115 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
-import { DarfIch, inhalte, Kurzantwort } from "../../inhalte";
-import { suchen } from "../../logik/suche";
-import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Seite, Titel } from "../../ui/bausteine";
-import { Zeichen } from "../../ui/Bild";
+import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort } from "../../inhalte";
+import { kurzfrage, suchen } from "../../logik/suche";
+import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel } from "../../ui/bausteine";
+import { Symbolname, Zeichen } from "../../ui/Bild";
 import { Farben } from "../../ui/farben";
 import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
 import { stile, useThema } from "../../ui/thema";
 
-const antworten = (farben: Farben): Record<Kurzantwort, { text: string; farbe: string; flaeche: string }> => ({
-  ja: { text: "Ja", farbe: farben.akzent, flaeche: farben.akzentFlaeche },
-  vorsicht: { text: "Mit Vorsicht", farbe: farben.entwurf, flaeche: farben.entwurfFlaeche },
-  nein: { text: "Besser meiden", farbe: farben.notfall, flaeche: farben.notfallFlaeche },
+/** Text und Zeichen sagen dasselbe wie die Farbe, damit die Antwort auch ohne Farbsehen klar ist. */
+const antworten = (farben: Farben): Record<Kurzantwort, { text: string; zeichen: Symbolname; farbe: string; flaeche: string }> => ({
+  ja: { text: "Ja", zeichen: "haken", farbe: farben.akzent, flaeche: farben.akzentFlaeche },
+  vorsicht: { text: "Mit Vorsicht", zeichen: "achtung", farbe: farben.entwurf, flaeche: farben.entwurfFlaeche },
+  nein: { text: "Besser meiden", zeichen: "kreuz", farbe: farben.notfall, flaeche: farben.notfallFlaeche },
 });
+
+const KATEGORIEN: { wert: DarfIchKategorie | null; titel: string }[] = [
+  { wert: null, titel: "Alle" },
+  { wert: "essen", titel: "Essen" },
+  { wert: "bewegung", titel: "Bewegung" },
+  { wert: "alltag", titel: "Alltag" },
+  { wert: "medikament", titel: "Medikamente" },
+];
+
+/** Bis zu so vielen Treffern steht die Antwort sofort da, ohne weiteren Tipp. */
+const SOFORT_OFFEN = 3;
 
 /** F-05: Nachschlagen "Darf ich ...?" (Lebensmittel, Bewegung, Alltag, Medikamente mit "frag nach"). */
 export default function Suche() {
   const { farben } = useThema();
   const s = useStile();
+  const router = useRouter();
   const { profil } = useProfil();
   const [text, setText] = useState("");
-  const [offen, setOffen] = useState<string | null>(null);
+  const [fokus, setFokus] = useState(false);
+  const [kategorie, setKategorie] = useState<DarfIchKategorie | null>(null);
+  /** Von Hand auf- oder zugeklappt, sonst gilt SOFORT_OFFEN. */
+  const [geklappt, setGeklappt] = useState<Record<string, boolean>>({});
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
-  const treffer = suchen(inhalte.darfIch(), text, profil.land);
+  const sucht = text.trim().length > 1;
+  const gefunden = suchen(inhalte.darfIch(), text, profil.land);
+  // Eine Suche geht immer über alle Bereiche, sonst fehlt eine Antwort, die es gibt.
+  const treffer = sucht || !kategorie ? gefunden : gefunden.filter((e) => e.kategorie === kategorie);
+  const vonSelbstOffen = sucht && treffer.length <= SOFORT_OFFEN;
+  const eingeben = (t: string) => {
+    setText(t);
+    setGeklappt({});
+  };
 
   return (
     <Seite
       inTabs
       kopf={
         <View style={s.oben}>
-          <Titel>Darf ich …?</Titel>
-          <View style={s.suchfeld}>
-            <Zeichen name="lupe" farbe={farben.textLeise} />
-            <TextInput
-              value={text}
-              onChangeText={setText}
-              placeholder="Sushi, Kaffee, joggen"
-              placeholderTextColor={farben.textLeise}
-              autoCorrect={false}
-              clearButtonMode="while-editing"
-              returnKeyType="search"
-              accessibilityLabel="Suche: Darf ich …?"
-              style={s.feld}
-            />
+          <View style={s.rand}>
+            <Titel>Darf ich …?</Titel>
+            <View style={[s.suchfeld, fokus && s.suchfeldFokus]}>
+              <Zeichen name="lupe" farbe={farben.textLeise} />
+              <TextInput
+                value={text}
+                onChangeText={eingeben}
+                onFocus={() => setFokus(true)}
+                onBlur={() => setFokus(false)}
+                placeholder="Sushi, Kaffee, joggen"
+                placeholderTextColor={farben.textLeise}
+                autoCorrect={false}
+                returnKeyType="search"
+                accessibilityLabel="Suche: Darf ich …?"
+                style={s.feld}
+              />
+              {text !== "" && <SymbolKnopf name="kreuz" titel="Suche leeren" farbe={farben.textLeise} onPress={() => eingeben("")} />}
+            </View>
           </View>
+          {!sucht && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={s.filter}>
+              {KATEGORIEN.map((k) => {
+                const aktiv = k.wert === kategorie;
+                return (
+                  <Pressable
+                    key={k.titel}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: aktiv }}
+                    onPress={() => setKategorie(k.wert)}
+                    style={({ pressed }) => [s.filterKnopf, aktiv && s.filterAktiv, pressed && s.gedrueckt]}
+                  >
+                    <Text style={[s.filterText, aktiv && s.filterTextAktiv]}>{k.titel}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          )}
         </View>
       }
     >
       {treffer.length === 0 ? (
-        <Absatz>Dazu haben wir noch keinen Eintrag. Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.</Absatz>
+        <>
+          <Absatz>Dazu haben wir noch keinen Eintrag. Frag am besten deine Ärztin, deinen Arzt oder deine Hebamme.</Absatz>
+          <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
+          <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
+        </>
       ) : (
         <View style={s.liste}>
-          {treffer.map((e) => (
-            <Eintrag key={e.id} e={e} offen={offen === e.id} onPress={() => setOffen(offen === e.id ? null : e.id)} />
-          ))}
+          {treffer.map((e) => {
+            const offen = geklappt[e.id] ?? vonSelbstOffen;
+            return <Eintrag key={e.id} e={e} offen={offen} onPress={() => setGeklappt({ ...geklappt, [e.id]: !offen })} />;
+          })}
         </View>
       )}
       <KeinErsatzHinweis />
@@ -70,11 +122,20 @@ function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: (
   const s = useStile();
   const a = antworten(farben)[e.kurzantwort];
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ expanded: offen }} style={({ pressed }) => [s.eintrag, pressed && s.gedrueckt]}>
-      <View style={s.kopf}>
-        <Text style={s.frage}>{e.frage}</Text>
-        <Text style={[s.marke, { color: a.farbe, backgroundColor: a.flaeche }]}>{a.text}</Text>
-      </View>
+    <View style={s.eintrag}>
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={`${e.frage} ${a.text}`}
+        accessibilityState={{ expanded: offen }}
+        style={({ pressed }) => [s.kopf, pressed && s.gedrueckt]}
+      >
+        <Text style={s.frage}>{kurzfrage(e.frage)}</Text>
+        <View style={[s.marke, { backgroundColor: a.flaeche }]}>
+          <Zeichen name={a.zeichen} farbe={a.farbe} groesse={15} stark />
+          <Text style={[s.markeText, { color: a.farbe }]}>{a.text}</Text>
+        </View>
+      </Pressable>
       {offen && (
         <View style={s.antwort}>
           <Absatz>{e.erklaerung}</Absatz>
@@ -82,21 +143,41 @@ function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: (
           {e.status === "entwurf" ? <EntwurfHinweis /> : <Text style={s.leise}>Geprüft von {e.geprueftVon} am {e.geprueftAm}</Text>}
         </View>
       )}
-    </Pressable>
+    </View>
   );
 }
 
 const useStile = stile(({ farben, text: textstil }) => ({
-  oben: { paddingHorizontal: abstand.xl, paddingBottom: abstand.s, minHeight: 60, gap: abstand.s, paddingTop: 13 },
-  suchfeld: { flexDirection: "row", alignItems: "center", gap: abstand.s, borderWidth: 2, borderColor: farben.rahmen, borderRadius: radius.voll, paddingHorizontal: abstand.l, backgroundColor: farben.flaeche },
-  feld: { flex: 1, minWidth: 0, minHeight: 50, fontFamily: schrift.text, fontSize: 17, color: farben.text },
+  oben: { paddingBottom: abstand.s, gap: abstand.m, paddingTop: 13 },
+  rand: { paddingHorizontal: abstand.xl, gap: abstand.s },
+  suchfeld: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: abstand.s,
+    borderWidth: 2,
+    borderColor: farben.rahmen,
+    borderRadius: radius.voll,
+    paddingLeft: abstand.l,
+    paddingRight: abstand.xs,
+    backgroundColor: farben.flaeche,
+  },
+  suchfeldFokus: { borderColor: farben.akzent },
+  // Den Fokus zeigt der Rahmen des ganzen Suchfelds.
+  feld: { flex: 1, minWidth: 0, minHeight: 50, fontFamily: schrift.text, fontSize: 17, color: farben.text, outlineStyle: "solid", outlineWidth: 0 },
+  filter: { gap: abstand.s, paddingHorizontal: abstand.xl },
+  filterKnopf: { minHeight: 44, justifyContent: "center", paddingHorizontal: 15, borderRadius: radius.voll, backgroundColor: farben.akzentFlaeche },
+  filterAktiv: { backgroundColor: farben.akzent },
+  filterText: { ...textstil.kleinBetont, fontSize: 15, color: farben.akzent },
+  filterTextAktiv: { color: farben.akzentText },
   liste: { gap: 10 },
-  eintrag: { backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous", padding: abstand.l, gap: abstand.m },
+  eintrag: { backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous" },
   gedrueckt: { opacity: 0.65 },
-  kopf: { flexDirection: "row", alignItems: "center", gap: 10 },
-  frage: { ...textstil.betont, flex: 1 },
-  marke: { fontFamily: schrift.textFett, fontSize: 14, lineHeight: 19, paddingHorizontal: 11, paddingVertical: 4, borderRadius: 13, overflow: "hidden" },
-  antwort: { gap: abstand.m },
+  // Reicht der Platz nicht (kleines Handy, grosse Schrift), rutscht die Antwort unter die Frage.
+  kopf: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10, padding: abstand.l },
+  frage: { ...textstil.betont, flexGrow: 1, flexShrink: 1, flexBasis: 150 },
+  marke: { flexDirection: "row", alignItems: "center", gap: 5, paddingLeft: 8, paddingRight: 11, paddingVertical: 4, borderRadius: 14 },
+  markeText: { fontFamily: schrift.textFett, fontSize: 14, lineHeight: 19 },
+  antwort: { gap: abstand.m, paddingHorizontal: abstand.l, paddingBottom: abstand.l },
   medikament: textstil.betont,
   leise: textstil.klein,
 }));

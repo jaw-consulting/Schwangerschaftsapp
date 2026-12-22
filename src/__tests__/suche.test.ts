@@ -1,6 +1,6 @@
 import { dateiQuelle, inhaltsfehler } from "../inhalte/quelle";
 import { DarfIch, Inhaltsquelle } from "../inhalte/typen";
-import { normalisieren, suchen, wortformen } from "../logik/suche";
+import { kurzfrage, normalisieren, suchen, wortformen } from "../logik/suche";
 
 const alle = dateiQuelle.darfIch();
 const fragen = (text: string, land: "CH" | "DE" | "AT" = "CH") => suchen(alle, text, land).map((e) => e.frage);
@@ -54,6 +54,15 @@ describe("Suche 'Darf ich …?' (F-05)", () => {
     const f = inhaltsfehler(q).join("\n");
     expect(f).toMatch(/keine Dosierungen/);
     expect(f).toMatch(/mehr als 60 Wörter/);
+  });
+  test("Treffer in der Frage stehen vor Treffern im Stichwort", () => {
+    const a: DarfIch = { ...alle[0], id: "a", frage: "Darf ich Auflauf essen?", stichworte: ["Lachs"] };
+    const b: DarfIch = { ...alle[0], id: "b", frage: "Darf ich Lachs essen?", stichworte: [] };
+    expect(suchen([a, b], "lachs", "CH").map((e) => e.id)).toEqual(["b", "a"]);
+  });
+  test("Kurzfrage ohne 'Darf ich'", () => {
+    expect(kurzfrage("Darf ich mit der Katze kuscheln?")).toBe("Mit der Katze kuscheln");
+    expect(kurzfrage("Ist Sushi okay?")).toBe("Ist Sushi okay?");
   });
   test("normalisieren", () => {
     expect(normalisieren("Darf ich Brie & Camembert?")).toBe("darf ich brie camembert");
