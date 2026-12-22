@@ -89,7 +89,7 @@ const useStile = stile(({ farben, text }) => ({
   hilfe: { ...text.klein, position: "absolute", bottom: 18 },
   marke: { position: "absolute", top: 18, fontFamily: schrift.titel, fontSize: 17, lineHeight: 22, paddingHorizontal: 12, paddingVertical: 5, borderRadius: radius.m, overflow: "hidden" },
   markeLinks: { left: 18, backgroundColor: farben.entwurfFlaeche, color: farben.entwurf },
-  markeRechts: { right: 18, backgroundColor: farben.akzentFlaeche, color: farben.akzent },
+  markeRechts: { right: 18, backgroundColor: farben.gutFlaeche, color: farben.gut },
   knoepfe: { flexDirection: "row", gap: 10 },
   haelfte: { flex: 1 },
 }));

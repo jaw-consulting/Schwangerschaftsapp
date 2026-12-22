@@ -168,7 +168,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
           frage &&
           antwort != null && (
             <Animated.View entering={FadeInDown.duration(220)}>
-              <Fuss farbe={richtig ? farben.akzentFlaeche : farben.entwurfFlaeche}>
+              <Fuss farbe={richtig ? farben.gutFlaeche : farben.entwurfFlaeche}>
                 <View accessibilityRole="alert" style={s.antwort}>
                   <View style={s.antwortKopf}>
                     <Text style={[text.abschnitt, s.antwortTitel]}>{rueckmeldung(richtig)}</Text>

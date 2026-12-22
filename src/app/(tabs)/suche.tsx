@@ -13,7 +13,7 @@ import { stile, useThema } from "../../ui/thema";
 
 /** Text und Zeichen sagen dasselbe wie die Farbe, damit die Antwort auch ohne Farbsehen klar ist. */
 const antworten = (farben: Farben): Record<Kurzantwort, { text: string; zeichen: Symbolname; farbe: string; flaeche: string }> => ({
-  ja: { text: "Ja", zeichen: "haken", farbe: farben.akzent, flaeche: farben.akzentFlaeche },
+  ja: { text: "Ja", zeichen: "haken", farbe: farben.gut, flaeche: farben.gutFlaeche },
   vorsicht: { text: "Mit Vorsicht", zeichen: "achtung", farbe: farben.entwurf, flaeche: farben.entwurfFlaeche },
   nein: { text: "Besser meiden", zeichen: "kreuz", farbe: farben.notfall, flaeche: farben.notfallFlaeche },
 });

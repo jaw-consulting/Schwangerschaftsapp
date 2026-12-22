@@ -39,5 +39,5 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
   },
   extra: { ...config.extra, ...(EXPO_PROJEKT_ID ? { eas: { projectId: EXPO_PROJEKT_ID } } : {}) },
-  plugins: [...(config.plugins ?? []), ["expo-notifications", { color: "#1F6B47" }], "expo-secure-store"],
+  plugins: [...(config.plugins ?? []), ["expo-notifications", { color: "#85495F" }], "expo-secure-store"],
 });
