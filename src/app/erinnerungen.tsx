@@ -1,16 +1,17 @@
-import { Linking, StyleSheet, View } from "react-native";
+import { Linking, View } from "react-native";
 import { useEffect, useState } from "react";
 import { benachrichtigungen } from "../daten/benachrichtigungen";
 import { useProfil } from "../daten/ProfilKontext";
 import { Erinnerung } from "../logik/erinnerung";
 import { Absatz, Karte, Knopf, Seite } from "../ui/bausteine";
 import { ErinnerungWahl } from "../ui/ErinnerungWahl";
-import { farben } from "../ui/farben";
 import { abstand } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+import { stile } from "../ui/thema";
 
 /** Erinnerungen jederzeit ändern oder ausschalten (A-5). Jede Änderung gilt sofort. */
 export default function Erinnerungen() {
+  const s = useStile();
   const { profil, erinnerung, erinnerungSetzen } = useProfil();
   const [gesperrt, setGesperrt] = useState(false);
   useEffect(() => {
@@ -43,6 +44,6 @@ export default function Erinnerungen() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben }) => ({
   hinweis: { backgroundColor: farben.entwurfFlaeche, gap: abstand.m },
-});
+}));

@@ -1,17 +1,19 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { entwicklungsstufe, inhalte } from "../inhalte";
 import { heute } from "../logik/datum";
 import { anzeigewoche, standAm } from "../logik/schwangerschaft";
 import { EntwurfHinweis, Karte, Seite } from "../ui/bausteine";
 import { Babybild } from "../ui/Bild";
-import { farben } from "../ui/farben";
 import { UNGEFAEHR } from "../ui/SoSiehtEsAus";
-import { abstand, radius, schrift, text } from "../ui/stil";
+import { abstand, radius, schrift } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+import { stile, useThema } from "../ui/thema";
 
 /** F-02: Alle Entwicklungsstufen in Bildern. Nach dem Ende einer Schwangerschaft nicht erreichbar (S-1). */
 export default function Entwicklung() {
+  const { text } = useThema();
+  const s = useStile();
   const { profil } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -38,10 +40,10 @@ export default function Entwicklung() {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
   stufe: { alignItems: "center", gap: abstand.s },
   jetzt: { borderWidth: 3, borderColor: farben.spross },
   kopf: { flexDirection: "row", alignItems: "center", gap: abstand.s },
-  marke: { fontFamily: schrift.titel, fontSize: 14, lineHeight: 19, color: farben.text, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 3 },
+  marke: { fontFamily: schrift.titel, fontSize: 14, lineHeight: 19, color: farben.tinte, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 3 },
   text: { ...text.normal, textAlign: "center" },
-});
+}));

@@ -42,6 +42,13 @@ export function alsText(d: Kalenderdatum): string {
   return `${zwei(d.tag)}.${zwei(d.monat)}.${d.jahr}`;
 }
 
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+
+/** "3. Mai 2027" */
+export function datumLang(d: Kalenderdatum): string {
+  return `${d.tag}. ${MONATE[d.monat - 1]} ${d.jahr}`;
+}
+
 /** ISO "JJJJ-MM-TT" für die Speicherung. */
 export function alsIso(d: Kalenderdatum): string {
   const zwei = (n: number) => String(n).padStart(2, "0");

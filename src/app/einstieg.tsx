@@ -1,40 +1,47 @@
 import { Link, Redirect, useRouter } from "expo-router";
 import { ReactNode, useState } from "react";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Rolle } from "../daten/profil";
 import { Land, inhalte } from "../inhalte";
 import { Kalenderdatum } from "../logik/datum";
+import { landAusZeitzone } from "../logik/land";
 import { ERINNERUNG_AUS, Erinnerung } from "../logik/erinnerung";
 import { ErinnerungWahl } from "../ui/ErinnerungWahl";
-import { Absatz, Auswahl, Fuss, Karte, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel } from "../ui/bausteine";
+import { Absatz, Auswahl, Fuss, Karte, KeinErsatzHinweis, Knopf, Schalter, Seite, SymbolKnopf, Titel } from "../ui/bausteine";
 import { Sproessling, Zeichen } from "../ui/Bild";
-import { farben } from "../ui/farben";
-import { abstand, text } from "../ui/stil";
+import { abstand, radius } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 import { APP_NAME } from "../marke";
+import { stile, useThema } from "../ui/thema";
 
-type Schritt = "willkommen" | "einwilligung" | "land" | "rolle" | "vaterfakt" | "termin" | "erinnerung";
-const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "land", "rolle", "vaterfakt", "termin", "erinnerung"];
+type Schritt = "willkommen" | "einwilligung" | "person" | "termin" | "erinnerung";
+const REIHENFOLGE: Schritt[] = ["willkommen", "einwilligung", "person", "termin", "erinnerung"];
 /** Vorschlag im Angebot beim Einstieg. Eingeschaltet wird erst auf Knopfdruck (A-5: Standard aus). */
 const VORSCHLAG: Erinnerung = { taeglich: true, stunde: 19, minute: 0, neueWoche: true };
 
 export default function Einstieg() {
+  const { text } = useThema();
+  const s = useStile();
   const { profil, einrichten, erinnerungSetzen } = useProfil();
   const router = useRouter();
+  const { height } = useWindowDimensions();
   const [schritt, setSchritt] = useState<Schritt>("willkommen");
   const [einwilligungAm, setEinwilligungAm] = useState<string | null>(null);
   const [nachgefragt, setNachgefragt] = useState(false);
-  const [land, setLand] = useState<Land | null>(null);
+  // Vorschlag aus der Zeitzone, sichtbar und änderbar.
+  const [land, setLand] = useState<Land | null>(() => landAusZeitzone(Intl.DateTimeFormat().resolvedOptions().timeZone));
   const [rolle, setRolle] = useState<Rolle | null>(null);
-  /** null = übersprungen, dann erscheinen keine Fakten zum Vater. */
-  const [vaterFakten, setVaterFakten] = useState<"ja" | "nein" | null>(null);
+  const [mehrlinge, setMehrlinge] = useState(false);
+  const [vaterFakten, setVaterFakten] = useState(false);
   const [termin, setTermin] = useState<Kalenderdatum | null>(null);
   const [erinnerung, setErinnerung] = useState<Erinnerung>(VORSCHLAG);
   const [fehler, setFehler] = useState<string | null>(null);
   // QA Q-21: Mitteilungen vom System abgelehnt. Die Wahl bleibt gespeichert, der Hinweis erklärt, wie man sie erlaubt.
   const [abgelehnt, setAbgelehnt] = useState(false);
 
+  // Q-30: Auf kleinen Bildschirmen schrumpft das Bild, damit der Text über dem Knopf Platz hat.
+  const buehne = height < 640 ? 130 : Math.min(280, Math.round(height * 0.33));
   const nr = REIHENFOLGE.indexOf(schritt);
   if (profil) return <Redirect href="/" />;
   const weiter = () => setSchritt(REIHENFOLGE[nr + 1]);
@@ -50,7 +57,7 @@ export default function Einstieg() {
           return;
         }
       }
-      await einrichten({ land, rolle, termin, einwilligungAm, vaterFakten: vaterFakten === "ja" });
+      await einrichten({ land, rolle, termin, einwilligungAm, vaterFakten, mehrlinge });
       router.replace("/");
     } catch {
       setFehler("Das Speichern hat nicht geklappt. Bitte versuch es noch einmal.");
@@ -73,9 +80,7 @@ export default function Einstieg() {
       fuss={
         <Fuss>
           {schritt === "willkommen" && <Knopf titel="Los geht's" onPress={weiter} />}
-          {schritt === "land" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land} />}
-          {schritt === "rolle" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!rolle} />}
-          {schritt === "vaterfakt" && <Knopf titel={vaterFakten ? "Weiter" : "Überspringen"} art={vaterFakten ? "haupt" : "neben"} onPress={weiter} />}
+          {schritt === "person" && <Knopf titel="Weiter" onPress={weiter} deaktiviert={!land || !rolle} />}
           {schritt === "erinnerung" && (
             <>
               {abgelehnt ? (
@@ -99,11 +104,13 @@ export default function Einstieg() {
     >
       {schritt === "willkommen" && (
         <View style={s.willkommen}>
-          <View style={s.buehne}>
-            <Sproessling stufe={2} groesse={210} />
+          <View style={[s.buehne, { width: buehne, height: buehne }]}>
+            <Sproessling stufe={2} groesse={buehne * 0.75} />
           </View>
-          <Titel>Willkommen bei {APP_NAME}</Titel>
-          <Text style={s.mittig}>Kugelzeit begleitet dich Woche für Woche durch deine Schwangerschaft: jeden Tag ein paar Minuten geprüftes Wissen, passend zu deiner Woche. Für dich und, wenn du magst, für dein:e Partner:in.</Text>
+          <Text style={[text.titel, s.zentriert]} accessibilityRole="header">
+            Willkommen bei {APP_NAME}
+          </Text>
+          <Text style={s.mittig}>Jeden Tag ein paar Minuten Wissen, das zu deiner Schwangerschaftswoche passt.</Text>
           <Text style={[text.klein, s.zentriert]}>Du brauchst kein Konto. Deine Angaben bleiben auf diesem Gerät.</Text>
         </View>
       )}
@@ -113,14 +120,14 @@ export default function Einstieg() {
           <Titel>Deine Daten</Titel>
           <Absatz>Damit {APP_NAME} dir die passende Woche zeigen kann, speichern wir:</Absatz>
           <Karte>
-            <Punkt>dein Land, deine Rolle und den Geburtstermin</Punkt>
-            <Punkt>ob du auch Fakten zum Vater sehen möchtest</Punkt>
-            <Punkt>wenn du lernst: deinen Lernfortschritt, also welche Lektionen du gemacht hast</Punkt>
+            <Punkt>Land, Rolle und Geburtstermin</Punkt>
+            <Punkt>deine Auswahl: Fakten zum Vater, Zwillinge oder mehr, Uhrzeit deiner Erinnerungen</Punkt>
+            <Punkt>welche Lektionen du gemacht hast</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
-            <Punkt>falls du sie einschaltest: die Uhrzeit deiner Erinnerungen</Punkt>
+            <Punkt>nach der Geburt, falls du es einträgst: Geburtsdatum und freiwillig den Namen des Babys, nur für die Urkunde</Punkt>
           </Karte>
-          <Absatz>Weil es um eine Schwangerschaft geht, gelten diese Angaben als Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
-          <Absatz>Alles bleibt verschlüsselt auf diesem Gerät und landet nicht in Backups. Es gibt keine Werbung und kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
+          <Absatz>Das sind Gesundheitsdaten. Dafür brauchen wir deine ausdrückliche Einwilligung.</Absatz>
+          <Absatz>Alles bleibt verschlüsselt auf diesem Gerät und kommt nicht in Backups. Keine Werbung, kein Tracking. Du kannst alles jederzeit in den Einstellungen löschen.</Absatz>
           <Link href="/datenschutz" style={s.link}>
             Mehr zum Datenschutz
           </Link>
@@ -141,17 +148,9 @@ export default function Einstieg() {
         </>
       )}
 
-      {schritt === "land" && (
+      {schritt === "person" && (
         <>
-          <Titel>Wo lebst du?</Titel>
-          <Absatz leise>Vorsorge, Hebammenleistungen und Notrufnummern sind je nach Land verschieden.</Absatz>
-          <Auswahl<Land> optionen={inhalte.laender().map((l) => ({ wert: l.code, titel: l.name }))} wert={land} onWahl={setLand} />
-        </>
-      )}
-
-      {schritt === "rolle" && (
-        <>
-          <Titel>Wer nutzt {APP_NAME}?</Titel>
+          <Titel>Kurz zu dir</Titel>
           <Auswahl<Rolle>
             optionen={[
               { wert: "schwanger", titel: "Ich bin schwanger" },
@@ -160,21 +159,24 @@ export default function Einstieg() {
             wert={rolle}
             onWahl={setRolle}
           />
-        </>
-      )}
-
-      {schritt === "vaterfakt" && (
-        <>
-          <Titel>Welche Wochenfakten magst du?</Titel>
-          <Absatz leise>Jede Woche gibt es kleine Fakten zum Körper. Du kannst das jederzeit in den Einstellungen ändern.</Absatz>
-          <Auswahl
-            optionen={[
-              { wert: "nein", titel: "Zu Mutter und Kind" },
-              { wert: "ja", titel: "Zu Mutter, Vater und Kind" },
-            ]}
-            wert={vaterFakten}
-            onWahl={setVaterFakten}
-          />
+          <View style={s.gruppe}>
+            <Text style={text.betont}>Wo lebst du?</Text>
+            <View style={s.laender} accessibilityRole="radiogroup">
+              {inhalte.laender().map((l) => (
+                <Pressable
+                  key={l.code}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: land === l.code }}
+                  onPress={() => setLand(l.code)}
+                  style={({ pressed }) => [s.land, land === l.code && s.landAktiv, pressed && s.gedrueckt]}
+                >
+                  <Text style={text.kleinBetont}>{l.name}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <Text style={text.klein}>Notrufnummer und Vorsorge sind je Land verschieden.</Text>
+          </View>
+          <Schalter titel="Wochenfakten auch zum Vater" beschreibung="Fakten zu Mutter und Kind siehst du immer." an={vaterFakten} onAenderung={setVaterFakten} />
         </>
       )}
 
@@ -187,6 +189,7 @@ export default function Einstieg() {
               setTermin(t);
               weiter();
             }}
+            zusatz={<Schalter titel="Wir erwarten Zwillinge oder mehr" an={mehrlinge} onAenderung={setMehrlinge} />}
           />
           <KeinErsatzHinweis />
         </>
@@ -195,7 +198,7 @@ export default function Einstieg() {
       {schritt === "erinnerung" && (
         <>
           <Titel>Magst du eine sanfte Erinnerung?</Titel>
-          <Absatz leise>Ein kurzer Gruss zur Uhrzeit, die dir passt. Ohne Druck: Pausen sind jederzeit in Ordnung. Du kannst das in den Einstellungen jederzeit ändern oder ausschalten.</Absatz>
+          <Absatz leise>Zur Uhrzeit, die dir passt, und jederzeit ausschaltbar. Pausen sind immer in Ordnung.</Absatz>
           {abgelehnt ? (
             <Karte style={s.info}>
               <Absatz>Mitteilungen sind für {APP_NAME} gerade ausgeschaltet. Deine Wahl ist gespeichert. Sobald du Mitteilungen in den Einstellungen deines Handys erlaubst, kommen die Erinnerungen.</Absatz>
@@ -211,6 +214,8 @@ export default function Einstieg() {
 }
 
 function Punkt({ children }: { children: ReactNode }) {
+  const { farben } = useThema();
+  const s = useStile();
   return (
     <View style={s.punkt}>
       <Zeichen name="haken" farbe={farben.akzent} groesse={22} stark />
@@ -219,14 +224,19 @@ function Punkt({ children }: { children: ReactNode }) {
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben, text }) => ({
+  gruppe: { gap: abstand.m },
+  laender: { flexDirection: "row", flexWrap: "wrap", gap: abstand.s },
+  land: { flexGrow: 1, minHeight: 48, justifyContent: "center", alignItems: "center", paddingHorizontal: abstand.m, borderRadius: radius.m, borderCurve: "continuous", borderWidth: 2, borderColor: farben.rahmen, backgroundColor: farben.flaeche },
+  landAktiv: { borderColor: farben.akzent, backgroundColor: farben.akzentFlaeche },
+  gedrueckt: { opacity: 0.65 },
   kopf: { flexDirection: "row", alignItems: "center", paddingHorizontal: abstand.s, minHeight: 52 },
   platz: { width: 44, height: 44 },
   schritte: { flex: 1, flexDirection: "row", justifyContent: "center", gap: 6 },
   schritt: { width: 28, height: 8, borderRadius: 4, backgroundColor: farben.rahmen },
   schrittDa: { backgroundColor: farben.spross },
   willkommen: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
-  buehne: { width: 280, height: 280, borderRadius: 140, backgroundColor: "#CBE6F5", alignItems: "center", justifyContent: "center" },
+  buehne: { borderRadius: radius.voll, backgroundColor: farben.felder.himmel, alignItems: "center", justifyContent: "center" },
   mittig: { ...text.normal, textAlign: "center" },
   zentriert: { textAlign: "center" },
   punkt: { flexDirection: "row", gap: abstand.m },
@@ -235,4 +245,4 @@ const s = StyleSheet.create({
   info: { backgroundColor: farben.akzentFlaeche },
   fehler: { ...text.betont, color: farben.notfall },
   notfall: { ...text.kleinBetont, color: farben.notfall, textAlign: "center", paddingVertical: abstand.xs },
-});
+}));

@@ -1,14 +1,15 @@
 import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { inhalte, landinfo, Land } from "../inhalte";
-import { farben } from "./farben";
 import { radius, schrift } from "./stil";
+import { stile } from "./thema";
 
 /**
  * Pflicht bei Warnzeichen-Inhalten (S-5, Redaktionsleitfaden 5).
  * "nachEnde": Fassung für die Ruheseite (S-1), ohne Hinweise auf Baby oder Kindsbewegungen.
  */
 export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnde?: boolean }) {
+  const s = useStile();
   const l = landinfo(inhalte, land);
   const nummern = l.notrufAlternativ ? `${l.notruf} oder ${l.notrufAlternativ}` : l.notruf;
   return (
@@ -18,7 +19,7 @@ export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnd
       ) : (
         <>
           <Text style={s.text}>
-            Bei Blutungen, starken Schmerzen, Fruchtwasserabgang oder weniger Kindsbewegungen: sofort Ärztin, Hebamme oder Notruf {nummern}.
+            Bei Blutungen, starken Schmerzen, Fruchtwasserabgang, weniger Kindsbewegungen, starken Kopfschmerzen oder Sehstörungen wie Flimmern, oder wenn der Bauch vor der 37. Woche regelmässig hart wird: sofort Ärztin, Hebamme oder Notruf {nummern}.
           </Text>
           <Link href="/notfall" style={s.link}>
             Warnzeichen & Notfall
@@ -29,8 +30,8 @@ export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnd
   );
 }
 
-const s = StyleSheet.create({
+const useStile = stile(({ farben }) => ({
   box: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.m, borderCurve: "continuous", padding: 16, gap: 8 },
   text: { fontFamily: schrift.textFett, color: farben.text, fontSize: 15, lineHeight: 21 },
   link: { fontFamily: schrift.textFett, color: farben.notfall, fontSize: 15, lineHeight: 21, textDecorationLine: "underline" },
-});
+}));
