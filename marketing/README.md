@@ -8,8 +8,6 @@ Nichts hier ist veröffentlicht. Store-Texte, Marktvergleich und Preisvorschlag 
 
 Bilder nach jeder Änderung an App oder Inhalten neu erzeugen (Playwright mit Chromium muss installiert sein):
 
-Die Skripte brauchen die dunkle Fassung aus PR 7 (`HELL` in `src/ui/farben.ts`).
-
 ```bash
 npm run inhalte
 npx expo export --platform web --output-dir /tmp/web

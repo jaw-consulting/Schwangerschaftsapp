@@ -58,6 +58,7 @@ const fortschritt = { version: 1, lektionen: Object.fromEntries(fertig.map((id) 
   await bild("pfad");
   await seite.goto(`${url}/suche`);
   await sichtbar("Darf ich …?").waitFor();
+  await sichtbar("Häufig gefragt").waitFor();
   await bild("suche");
   await seite.goto(`${url}/album`);
   await sichtbar("Wachstumskarten").waitFor();

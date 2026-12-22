@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sprössling Landingpage</title>
-<meta name="claude:search" content="Entwurf der Landingpage für Sprössling, eine Schwangerschafts-App. Besucherinnen schieben einen Regler durch die Wochen und sehen die passende Frucht, darunter stehen Lektionen, die Suche Darf ich, das Album, Datenschutz und häufige Fragen. Heller Stil mit Pastellfarben und gezeichneten Fruchtfiguren.">
+<meta name="claude:search" content="Entwurf der Landingpage für Sprössling, eine Schwangerschafts-App. Besucherinnen schieben einen Regler durch die Wochen und sehen die passende Frucht, darunter stehen Lektionen, die Suche Darf ich, das Album, Datenschutz und häufige Fragen. Heller Stil in Rosenholz und gezeichneten Fruchtfiguren.">
 <meta name="description" content="Sprössling begleitet dich Woche für Woche durch deine erste Schwangerschaft: kleine Lektionen, schnelle Antworten auf «Darf ich …?», ohne Werbung und ohne Konto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="bilder/sproessling.svg">
@@ -11,7 +11,7 @@
 @font-face{font-family:Gabarito;font-weight:700;font-display:swap;src:url(gabarito-700.ttf)}
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(figtree-400.ttf)}
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(figtree-600.ttf)}
-:root{color-scheme:light;--ink:#1d2e25;--leise:#46584d;--gruen:#1f6b47;--himmel:#a8dcf3;--grund:#f4f8f0}
+:root{color-scheme:light;--ink:#3b2d33;--leise:#75636a;--akzent:#85495f;--rosa:#f2cdd5;--grund:#fdf7f4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--grund);color:var(--ink);font:400 18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -22,10 +22,10 @@ h3{font-size:23px;line-height:1.2}
 p{margin:0;max-width:34em;text-wrap:pretty}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
-:focus-visible{outline:3px solid var(--gruen);outline-offset:4px;border-radius:6px}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:4px;border-radius:6px}
 .band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
 .innen{max-width:1120px;margin:auto}
-.kopf{position:relative;background:var(--himmel);padding:0 max(5vw,20px);overflow:hidden}
+.kopf{position:relative;background:var(--rosa);padding:0 max(5vw,20px);overflow:hidden}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
 .marke{display:flex;align-items:center;gap:8px;font-size:24px;text-decoration:none}
 .marke img{width:40px}
@@ -35,8 +35,8 @@ nav div a:hover{text-decoration:underline}
 .held{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
 .held .text{display:grid;gap:24px;padding:24px 0 150px}
 .held p{font-size:20px}
-.bald{justify-self:start;background:var(--gruen);color:#fff;font-weight:600;border-radius:99px;padding:14px 24px}
-.schirm{width:100%;border-radius:clamp(22px,2.6vw,32px);box-shadow:0 18px 60px rgba(29,46,37,.2)}
+.bald{justify-self:start;background:var(--akzent);color:#fff;font-weight:600;border-radius:99px;padding:14px 24px}
+.schirm{width:100%;border-radius:clamp(22px,2.6vw,32px);box-shadow:0 18px 60px rgba(59,45,51,.2)}
 .held .schirm{max-width:350px;justify-self:center;align-self:end;margin-bottom:-110px}
 .huegel{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:130px}
 .held .figur{position:absolute;width:150px;left:calc(57.5% - 130px);bottom:16px}
@@ -47,23 +47,23 @@ nav div a:hover{text-decoration:underline}
 .woche{font-weight:600}
 .frucht{font-size:clamp(28px,3.4vw,40px)}
 input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
-input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:rgba(29,46,37,.18)}
-input::-moz-range-track{height:12px;border-radius:9px;background:rgba(29,46,37,.18)}
-input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:var(--gruen);border:4px solid #fff}
-input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--gruen);border:4px solid #fff}
+input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:rgba(59,45,51,.18)}
+input::-moz-range-track{height:12px;border-radius:9px;background:rgba(59,45,51,.18)}
+input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:var(--akzent);border:4px solid #fff}
+input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--akzent);border:4px solid #fff}
 .teil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center}
 .teil+.teil{margin-top:clamp(64px,9vw,120px)}
 .teil>div:first-child{display:grid;gap:18px}
 .buehne{border-radius:40px;padding:44px 24px 0;overflow:hidden;height:500px;display:flex;justify-content:center;align-items:start}
 .buehne img{width:min(310px,100%)}
 .teil:nth-of-type(even)>div:first-child{order:2}
-.ruhe{background:var(--gruen);color:#fff}
+.ruhe{background:var(--akzent);color:#fff}
 .ruhe dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin:44px 0 0}
 dt{font:700 24px/1.2 Gabarito,system-ui,sans-serif;margin-bottom:6px}dd{margin:0;max-width:30em}
 .still .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 64px}
 .still{background:#fff}
-.fragen{background:#ffe6a6}
-details{border-top:2px solid rgba(29,46,37,.16)}details:last-child{border-bottom:2px solid rgba(29,46,37,.16)}
+.fragen{background:#f9eacf}
+details{border-top:2px solid rgba(59,45,51,.16)}details:last-child{border-bottom:2px solid rgba(59,45,51,.16)}
 summary{font:700 21px/1.3 Gabarito,system-ui,sans-serif;padding:18px 0;cursor:pointer}
 details p{padding-bottom:22px}
 .liste{margin-top:36px;max-width:820px}
@@ -97,7 +97,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
       <img class="figur" src="bilder/sproessling.svg" alt="">
     </div>
   </div>
-  <svg class="huegel" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C260 0 520 10 760 50S1080 90 1200 40V130H0Z" fill="#7cc46c"/></svg>
+  <svg class="huegel" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C260 0 520 10 760 50S1080 90 1200 40V130H0Z" fill="#dda3b0"/></svg>
 </header>
 <main>
 <section class="band wochen" id="wochen">
@@ -115,15 +115,15 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
   <div class="innen">
     <div class="teil">
       <div><h2>Kleine Lektionen, passend zu deiner Woche</h2><p>Okay oder besser meiden? Du wischst, tippst und bekommst gleich die Erklärung dazu, auch wenn du danebenliegst. Themen sind Ernährung, Bewegung, Körper, Vorsorge und Gefühle.</p></div>
-      <div class="buehne" style="background:#ffe6a6"><img class="schirm" src="bilder/lektion-kurz.jpg" width="660" height="930" loading="lazy" alt="Lektion in der App: Die Karte «Hart gekochtes Ei» ist beantwortet, unten steht die Erklärung."></div>
+      <div class="buehne" style="background:#f9eacf"><img class="schirm" src="bilder/lektion-kurz.jpg" width="660" height="930" loading="lazy" alt="Lektion in der App: Die Karte «Hart gekochtes Ei» ist beantwortet, unten steht die Erklärung."></div>
     </div>
     <div class="teil">
       <div><h2>Darf ich …?</h2><p>Sushi, Kaffee, joggen: Such danach und du siehst sofort Ja, Mit Vorsicht oder Besser meiden. Ein Tipp öffnet die kurze Begründung.</p></div>
-      <div class="buehne" style="background:#ffd5c2"><img class="schirm" src="bilder/suche.jpg" width="660" height="1320" loading="lazy" alt="Suche «Darf ich …?» mit Einträgen zu Alkohol, Camembert, Fliegen und Hartkäse."></div>
+      <div class="buehne" style="background:#fae6d8"><img class="schirm" src="bilder/suche.jpg" width="660" height="1320" loading="lazy" alt="Suche «Darf ich …?» mit häufigen Fragen, zum Beispiel Kaffee trinken, Hartkäse essen und Schwimmen gehen."></div>
     </div>
     <div class="teil">
       <div><h2>Ein Album, das mitwächst</h2><p>Hast du alle Lektionen einer Woche gemacht, kommt ihre Karte in dein Album. Pausen sind immer in Ordnung. Du verlierst nichts, und es gibt keine Serien, die abreissen.</p></div>
-      <div class="buehne" style="background:#e0d6f6"><img class="schirm" src="bilder/album.jpg" width="660" height="1320" loading="lazy" alt="Album mit gesammelten Karten für SSW 12 und SSW 13."></div>
+      <div class="buehne" style="background:#ebe2ef"><img class="schirm" src="bilder/album.jpg" width="660" height="1320" loading="lazy" alt="Album mit gesammelten Karten für SSW 12 und SSW 13."></div>
     </div>
   </div>
 </section>
@@ -149,7 +149,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
     <h2>Häufige Fragen</h2>
     <div class="liste">
       <details open><summary>Wann kommt Sprössling?</summary><p>Wir arbeiten noch an den Inhalten. Die App startet erst, wenn eine Hebamme alles gegengelesen hat.</p></details>
-      <details><summary>Was kostet die App?</summary><p>Die Wochenseite und die Suche «Darf ich …?» bleiben gratis. Auch die ersten zwei Wochenpakete kosten nichts. Der ganze Kurs kostet einmal 39 Franken oder 39 Euro. Es gibt kein Abo.</p></details>
+      <details><summary>Was kostet die App?</summary><p>Die Wochenseite und die Suche «Darf ich …?» bleiben gratis. Auch die ersten zwei Wochenpakete kosten nichts. Der ganze Kurs kostet 39 Franken oder 39 Euro und gilt 12 Monate ab dem Kauf. Er verlängert sich nicht von selbst. Dein Album und deine Einträge behältst du auch danach.</p></details>
       <details><summary>Ersetzt die App meine Hebamme oder Ärztin?</summary><p>Nein. Sprössling gibt allgemeine Informationen. Bei Beschwerden oder Fragen zu deiner Gesundheit sprich mit deiner Ärztin, deinem Arzt oder deiner Hebamme. Bei Notfällen wähl den Notruf.</p></details>
       <details><summary>Für welche Länder ist die App?</summary><p>Für die Schweiz, Deutschland und Österreich. Du wählst dein Land am Anfang, damit zum Beispiel die Notrufnummer stimmt.</p></details>
       <details><summary>Kann ich mitten in der Schwangerschaft anfangen?</summary><p>Ja. Du startest in deiner aktuellen Woche. Frühere Wochen kannst du ansehen, wenn sie dich interessieren.</p></details>
@@ -160,7 +160,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
 <footer><div class="innen"><span class="marke">Sprössling</span><p>Sprössling ersetzt keine Beratung durch Ärztin, Arzt oder Hebamme.</p></div></footer>
 <script>
 {
-  const WOCHEN = [[4, "ein Mohnsamen", "mohnsamen", "#ffe6a6"], [7, "eine Heidelbeere", "heidelbeere", "#ffd5c2"], [10, "eine Erdbeere", "erdbeere", "#ffe6a6"], [12, "eine Limette", "limette", "#fbd3e0"], [14, "ein Pfirsich", "pfirsich", "#cdebc8"], [16, "eine Avocado", "avocado", "#ffd5c2"], [19, "eine Mango", "mango", "#e0d6f6"], [33, "eine Ananas", "ananas", "#cbe6f5"], [34, "eine Honigmelone", "honigmelone", "#fbd3e0"]];
+  const WOCHEN = [[4, "ein Mohnsamen", "mohnsamen", "#f9eacf"], [7, "eine Heidelbeere", "heidelbeere", "#fae6d8"], [10, "eine Erdbeere", "erdbeere", "#f9eacf"], [12, "eine Limette", "limette", "#f8dde1"], [14, "ein Pfirsich", "pfirsich", "#e5eadb"], [16, "eine Avocado", "avocado", "#fae6d8"], [19, "eine Mango", "mango", "#ebe2ef"], [33, "eine Ananas", "ananas", "#f2dde8"], [34, "eine Honigmelone", "honigmelone", "#f8dde1"]];
   const id = (n) => document.getElementById(n);
   const zeigen = () => {
     const [woche, name, bild, feld] = WOCHEN[id("regler").value];
