@@ -1,0 +1,61 @@
+{
+  "ssw": 10,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Jod, Eisen, Vitamin D",
+  "lernziel": "Ich weiss, worüber ich mit meiner Ärztin sprechen kann.",
+  "karten": [
+    {
+      "text": "Neben Folsäure sind Jod, Eisen und Vitamin D wichtig. Ob du sie zusätzlich brauchst, ist je Person und je Land verschieden."
+    },
+    {
+      "text": "In der Schweiz wird Vitamin D für die ganze Schwangerschaft empfohlen, in Deutschland Jod. Eisen nimmst du nur, wenn eine Untersuchung zeigt, dass es fehlt."
+    },
+    {
+      "text": "Frag bei deinem nächsten Termin: Was fehlt mir, und welches Präparat passt? Mehrere Präparate gleichzeitig nur nach Rücksprache nehmen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Alle Schwangeren sollten von sich aus Eisen nehmen.",
+      "wahr": false,
+      "erklaerung": "Eisen nimmt man, wenn eine Untersuchung zeigt, dass es fehlt."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was machst du, bevor du mehrere Präparate kombinierst?",
+      "antworten": [
+        "Einfach ausprobieren",
+        "Kurz nachfragen",
+        "Die doppelte Menge nehmen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Deine Ärztin, Hebamme oder Apotheke sieht, ob sich etwas überschneidet."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Empfehlungen sind in der Schweiz, Deutschland und Österreich ganz gleich.",
+      "wahr": false,
+      "erklaerung": "Sie unterscheiden sich etwas. Frag nach, was in deinem Land gilt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Essen und Trinken in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/essen-und-trinken-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich Camembert oder Brie essen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser meiden, auch wenn er aus pasteurisierter Milch ist. In Weichkäse können sich Listerien vermehren. Gut durcherhitzt, zum Beispiel überbacken und innen richtig heiss, ist er okay.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Käse",
+    "Weichkäse",
+    "Rohmilch",
+    "Listerien",
+    "Rinde"
+  ],
+  "land": "CH",
+  "quellen": [
+    {
+      "titel": "BLV: Listeria monocytogenes, Milch und Milchprodukte in der Schwangerschaft",
+      "url": "https://www.blv.admin.ch/dam/de/sd-web/Blo5VgJjLvnH/empfehlungen-milchkonsum-schwangerschaft-de.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

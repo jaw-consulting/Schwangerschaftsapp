@@ -1,0 +1,66 @@
+{
+  "ssw": 39,
+  "reihenfolge": 3,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Dein Körper im Wochenbett",
+  "lernziel": "Ich weiss, was in den Wochen nach der Geburt normal ist.",
+  "karten": [
+    {
+      "text": "Der Wochenfluss dauert etwa sechs Wochen. Erst ist er blutig, stärker als eine Periode, dann wird er bräunlich, gelblich und hell. Nimm Binden, keine Tampons."
+    },
+    {
+      "text": "Die Gebärmutter zieht sich zusammen. Diese Nachwehen spürst du vor allem beim Stillen. Wärme am Rücken tut gut."
+    },
+    {
+      "text": "Leg dich viel hin und trag nichts Schweres ausser deinem Baby. Riecht der Wochenfluss plötzlich übel oder wird er wieder stark, ruf deine Hebamme an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie lange dauert der Wochenfluss etwa?",
+      "antworten": [
+        "Zwei Tage",
+        "Sechs Wochen",
+        "Ein Jahr"
+      ],
+      "richtig": 2,
+      "erklaerung": "Er wird mit der Zeit weniger und heller."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim Stillen kann es im Bauch ziehen.",
+      "wahr": true,
+      "erklaerung": "Dabei zieht sich die Gebärmutter zusammen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Tampons im Wochenbett",
+      "okay": false,
+      "erklaerung": "Es besteht Infektionsgefahr. Nimm Binden und wechsle sie oft."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wochenfluss",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/wochenfluss/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Nachwehen",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/nachwehen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Checkliste Kliniktasche",
+      "url": "https://www.familienplanung.de/fileadmin/user_upload/familienplanung.de/Checklisten/fampl_Checkliste-Klinikkoffer.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

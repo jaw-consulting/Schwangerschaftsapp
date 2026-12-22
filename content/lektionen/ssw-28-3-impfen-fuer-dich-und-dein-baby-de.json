@@ -1,0 +1,56 @@
+{
+  "ssw": 28,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Impfen für dich und dein Baby",
+  "lernziel": "Ich weiss, welche Impfungen in der Schwangerschaft empfohlen sind.",
+  "karten": [
+    {
+      "text": "Manche Impfungen schützen auch dein Baby. Du gibst ihm Abwehrstoffe mit, die in den ersten Monaten helfen, bevor es selbst geimpft werden kann."
+    },
+    {
+      "text": "In Deutschland ist die Impfung gegen Keuchhusten zu Beginn des letzten Drittels empfohlen, die Grippeimpfung meist ab dem zweiten Drittel."
+    },
+    {
+      "text": "Fehlen dir Impfungen gegen Corona, gehören auch sie dazu. Gegen RSV gibt es einen Schutz für Neugeborene. Frag deine Frauenarztpraxis und später die Kinderarztpraxis, was für euch empfohlen ist."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Teil meiner Abwehrstoffe geht auf mein Baby über.",
+      "wahr": true,
+      "erklaerung": "Das heisst Nestschutz. Er hilft in den ersten Monaten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ob ich mich impfen lasse, entscheide ich.",
+      "wahr": true,
+      "erklaerung": "Lass dich in Ruhe beraten und stell alle Fragen, die du hast."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wann ist in Deutschland die Keuchhusten-Impfung empfohlen?",
+      "antworten": [
+        "Zu Beginn des letzten Drittels",
+        "In der 5. Woche",
+        "Erst nach einem Jahr"
+      ],
+      "richtig": 1,
+      "erklaerung": "Also ungefähr jetzt. Sprich es beim nächsten Termin an."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 13. bis 16. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 41,
+  "reihenfolge": 5,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Sanft durch den Tag",
+  "lernziel": "Ich weiss, was mir jetzt guttut.",
+  "karten": [
+    {
+      "text": "Ein kurzer Spaziergang, Kreisen auf dem Ball, warm duschen: Such dir jeden Tag etwas Kleines aus."
+    },
+    {
+      "text": "Ruh dich oft aus, am besten auf der Seite mit einem Kissen zwischen den Knien. Du brauchst deine Kraft noch."
+    },
+    {
+      "text": "Bleib in der Nähe deiner Klinik und nimm Telefon und Unterlagen mit, wenn du unterwegs bist."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Mit dem Telefon in der Tasche spazieren gehen",
+      "okay": true,
+      "erklaerung": "So bist du erreichbar und kannst jederzeit anrufen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wie liegst du bequem?",
+      "antworten": [
+        "Auf der Seite mit einem Kissen",
+        "Auf dem Bauch",
+        "Im Stehen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Das Kissen zwischen den Knien entlastet das Becken."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Je mehr ich mich anstrenge, desto sicherer geht es los.",
+      "wahr": false,
+      "erklaerung": "Spare deine Kräfte für die Geburt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,66 @@
+{
+  "ssw": 11,
+  "reihenfolge": 3,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wo möchtest du gebären?",
+  "lernziel": "Ich kenne die Möglichkeiten für den Geburtsort.",
+  "karten": [
+    {
+      "text": "Du kannst in einer Klinik, in einem Geburtshaus oder zu Hause gebären. Was für dich möglich ist, hängt auch davon ab, wie deine Schwangerschaft verläuft."
+    },
+    {
+      "text": "Jetzt musst du noch nichts entscheiden. Es lohnt sich aber, sich früh umzusehen, weil Kurse, Hebammen und manche Orte schnell ausgebucht sind."
+    },
+    {
+      "text": "Viele Kliniken und Geburtshäuser bieten Infoabende an. Achte darauf, wo du dich wohl und sicher fühlst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich muss mich schon jetzt für einen Geburtsort entscheiden.",
+      "wahr": false,
+      "erklaerung": "Früh umsehen genügt. Du darfst es dir auch später anders überlegen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft dir beim Vergleichen?",
+      "antworten": [
+        "Ein Infoabend vor Ort",
+        "Nur die Anzahl Parkplätze",
+        "Der Name der Klinik"
+      ],
+      "richtig": 1,
+      "erklaerung": "Vor Ort merkst du gut, wo du dich wohlfühlst."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Geburtsvorbereitungskurse sind oft früh ausgebucht.",
+      "wahr": true,
+      "erklaerung": "Schau dich deshalb rechtzeitig um."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 9. bis 12. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/9-bis-12-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Schweizerischer Hebammenverband: Themen einer Schwangerschaftskontrolle",
+      "url": "https://www.hebammensuche.ch/hebammenleistung/moegliche-themen-einer-schwangerschaftskontrolle/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge/hebamme/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

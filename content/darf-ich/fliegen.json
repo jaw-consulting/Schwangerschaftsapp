@@ -1,19 +1,30 @@
 {
   "frage": "Darf ich fliegen?",
   "kurzantwort": "vorsicht",
-  "erklaerung": "In einer Schwangerschaft ohne Komplikationen ist Fliegen meist möglich. Viele Fluggesellschaften haben aber Regeln für die späten Wochen. Sprich vor der Reise mit deiner Ärztin oder Hebamme.",
+  "erklaerung": "Ohne Komplikationen meist ja. SWISS und Lufthansa nehmen dich bis Ende SSW 36 mit, bei Mehrlingen bis SSW 32, und empfehlen ab SSW 28 ein ärztliches Attest. Andere Airlines können abweichen. Sprich vorher mit deiner Ärztin oder Hebamme.",
   "kategorie": "alltag",
   "stichworte": [
     "Reisen",
     "Flugzeug",
-    "Urlaub"
+    "Urlaub",
+    "Ferien"
   ],
   "land": "alle",
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "SWISS: Reisen und Gesundheit",
+      "url": "https://www.swiss.com/de/de/prepare/special-care/health-and-travel",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Lufthansa: Gesund reisen",
+      "url": "https://www.lufthansa.com/de/de/travelling-healthy",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 17. bis 20. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "status": "entwurf",

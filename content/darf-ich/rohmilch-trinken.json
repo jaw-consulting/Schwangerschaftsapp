@@ -1,0 +1,27 @@
+{
+  "frage": "Darf ich Rohmilch trinken?",
+  "kurzantwort": "nein",
+  "erklaerung": "Rohe Milch direkt vom Hof besser meiden, weil sie Keime enthalten kann. Pasteurisierte Milch und UHT-Milch sind okay. Rohmilch wird sicher, wenn du sie gründlich erhitzt.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Milch",
+    "Hofmilch",
+    "Automat"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BLV: Listeria monocytogenes, Milch und Milchprodukte in der Schwangerschaft",
+      "url": "https://www.blv.admin.ch/dam/de/sd-web/Blo5VgJjLvnH/empfehlungen-milchkonsum-schwangerschaft-de.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

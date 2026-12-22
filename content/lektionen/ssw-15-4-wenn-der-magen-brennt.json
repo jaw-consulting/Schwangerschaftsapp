@@ -1,0 +1,56 @@
+{
+  "ssw": 15,
+  "reihenfolge": 4,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn der Magen brennt",
+  "lernziel": "Ich weiss, was gegen Sodbrennen hilft.",
+  "karten": [
+    {
+      "text": "Hormone lockern den Verschluss zwischen Magen und Speiseröhre. Später drückt auch die Gebärmutter auf den Magen. So kann Magensäure aufsteigen und brennen."
+    },
+    {
+      "text": "Vielen helfen mehrere kleine Mahlzeiten und gutes Kauen. Iss kurz vor dem Hinlegen nichts mehr und leg den Oberkörper beim Schlafen etwas höher."
+    },
+    {
+      "text": "Manche vertragen Kaffee, Zitrusfrüchte oder viel Zucker schlecht. Bleibt das Brennen, sprich mit deiner Ärztin, Hebamme oder Apotheke, bevor du ein Mittel nimmst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Fünf kleine Mahlzeiten statt drei grosse",
+      "okay": true,
+      "erklaerung": "Kleine Portionen belasten den Magen weniger."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft beim Schlafen gegen Sodbrennen?",
+      "antworten": [
+        "Den Oberkörper etwas höher legen",
+        "Flach auf dem Rücken liegen",
+        "Vorher noch viel essen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Liegt der Oberkörper höher, fliesst weniger Säure zurück."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mittel gegen Sodbrennen kann ich ohne Nachfragen nehmen.",
+      "wahr": false,
+      "erklaerung": "Nicht jedes Mittel passt in der Schwangerschaft. Frag kurz nach."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

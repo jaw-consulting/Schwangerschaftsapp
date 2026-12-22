@@ -1,0 +1,56 @@
+{
+  "ssw": 29,
+  "reihenfolge": 4,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Eine Kinderarztpraxis suchen",
+  "lernziel": "Ich weiss, warum ich früh eine Praxis suche.",
+  "karten": [
+    {
+      "text": "Schon in den ersten Tagen und Wochen wird dein Baby mehrmals untersucht. Die erste Untersuchung ist gleich nach der Geburt."
+    },
+    {
+      "text": "Such jetzt eine Kinderarztpraxis in der Nähe. Viele nehmen nicht jederzeit neue Kinder auf. Ein kurzer Anruf genügt."
+    },
+    {
+      "text": "Frag auch: Wie erreiche ich die Praxis am Wochenende? Machen Sie Hausbesuche? Deine Hebamme kennt oft gute Adressen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann ist die erste Untersuchung deines Babys?",
+      "antworten": [
+        "Gleich nach der Geburt",
+        "Mit sechs Monaten",
+        "Mit einem Jahr"
+      ],
+      "richtig": 1,
+      "erklaerung": "Weitere folgen in den ersten Tagen und Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Kinderarztpraxis kann ich schon vor der Geburt anfragen.",
+      "wahr": true,
+      "erklaerung": "Dann musst du dich im Wochenbett nicht darum kümmern."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Meine Hebamme kann mir bei der Suche helfen.",
+      "wahr": true,
+      "erklaerung": "Sie kennt die Praxen in der Umgebung meist gut."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: U1 bis U3",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/u1-bis-u3/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

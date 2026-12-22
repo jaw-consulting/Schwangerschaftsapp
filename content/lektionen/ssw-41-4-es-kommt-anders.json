@@ -1,0 +1,61 @@
+{
+  "ssw": 41,
+  "reihenfolge": 4,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Wenn es anders kommt",
+  "lernziel": "Ich weiss, dass eine Geburt anders verlaufen darf als geplant.",
+  "karten": [
+    {
+      "text": "Vielleicht hast du dir alles genau vorgestellt, und nun kommt es anders. Darüber traurig oder enttäuscht zu sein, ist erlaubt."
+    },
+    {
+      "text": "Du darfst in jedem Moment fragen: Was passiert gerade? Warum? Gibt es eine Alternative? Haben wir Zeit zum Überlegen?"
+    },
+    {
+      "text": "Beschäftigt dich die Geburt danach noch lange, sprich mit deiner Hebamme oder lass dir in der Klinik den Ablauf erklären."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf während der Geburt Fragen stellen.",
+      "wahr": true,
+      "erklaerung": "Auch deine Begleitperson darf für dich fragen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Hauptsache gesund, darum darf ich nicht enttäuscht sein.",
+      "wahr": false,
+      "erklaerung": "Beides hat Platz: Freude über das Baby und Trauer über den Verlauf."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Mit wem kannst du die Geburt später besprechen?",
+      "antworten": [
+        "Mit niemandem",
+        "Mit Hebamme oder Klinik",
+        "Nur mit der Krankenkasse"
+      ],
+      "richtig": 2,
+      "erklaerung": "Oft hilft es, den Ablauf nochmals erklärt zu bekommen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Wann wird die Geburt eingeleitet?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/wann-wird-die-geburt-eingeleitet/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

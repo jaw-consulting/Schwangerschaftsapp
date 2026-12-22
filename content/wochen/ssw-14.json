@@ -4,8 +4,20 @@
   "vergleich": "ein Pfirsich",
   "laengeCm": 8.7,
   "gewichtG": 43,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 14 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 14 folgt.",
+  "ueberblick": "Der Hals ist deutlicher zu sehen, und dein Baby bewegt sich, auch wenn du es noch nicht spürst. Vielleicht zeigt sich bei dir ein kleiner Bauch. Bei der einen früher, bei der anderen später.",
+  "sammelkarte": "Weich wie ein Pfirsich und schon ständig in Bewegung.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 2nd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 13. bis 16. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/13-bis-16-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

@@ -4,8 +4,20 @@
   "vergleich": "eine Kokosnuss",
   "laengeCm": 41.1,
   "gewichtG": 1500,
-  "ueberblick": "Platzhalter: Hier steht bald in zwei, drei Sätzen, was in Woche 31 bei dir und deinem Baby passiert. Der Text wird von einer Hebamme geschrieben und geprüft.",
-  "sammelkarte": "Platzhalter: Ein liebevoller Satz zur Woche 31 folgt.",
+  "ueberblick": "Die meisten Organe sind weit entwickelt, jetzt nimmt dein Baby schneller zu. Es reagiert auf Licht und auf Berührung. Leg eine warme Hand auf den Bauch, vielleicht kommt eine Antwort.",
+  "sammelkarte": "Eine Kokosnuss, die auf deine Hand antwortet.",
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: 29. bis 32. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/29-bis-32-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null

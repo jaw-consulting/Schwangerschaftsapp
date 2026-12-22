@@ -1,0 +1,53 @@
+{
+  "ssw": 42,
+  "reihenfolge": 4,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Iss, was dir guttut",
+  "lernziel": "Ich weiss, wie ich in diesen Tagen bei Kräften bleibe.",
+  "karten": [
+    {
+      "text": "Jetzt zählt einfaches Essen: Suppe, Brot, Früchte, Joghurt, Nudeln. Mehrere kleine Mahlzeiten liegen leichter im Magen als eine grosse."
+    },
+    {
+      "text": "Trink über den Tag verteilt genug Wasser oder ungesüssten Tee. Steht eine Einleitung an, frag, ob du vorher essen darfst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Eine Suppe und ein Stück Brot",
+      "okay": true,
+      "erklaerung": "Einfach, warm und leicht verdaulich."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Vor einer Einleitung darf ich fragen, ob ich essen darf.",
+      "wahr": true,
+      "erklaerung": "Jede Klinik handhabt das etwas anders."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was liegt meist leichter im Magen?",
+      "antworten": [
+        "Eine grosse Portion spät am Abend",
+        "Mehrere kleine Mahlzeiten",
+        "Gar nichts essen"
+      ],
+      "richtig": 2,
+      "erklaerung": "So hast du auch über den Tag Kraft."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

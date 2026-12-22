@@ -1,0 +1,61 @@
+{
+  "ssw": 40,
+  "reihenfolge": 4,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Die ersten Tage zu Hause",
+  "lernziel": "Ich weiss, was in der ersten Zeit wirklich zählt.",
+  "karten": [
+    {
+      "text": "Dein Baby trinkt oft, auch nachts, und schläft in kurzen Stücken. In den ersten Tagen nimmt es meist etwas ab und danach wieder zu."
+    },
+    {
+      "text": "Deine Hebamme kommt vorbei, wiegt dein Baby, schaut nach dem Nabel und nach dir. Schreib deine Fragen auf."
+    },
+    {
+      "text": "Es zählen: essen, schlafen, kuscheln. Mehr muss nicht. Duschen vor Mittag ist schon ein Erfolg."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dass ein Baby in den ersten Tagen etwas abnimmt, ist normal.",
+      "wahr": true,
+      "erklaerung": "Deine Hebamme behält das Gewicht im Blick."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was zählt in den ersten Tagen am meisten?",
+      "antworten": [
+        "Fenster putzen",
+        "Essen, schlafen, kuscheln",
+        "Viele Besuche"
+      ],
+      "richtig": 2,
+      "erklaerung": "Alles andere kann warten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Neugeborene schlafen von Anfang an die ganze Nacht.",
+      "wahr": false,
+      "erklaerung": "Sie wachen oft auf, weil sie Hunger haben oder Nähe brauchen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wochenbett-Betreuung durch die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/hebammen-nachsorge/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Das Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

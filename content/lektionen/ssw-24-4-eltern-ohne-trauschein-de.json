@@ -1,0 +1,56 @@
+{
+  "ssw": 24,
+  "reihenfolge": 4,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Eltern ohne Trauschein",
+  "lernziel": "Ich weiss, wie der Vater rechtlich anerkannt wird.",
+  "karten": [
+    {
+      "text": "Seid ihr nicht verheiratet, muss der Vater die Vaterschaft anerkennen. Das geht schon vor der Geburt, zum Beispiel beim Jugendamt oder Standesamt. Die Mutter muss zustimmen."
+    },
+    {
+      "text": "Das gemeinsame Sorgerecht ist ein eigener Schritt. Dafür gebt ihr eine Sorgeerklärung ab, etwa beim Jugendamt. Auch das geht vor der Geburt."
+    },
+    {
+      "text": "Erledigt ihr beides jetzt, steht der Vater nach der Geburt gleich in der Geburtsurkunde. Seid ihr zwei Frauen, gelten andere Regeln. Lasst euch beraten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Vaterschaft und Sorgerecht sind dasselbe.",
+      "wahr": false,
+      "erklaerung": "Es sind zwei Erklärungen. Beide könnt ihr schon vor der Geburt abgeben."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Wer muss der Anerkennung zustimmen?",
+      "antworten": [
+        "Die Grosseltern",
+        "Die Mutter",
+        "Der Arbeitgeber"
+      ],
+      "richtig": 2,
+      "erklaerung": "Beide erscheinen dafür persönlich."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Sorgeerklärung geht auch vor der Geburt.",
+      "wahr": true,
+      "erklaerung": "Zum Beispiel beim Jugendamt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal: Vaterschaftsanerkennung",
+      "url": "https://familienportal.de/familienportal/lebenslagen/schwangerschaft-geburt/vaterschaftanerkennung",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,61 @@
+{
+  "ssw": 22,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Gedanken an die Geburt",
+  "lernziel": "Ich weiss, was mir bei Angst vor der Geburt hilft.",
+  "karten": [
+    {
+      "text": "Vorfreude und Respekt vor der Geburt gehören oft zusammen. Viele denken in dieser Zeit zum ersten Mal genauer daran."
+    },
+    {
+      "text": "Wissen nimmt oft einen Teil der Angst. Im Kurs lernst du, was passiert, was gegen Schmerzen hilft und wer dich begleitet."
+    },
+    {
+      "text": "Ist die Angst gross oder hast du Schlimmes erlebt, sag es früh deiner Hebamme oder Ärztin. Dann könnt ihr gemeinsam planen, was dir Sicherheit gibt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es ist normal, vor der Geburt Respekt zu haben.",
+      "wahr": true,
+      "erklaerung": "Das geht sehr vielen so, auch beim zweiten Kind."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft vielen gegen die Unsicherheit?",
+      "antworten": [
+        "Geburtsvideos in der Nacht",
+        "Niemandem davon erzählen",
+        "Ein Kurs und offene Gespräche"
+      ],
+      "richtig": 3,
+      "erklaerung": "Wer weiss, was kommt, fühlt sich oft sicherer."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Über frühere schlimme Erfahrungen darf ich mit der Hebamme reden.",
+      "wahr": true,
+      "erklaerung": "Je früher sie davon weiss, desto besser kann sie dich unterstützen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Auf die Geburt vorbereiten",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/wie-kann-ich-mich-auf-die-geburt-vorbereiten/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Geburtsvorbereitungskurs",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/geburtsvorbereitungskurs.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,56 @@
+{
+  "ssw": 42,
+  "reihenfolge": 3,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "So weit bist du gekommen",
+  "lernziel": "Ich weiss, was ich in dieser Zeit geleistet habe.",
+  "karten": [
+    {
+      "text": "Mehr als neun Monate hast du dein Baby getragen, bei Übelkeit, Müdigkeit und in kurzen Nächten. Das ist gross."
+    },
+    {
+      "text": "Was kommt, musst du nicht allein schaffen. Hebamme, Ärztin und deine Menschen sind da."
+    },
+    {
+      "text": "Bei allem Neuen gilt: Du lernst dein Baby kennen, und dein Baby dich. Ihr habt Zeit."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nach der Geburt muss ich sofort alles können.",
+      "wahr": false,
+      "erklaerung": "Ihr lernt euch erst kennen. Das braucht Zeit."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Um Hilfe bitten",
+      "okay": true,
+      "erklaerung": "Das ist klug und keine Schwäche."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Worauf darfst du stolz sein?",
+      "antworten": [
+        "Auf alles, was du bis hier geschafft hast",
+        "Nur auf eine perfekte Geburt",
+        "Auf nichts"
+      ],
+      "richtig": 1,
+      "erklaerung": "Du hast schon sehr viel geleistet."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

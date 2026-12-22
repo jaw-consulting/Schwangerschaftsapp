@@ -1,0 +1,61 @@
+{
+  "ssw": 38,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Die ersten Untersuchungen",
+  "lernziel": "Ich weiss, was gleich nach der Geburt geprüft wird.",
+  "karten": [
+    {
+      "text": "Nach einer, fünf und zehn Minuten schaut die Hebamme nach Atmung, Puls, Haut und Bewegung. Das geht, während dein Baby bei dir liegt."
+    },
+    {
+      "text": "In den ersten Tagen folgen eine gründliche Untersuchung, ein Hörtest und ein paar Tropfen Blut aus der Ferse. So findet man seltene Krankheiten früh."
+    },
+    {
+      "text": "Dein Baby bekommt auch Vitamin K, meist als Tropfen. Es beugt Blutungen vor. Du wirst vorher gefragt und darfst alles nachfragen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wozu dient der kleine Bluttest an der Ferse?",
+      "antworten": [
+        "Er findet seltene Krankheiten früh",
+        "Er bestimmt das Sternzeichen",
+        "Er misst die Körpergrösse"
+      ],
+      "richtig": 1,
+      "erklaerung": "Früh erkannt lassen sich viele davon gut behandeln."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Vitamin K schützt vor Blutungen.",
+      "wahr": true,
+      "erklaerung": "Neugeborene haben davon noch sehr wenig."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für alle Untersuchungen muss mein Baby von mir weg.",
+      "wahr": false,
+      "erklaerung": "Vieles geht, während es bei dir liegt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: U1 bis U3",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/u1-bis-u3/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Vitamin K",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/das-kind-im-wochenbett/vitamin-k/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

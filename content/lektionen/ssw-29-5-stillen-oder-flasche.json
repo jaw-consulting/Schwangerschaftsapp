@@ -1,0 +1,56 @@
+{
+  "ssw": 29,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Stillen, Flasche oder beides",
+  "lernziel": "Ich weiss, dass ich frei entscheiden darf.",
+  "karten": [
+    {
+      "text": "Muttermilch reicht deinem Baby im ersten halben Jahr völlig. Darum wird Stillen empfohlen. Auch teilweise zu stillen hat Vorteile."
+    },
+    {
+      "text": "Es klappt nicht immer sofort. Hebamme und Stillberaterin helfen, oft genügt ein kleiner Kniff."
+    },
+    {
+      "text": "Möchtest oder kannst du nicht stillen, wird dein Baby mit Säuglingsmilch gut satt. Nähe gibst du ihm genauso. Du musst dich niemandem erklären."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auch teilweises Stillen zählt.",
+      "wahr": true,
+      "erklaerung": "Es muss nicht alles oder nichts sein."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wer nicht stillt, kann keine enge Bindung aufbauen.",
+      "wahr": false,
+      "erklaerung": "Nähe entsteht durch Halten, Schauen und Reden, auch mit der Flasche."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft, wenn das Stillen schwierig beginnt?",
+      "antworten": [
+        "Allein durchbeissen",
+        "Hebamme oder Stillberaterin fragen",
+        "Sofort aufgeben müssen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Früh gefragt ist oft schnell geholfen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Gesund ins Leben: Schon übers Stillen nachgedacht?",
+      "url": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/schon-uebers-stillen-nachgedacht/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,66 @@
+{
+  "ssw": 4,
+  "reihenfolge": 4,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Die ersten Schritte",
+  "lernziel": "Ich weiss, was ich in den nächsten Tagen erledigen kann.",
+  "karten": [
+    {
+      "text": "Ruf in deiner Frauenarztpraxis oder bei einer Hebamme an und vereinbare einen ersten Termin. Oft liegt er erst in ein paar Wochen, und das ist in Ordnung."
+    },
+    {
+      "text": "Schau dich früh nach einer Hebamme um. Viele sind lange im Voraus ausgebucht."
+    },
+    {
+      "text": "Du nimmst regelmässig Medikamente? Setz sie nicht einfach ab. Frag gleich nach, ob du sie weiter nehmen kannst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann suchst du am besten eine Hebamme?",
+      "antworten": [
+        "Nach der Geburt",
+        "Möglichst früh in der Schwangerschaft",
+        "Erst in den letzten Wochen"
+      ],
+      "richtig": 2,
+      "erklaerung": "Früh suchen lohnt sich, weil viele Hebammen schnell ausgebucht sind."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Verschriebene Medikamente setze ich jetzt am besten selbst ab.",
+      "wahr": false,
+      "erklaerung": "Plötzliches Absetzen kann schaden. Frag zuerst deine Ärztin oder Apotheke."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Es ist normal, dass der erste Termin nicht gleich morgen ist.",
+      "wahr": true,
+      "erklaerung": "In den ersten Wochen sieht man im Ultraschall oft noch wenig. Bei Beschwerden rufst du trotzdem sofort an."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge/hebamme/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Vorsorgeuntersuchungen",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftsvorsorge-und-begleitung/vorsorge-zur-sicherheit/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

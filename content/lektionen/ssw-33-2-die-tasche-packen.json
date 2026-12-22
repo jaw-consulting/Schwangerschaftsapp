@@ -1,0 +1,61 @@
+{
+  "ssw": 33,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Die Tasche packen",
+  "lernziel": "Ich weiss, was in meine Kliniktasche gehört.",
+  "karten": [
+    {
+      "text": "Für die Geburt: bequeme Kleider, warme Socken, Lippenbalsam, Haargummi, Snacks, Musik und das Ladegerät."
+    },
+    {
+      "text": "Für die Tage danach: weite Oberteile, Still-BH, bequeme Unterhosen, grosse Binden, Waschsachen und Kleider für den Heimweg, etwa in der Grösse vom sechsten Monat."
+    },
+    {
+      "text": "Fürs Baby: Body, Strampler, Jacke, Mütze, Decke. Und ganz wichtig: Ausweis, Versichertenkarte und deine Schwangerschaftsunterlagen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Warme Socken",
+      "okay": true,
+      "erklaerung": "Viele haben unter der Geburt kalte Füsse."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Welche Papiere gehören in die Tasche?",
+      "antworten": [
+        "Ausweis und Schwangerschaftsunterlagen",
+        "Der Mietvertrag",
+        "Das Schulzeugnis"
+      ],
+      "richtig": 1,
+      "erklaerung": "Leg auch die Versichertenkarte dazu."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Am Heimweg passen mir sicher meine alten Jeans.",
+      "wahr": false,
+      "erklaerung": "Der Bauch braucht Wochen, um kleiner zu werden. Pack etwas Weites ein."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Checkliste Kliniktasche",
+      "url": "https://www.familienplanung.de/fileadmin/user_upload/familienplanung.de/Checklisten/fampl_Checkliste-Klinikkoffer.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Geburtsvorbereitung",
+      "url": "https://gesund.bund.de/en/geburtsvorbereitung",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

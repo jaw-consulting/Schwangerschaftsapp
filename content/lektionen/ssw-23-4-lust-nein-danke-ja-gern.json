@@ -1,0 +1,61 @@
+{
+  "ssw": 23,
+  "reihenfolge": 4,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Nähe, wie sie jetzt passt",
+  "lernziel": "Ich weiss, dass sich Lust und Nähe verändern dürfen.",
+  "karten": [
+    {
+      "text": "Viele fühlen sich im zweiten Drittel wieder wohler, und manche haben mehr Lust als sonst. Andere mögen lieber kuscheln. Beides ist in Ordnung."
+    },
+    {
+      "text": "Verläuft alles normal, ist Sex kein Problem. Dein Baby ist gut geschützt. Mit rundem Bauch sind Seitenlage oder oben sein oft bequemer."
+    },
+    {
+      "text": "Bei Blutungen, vorzeitigen Wehen oder einem tief liegenden Mutterkuchen gilt das nicht. Frag dann zuerst deine Ärztin."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei normalem Verlauf schadet Sex meinem Baby nicht.",
+      "wahr": true,
+      "erklaerung": "Es ist in der Fruchtblase gut geschützt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Wenn ich keine Lust habe, stimmt etwas mit uns nicht.",
+      "wahr": false,
+      "erklaerung": "Lust verändert sich in der Schwangerschaft oft. Reden hilft mehr als Druck."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was hilft, wenn eure Wünsche verschieden sind?",
+      "antworten": [
+        "Offen darüber reden",
+        "So tun, als wäre nichts",
+        "Sich aus dem Weg gehen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Nähe hat viele Formen, auch ganz ohne Sex."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Gemeinsam durch die Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/vater-werden/ich-werde-vater/gemeinsam-durch-die-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Sex in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaft-mit-und-ohne-beziehung/kurz-interview-sex-in-der-schwangerschaft/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

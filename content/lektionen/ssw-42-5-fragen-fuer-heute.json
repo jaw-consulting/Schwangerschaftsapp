@@ -1,0 +1,56 @@
+{
+  "ssw": 42,
+  "reihenfolge": 5,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Deine Fragen für heute",
+  "lernziel": "Ich weiss, was ich mein Team jetzt fragen kann.",
+  "karten": [
+    {
+      "text": "Vor jeder Entscheidung darfst du fragen: Wie geht es meinem Baby gerade? Was schlagen Sie vor und warum? Was spricht dagegen?"
+    },
+    {
+      "text": "Und auch: Was passiert, wenn wir noch warten? Wie lange dauert es? Wer ist bei mir?"
+    },
+    {
+      "text": "Hast du etwas nicht verstanden, lass es dir nochmals erklären. Deine Begleitperson kann mitschreiben."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Nochmals nachfragen ist unhöflich.",
+      "wahr": false,
+      "erklaerung": "Du hast ein Recht darauf, alles zu verstehen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Die Begleitperson mitschreiben lassen",
+      "okay": true,
+      "erklaerung": "In aufregenden Momenten geht schnell etwas vergessen."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Welche Frage hilft bei einer Entscheidung?",
+      "antworten": [
+        "Was spricht dafür und was dagegen?",
+        "Wer ist schuld?",
+        "Keine, ich nicke einfach"
+      ],
+      "richtig": 1,
+      "erklaerung": "So kannst du gut mitentscheiden."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wann wird die Geburt eingeleitet?",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/wann-wird-die-geburt-eingeleitet/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

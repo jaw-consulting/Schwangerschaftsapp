@@ -1,0 +1,61 @@
+{
+  "ssw": 11,
+  "reihenfolge": 5,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Schlaf und Ruhe",
+  "lernziel": "Ich weiss, was mir beim Schlafen hilft.",
+  "karten": [
+    {
+      "text": "Vielleicht wachst du nachts öfter auf, weil du auf die Toilette musst oder viel im Kopf hast. Das kommt häufig vor."
+    },
+    {
+      "text": "Schlaf so, wie es dir bequem ist. In der zweiten Hälfte ist die Seite besser. Ein Kissen zwischen den Knien kann angenehm sein."
+    },
+    {
+      "text": "Nimm Schlafmittel nur nach Rücksprache, auch pflanzliche. Manche Tropfen enthalten Alkohol. Eine kurze Pause am Tag tut oft mehr, als man denkt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Am Anfang darf ich so schlafen, wie es mir bequem ist.",
+      "wahr": true,
+      "erklaerung": "Erst in der zweiten Hälfte ist die Seitenlage besser."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Ein Kissen zwischen den Knien",
+      "okay": true,
+      "erklaerung": "Das entlastet Hüfte und Rücken."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Pflanzliche Schlaftropfen kann ich ohne Nachfragen nehmen.",
+      "wahr": false,
+      "erklaerung": "Manche enthalten Alkohol, viele sind kaum untersucht. Frag vorher nach."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: 17. bis 20. SSW",
+      "url": "https://www.familienplanung.de/schwangerschaft/schwangerschaftswochen/17-bis-20-schwangerschaftswoche/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Vena-Cava-Kompressionssyndrom",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/vena-cava-kompressionssyndrom/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

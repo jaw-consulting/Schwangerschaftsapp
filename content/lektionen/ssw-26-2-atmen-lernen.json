@@ -1,0 +1,56 @@
+{
+  "ssw": 26,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Atmen für die Geburt",
+  "lernziel": "Ich weiss, wie ich mit dem Atem entspanne.",
+  "karten": [
+    {
+      "text": "Ruhiges Atmen hilft dir jetzt beim Einschlafen und später bei den Wehen. Leg eine Hand auf den Bauch und atme so, dass sie sich hebt."
+    },
+    {
+      "text": "Atme durch die Nase ein und langsam durch den Mund aus. Das Ausatmen darf viel länger dauern als das Einatmen, etwa dreimal so lang."
+    },
+    {
+      "text": "Üb zwei Minuten am Tag, zum Beispiel im Bett. Wird dir schwindlig, atme wieder ganz normal weiter."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was darf beim Atmen länger dauern?",
+      "antworten": [
+        "Das Einatmen",
+        "Das Ausatmen",
+        "Das Luftanhalten"
+      ],
+      "richtig": 2,
+      "erklaerung": "Langes Ausatmen hilft dem Körper beim Loslassen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Jeden Abend zwei Minuten üben",
+      "okay": true,
+      "erklaerung": "Kurz und regelmässig ist besser als einmal lang."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei einer Wehe hält man am besten die Luft an.",
+      "wahr": false,
+      "erklaerung": "Ruhiges Weiteratmen hilft dir. Im Kurs übst du das."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

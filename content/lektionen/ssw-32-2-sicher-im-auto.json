@@ -1,0 +1,56 @@
+{
+  "ssw": 32,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Sicher nach Hause fahren",
+  "lernziel": "Ich weiss, wie mein Baby im Auto sicher ist.",
+  "karten": [
+    {
+      "text": "Im Auto braucht dein Baby von der ersten Fahrt an eine Babyschale. Sie steht immer gegen die Fahrtrichtung, am besten auf dem Rücksitz."
+    },
+    {
+      "text": "Vorne darf sie nur stehen, wenn der Airbag ausgeschaltet ist. Sonst kann er dein Baby schwer verletzen."
+    },
+    {
+      "text": "Übt das Einbauen und Anschnallen vor der Geburt. Zieh deinem Baby im Auto keine dicke Jacke an, sonst liegt der Gurt nicht eng an."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wie steht die Babyschale im Auto?",
+      "antworten": [
+        "In Fahrtrichtung",
+        "Gegen die Fahrtrichtung",
+        "Quer im Kofferraum"
+      ],
+      "richtig": 2,
+      "erklaerung": "So sind Kopf und Nacken am besten geschützt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Auf dem Vordersitz muss der Airbag vor der Babyschale aus sein.",
+      "wahr": true,
+      "erklaerung": "Am sichersten ist der Platz auf dem Rücksitz."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Das Anschnallen vorher mit einer Puppe üben",
+      "okay": true,
+      "erklaerung": "Dann sitzt am grossen Tag jeder Griff."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "TCS: Kinder im Auto richtig sichern",
+      "url": "https://www.tcs.ch/de/testberichte-ratgeber/ratgeber/kindersitze/kinder-richtig-sichern.php",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

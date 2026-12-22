@@ -1,0 +1,61 @@
+{
+  "ssw": 37,
+  "reihenfolge": 4,
+  "thema": "Bewegung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Atmen unter Wehen",
+  "lernziel": "Ich weiss, wie ich durch eine Wehe atme.",
+  "karten": [
+    {
+      "text": "Kommt eine Wehe, atme ruhig durch die Nase ein und lang durch den Mund aus. Das Ausatmen darf viel länger sein als das Einatmen."
+    },
+    {
+      "text": "Ein tiefer Ton beim Ausatmen hilft vielen: «Aaah» oder «Oooh». Leise sein musst du nicht."
+    },
+    {
+      "text": "In der Pause lässt du alles los. Du musst immer nur eine Wehe schaffen, nicht alle auf einmal. Übe es jeden Tag ein paar Atemzüge lang."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was ist beim Atmen unter Wehen hilfreich?",
+      "antworten": [
+        "Luft anhalten",
+        "Lang ausatmen",
+        "Schnell hecheln, die ganze Zeit"
+      ],
+      "richtig": 2,
+      "erklaerung": "Langes Ausatmen entspannt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim Gebären sollte ich möglichst still sein.",
+      "wahr": false,
+      "erklaerung": "Töne helfen vielen, den Schmerz loszulassen."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Jeden Tag kurz die Atmung üben",
+      "okay": true,
+      "erklaerung": "Dann fällt sie dir unter der Geburt leichter ein."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheitsinformation.de: Mit Geburtsschmerzen umgehen",
+      "url": "https://www.gesundheitsinformation.de/mit-geburtsschmerzen-umgehen.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Schmerzlinderung bei der Geburt",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/rund-um-die-geburt/schmerzlinderung/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

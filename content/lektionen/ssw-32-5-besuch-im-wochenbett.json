@@ -1,0 +1,56 @@
+{
+  "ssw": 32,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Besuch: wann und wie viel?",
+  "lernziel": "Ich weiss, wie ich Besuch gut regle.",
+  "karten": [
+    {
+      "text": "Alle wollen das Baby sehen. Du darfst bestimmen, wer kommt, wann und wie lange. Die ersten Tage gehören euch."
+    },
+    {
+      "text": "Sag es schon jetzt: «Wir melden uns, sobald wir so weit sind.» Eine Nachricht an alle spart viele Gespräche."
+    },
+    {
+      "text": "Wer krank ist, bleibt zu Hause. Wer kommt, darf gern etwas zu essen mitbringen oder die Wäsche aufhängen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ich darf Besuch absagen, auch kurzfristig.",
+      "wahr": true,
+      "erklaerung": "Du und dein Baby gehen vor."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Erkältete Gäste ans Babybett lassen",
+      "okay": false,
+      "erklaerung": "Neugeborene stecken sich leicht an. Besser verschieben."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was ist ein guter Zeitpunkt, um Besuchsregeln abzumachen?",
+      "antworten": [
+        "Wenn alle vor der Tür stehen",
+        "Schon vor der Geburt",
+        "Nie"
+      ],
+      "richtig": 2,
+      "erklaerung": "Dann wissen alle Bescheid, und du musst nichts erklären."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Das Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

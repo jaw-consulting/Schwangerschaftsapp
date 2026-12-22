@@ -1,0 +1,50 @@
+{
+  "ssw": 39,
+  "reihenfolge": 2,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Warnzeichen nach der Geburt",
+  "lernziel": "Ich weiss, wann ich im Wochenbett sofort anrufe.",
+  "karten": [
+    {
+      "text": "Ruf sofort deine Hebamme, Ärztin oder Klinik an bei Fieber ab 38 Grad, übel riechendem Wochenfluss, starken Schmerzen im Bauch oder einer roten, heissen Stelle an der Brust."
+    },
+    {
+      "text": "Auch das muss gleich abgeklärt werden: ein Bein, das schmerzt, warm oder geschwollen ist, starke Kopfschmerzen oder Flimmern vor den Augen."
+    },
+    {
+      "text": "Wähl den Notruf bei sehr starker Blutung, plötzlicher Atemnot, Schmerzen in der Brust oder wenn du ohnmächtig wirst."
+    },
+    {
+      "text": "Denkst du daran, dir oder dem Baby etwas anzutun? Hol sofort Hilfe: Notruf oder Schweiz 143, Deutschland 0800 111 0 111, Österreich 142."
+    }
+  ],
+  "fragen": [],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Fieber im Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/fieber/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Wochenfluss",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/wochenfluss/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Thrombosen im Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett-von-a-bis-z/die-mutter-im-wochenbett/thrombosen/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Wochenbett-Depression",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/herausforderungen-im-wochenbett/wochenbett-depression/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": true,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

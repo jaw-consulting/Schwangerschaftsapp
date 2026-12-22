@@ -1,0 +1,61 @@
+{
+  "ssw": 18,
+  "reihenfolge": 2,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Eisen auf dem Teller",
+  "lernziel": "Ich weiss, wie ich gut mit Eisen versorgt bin.",
+  "karten": [
+    {
+      "text": "Dein Körper bildet jetzt viel Blut, dafür braucht er mehr Eisen. Es steckt in Fleisch, Hülsenfrüchten, Vollkorn, Nüssen und grünem Blattgemüse."
+    },
+    {
+      "text": "Vitamin C hilft bei der Aufnahme, zum Beispiel aus Brokkoli oder Orangen. Kaffee bremst sie. Trink ihn lieber mit etwas Abstand zum Essen."
+    },
+    {
+      "text": "Bist du sehr müde, blass oder schnell ausser Atem, sag es bei der Vorsorge. Eisentabletten nimmst du nur, wenn eine Untersuchung zeigt, dass du sie brauchst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Linsen mit Brokkoli",
+      "okay": true,
+      "erklaerung": "Linsen liefern Eisen, und das Vitamin C im Brokkoli hilft bei der Aufnahme."
+    },
+    {
+      "typ": "quiz",
+      "frage": "Was bremst die Aufnahme von Eisen?",
+      "antworten": [
+        "Orangen",
+        "Kaffee zum Essen",
+        "Erdbeeren"
+      ],
+      "richtig": 2,
+      "erklaerung": "Mit etwas Abstand zur Mahlzeit stört der Kaffee weniger."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eisentabletten nehmen am besten alle vorsorglich.",
+      "wahr": false,
+      "erklaerung": "Sie werden nur bei Bedarf verschrieben. Eine Blutprobe zeigt, ob dir Eisen fehlt."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Eisenmangel und Blutarmut",
+      "url": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/eisenmangel-und-blutarmut-schwangerschaftsanaemie/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

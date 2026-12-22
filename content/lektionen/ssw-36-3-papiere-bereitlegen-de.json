@@ -1,0 +1,56 @@
+{
+  "ssw": 36,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "DE",
+  "titel": "Papiere bereitlegen",
+  "lernziel": "Ich weiss, welche Dokumente ich jetzt vorbereite.",
+  "karten": [
+    {
+      "text": "Leg Ausweise und Geburtsurkunden der Eltern bereit. Je nach Situation braucht es auch die Eheurkunde oder die Anerkennung der Vaterschaft."
+    },
+    {
+      "text": "Frag deine Klinik, ob sie die Geburt beim Standesamt meldet und welche Papiere du mitbringen sollst."
+    },
+    {
+      "text": "Melde dein Baby nach der Geburt bei deiner Krankenkasse an. Ein Anruf genügt meist. Auch Kindergeld und Elterngeld kannst du schon vorbereiten."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wo wird eine Geburt gemeldet?",
+      "antworten": [
+        "Beim Standesamt",
+        "Bei der Post",
+        "Beim Finanzamt"
+      ],
+      "richtig": 1,
+      "erklaerung": "Die Klinik nimmt dir oft einen Teil davon ab."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Anträge schon jetzt anschauen",
+      "okay": true,
+      "erklaerung": "Nach der Geburt fehlt dafür oft die Ruhe."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Unverheiratete Eltern brauchen manchmal weitere Unterlagen.",
+      "wahr": true,
+      "erklaerung": "Zum Beispiel die Anerkennung der Vaterschaft."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Familienportal: Anmeldung beim Standesamt",
+      "url": "https://familienportal.de/familienportal/lebenslagen/schwangerschaft-geburt/anmeldung-standesamt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,64 @@
+{
+  "ssw": 7,
+  "reihenfolge": 3,
+  "thema": "Vorsorge & Termine",
+  "zielgruppe": "schwanger",
+  "land": "AT",
+  "titel": "Vorsorge in deinem Land",
+  "lernziel": "Ich weiss, welche Kontrollen mich erwarten und wer sie bezahlt.",
+  "karten": [
+    {
+      "text": "In Österreich begleitet dich der Eltern-Kind-Pass, früher Mutter-Kind-Pass. In der Schwangerschaft sind fünf Untersuchungen vorgesehen. Die erste ist bis zum Ende der 16. Woche fällig."
+    },
+    {
+      "text": "Halte die Zeiträume ein: Die fünf Untersuchungen brauchst du, damit du später das volle Kinderbetreuungsgeld bekommst."
+    },
+    {
+      "text": "Dazu kommen Ultraschalle und Gespräche mit einer Hebamme. Sie sind freiwillig und trotzdem wertvoll."
+    },
+    {
+      "text": "Seit Oktober 2026 gilt ein erweitertes Programm. Frag in deiner Praxis, was für dich neu dazukommt."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Bis wann ist die erste Untersuchung fällig?",
+      "antworten": [
+        "Bis zum Ende der 16. Woche",
+        "Bis zur Geburt",
+        "Bis zur 30. Woche"
+      ],
+      "richtig": 1,
+      "erklaerung": "Mach den Termin ruhig früher ab, dann hast du keinen Stress."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die fünf Untersuchungen zählen auch für das Kinderbetreuungsgeld.",
+      "wahr": true,
+      "erklaerung": "Bewahre die Bestätigungen gut auf."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Gespräche mit der Hebamme sind im Eltern-Kind-Pass vorgesehen.",
+      "wahr": true,
+      "erklaerung": "Nutze sie, um in Ruhe deine Fragen zu stellen."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass-Untersuchungen in der Schwangerschaft",
+      "url": "https://www.gesundheit.gv.at/leben/eltern/eltern-kind-pass/untersuchungen-schwangerschaft.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesundheit.gv.at: Eltern-Kind-Pass, neue Untersuchungen ab Herbst 2026",
+      "url": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

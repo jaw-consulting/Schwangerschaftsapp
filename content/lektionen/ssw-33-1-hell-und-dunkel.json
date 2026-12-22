@@ -1,0 +1,53 @@
+{
+  "ssw": 33,
+  "reihenfolge": 1,
+  "thema": "Körper & Baby",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Hell und dunkel",
+  "lernziel": "Ich weiss, was die Knochen meines Babys besonders macht.",
+  "karten": [
+    {
+      "text": "Die Pupillen deines Babys reagieren jetzt auf Licht, sie werden kleiner oder grösser."
+    },
+    {
+      "text": "Seine Knochen werden fester. Nur die Teile des Schädels bleiben beweglich. So kann sich der Kopf bei der Geburt dem Weg anpassen."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Warum bleibt der Schädel noch beweglich?",
+      "antworten": [
+        "Damit der Kopf bei der Geburt gut durchpasst",
+        "Weil Kalzium fehlt",
+        "Damit Haare wachsen"
+      ],
+      "richtig": 1,
+      "erklaerung": "Die Schädelknochen wachsen erst nach der Geburt fest zusammen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Dein Baby merkt, ob es hell oder dunkel ist.",
+      "wahr": true,
+      "erklaerung": "Seine Pupillen reagieren auf Licht."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein etwas länglicher Kopf nach der Geburt ist ein schlechtes Zeichen.",
+      "wahr": false,
+      "erklaerung": "Er formt sich in den ersten Tagen meist von selbst."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mayo Clinic: Fetal development, 3rd trimester",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

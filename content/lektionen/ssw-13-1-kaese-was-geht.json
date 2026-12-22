@@ -8,10 +8,13 @@
   "lernziel": "Ich weiss, welchen Käse ich ohne Bedenken essen kann.",
   "karten": [
     {
-      "text": "Die meisten Käse sind auch jetzt erlaubt. Vorsicht gilt bei Käse aus Rohmilch und bei Weichkäse mit Rinde, weil sich dort Listerien vermehren können."
+      "text": "Vorsicht gilt bei Käse aus Rohmilch, bei Weichkäse wie Camembert und bei Blauschimmelkäse. Dort können sich Listerien vermehren."
     },
     {
-      "text": "Hartkäse wie Gruyère oder Emmentaler ist in der Regel okay. Gut durcherhitzter Käse, zum Beispiel im Fondue oder auf der Pizza, ebenso."
+      "text": "Lange gereifter Hartkäse wie Parmesan ist ohne Rinde okay. Ganz geschmolzener, richtig heisser Käse ebenso, zum Beispiel auf der Pizza."
+    },
+    {
+      "text": "Bei Feta, Bergkäse und Weichkäse aus pasteurisierter Milch sind die Empfehlungen je Land verschieden. Unter „Darf ich …?“ siehst du, was in deinem Land gilt."
     }
   ],
   "fragen": [
@@ -29,16 +32,26 @@
     },
     {
       "typ": "wischen",
-      "aussage": "Emmentaler",
+      "aussage": "Parmesan ohne Rinde",
       "okay": true,
-      "erklaerung": "Hartkäse wie Emmentaler ist in der Regel okay."
+      "erklaerung": "Lange gereifter Hartkäse ist okay. Die Rinde schneidest du vorher weg."
     }
   ],
   "quellen": [
     {
-      "titel": "Platzhalter: Quelle wird von der Redaktion ergänzt",
-      "url": null,
-      "abgerufenAm": null
+      "titel": "BLV: Listeria monocytogenes, Milch und Milchprodukte in der Schwangerschaft",
+      "url": "https://www.blv.admin.ch/dam/de/sd-web/Blo5VgJjLvnH/empfehlungen-milchkonsum-schwangerschaft-de.pdf",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gesund ins Leben: Listeriose und Toxoplasmose",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/listeriose-und-toxoplasmose-wie-sollen-schwangere-ihre-lebensmittel-auswaehlen-und-zubereiten/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-21"
     }
   ],
   "warnzeichen": false,

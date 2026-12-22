@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Thunfisch essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Durchgegarter frischer Thunfisch höchstens einmal pro Woche, weil er Quecksilber enthalten kann. Roh besser meiden. Lachs, Sardinen oder Sardellen sind gute Alternativen, gut durchgegart.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Fisch",
+    "Quecksilber",
+    "Dose"
+  ],
+  "land": "CH",
+  "quellen": [
+    {
+      "titel": "BLV: Ernährung rund um Schwangerschaft und Stillzeit (2020)",
+      "url": "https://www.sge-ssn.ch/media/s5sdimud/blv_schwangerschaft-und-stillzeit_2020.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

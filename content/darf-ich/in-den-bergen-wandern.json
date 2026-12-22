@@ -1,0 +1,28 @@
+{
+  "frage": "Darf ich in den Bergen wandern?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Gemütliche Wanderungen ja. Höhen über 2500 Meter besser meiden. Wähl sichere Wege, mach Pausen und nimm genug zu trinken mit.",
+  "kategorie": "bewegung",
+  "stichworte": [
+    "Höhe",
+    "Berge",
+    "Spazieren",
+    "Seilbahn"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Sport in der Schwangerschaft",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/sport/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Schwangerschaft, was ist erlaubt?",
+      "url": "https://gesund.bund.de/en/schwangerschaft-erlaubt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

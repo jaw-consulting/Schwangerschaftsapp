@@ -1,0 +1,56 @@
+{
+  "ssw": 34,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Den Damm vorbereiten",
+  "lernziel": "Ich weiss, wie und wann ich mit der Dammmassage beginne.",
+  "karten": [
+    {
+      "text": "Der Damm ist die Stelle zwischen Scheide und After. Bei der Geburt dehnt er sich stark. Eine Massage kann das Gewebe weicher machen."
+    },
+    {
+      "text": "Beginnen kannst du etwa vier bis sechs Wochen vor dem Termin. Vor allem beim ersten Kind kann sie das Risiko für einen Riss senken."
+    },
+    {
+      "text": "Lass dir von deiner Hebamme zeigen, wie es geht. Nimm ein mildes Öl. Es soll nicht wehtun, und wenn du es nicht magst, lässt du es."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann kannst du mit der Dammmassage beginnen?",
+      "antworten": [
+        "In der 10. Woche",
+        "Vier bis sechs Wochen vor dem Termin",
+        "Nach der Geburt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Vorher bringt sie nichts."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Massage ist Pflicht für eine gute Geburt.",
+      "wahr": false,
+      "erklaerung": "Sie ist ein Angebot. Du entscheidest, ob sie zu dir passt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei Fragen zeigt mir die Hebamme, wie es geht.",
+      "wahr": true,
+      "erklaerung": "Frag ruhig, für sie ist das Alltag."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Auf die Geburt vorbereiten",
+      "url": "https://www.familienplanung.de/schwangerschaft/geburt/geburtsvorbereitung/wie-kann-ich-mich-auf-die-geburt-vorbereiten/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

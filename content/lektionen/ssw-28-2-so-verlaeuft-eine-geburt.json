@@ -1,0 +1,64 @@
+{
+  "ssw": 28,
+  "reihenfolge": 2,
+  "thema": "Geburtsvorbereitung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "So verläuft eine Geburt",
+  "lernziel": "Ich weiss, welche Abschnitte eine Geburt hat.",
+  "karten": [
+    {
+      "text": "Zuerst öffnet sich der Muttermund. Die Wehen kommen regelmässig, werden länger und stärker. Das ist meist der längste Abschnitt."
+    },
+    {
+      "text": "Dann schieben die Wehen dein Baby nach unten. Gegen Ende spürst du einen starken Drang zu pressen, und dein Baby kommt zur Welt."
+    },
+    {
+      "text": "Danach löst sich der Mutterkuchen. Dein Baby liegt dann oft schon auf deiner Brust."
+    },
+    {
+      "text": "Wie lange alles dauert, ist sehr verschieden. Beim ersten Kind braucht es meist mehr Zeit, manchmal über einen Tag."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was passiert zuerst?",
+      "antworten": [
+        "Der Mutterkuchen löst sich",
+        "Der Muttermund öffnet sich",
+        "Das Pressen beginnt"
+      ],
+      "richtig": 2,
+      "erklaerung": "Das Öffnen braucht am meisten Zeit und Geduld."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Mit der Geburt des Babys ist alles vorbei.",
+      "wahr": false,
+      "erklaerung": "Danach löst sich noch der Mutterkuchen. Davon merkst du oft wenig."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim ersten Kind dauert es meist länger.",
+      "wahr": true,
+      "erklaerung": "Dein Körper macht das zum ersten Mal und nimmt sich die Zeit."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "gesundheitsinformation.de: Geburt",
+      "url": "https://www.gesundheitsinformation.de/geburt.html",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "gesund.bund.de: Geburt",
+      "url": "https://gesund.bund.de/en/geburt",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

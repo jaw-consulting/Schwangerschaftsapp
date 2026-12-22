@@ -1,0 +1,61 @@
+{
+  "ssw": 30,
+  "reihenfolge": 3,
+  "thema": "Recht & Geld",
+  "zielgruppe": "schwanger",
+  "land": "CH",
+  "titel": "Die letzten Arbeitswochen",
+  "lernziel": "Ich weiss, wann mein Mutterschutz beginnt.",
+  "karten": [
+    {
+      "text": "In der Schweiz beginnt der bezahlte Mutterschaftsurlaub mit der Geburt und dauert mindestens 14 Wochen. Einen festen bezahlten Urlaub vor der Geburt gibt es nicht."
+    },
+    {
+      "text": "In den acht Wochen vor dem Termin darfst du zwischen 20 und 6 Uhr nicht mehr arbeiten. Stehst du viel, sind ab dem sechsten Monat höchstens vier Stunden am Tag erlaubt."
+    },
+    {
+      "text": "Geht es nicht mehr, sprich mit deiner Ärztin. Kläre mit dem Betrieb früh, wer dich vertritt und wie lange du wegbleibst."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Wann beginnt der bezahlte Mutterschaftsurlaub?",
+      "antworten": [
+        "Mit der Geburt",
+        "Sechs Wochen vorher",
+        "Drei Monate vorher"
+      ],
+      "richtig": 1,
+      "erklaerung": "Er dauert mindestens 14 Wochen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "In den acht Wochen vor dem Termin darf ich nachts nicht arbeiten.",
+      "wahr": true,
+      "erklaerung": "Zwischen 20 und 6 Uhr ist Arbeit dann nicht erlaubt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Um die Vertretung kümmere ich mich nach der Geburt.",
+      "wahr": false,
+      "erklaerung": "Klärt es früh, dann kannst du in Ruhe aufhören."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "SECO: Mutterschutz",
+      "url": "https://www.seco.admin.ch/de/mutterschutz",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "BSV: Urlaube für Eltern",
+      "url": "https://www.bsv.admin.ch/de/urlaube-fuer-eltern",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

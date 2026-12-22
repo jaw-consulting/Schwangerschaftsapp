@@ -1,0 +1,61 @@
+{
+  "ssw": 34,
+  "reihenfolge": 5,
+  "thema": "Gefühle & Partnerschaft",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Das Wochenbett planen",
+  "lernziel": "Ich weiss, was mir die Zeit danach leichter macht.",
+  "karten": [
+    {
+      "text": "Im Wochenbett besucht dich eine Hebamme zu Hause, am Anfang wenn nötig jeden Tag. Sie schaut nach dir, nach deinem Baby und hilft beim Stillen."
+    },
+    {
+      "text": "Hast du noch keine, such jetzt. Frag auch deine Klinik oder deinen Hebammenverband."
+    },
+    {
+      "text": "Mach dir einen einfachen Plan: Wer kauft ein? Wer kümmert sich um Haustiere oder ältere Kinder? Was darf einfach liegen bleiben?"
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "quiz",
+      "frage": "Was macht die Hebamme im Wochenbett?",
+      "antworten": [
+        "Sie putzt die Wohnung",
+        "Sie schaut nach dir und deinem Baby",
+        "Sie bringt Post"
+      ],
+      "richtig": 2,
+      "erklaerung": "Du darfst ihr jede Frage stellen."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Wochenbett darf der Haushalt liegen bleiben.",
+      "wahr": true,
+      "erklaerung": "Dein Körper braucht jetzt Ruhe."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Eine Einkaufsliste für Helfende bereitlegen",
+      "okay": true,
+      "erklaerung": "So können andere sofort mit anpacken."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Wochenbett-Betreuung durch die Hebamme",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/hebammen-nachsorge/",
+      "abgerufenAm": "2026-12-21"
+    },
+    {
+      "titel": "familienplanung.de: Das Wochenbett",
+      "url": "https://www.familienplanung.de/schwangerschaft/nach-der-geburt/das-wochenbett/",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

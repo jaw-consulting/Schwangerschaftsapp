@@ -1,0 +1,51 @@
+{
+  "ssw": 41,
+  "reihenfolge": 3,
+  "thema": "Ernährung",
+  "zielgruppe": "schwanger",
+  "land": "alle",
+  "titel": "Hausmittel: besser fragen",
+  "lernziel": "Ich weiss, was von Hausmitteln zu halten ist.",
+  "karten": [
+    {
+      "text": "Rizinusöl, Wehentee, scharfes Curry: Viele Tipps machen die Runde. Sicher belegt ist davon wenig."
+    },
+    {
+      "text": "Rizinusöl nimm nie auf eigene Faust. Es kann Wehen anregen und Durchfall machen. Wie sicher es ist, wurde noch zu wenig untersucht."
+    },
+    {
+      "text": "Spazieren, ein warmes Bad und Ruhe schaden nicht. Möchtest du etwas ausprobieren, frag zuerst deine Hebamme."
+    }
+  ],
+  "fragen": [
+    {
+      "typ": "wischen",
+      "aussage": "Rizinusöl ohne Absprache trinken",
+      "okay": false,
+      "erklaerung": "Es kann wirken, und das gehört in Begleitung. Frag immer zuerst."
+    },
+    {
+      "typ": "wischen",
+      "aussage": "Einen gemütlichen Spaziergang machen",
+      "okay": true,
+      "erklaerung": "Er tut gut, auch wenn er die Geburt nicht sicher auslöst."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Was pflanzlich ist, kann nicht schaden.",
+      "wahr": false,
+      "erklaerung": "Auch Pflanzliches wirkt. Besprich es mit deiner Hebamme."
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "IQWiG: Nicht medikamentöse Verfahren zur Geburtseinleitung",
+      "url": "https://www.iqwig.de/download/t23-01_nicht-medikamentoese-verfahren-zur-geburtseinleitung_themencheck-kompakt_v1-0.pdf",
+      "abgerufenAm": "2026-12-21"
+    }
+  ],
+  "warnzeichen": false,
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
