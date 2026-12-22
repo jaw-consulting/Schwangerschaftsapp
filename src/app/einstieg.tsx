@@ -118,7 +118,7 @@ export default function Einstieg() {
           <Text style={[text.titel, s.zentriert]} accessibilityRole="header">
             Willkommen bei {APP_NAME}
           </Text>
-          <Text style={s.mittig}>Jeden Tag ein paar Minuten Wissen, das zu deiner Schwangerschaftswoche passt.</Text>
+          <Text style={s.mittig}>Jeden Tag ein paar Minuten Wissen, das zur Schwangerschaftswoche passt.</Text>
           <Text style={[text.klein, s.zentriert]}>Du brauchst kein Konto. Deine Angaben bleiben auf diesem Gerät.</Text>
         </View>
       )}

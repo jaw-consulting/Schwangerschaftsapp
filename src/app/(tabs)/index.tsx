@@ -12,14 +12,15 @@ import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../
 import { endeEintrag, geburtTexte } from "../../logik/texte";
 import { KURS_NAME } from "../../marke";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Zwischentitel } from "../../ui/bausteine";
-import { Fruchtbild, Sproessling, Zeichen } from "../../ui/Bild";
+import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
 import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { Ruheseite } from "../../ui/Ruheseite";
-import { abstand, radius, schrift } from "../../ui/stil";
+import { abstand, schrift } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
 import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
+import { NotfallKnopf } from "../../ui/NotfallKnopf";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
 import { GeburtNachfrage, NachfrageSeite } from "../../ui/GeburtNachfrage";
 import { NachGeburt } from "../../ui/NachGeburt";
@@ -70,17 +71,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
       <SafeAreaView edges={["top", "left", "right"]} style={s.seite}>
         <View style={s.leiste}>
           <Text style={s.kurs}>{KURS_NAME}</Text>
-          {/* T-5: im Ernstfall ohne Suchen und Scrollen erreichbar. */}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Warnzeichen und Notfall"
-            onPress={() => router.push("/notfall")}
-            hitSlop={{ top: 4, bottom: 4 }}
-            style={({ pressed }) => [s.notfall, pressed && s.gedrueckt]}
-          >
-            <Zeichen name="telefon" farbe={farben.notfall} groesse={18} />
-            <Text style={s.notfallText}>Notfall</Text>
-          </Pressable>
+          <NotfallKnopf />
           <SymbolKnopf name="einstellungen" titel="Einstellungen" onPress={() => router.push("/einstellungen")} />
         </View>
         <ScrollView contentContainerStyle={s.rolle} bounces={false} overScrollMode="never">
@@ -204,8 +195,6 @@ const useStile = stile(({ farben, text }) => ({
   voll: { flex: 1 },
   leiste: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: abstand.xl, paddingRight: abstand.m, minHeight: 48 },
   gedrueckt: { opacity: 0.65 },
-  notfall: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36, paddingHorizontal: abstand.m, marginLeft: "auto", marginRight: abstand.xs, borderRadius: radius.voll, backgroundColor: farben.flaeche },
-  notfallText: { ...text.kleinBetont, color: farben.notfall },
   stand: { flexDirection: "row", alignItems: "center", gap: abstand.s },
   frage: { width: 24, height: 24, borderRadius: 12, backgroundColor: farben.flaeche, alignItems: "center", justifyContent: "center" },
   frageText: { ...text.kleinBetont, color: farben.akzent },

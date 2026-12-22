@@ -34,7 +34,8 @@ export default function LektionSeite() {
       </Seite>
     );
   }
-  if (l.ssw > woche) {
+  // Nach der Geburt sind alle Lektionen offen (S-2, dev-fragen F18.3).
+  if (l.ssw > woche && !profil.geburt) {
     return (
       <Seite kopf={<Kopf />}>
         <Absatz>Diese Lektion passt zu SSW {l.ssw} und öffnet sich, wenn du so weit bist.</Absatz>

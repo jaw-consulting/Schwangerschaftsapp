@@ -12,7 +12,7 @@ export function urkundeTitel(d: Pick<UrkundeDaten, "name" | "mehrlinge">): strin
 export function urkundeText(d: UrkundeDaten): string {
   return d.lektionen > 0
     ? `Du hast dich mit ${d.kurs} vorbereitet: ${d.lektionen} ${d.lektionen === 1 ? "Lektion" : "Lektionen"}, ${d.punkte} Punkte.`
-    : `Schön, dass du ${d.kurs} dabeihattest.`;
+    : `Schön, dass wir dich durch die ${d.kurs} begleiten durften.`;
 }
 
 /**
