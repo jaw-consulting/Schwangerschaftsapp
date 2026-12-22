@@ -61,6 +61,7 @@ describe("Wochentexte für Partner:innen", () => {
     const mitRat = wochen.filter(([, schwanger]) => rat.test(schwanger));
     expect(mitRat.map(([w]) => w)).toEqual([32, 35]);
     for (const [w, , partnertext] of mitRat) expect([w, rat.test(partnertext)]).toEqual([w, true]);
-    expect(wochen.find(([w]) => w === 35)?.[2]).toMatch(/sofort/);
+    // S-5: bei diesen Zeichen immer sofort anrufen (Q-64).
+    for (const [, schwanger, partnertext] of mitRat) for (const t of [schwanger, partnertext]) expect(t).toMatch(/ruft? sofort/);
   });
 });
