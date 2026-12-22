@@ -428,3 +428,12 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 - **Q-52 (mittel):** Regelmässige oder schmerzhafte Wehen vor SSW 37 stehen in vier Warnzeichen-Lektionen, aber weder im Leitfaden noch auf Notfallseite oder Hinweis. Wer die Notfallseite öffnet, findet das häufigste Zeichen einer Frühgeburt nicht. Empfehlung: in Leitfaden 5, S-5, Notfallseite und Hinweis aufnehmen ("regelmässige Wehen vor der 37. Woche"). Oberbauchschmerz und plötzliche Schwellungen können als Teil von "starke Kopfschmerzen, Sehstörungen" in der Lektion bleiben.
 - Die Ruheseite nennt nach dem Ende bewusst nur Blutung, starke Schmerzen und Fieber, das passt. Nach einem Tod nach der Geburt wären die Wochenbett-Zeichen aus P39-1 (Atemnot, Brustschmerz, geschwollenes Bein) ebenfalls wichtig. Das sollen Autorin und Hebamme mit F19 entscheiden.
 - Die Lektionen decken je ihr Thema ab, die Übersichtslektionen 14-5 und 20-3 enthalten alle Zeichen. P20-2 nennt die Kindsbewegungen nicht, die folgen in P24-1. Das ist vertretbar.
+
+**Nachprüfung Warnzeichen (notfall-warnzeichen a815170):** Kopfschmerzen/Sehstörungen und "Bauch vor der 37. Woche regelmässig hart" stehen auf Notfallseite und Hinweis, die Ruheseiten-Fassung ist unverändert, und ein neuer Test prüft alle Zeichen aus Leitfaden 5 (117 Tests grün). Ok, mit zwei Punkten:
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-53 | S-5 ("klarer Hinweis … mit Nummer") | Durch den längeren Text rutscht der Knopf "144 anrufen" auf 320×568 unter den Bildschirmrand (y=553–576). Wer im Notfall die Seite öffnet, sieht den Anruf-Knopf nicht ohne Scrollen. Bei 375×667 ist er sichtbar (y=481). Soll: Anruf-Knopf über oder direkt unter "Sofort Hilfe holen", die Liste darunter. | mittel |
+| Q-54 | S-5, Verständlichkeit | "vor der 37. Woche" ist doppeldeutig: Die App zählt vollendete Wochen (36+6 ist noch "vor 37+0"). Wer "die 37. Woche" als 36+0 bis 36+6 liest, ruft in dieser Woche vielleicht nicht an (Hinweis aus dem Wochenfakten-Thread, im Gegenlese-Paket markiert). Vorschlag: "vor SSW 37+0", passend zur Anzeige "SSW 36+2" auf der Wochenseite, und dieselbe Schreibweise in 20-3, 27-3 und P27-1. Entscheid mit der Hebamme. | niedrig |
+
+Die zusätzlichen Präeklampsie-Zeichen aus 20-3 (Oberbauchschmerz, plötzliche Schwellungen) gehören zur Entscheidung von Autorin und Hebamme, ob sie auf die Notfallseite kommen. Das ist bewusst noch nicht ergänzt.
