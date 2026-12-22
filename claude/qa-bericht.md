@@ -449,3 +449,5 @@ Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Kno
 - axe (hell): region 4, scrollable-region-focusable 1 (Bildlaufbereich nicht per Tastatur fokussierbar). Niedrig, gleiche Ursache wie auf den anderen Seiten mit festem Fuss; nur bei Web/Tastatur relevant.
 
 **Nachprüfung Q-53 (PR 7 bdeb877):** Ohne Profil stehen unten fest "144" (Schweiz, Österreich) und "112" (Deutschland), bei 320×568 ohne Scrollen sichtbar (y=498–552), hell und dunkel, Vorlesetexte "144 anrufen, Schweiz, Österreich" und "112 anrufen, Deutschland". 117 Tests, tsc und eslint grün, keine Konsolenfehler. **Q-53 behoben.**
+
+**Nachprüfung Patch "Darf ich …?" und Album (neu auf PR 7 bdeb877):** Patch lässt sich sauber einspielen, 119 Tests, tsc und eslint grün, keine Konsolenfehler. Offene Albumkarten werden als "SSW 13, noch nicht gesammelt" vorgelesen. **Q-51 behoben.** Suche, Kartenlinks und Verhalten nach S-1 wie in Prüfung 20.
