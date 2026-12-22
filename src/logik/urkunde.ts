@@ -23,16 +23,16 @@ export function urkundeHtml(d: UrkundeDaten): string {
   return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Urkunde</title>
 <style>
 @page { size: A4; margin: 0; }
-body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1D2E25; }
+body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #3B2D33; }
 .blatt { box-sizing: border-box; width: 210mm; height: 297mm; padding: 22mm; display: flex; }
-.aussen { flex: 1; display: flex; border: 1.5mm solid #FFC94A; border-radius: 10mm; padding: 2.5mm; }
-.rahmen { flex: 1; border: 0.4mm solid #FFC94A; border-radius: 7.5mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16mm; }
-.klein { letter-spacing: 0.3em; text-transform: uppercase; color: #586A5F; font-size: 12pt; }
+.aussen { flex: 1; display: flex; border: 1.5mm solid #F4D49C; border-radius: 10mm; padding: 2.5mm; }
+.rahmen { flex: 1; border: 0.4mm solid #F4D49C; border-radius: 7.5mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16mm; }
+.klein { letter-spacing: 0.3em; text-transform: uppercase; color: #75636A; font-size: 12pt; }
 h1 { font-size: 40pt; margin: 14mm 0 4mm; }
 .datum { font-size: 18pt; font-weight: 600; }
-.linie { width: 60%; height: 0.4mm; background: #DCE6D7; margin: 12mm 0; }
+.linie { width: 60%; height: 0.4mm; background: #EEDFDC; margin: 12mm 0; }
 .text { font-size: 14pt; }
-.fuss { margin-top: 18mm; color: #586A5F; font-size: 10pt; }
+.fuss { margin-top: 18mm; color: #75636A; font-size: 10pt; }
 </style></head><body><div class="blatt"><div class="aussen"><div class="rahmen">
 <div class="klein">Urkunde</div>
 <h1>${schutz(urkundeTitel(d))}</h1>

@@ -3,8 +3,8 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort } from "../../inhalte";
-import { kurzfrage, suchen } from "../../logik/suche";
-import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel } from "../../ui/bausteine";
+import { haeufigGefragt, kurzfrage, suchen } from "../../logik/suche";
+import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
 import { Farben } from "../../ui/farben";
 import { abstand, radius, schrift } from "../../ui/stil";
@@ -13,7 +13,7 @@ import { stile, useThema } from "../../ui/thema";
 
 /** Text und Zeichen sagen dasselbe wie die Farbe, damit die Antwort auch ohne Farbsehen klar ist. */
 const antworten = (farben: Farben): Record<Kurzantwort, { text: string; zeichen: Symbolname; farbe: string; flaeche: string }> => ({
-  ja: { text: "Ja", zeichen: "haken", farbe: farben.akzent, flaeche: farben.akzentFlaeche },
+  ja: { text: "Ja", zeichen: "haken", farbe: farben.gut, flaeche: farben.gutFlaeche },
   vorsicht: { text: "Mit Vorsicht", zeichen: "achtung", farbe: farben.entwurf, flaeche: farben.entwurfFlaeche },
   nein: { text: "Besser meiden", zeichen: "kreuz", farbe: farben.notfall, flaeche: farben.notfallFlaeche },
 });
@@ -47,11 +47,23 @@ export default function Suche() {
   const gefunden = suchen(inhalte.darfIch(), text, profil.land);
   // Eine Suche geht immer über alle Bereiche, sonst fehlt eine Antwort, die es gibt.
   const treffer = sucht || !kategorie ? gefunden : gefunden.filter((e) => e.kategorie === kategorie);
+  const haeufig = sucht || kategorie ? [] : haeufigGefragt(gefunden);
   const vonSelbstOffen = sucht && treffer.length <= SOFORT_OFFEN;
   const eingeben = (t: string) => {
     setText(t);
     setGeklappt({});
   };
+
+  // Der Vorsatz hält die Auswahl und die ganze Liste beim Aufklappen getrennt.
+  const liste = (eintraege: DarfIch[], vorsatz = "") => (
+    <View style={s.liste}>
+      {eintraege.map((e) => {
+        const k = vorsatz + e.id;
+        const offen = geklappt[k] ?? vonSelbstOffen;
+        return <Eintrag key={k} e={e} offen={offen} onPress={() => setGeklappt({ ...geklappt, [k]: !offen })} />;
+      })}
+    </View>
+  );
 
   return (
     <Seite
@@ -105,12 +117,16 @@ export default function Suche() {
           <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
         </>
       ) : (
-        <View style={s.liste}>
-          {treffer.map((e) => {
-            const offen = geklappt[e.id] ?? vonSelbstOffen;
-            return <Eintrag key={e.id} e={e} offen={offen} onPress={() => setGeklappt({ ...geklappt, [e.id]: !offen })} />;
-          })}
-        </View>
+        <>
+          {haeufig.length > 0 && (
+            <>
+              <Zwischentitel>Häufig gefragt</Zwischentitel>
+              {liste(haeufig, "haeufig-")}
+              <Zwischentitel>Alle von A bis Z</Zwischentitel>
+            </>
+          )}
+          {liste(treffer)}
+        </>
       )}
       <KeinErsatzHinweis />
     </Seite>
