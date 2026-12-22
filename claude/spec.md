@@ -121,3 +121,8 @@ Konzept: https://claude.ai/artifact/Agxw6CqXRE7StYAsFMGjtH. Noch kein Entwickler
   - Vor dem Kauf steht klar "Gilt für ein Kind". Was für das erste Kind gekauft ist, bleibt für dieses offen.
   - Damit der zweite Kauf einen Gegenwert hat, enthält er ein eigenes Profil mit passender Etappe, Album und Urkunde für das neue Kind. Die Lektionen selbst bleiben über das erste Kind lesbar. Die App sperrt sie nicht.
   - Nach einem Verlust geht ein gekauftes Paket ohne neue Zahlung auf ein späteres Kind über, weil es nicht abläuft (gleiche Logik wie P-9). Das Angebot erscheint nie von selbst nach einem Verlust und nie auf der Ruheseite (S-1).
+- **L-7 Eigene Geschichte je Kind (Entscheid Jamal 22.12.):** Jeder Kauf steht für ein Kind mit eigenem Verlauf. Die Tipps unterscheiden sich nach dem Charakter. Mädchen und Jungen unterscheiden sich nur bei Anrede und Körperpflege, eigene Erziehungspfade gibt es nicht. Einzelheiten (Vorschläge, noch nicht bestätigt, siehe Konzept):
+  - Drei freiwillige, jederzeit änderbare Beobachtungen (Umgang mit Neuem, Bewegung oder Ruhe, Gefühle laut oder leise) steuern kurze Bausteine in den Lektionen. Daraus entsteht nie ein Typ, ein Wert oder ein Vergleich.
+  - Beobachtungen bleiben auf dem Gerät, sind exportier- und löschbar und steuern kein Angebot. Warnzeichen sehen immer alle Eltern.
+  - Das Begleiter-Gefühl entsteht ohne KI: Name, Themenwahl, Rückfrage und Chronik.
+  - Erste Fassung nur in der Kuschelzeit ab dem 4. Monat, mit 16 Bausteinen. Eine Fachperson für Kinderpsychologie prüft Fragen und Bausteine.
