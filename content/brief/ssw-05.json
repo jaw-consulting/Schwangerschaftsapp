@@ -1,0 +1,14 @@
+{
+  "woche": 5,
+  "schwanger": {
+    "einling": "Welche Gefühle waren in den ersten Tagen da? Alle dürfen hier stehen.",
+    "mehrlinge": "Welche Gefühle waren in den ersten Tagen da? Alle dürfen hier stehen."
+  },
+  "partner": {
+    "einling": "Was ging dir in den ersten Tagen durch den Kopf? Alles darf hier stehen.",
+    "mehrlinge": "Was ging dir in den ersten Tagen durch den Kopf? Alles darf hier stehen."
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

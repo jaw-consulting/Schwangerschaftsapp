@@ -1,0 +1,14 @@
+{
+  "woche": 11,
+  "schwanger": {
+    "einling": "Wer ist für dich da, und woran merkst du das?",
+    "mehrlinge": "Wer ist für dich da, und woran merkst du das?"
+  },
+  "partner": {
+    "einling": "Wer hört dir zu, wenn dich etwas beschäftigt?",
+    "mehrlinge": "Wer hört dir zu, wenn dich etwas beschäftigt?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

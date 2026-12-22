@@ -5,6 +5,11 @@ import { AppState, Platform } from "react-native";
 
 /** Erzeugt das PDF auf dem Gerät und öffnet das Teilen-Menü (Drucken, Sichern, Senden). Kein Server. */
 export async function urkundeTeilen(html: string): Promise<void> {
+  return pdfTeilen(html, "Urkunde");
+}
+
+/** Allgemein: PDF auf dem Gerät erzeugen und teilen; die Datei wird danach gelöscht (Q-49). Auch für F-13. */
+export async function pdfTeilen(html: string, dialogTitel: string): Promise<void> {
   if (Platform.OS === "web") {
     await Print.printAsync({ html });
     return;
@@ -12,7 +17,7 @@ export async function urkundeTeilen(html: string): Promise<void> {
   const { uri } = await Print.printToFileAsync({ html, width: 595, height: 842 });
   try {
     if (await Sharing.isAvailableAsync()) {
-      await Sharing.shareAsync(uri, { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: "Urkunde" });
+      await Sharing.shareAsync(uri, { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: dialogTitel });
     } else {
       await Print.printAsync({ uri });
     }

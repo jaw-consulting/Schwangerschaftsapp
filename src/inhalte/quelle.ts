@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
+import { BriefFrage, DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -86,6 +86,24 @@ function pruefeWasHilft(k: WasHilft, fehler: string[]) {
   if (/\bheil(t|en|ung)\b/i.test(alles)) fehler.push(`${wo}: "kann guttun", nie "heilt"`);
 }
 
+/** F-13: je Woche genau eine Frage, alle vier Fassungen gefüllt, kurz. */
+function pruefeBrief(fragen: BriefFrage[], fehler: string[]) {
+  const wochen = new Set<number>();
+  for (const b of fragen) {
+    const wo = `Brief ${b.id}`;
+    pruefePruefstatus(b, wo, fehler);
+    if (wochen.has(b.woche)) fehler.push(`${wo}: Woche ${b.woche} doppelt`);
+    wochen.add(b.woche);
+    for (const rolle of ["schwanger", "partner"] as const) {
+      for (const art of ["einling", "mehrlinge"] as const) {
+        const t = b[rolle]?.[art];
+        if (!t?.trim()) fehler.push(`${wo}: Frage ${rolle}/${art} fehlt`);
+        else if (t.split(/\s+/).length > 30) fehler.push(`${wo}: Frage ${rolle}/${art} hat mehr als 30 Wörter`);
+      }
+    }
+  }
+}
+
 function pruefeEntwicklung(stufen: Entwicklungsstufe[], fehler: string[]) {
   for (const e of stufen) {
     const wo = `Entwicklung ${e.id}`;
@@ -163,6 +181,7 @@ export function inhaltsfehler(q: Inhaltsquelle): string[] {
   }
   for (const d of q.darfIch()) pruefeDarfIch(d, fehler);
   for (const k of q.wasHilft()) pruefeWasHilft(k, fehler);
+  pruefeBrief(q.brief(), fehler);
   pruefeEntwicklung(q.entwicklung(), fehler);
   pruefeFakten(q.fakten(), fehler);
   return fehler;
@@ -179,6 +198,7 @@ export const dateiQuelle: Inhaltsquelle = {
   lektionen: () => gebuendelt.lektionen as Lektion[],
   darfIch: () => gebuendelt.darfIch as DarfIch[],
   wasHilft: () => gebuendelt.wasHilft as WasHilft[],
+  brief: () => gebuendelt.brief as BriefFrage[],
   entwicklung: () => gebuendelt.entwicklung as Entwicklungsstufe[],
   fakten: () => gebuendelt.fakten as Wochenfakten[],
 };
@@ -243,4 +263,13 @@ export function wochentext(inhalt: Wocheninhalt, rolle: Zielgruppe): string {
 
 export function wasHilftKarte(quelle: Inhaltsquelle, id: string): WasHilft | undefined {
   return quelle.wasHilft().find((k) => k.id === id);
+}
+
+/** Frage der Woche für den Brief ans Baby, passend zu Rolle und Mehrlingen. Ausserhalb SSW 4 bis 42: keine. */
+export function briefFrage(quelle: Inhaltsquelle, woche: number): BriefFrage | undefined {
+  return quelle.brief().find((b) => b.woche === woche);
+}
+
+export function briefFrageText(b: BriefFrage, rolle: Zielgruppe, mehrlinge: boolean): string {
+  return b[rolle][mehrlinge ? "mehrlinge" : "einling"];
 }

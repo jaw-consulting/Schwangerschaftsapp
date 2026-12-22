@@ -1,6 +1,7 @@
 import { Kalenderdatum, ausIso, alsIso } from "../logik/datum";
 import { Geburt, nameBereinigen } from "../logik/geburt";
 import { LAENDER, Land } from "../inhalte/typen";
+import { alleBriefeLoeschen } from "./briefe";
 
 export type Rolle = "schwanger" | "partner";
 
@@ -118,4 +119,6 @@ export async function allesLoeschen(
   await fortschrittSpeicher.loeschen(FORTSCHRITT_SCHLUESSEL);
   await profilSpeicher.loeschen(ERINNERUNG_SCHLUESSEL);
   await profilSpeicher.loeschen(PROFIL_SCHLUESSEL);
+  // F-13: Briefe ans Baby gehören zu den Daten der Person und gehen mit (vorher Hinweis in der App).
+  await alleBriefeLoeschen(profilSpeicher);
 }

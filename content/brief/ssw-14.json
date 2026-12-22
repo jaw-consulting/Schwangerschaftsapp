@@ -1,0 +1,14 @@
+{
+  "woche": 14,
+  "schwanger": {
+    "einling": "Was hast du als Kind am liebsten gemacht?",
+    "mehrlinge": "Was hast du als Kind am liebsten gemacht?"
+  },
+  "partner": {
+    "einling": "Was hast du als Kind am liebsten gespielt?",
+    "mehrlinge": "Was hast du als Kind am liebsten gespielt?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

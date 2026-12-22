@@ -8,6 +8,7 @@ import { schrift } from "./stil";
 import { verlustTexte } from "../logik/texte";
 import { NotfallHinweis } from "./NotfallHinweis";
 import { useDatenExport } from "./datenExport";
+import { useBriefPdf } from "./briefPdf";
 import { APP_NAME } from "../marke";
 import { stile } from "./thema";
 
@@ -17,8 +18,12 @@ import { stile } from "./thema";
  */
 export function Ruheseite() {
   const s = useStile();
-  const { profil, datenLoeschen, endeZuruecknehmen } = useProfil();
+  const { profil, datenLoeschen, endeZuruecknehmen, briefe } = useProfil();
   const [versehen, setVersehen] = useState(false);
+  const [eintraegeOffen, setEintraegeOffen] = useState(false);
+  const briefPdf = useBriefPdf();
+  // F-13 / T-17: Wer löscht oder neu beginnt, erfährt vorher, dass auch die Briefe gehen.
+  const briefHinweis = briefe.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : "";
   const router = useRouter();
   const exportieren = useDatenExport();
   if (!profil) return null;
@@ -69,18 +74,32 @@ export function Ruheseite() {
         <Knopf
           titel="Neue Schwangerschaft beginnen"
           art="neben"
-          onPress={() => loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.`)}
+          onPress={() => loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.${briefHinweis}`)}
         />
         {exportieren && <Knopf titel="Daten exportieren" art="neben" onPress={exportieren} />}
         <Knopf
           titel="Alle Daten löschen"
           art="gefahr"
-          onPress={() => loeschen("Alle Daten löschen?", "Alle Angaben und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.")}
+          onPress={() => loeschen("Alle Daten löschen?", `Alle Angaben und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.${briefHinweis}`)}
         />
         <Link href="/datenschutz" style={s.link}>
           Datenschutz
         </Link>
       </View>
+
+      {/* F-13 / F20.2: unten und unauffällig; "Ansehen" und "Als PDF sichern" erst nach dem Antippen. */}
+      {briefe.length > 0 &&
+        (eintraegeOffen ? (
+          <View style={s.wahl}>
+            <Text style={s.wahlTitel}>Deine Einträge sind noch da</Text>
+            <Knopf titel="Ansehen" art="neben" onPress={() => router.push("/brief")} />
+            {briefPdf && <Knopf titel="Als PDF sichern" art="neben" onPress={briefPdf} />}
+          </View>
+        ) : (
+          <Text style={s.leise} accessibilityRole="button" onPress={() => setEintraegeOffen(true)}>
+            Deine Einträge sind noch da
+          </Text>
+        ))}
 
       {/* Testkunden T-16: leiser Weg zurück, wenn das Ende aus Versehen bestätigt wurde. Keine Aufforderung. Text: Entwurf. */}
       {versehen ? (

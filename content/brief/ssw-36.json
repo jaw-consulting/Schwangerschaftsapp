@@ -1,0 +1,14 @@
+{
+  "woche": 36,
+  "schwanger": {
+    "einling": "Was ist dir im Umgang miteinander besonders wichtig?",
+    "mehrlinge": "Was ist dir im Umgang miteinander besonders wichtig?"
+  },
+  "partner": {
+    "einling": "Was für ein Mensch möchtest du für dein Baby sein?",
+    "mehrlinge": "Was für ein Mensch möchtest du für deine Babys sein?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,14 @@
+{
+  "woche": 20,
+  "schwanger": {
+    "einling": "Was hat dich in der ersten Hälfte der Schwangerschaft am meisten überrascht?",
+    "mehrlinge": "Was hat dich in der ersten Hälfte der Schwangerschaft am meisten überrascht?"
+  },
+  "partner": {
+    "einling": "Was hat dich in den letzten Monaten am meisten überrascht?",
+    "mehrlinge": "Was hat dich in den letzten Monaten am meisten überrascht?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

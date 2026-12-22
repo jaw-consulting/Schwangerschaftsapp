@@ -1,0 +1,14 @@
+{
+  "woche": 25,
+  "schwanger": {
+    "einling": "Welche Stimmen sind um dich herum? Wer redet, lacht oder singt am meisten?",
+    "mehrlinge": "Welche Stimmen sind um dich herum? Wer redet, lacht oder singt am meisten?"
+  },
+  "partner": {
+    "einling": "Was erzählst du dem Bauch, wenn niemand zuhört? Oder was würdest du gern sagen?",
+    "mehrlinge": "Was erzählst du dem Bauch, wenn niemand zuhört? Oder was würdest du gern sagen?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

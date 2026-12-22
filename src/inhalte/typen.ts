@@ -100,6 +100,14 @@ export type WasHilft = Pruefstatus & {
   land: Land | "alle";
 };
 
+/** F-13 "Brief ans Baby": eine freiwillige Frage pro Woche, je Rolle und für Einlinge oder Mehrlinge. */
+export type BriefFrage = Pruefstatus & {
+  id: string;
+  woche: number;
+  schwanger: { einling: string; mehrlinge: string };
+  partner: { einling: string; mehrlinge: string };
+};
+
 /** Aussehen des Babys in einem Abschnitt der Schwangerschaft (F-02). Das Bild dazu zeichnet ui/bilder/baby.ts. */
 export type Entwicklungsstufe = Pruefstatus & {
   id: string;
@@ -124,6 +132,7 @@ export interface Inhaltsquelle {
   lektionen(): Lektion[];
   darfIch(): DarfIch[];
   wasHilft(): WasHilft[];
+  brief(): BriefFrage[];
   entwicklung(): Entwicklungsstufe[];
   fakten(): Wochenfakten[];
 }

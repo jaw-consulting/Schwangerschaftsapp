@@ -1,0 +1,14 @@
+{
+  "woche": 15,
+  "schwanger": {
+    "einling": "Von welchem Menschen aus deiner Familie möchtest du deinem Baby erzählen?",
+    "mehrlinge": "Von welchem Menschen aus deiner Familie möchtest du deinen Babys erzählen?"
+  },
+  "partner": {
+    "einling": "Welche Geschichte aus deiner Familie erzählst du am liebsten?",
+    "mehrlinge": "Welche Geschichte aus deiner Familie erzählst du am liebsten?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

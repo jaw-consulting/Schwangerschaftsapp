@@ -1,0 +1,14 @@
+{
+  "woche": 31,
+  "schwanger": {
+    "einling": "Was hat jemand für dich getan, das dir gutgetan hat?",
+    "mehrlinge": "Was hat jemand für dich getan, das dir gutgetan hat?"
+  },
+  "partner": {
+    "einling": "Was hast du in dieser Zeit für jemanden getan, das sich gut angefühlt hat?",
+    "mehrlinge": "Was hast du in dieser Zeit für jemanden getan, das sich gut angefühlt hat?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

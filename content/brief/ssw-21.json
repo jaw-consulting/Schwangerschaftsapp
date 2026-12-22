@@ -1,0 +1,14 @@
+{
+  "woche": 21,
+  "schwanger": {
+    "einling": "Wie würdest du deinem Baby erklären, wo du wohnst?",
+    "mehrlinge": "Wie würdest du deinen Babys erklären, wo du wohnst?"
+  },
+  "partner": {
+    "einling": "Was siehst du, wenn du aus deinem Fenster schaust? Beschreib es deinem Baby.",
+    "mehrlinge": "Was siehst du, wenn du aus deinem Fenster schaust? Beschreib es deinen Babys."
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

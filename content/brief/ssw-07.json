@@ -1,0 +1,14 @@
+{
+  "woche": 7,
+  "schwanger": {
+    "einling": "Was hat dir an einem müden Tag gutgetan?",
+    "mehrlinge": "Was hat dir an einem müden Tag gutgetan?"
+  },
+  "partner": {
+    "einling": "Was hat dir an einem anstrengenden Tag gutgetan?",
+    "mehrlinge": "Was hat dir an einem anstrengenden Tag gutgetan?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

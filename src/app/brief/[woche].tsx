@@ -1,0 +1,101 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
+import { Alert, Text, TextInput, View } from "react-native";
+import { useProfil } from "../../daten/ProfilKontext";
+import { briefFrage, briefFrageText, inhalte } from "../../inhalte";
+import { BRIEF_MAX } from "../../logik/brief";
+import { alsText, heute } from "../../logik/datum";
+import { Absatz, Knopf, Seite, Titel } from "../../ui/bausteine";
+import { radius, schrift } from "../../ui/stil";
+import { stile, useThema } from "../../ui/thema";
+import { ZumEinstieg } from "../../ui/umleitung";
+
+/** F-13: eine Wochenfrage beantworten oder den Eintrag lesen. Nach einem Verlust nur lesen. */
+export default function BriefWoche() {
+  const s = useStile();
+  const { farben } = useThema();
+  const router = useRouter();
+  const { woche } = useLocalSearchParams<{ woche: string }>();
+  const { profil, briefe, briefSchreiben } = useProfil();
+  const w = Number(woche);
+  const eintrag = briefe.find((b) => b.woche === w);
+  const [text, setText] = useState(eintrag?.text ?? "");
+  const [loeschenFragen, setLoeschenFragen] = useState(false);
+  if (!profil) return <ZumEinstieg />;
+  const vorlage = briefFrage(inhalte, w);
+  const frage = eintrag?.frage ?? (vorlage ? briefFrageText(vorlage, profil.rolle, profil.mehrlinge) : null);
+  const zurueck = () => (router.canGoBack() ? router.back() : router.replace("/brief"));
+  if (!frage) return <Seite><Absatz>Für diese Woche gibt es keine Frage.</Absatz></Seite>;
+
+  const speichern = async (neu: string) => {
+    try {
+      await briefSchreiben(w, frage, neu);
+      zurueck();
+    } catch {
+      Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal.");
+    }
+  };
+
+  // S-1 / F20.2: nach einem Verlust nur lesen.
+  if (profil.beendetAm) {
+    return (
+      <Seite>
+        <Text style={s.woche}>SSW {w}</Text>
+        <Titel>{frage}</Titel>
+        {eintrag && <Absatz>{eintrag.text}</Absatz>}
+      </Seite>
+    );
+  }
+
+  return (
+    <Seite>
+      <Text style={s.woche}>SSW {w}</Text>
+      <Titel>{frage}</Titel>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        multiline
+        maxLength={BRIEF_MAX}
+        placeholder="Schreib, was dir einfällt."
+        placeholderTextColor={farben.textLeise}
+        accessibilityLabel={`Antwort auf: ${frage}`}
+        style={s.feld}
+        textAlignVertical="top"
+      />
+      <Text style={s.leise}>
+        {text.length} von {BRIEF_MAX} Zeichen · nur auf diesem Gerät
+        {eintrag ? ` · zuletzt am ${alsText(heute(new Date(eintrag.am)))}` : ""}
+      </Text>
+      <Knopf titel="Speichern" onPress={() => speichern(text)} deaktiviert={!text.trim() && !eintrag} />
+      {eintrag &&
+        (loeschenFragen ? (
+          <View style={s.frageBox}>
+            <Absatz>Diesen Eintrag löschen? Das lässt sich nicht rückgängig machen.</Absatz>
+            <Knopf titel="Ja, löschen" art="gefahr" onPress={() => speichern("")} />
+            <Knopf titel="Abbrechen" art="neben" onPress={() => setLoeschenFragen(false)} />
+          </View>
+        ) : (
+          <Knopf titel="Eintrag löschen" art="neben" onPress={() => setLoeschenFragen(true)} />
+        ))}
+    </Seite>
+  );
+}
+
+const useStile = stile(({ farben, text }) => ({
+  woche: text.kleinBetont,
+  feld: {
+    minHeight: 180,
+    borderWidth: 2,
+    borderColor: farben.rahmen,
+    borderRadius: radius.m,
+    borderCurve: "continuous",
+    padding: 14,
+    fontFamily: schrift.text,
+    fontSize: 17,
+    lineHeight: 25,
+    color: farben.text,
+    backgroundColor: farben.flaeche,
+  },
+  leise: text.klein,
+  frageBox: { gap: 10 },
+}));

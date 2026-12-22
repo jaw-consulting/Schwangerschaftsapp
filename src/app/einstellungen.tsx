@@ -17,7 +17,7 @@ import { stile, useThema } from "../ui/thema";
 export default function Einstellungen() {
   const { farben } = useThema();
   const s = useStile();
-  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern } = useProfil();
+  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern, briefe } = useProfil();
   const exportieren = useDatenExport();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
@@ -30,7 +30,9 @@ export default function Einstellungen() {
   const loeschenFragen = () =>
     Alert.alert(
       "Alle Daten löschen?",
-      "Land, Rolle, Geburtstermin, Erinnerungen und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",
+      `Land, Rolle, Geburtstermin, Erinnerungen und dein Lernfortschritt werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.${
+        briefe.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : ""
+      }`,
       [
         { text: "Abbrechen", style: "cancel" },
         {

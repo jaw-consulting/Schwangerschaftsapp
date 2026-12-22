@@ -1,0 +1,14 @@
+{
+  "woche": 8,
+  "schwanger": {
+    "einling": "Was hat sich in deinem Alltag schon verändert, auch wenn es niemand sieht?",
+    "mehrlinge": "Was hat sich in deinem Alltag schon verändert, auch wenn es niemand sieht?"
+  },
+  "partner": {
+    "einling": "Was machst du anders, seit du davon weisst?",
+    "mehrlinge": "Was machst du anders, seit du davon weisst?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

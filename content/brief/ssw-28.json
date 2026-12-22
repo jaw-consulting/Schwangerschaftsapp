@@ -1,0 +1,14 @@
+{
+  "woche": 28,
+  "schwanger": {
+    "einling": "Was hat sich zwischen dir und den Menschen, die dir nahestehen, verändert?",
+    "mehrlinge": "Was hat sich zwischen dir und den Menschen, die dir nahestehen, verändert?"
+  },
+  "partner": {
+    "einling": "Was hat sich zwischen euch Erwachsenen verändert, seit ihr davon wisst?",
+    "mehrlinge": "Was hat sich zwischen euch Erwachsenen verändert, seit ihr davon wisst?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

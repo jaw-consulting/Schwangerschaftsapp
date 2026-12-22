@@ -1,0 +1,14 @@
+{
+  "woche": 34,
+  "schwanger": {
+    "einling": "Welchen Platz in deiner Wohnung magst du am liebsten, und warum?",
+    "mehrlinge": "Welchen Platz in deiner Wohnung magst du am liebsten, und warum?"
+  },
+  "partner": {
+    "einling": "Welchen Platz bei dir zu Hause magst du am liebsten, und warum?",
+    "mehrlinge": "Welchen Platz bei dir zu Hause magst du am liebsten, und warum?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

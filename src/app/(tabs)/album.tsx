@@ -4,7 +4,7 @@ import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wocheninhalt } from "../../inhalte";
 import { ABZEICHEN, AbzeichenId, albumWochen, punkte } from "../../logik/fortschritt";
 import { einstiegswoche } from "../../logik/schwangerschaft";
-import { Absatz, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
+import { Absatz, Karte, Listenzeile, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { abstand, radius, schrift } from "../../ui/stil";
@@ -18,7 +18,7 @@ export default function Album() {
   const { farben } = useThema();
   const s = useStile();
   const router = useRouter();
-  const { profil, fortschritt } = useProfil();
+  const { profil, fortschritt, briefe } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
   const wochen = albumWochen(einstiegswoche(profil.termin, profil.einwilligungAm), fortschritt.karten, ERSTE_WOCHE, LETZTE_WOCHE);
@@ -48,6 +48,15 @@ export default function Album() {
           ))}
         </View>
       )}
+
+      {/* F-13: Die Briefe ans Baby fliessen ins Album. */}
+      <Zwischentitel>Brief ans Baby</Zwischentitel>
+      <Karte>
+        <Listenzeile
+          titel={briefe.length === 0 ? "Noch kein Eintrag" : briefe.length === 1 ? "1 Eintrag" : `${briefe.length} Einträge`}
+          onPress={() => router.push("/brief")}
+        />
+      </Karte>
 
       <Zwischentitel>Wachstumskarten</Zwischentitel>
       <Absatz leise>Für jedes fertige Wochenpaket kommt die Karte der Woche in dein Album.</Absatz>

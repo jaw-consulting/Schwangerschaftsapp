@@ -1,0 +1,14 @@
+{
+  "woche": 6,
+  "schwanger": {
+    "einling": "Wem hast du zuerst davon erzählt? Oder hast du es für dich behalten?",
+    "mehrlinge": "Wem hast du zuerst davon erzählt? Oder hast du es für dich behalten?"
+  },
+  "partner": {
+    "einling": "Mit wem hast du zuerst darüber gesprochen? Oder hast du es für dich behalten?",
+    "mehrlinge": "Mit wem hast du zuerst darüber gesprochen? Oder hast du es für dich behalten?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

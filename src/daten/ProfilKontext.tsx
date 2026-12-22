@@ -5,6 +5,8 @@ import { Kalenderdatum, heute } from "../logik/datum";
 import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import { einstiegswoche } from "../logik/schwangerschaft";
+import { BriefEintrag, briefBereinigen } from "../logik/brief";
+import { briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
   AbzeichenId,
   Ereignisse,
@@ -51,6 +53,10 @@ type ProfilWert = {
   lektionAbschliessen(l: Lektion, paket: Lektion[]): Promise<Ereignisse>;
   meilensteine(woche: number): Promise<AbzeichenId[]>;
   meilensteineGesehen(): void;
+  /** F-13: Briefe ans Baby, nur auf diesem Gerät. */
+  briefe: BriefEintrag[];
+  /** Leerer Text löscht den Eintrag der Woche. */
+  briefSchreiben(woche: number, frage: string, text: string): Promise<void>;
 };
 
 const Kontext = createContext<ProfilWert | null>(null);
@@ -63,6 +69,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [profil, setProfil] = useState<Profil | null>(null);
   const [fortschritt, setFortschritt] = useState<Fortschritt>(LEER);
   const [erinnerung, setErinnerung] = useState<Erinnerung>(ERINNERUNG_AUS);
+  const [briefe, setBriefe] = useState<BriefEintrag[]>([]);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
@@ -73,11 +80,13 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           profilLaden(geraeteSpeicher),
           fortschrittSpeicher.lesen(FORTSCHRITT_SCHLUESSEL).then(deserialisiereFortschritt),
           geraeteSpeicher.lesen(ERINNERUNG_SCHLUESSEL).then(deserialisiereErinnerung),
+          briefeLaden(geraeteSpeicher).catch(() => [] as BriefEintrag[]),
         ]),
       )
-      .then(([p, f, e]) => {
+      .then(([p, f, e, b]) => {
         setProfil(p);
         setErinnerung(e);
+        setBriefe(b);
         aktuell.current = f;
         setFortschritt(f);
       })
@@ -188,6 +197,18 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setProfil(neu);
   }, [profil]);
 
+  const briefSchreiben = useCallback(async (woche: number, frage: string, text: string) => {
+    const sauber = briefBereinigen(text);
+    if (!sauber) {
+      await briefLoeschen(geraeteSpeicher, woche);
+      setBriefe((alt) => alt.filter((b) => b.woche !== woche));
+      return;
+    }
+    const eintrag: BriefEintrag = { woche, frage, text: sauber, am: jetzt() };
+    await briefSpeichern(geraeteSpeicher, eintrag);
+    setBriefe((alt) => [...alt.filter((b) => b.woche !== woche), eintrag]);
+  }, []);
+
   const endeZuruecknehmen = useCallback(async () => {
     if (!profil?.beendetAm) return;
     const neu = { ...profil, beendetAm: null };
@@ -200,6 +221,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await benachrichtigungen.allesAbsagen().catch(() => {});
     await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
     setErinnerung(ERINNERUNG_AUS);
+    setBriefe([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -235,8 +257,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen],
+    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben }),
+    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

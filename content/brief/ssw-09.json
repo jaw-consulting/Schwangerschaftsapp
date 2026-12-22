@@ -1,0 +1,14 @@
+{
+  "woche": 9,
+  "schwanger": {
+    "einling": "Welches Lied, welcher Ort oder welcher Duft gehört für dich zu dieser Zeit?",
+    "mehrlinge": "Welches Lied, welcher Ort oder welcher Duft gehört für dich zu dieser Zeit?"
+  },
+  "partner": {
+    "einling": "Welches Lied oder welcher Ort gehört für dich zu dieser Zeit?",
+    "mehrlinge": "Welches Lied oder welcher Ort gehört für dich zu dieser Zeit?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
