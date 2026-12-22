@@ -464,3 +464,5 @@ Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Kno
 | Q-56 | Leitfaden 2 (sachlich richtig) | 30-3 CH K2/F2: "ab dem achten Monat nachts nicht arbeiten". Das Arbeitsgesetz (Art. 35a Abs. 4 ArG) sagt "in den acht Wochen vor der Niederkunft". Darf-ich AT Impfen: "Lebendimpfstoffe … sind nicht erlaubt", besser "werden in der Schwangerschaft nicht gegeben". | niedrig |
 
 Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage für die Ruheseite nach einem Tod nach der Geburt (siehe Prüfung 22). 42-2 ist geschrieben, aber nach F18 ab 42+0 nicht erreichbar.
+
+**Nachprüfung Q-55/Q-56 (PR 6 c998ef6):** 34-3, 37-2, 37-3 und 40-2 verweisen jetzt auf «Warnzeichen & Notfall», statt Warnzeichen selbst zu nennen. Ihre Fragen betreffen nur Harmloses. 35-1 ist eine Warnzeichen-Lektion ohne Quiz und nennt den Notruf. 30-3 CH sagt "in den acht Wochen vor dem Termin", die vier Impf-Einträge sagen "werden jetzt nicht gegeben". 89 Tests grün. **Q-55 und Q-56 behoben.**
