@@ -34,7 +34,7 @@ export default function Briefe() {
     <Seite>
       <Titel>{ruhe ? "Deine Einträge" : "Brief ans Baby"}</Titel>
       {!ruhe && <Absatz>Jede Woche eine Frage an dich. Antworten ist freiwillig, auch ein Satz genügt.</Absatz>}
-      <Absatz leise>Was du hier schreibst, bleibt nur auf diesem Gerät. Niemand sonst kann es lesen.</Absatz>
+      <Absatz leise>Was du hier schreibst, bleibt nur auf diesem Gerät.</Absatz>
       {!ruhe && <EntwurfHinweis text="Entwurf: Die Fragen sind noch nicht gegengelesen" />}
 
       <View style={s.liste}>

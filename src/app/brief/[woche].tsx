@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, inhalte } from "../../inhalte";
@@ -21,15 +21,32 @@ export default function BriefWoche() {
   const eintrag = briefe.find((b) => b.woche === w);
   const [text, setText] = useState(eintrag?.text ?? "");
   const [loeschenFragen, setLoeschenFragen] = useState(false);
-  if (!profil) return <ZumEinstieg />;
+  const erledigt = useRef(false);
   const vorlage = briefFrage(inhalte, w);
-  const frage = eintrag?.frage ?? (vorlage ? briefFrageText(vorlage, profil.rolle, profil.mehrlinge) : null);
+  const frage = eintrag?.frage ?? (vorlage && profil ? briefFrageText(vorlage, profil.rolle, profil.mehrlinge) : null);
+  const offen = !!profil && !profil.beendetAm && !!frage && text.trim() !== "" && text !== (eintrag?.text ?? "");
+
+  // Wer mit dem Pfeil oder der Zurück-Geste geht, verliert nichts: Ungespeichertes wird beim Verlassen still gesichert.
+  const stand = useRef({ offen, frage, text, briefSchreiben });
+  useEffect(() => {
+    stand.current = { offen, frage, text, briefSchreiben };
+  });
+  useEffect(
+    () => () => {
+      const z = stand.current;
+      if (z.offen && z.frage && !erledigt.current) z.briefSchreiben(w, z.frage, z.text).catch(() => {});
+    },
+    [w],
+  );
+
+  if (!profil) return <ZumEinstieg />;
   const zurueck = () => (router.canGoBack() ? router.back() : router.replace("/brief"));
   if (!frage) return <Seite><Absatz>Für diese Woche gibt es keine Frage.</Absatz></Seite>;
 
   const speichern = async (neu: string) => {
     try {
       await briefSchreiben(w, frage, neu);
+      erledigt.current = true;
       zurueck();
     } catch {
       Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal.");

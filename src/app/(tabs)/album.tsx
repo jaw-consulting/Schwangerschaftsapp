@@ -4,8 +4,8 @@ import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wocheninhalt } from "../../inhalte";
 import { ABZEICHEN, AbzeichenId, albumWochen, punkte } from "../../logik/fortschritt";
 import { einstiegswoche } from "../../logik/schwangerschaft";
-import { Absatz, Karte, Listenzeile, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
-import { Fruchtbild, Sproessling } from "../../ui/Bild";
+import { Absatz, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
+import { Fruchtbild, Sproessling, Zeichen } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { abstand, radius, schrift } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
@@ -15,7 +15,7 @@ const STUFE: Record<AbzeichenId, 1 | 2 | 3> = { "erste-lektion": 1, "erstes-woch
 
 /** F-11 Wachstumskarten-Album und F-08 Abzeichen. Offene Karten neutral, nie "verpasst". Start bei der Einstiegswoche. */
 export default function Album() {
-  const { farben } = useThema();
+  const { farben, text } = useThema();
   const s = useStile();
   const router = useRouter();
   const { profil, fortschritt, briefe } = useProfil();
@@ -50,13 +50,13 @@ export default function Album() {
       )}
 
       {/* F-13: Die Briefe ans Baby fliessen ins Album. */}
-      <Zwischentitel>Brief ans Baby</Zwischentitel>
-      <Karte>
-        <Listenzeile
-          titel={briefe.length === 0 ? "Noch kein Eintrag" : briefe.length === 1 ? "1 Eintrag" : `${briefe.length} Einträge`}
-          onPress={() => router.push("/brief")}
-        />
-      </Karte>
+      <Pressable accessibilityRole="button" onPress={() => router.push("/brief")} style={({ pressed }) => [s.brief, pressed && s.gedrueckt]}>
+        <View style={s.briefText}>
+          <Text style={text.betont}>Brief ans Baby</Text>
+          <Text style={text.klein}>{briefe.length === 0 ? "Jede Woche eine Frage, wenn du magst" : briefe.length === 1 ? "1 Eintrag" : `${briefe.length} Einträge`}</Text>
+        </View>
+        <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
+      </Pressable>
 
       <Zwischentitel>Wachstumskarten</Zwischentitel>
       <Absatz leise>Für jedes fertige Wochenpaket kommt die Karte der Woche in dein Album.</Absatz>
@@ -97,6 +97,8 @@ export default function Album() {
 const useStile = stile(({ farben, text }) => ({
   kopf: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: abstand.xl, minHeight: 60 },
   punkte: { fontFamily: schrift.titel, fontSize: 16, lineHeight: 21, color: farben.tinte, backgroundColor: farben.sonne, borderRadius: radius.m, overflow: "hidden", paddingVertical: 6, paddingHorizontal: 13 },
+  brief: { flexDirection: "row", alignItems: "center", gap: abstand.m, backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.l, paddingHorizontal: abstand.xl },
+  briefText: { flex: 1, minWidth: 0, gap: 2 },
   raster: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   karte: { width: "31%", minHeight: 142, flexGrow: 1, borderRadius: 20, borderCurve: "continuous", padding: 10, justifyContent: "center", alignItems: "center", gap: 2 },
   offen: { backgroundColor: farben.leer },
