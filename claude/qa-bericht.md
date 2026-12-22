@@ -437,3 +437,13 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 | Q-54 | S-5, Verständlichkeit | "vor der 37. Woche" ist doppeldeutig: Die App zählt vollendete Wochen (36+6 ist noch "vor 37+0"). Wer "die 37. Woche" als 36+0 bis 36+6 liest, ruft in dieser Woche vielleicht nicht an (Hinweis aus dem Wochenfakten-Thread, im Gegenlese-Paket markiert). Vorschlag: "vor SSW 37+0", passend zur Anzeige "SSW 36+2" auf der Wochenseite, und dieselbe Schreibweise in 20-3, 27-3 und P27-1. Entscheid mit der Hebamme. | niedrig |
 
 Die zusätzlichen Präeklampsie-Zeichen aus 20-3 (Oberbauchschmerz, plötzliche Schwellungen) gehören zur Entscheidung von Autorin und Hebamme, ob sie auf die Notfallseite kommen. Das ist bewusst noch nicht ergänzt.
+
+## Prüfung 23: PR 7 auf 7ecbc22 (Unterschied zu f9a87f1), 22.12.2026
+
+Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Knopf unten fest, wenn das Land bekannt ist. 117 Tests, tsc und eslint grün, keine Konsolenfehler, hell und dunkel im Browser bei 320×568 angesehen.
+
+- Liste (Notfallseite) und Satz (Hinweis) nennen dieselben sieben Zeichen wie Leitfaden 5 und S-5. Der Test warnzeichen.test.ts sichert das für beide Dateien.
+- Mit Profil: "144 anrufen" ist bei 320×568 ohne Scrollen sichtbar (y=514–537). **Q-53 für diesen Fall behoben.**
+- **Q-53 bleibt offen für den Fall ohne Profil** (mittel): Der Einstieg verlinkt "Warnzeichen & Notfall" (einstieg.tsx:99). Ohne Land stehen alle drei Länder unter der Liste, der erste Anruf-Knopf liegt bei y=647, also unter dem Bildschirmrand. Wer vor dem Einrichten in Not ist, sieht keinen Knopf. Vorschlag: auch ohne Land einen festen Fuss mit zwei kompakten Knöpfen "144 anrufen (CH, AT)" und "112 anrufen (DE, EU)", die Länderdetails darunter.
+- Q-54 ("vor der 37. Woche") bleibt bewusst wie in den Lektionen; Frage an die Hebamme steht im Gegenlese-Paket.
+- axe (hell): region 4, scrollable-region-focusable 1 (Bildlaufbereich nicht per Tastatur fokussierbar). Niedrig, gleiche Ursache wie auf den anderen Seiten mit festem Fuss; nur bei Web/Tastatur relevant.
