@@ -107,3 +107,12 @@ Zielwerte werden nach dem ersten Nutzertest festgelegt.
 - **E-5 Umsatz:** Kauf-Quote nach den Gratis-Wochen; Folgekurs-Quote nach der Geburt.
 - **E-6 Vertrauen:** Bewertungen im Store, Löschquote.
 - **E-7 Validierung:** Jamal und Team testen selbst (Entscheid 05.12.). Vorschlag CPO (offen): zusätzlich geschlossene Beta mit wenigen Schwangeren vor dem öffentlichen Start.
+
+## 10. Folge-Level nach Kugelzeit — Reihenfolge und Verkauf bestätigt (22.12.2026), Inhalt offen
+Konzept: https://claude.ai/artifact/Agxw6CqXRE7StYAsFMGjtH. Noch kein Entwickler-Auftrag. Kauf und geprüfte Texte für Kugelzeit gehen vor.
+- **L-1 Reihenfolge (bestätigt 22.12.):** Drei Zusatzpakete nach Alter: zuerst das Babyjahr (0 bis 12 Monate), dann Kleinkind (1 bis 3 Jahre), dann Kind (3 Jahre bis Schulstart).
+- **L-2 Verkauf (bestätigt 22.12.):** Je Level 29 CHF bzw. 29 €, einmal bezahlt, läuft nicht ab. Wer schon einen Sprössling-Kurs gekauft hat, zahlt 20. Legt die offene Rabatthöhe aus P-3 und Punkt 24 der offenen Punkte fest. Der Jahrespass für Kugelzeit bleibt bei 12 Monaten.
+- **L-3 Themenkurse (Vorschlag, offen):** Die Kurse aus P-3 (Wochenbett/Rückbildung, Erziehung, Ernährung) werden Themen innerhalb der Level.
+- **L-4 Namen (Vorschlag, offen):** Kuschelzeit, Wackelzeit, Warumzeit. Markenprüfung fehlt.
+- **L-5 Themen, Aufbau, Gratis-Teil und Sonderfälle (Vorschlag, offen):** siehe Konzept. S-1 gilt in jedem Level: nach einem Verlust nie ein Angebot.
+- **L-6 Zweites Kind (offen):** Jamal (22.12.): 40 % Vergünstigung beim zweiten Kind auf jeden Kurs, den jemand schon hatte. Bei den Leveln passt das noch nicht zu L-2, weil ein gekauftes Level nicht abläuft. Zu klären: Gilt ein Level für alle Kinder (Empfehlung CPO) oder pro Kind mit 40 % Rabatt? Den Teil zu Kugelzeit regelt Abschnitt 8.
