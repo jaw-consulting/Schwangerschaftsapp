@@ -58,6 +58,8 @@ const fortschritt = { version: 1, lektionen: Object.fromEntries(fertig.map((id) 
   await bild("pfad");
   await seite.goto(`${url}/suche`);
   await sichtbar("Darf ich …?").waitFor();
+  // Ungefiltert stehen alphabetisch zuerst fast nur Verbote. "Bewegung" zeigt die Mischung der Antworten.
+  await sichtbar("Bewegung").click();
   await bild("suche");
   await seite.goto(`${url}/album`);
   await sichtbar("Wachstumskarten").waitFor();

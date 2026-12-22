@@ -32,4 +32,4 @@
 | 28 | Validierung | Auftrag 1 als testbarer Prototyp für 5–10 Erstgebärende (E-7): Jamal 05.12.: 'wir testen alles selbst'. CPO-Einwand: Selbsttest prüft Technik, nicht ob Erstgebärende sich sicherer fühlen. Vorschlag: zusätzlich kleine geschlossene Beta vor öffentlichem Start | Kompromiss gefragt |
 
 | 29 | Preis | Preis der ganzen Schwangerschaft nach Marktvergleich | erledigt 22.12. (Jamal): Pass 39 CHF / 39 € einmalig, kein Abo |
-| 30 | Sprache | Schreibweise mit ß für Deutschland und Österreich (die App schreibt heute überall "ss") | Vorschlag, offen |
+| 30 | Sprache | Schreibweise mit ß für Deutschland und Österreich (die App schreibt heute überall "ss"), ebenso Schweizer Wörter wie "Velo" | Vorschlag, offen |
