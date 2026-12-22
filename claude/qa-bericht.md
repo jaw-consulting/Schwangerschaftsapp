@@ -591,3 +591,23 @@ Hinweis: Die Anzeige je Rolle ist noch nicht gebaut. Nach dem Einbau prüfe ich,
 | # | Spec-Stelle | Ist | Schweregrad |
 |---|---|---|---|
 | Q-67 | S-5, Leitfaden 5 (Hinweis passend zur Lage) | Wer nach der Geburt "Warnzeichen nach der Geburt" öffnet, sieht oben in der Lektion den Notfall-Hinweis der Schwangerschaft ("Fruchtwasserabgang, weniger Kindsbewegungen, … Bauch vor der 37. Woche"). Nach der Geburt passt das nicht und verwirrt im Ernstfall. Soll: Nach der Geburt eine Wochenbett-Fassung des Hinweises, zum Beispiel wie die Ruheseite "starke Blutungen, starke Schmerzen, Fieber" mit Notruf. Den genauen Wortlaut legt die Hebamme fest (T-27). | mittel |
+
+**Nachprüfung Q-67 (PR 18, Meldung Gestaltung):** Ist eine Geburt eingetragen, zeigt der Hinweis den Satz der Ruheseite mit Link zur Notfallseite. Nachprüfung im Browser folgt mit dem nächsten Gesamtdurchlauf.
+
+## Prüfung 34 (23.12.2026): PR 17 Inhalte (28c50b2)
+
+**Geprüfter Stand:** PR 17 28c50b2 auf main. 215 Tests, tsc und eslint grün, Prüfskript ohne Befund bei "Darf ich …?" (keine Dosierungen, Medikamente immer mit Verweis auf Ärztin/Apotheke). Gelesen: 47 neue Einträge, 25 erweiterte Stichwortlisten, 39 Brief-Fragen, SSW 8, Lektion 17-4.
+
+**Ergebnis:** Bestanden. Die Schwerpunkte stimmen:
+- Schmerzgel: kein Diclofenac im letzten Drittel. Antibiotika: nur verschrieben, keine Reste. Hustenmittel: Alkohol in Säften erwähnt.
+- Mückenschutz: Kleidung zuerst, Spray nach Beratung. Röntgen: sagen, dass man schwanger ist. Wärmflasche: nicht über starke Bauchschmerzen.
+- Massage: bei Verdacht auf Thrombose nicht massieren. Schwer heben und Fasten mit ruhigem Ton, alkoholfreies Bier mit 0,0 %.
+- Wer schon Achterbahn gefahren ist, Wein im Essen hatte oder Teig genascht hat, wird nicht beschuldigt.
+- Die Brief-Fragen der frühen Wochen setzen kein gutes Ende voraus. Sie fragen nach Erlebtem und Gefühlen ("Alle dürfen hier stehen"). Die Mehrlingsfassungen stimmen.
+- Die Stichworte Melatonin, Trampolin, Schlitteln, Schinken (in beiden Einträgen) und "rohes Fleisch" (Steak, Text nennt Tatar) passen.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-68 | S-9 / Konsistenz mit "Was hilft" H9, H14 | "Salbeitee" ist neu ein Stichwort von "Kräutertee trinken? Mit Vorsicht: Ja, in Massen". Die "Was hilft"-Karten lassen Salbei bewusst weg, weil er frühe Wehen auslösen könnte. Soll: Salbei im Kräutertee-Text als "besser meiden bzw. vorher fragen" nennen oder das Stichwort entfernen. Ähnlich "Speck" bei Salami ("besser meiden"): gebratener Speck ist wie Salami auf der Pizza okay. | niedrig |
+| Q-69 | Leitfaden (Quellen: Behörden, Fachverbände, Kassen) | Mehrere neue Einträge stützen sich nur auf nicht-amtliche oder ausländische Seiten: Achterbahn (americanpregnancy.org), Honig (Cleveland Clinic), Bauchlage (Nationwide Children's), Kleintiere (Gesundheitsamt South Dakota), Antibiotika, Hustenmittel und Heuschnupfen (Apotheken-Portale). Ist in der Leseliste offen. Vor der Freigabe ersetzen oder durch die Hebamme bestätigen. | niedrig |
+| Q-70 | Länderfassungen (Leitfaden 6) | "Vitamin D nehmen" (land: alle, "Ja") unterscheidet CH/DE/AT im Text; "schwer heben" nennt die Schweizer 5-Kilo-Regel für alle Länder. Besser je eine Länderfassung, wie bei Impfen. "Baden: nicht wärmer als 40 Grad" bitte von der Hebamme bestätigen lassen (oft genannt werden 37–38 Grad). | niedrig |
