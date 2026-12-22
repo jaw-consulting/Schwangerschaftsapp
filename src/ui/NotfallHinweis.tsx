@@ -6,25 +6,26 @@ import { stile } from "./thema";
 
 /**
  * Pflicht bei Warnzeichen-Inhalten (S-5, Redaktionsleitfaden 5).
+ * "nachGeburt": gleiche Zeichen wie nach dem Ende, mit Link zur Notfallseite (Q-67). Wortlaut Entwurf, bis die Hebamme prüft.
  * "nachEnde": Fassung für die Ruheseite (S-1), ohne Hinweise auf Baby oder Kindsbewegungen.
  */
-export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnde?: boolean }) {
+export function NotfallHinweis({ land, nachEnde = false, nachGeburt = false }: { land: Land; nachEnde?: boolean; nachGeburt?: boolean }) {
   const s = useStile();
   const l = landinfo(inhalte, land);
   const nummern = l.notrufAlternativ ? `${l.notruf} oder ${l.notrufAlternativ}` : l.notruf;
   return (
     <View style={s.box} accessibilityRole="alert">
-      {nachEnde ? (
+      {nachEnde || nachGeburt ? (
         <Text style={s.text}>Bei starken Blutungen, starken Schmerzen oder Fieber: sofort Ärztin, Hebamme oder Notruf {nummern}.</Text>
       ) : (
-        <>
-          <Text style={s.text}>
-            Bei Blutungen, starken Schmerzen, Fruchtwasserabgang, weniger Kindsbewegungen, starken Kopfschmerzen oder Sehstörungen wie Flimmern, oder wenn der Bauch vor der 37. Woche regelmässig hart wird: sofort Ärztin, Hebamme oder Notruf {nummern}.
-          </Text>
-          <Link href="/notfall" style={s.link}>
-            Warnzeichen & Notfall
-          </Link>
-        </>
+        <Text style={s.text}>
+          Bei Blutungen, starken Schmerzen, Fruchtwasserabgang, weniger Kindsbewegungen, starken Kopfschmerzen oder Sehstörungen wie Flimmern, oder wenn der Bauch vor der 37. Woche regelmässig hart wird: sofort Ärztin, Hebamme oder Notruf {nummern}.
+        </Text>
+      )}
+      {!nachEnde && (
+        <Link href="/notfall" style={s.link}>
+          Warnzeichen & Notfall
+        </Link>
       )}
     </View>
   );

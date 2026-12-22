@@ -1,12 +1,12 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { useProfil } from "../../daten/ProfilKontext";
 import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, Ereignisse, istAbgeschlossen } from "../../logik/fortschritt";
-import { Antwort, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../../logik/lektion";
+import { Antwort, aufloesung, istRichtig, rueckmeldung, schritte } from "../../logik/lektion";
 import { standAm, trimesterFuer } from "../../logik/schwangerschaft";
 import { Absatz, Auswahl, EntwurfHinweis, Fuss, Knopf, Seite, SymbolKnopf, Titel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
@@ -34,7 +34,8 @@ export default function LektionSeite() {
       </Seite>
     );
   }
-  if (l.ssw > woche) {
+  // Nach der Geburt sind alle Lektionen offen (S-2, dev-fragen F18.3).
+  if (l.ssw > woche && !profil.geburt) {
     return (
       <Seite kopf={<Kopf />}>
         <Absatz>Diese Lektion passt zu SSW {l.ssw} und öffnet sich, wenn du so weit bist.</Absatz>
@@ -66,11 +67,14 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
   const s = useStile();
   const { profil, fortschritt, lektionSchritt, lektionAbschliessen } = useProfil();
   const router = useRouter();
+  const figur = Math.min(190, Math.round(useWindowDimensions().height * 0.22));
   const l = findeLektion(inhalte, lektionId)!;
   const p = profil!;
   const liste = schritte(l);
   const [nr, setNr] = useState(Math.min(start, liste.length - 1));
-  const [antwort, setAntwort] = useState<Antwort | null>(null);
+  // Je Schritt gemerkt, damit eine beantwortete Frage beim Zurückgehen beantwortet bleibt.
+  const [antworten, setAntworten] = useState<Record<number, Antwort>>({});
+  const antwort = antworten[nr] ?? null;
   const [ereignisse, setEreignisse] = useState<Ereignisse | null>(null);
   const [warBereitsFertig] = useState(() => istAbgeschlossen(fortschritt, l.id));
   const abgeschlossen = useRef(false);
@@ -90,18 +94,20 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
 
   const frage = schritt.art === "frage" ? schritt.frage : null;
 
-  const antworten = (a: Antwort) => {
+  const beantworten = (a: Antwort) => {
     if (!frage || antwort != null) return;
-    setAntwort(a);
+    setAntworten({ ...antworten, [nr]: a });
     antwortSpueren(istRichtig(frage, a));
   };
 
   const weiter = () => {
     const neu = nr + 1;
     setNr(neu);
-    setAntwort(null);
     if (liste[neu].art !== "ende") lektionSchritt(l.id, neu);
   };
+
+  // Zum Nachlesen einen Schritt zurück. Der gespeicherte Stand bleibt beim weitesten Schritt.
+  const zurueck = () => setNr(nr - 1);
 
   const naechste = paket.find((x) => x.id !== l.id && !istAbgeschlossen(fortschritt, x.id));
   const anteil = nr / (liste.length - 1);
@@ -130,11 +136,12 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
                 <Text style={s.neueKarteName}>{wocheninhalt(inhalte, karte, p.land).vergleich}</Text>
               </Animated.View>
             ) : (
-              <Animated.View entering={l.warnzeichen ? FadeIn : auftritt()} style={s.jubel}>
-                <Sproessling laune={l.warnzeichen ? "wach" : "froh"} stufe={trimesterFuer(l.ssw)} groesse={190} />
+              <Animated.View entering={l.warnzeichen ? FadeIn : auftritt()} style={[s.jubel, { width: figur * 1.3, height: figur * 1.3 }]}>
+                <Sproessling laune={l.warnzeichen ? "wach" : "froh"} stufe={trimesterFuer(l.ssw)} groesse={figur} />
               </Animated.View>
             )}
             <Titel>{karte != null ? "Wochenpaket geschafft!" : "Geschafft!"}</Titel>
+            {karte == null && <Text style={s.endeText}>{l.lernziel}</Text>}
             {ereignisse && (
               <>
                 {karte != null && <Text style={s.endeText}>Die Wachstumskarte für SSW {karte} liegt jetzt in deinem Album.</Text>}
@@ -162,11 +169,21 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
       fuss={
         schritt.art === "karte" ? (
           <Fuss>
-            <Knopf titel="Weiter" onPress={weiter} />
+            <View style={s.fussZeile}>
+              {nr > 0 && <Zurueck onPress={zurueck} />}
+              <View style={s.voll}>
+                <Knopf titel="Weiter" onPress={weiter} />
+              </View>
+            </View>
+          </Fuss>
+        ) : antwort == null ? (
+          <Fuss>
+            <View style={s.fussZeile}>
+              <Zurueck onPress={zurueck} />
+            </View>
           </Fuss>
         ) : (
-          frage &&
-          antwort != null && (
+          frage && (
             <Animated.View entering={FadeInDown.duration(220)}>
               <Fuss farbe={richtig ? farben.gutFlaeche : farben.entwurfFlaeche}>
                 <View accessibilityRole="alert" style={s.antwort}>
@@ -174,10 +191,15 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
                     <Text style={[text.abschnitt, s.antwortTitel]}>{rueckmeldung(richtig)}</Text>
                     <Sproessling stufe={trimesterFuer(l.ssw)} laune={richtig ? "froh" : "wach"} groesse={56} />
                   </View>
-                  {!richtig && <Text style={text.betont}>Richtig ist: {richtigeAntwortText(frage)}.</Text>}
+                  {!richtig && <Text style={text.betont}>{aufloesung(frage)}</Text>}
                   <Text style={s.antwortText}>{frage.erklaerung}</Text>
                 </View>
-                <Knopf titel="Weiter" onPress={weiter} />
+                <View style={s.fussZeile}>
+                  <Zurueck onPress={zurueck} grund={farben.flaeche} />
+                  <View style={s.voll}>
+                    <Knopf titel="Weiter" onPress={weiter} />
+                  </View>
+                </View>
               </Fuss>
             </Animated.View>
           )
@@ -192,7 +214,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
       </View>
 
       {/* S-5: immer oben, damit niemand am Hinweis vorbeitippt (QA Q-16). */}
-      {l.warnzeichen && <NotfallHinweis land={p.land} />}
+      {l.warnzeichen && <NotfallHinweis land={p.land} nachGeburt={p.geburt !== null} />}
 
       {schritt.art === "karte" && (
         <>
@@ -218,7 +240,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
               <Auswahl<string>
                 optionen={frage.antworten.map((a, i) => ({ wert: String(i + 1), titel: a }))}
                 wert={antwort == null ? null : String(antwort)}
-                onWahl={(w) => antworten(Number(w))}
+                onWahl={(w) => beantworten(Number(w))}
                 loesung={antwort == null ? undefined : String(frage.richtig)}
               />
             </>
@@ -232,7 +254,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
                   { wert: "falsch", titel: "Falsch" },
                 ]}
                 wert={antwort == null ? null : antwort ? "wahr" : "falsch"}
-                onWahl={(w) => antworten(w === "wahr")}
+                onWahl={(w) => beantworten(w === "wahr")}
                 loesung={antwort == null ? undefined : frage.wahr ? "wahr" : "falsch"}
               />
             </>
@@ -240,7 +262,7 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
           {frage.typ === "wischen" && (
             <>
               <Titel>Okay oder besser meiden?</Titel>
-              <WischKarte aussage={frage.aussage} gesperrt={antwort != null} loesung={antwort == null ? undefined : frage.okay} onWahl={antworten} />
+              <WischKarte aussage={frage.aussage} gesperrt={antwort != null} loesung={antwort == null ? undefined : frage.okay} onWahl={beantworten} />
             </>
           )}
         </Animated.View>
@@ -249,11 +271,23 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
   );
 }
 
+function Zurueck({ onPress, grund }: { onPress: () => void; grund?: string }) {
+  const { farben } = useThema();
+  const s = useStile();
+  return (
+    <View style={[s.zurueck, grund != null && { backgroundColor: grund }]}>
+      <SymbolKnopf name="zurueck" titel="Einen Schritt zurück" onPress={onPress} farbe={farben.akzent} />
+    </View>
+  );
+}
+
 const useStile = stile(({ farben, text }) => ({
   voll: { flex: 1 },
   kopf: { flexDirection: "row", alignItems: "center", gap: abstand.xs, paddingLeft: abstand.s, paddingRight: abstand.xl, minHeight: 52 },
   balken: { flex: 1, height: 12, borderRadius: 6, backgroundColor: farben.rahmen, overflow: "hidden" },
   fuellung: { position: "absolute", left: 0, top: 0, height: 12, borderRadius: 6, backgroundColor: farben.spross },
+  fussZeile: { flexDirection: "row", alignItems: "center", gap: abstand.m },
+  zurueck: { width: 54, height: 54, borderRadius: 27, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
   angaben: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: abstand.s },
   auftakt: { gap: abstand.xs },
   blase: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 22 },
@@ -265,7 +299,7 @@ const useStile = stile(({ farben, text }) => ({
   antwortTitel: { flex: 1 },
   antwortText: { ...text.normal, fontSize: 16, lineHeight: 23 },
   ende: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
-  jubel: { width: 250, height: 250, borderRadius: 125, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
+  jubel: { borderRadius: radius.voll, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
   neueKarte: { alignItems: "center", borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.xl, paddingHorizontal: abstand.xxl, boxShadow: "0 12px 32px " + farben.schatten },
   neueKarteName: { ...text.abschnitt, textAlign: "center" },
   endeText: { ...text.normal, textAlign: "center" },

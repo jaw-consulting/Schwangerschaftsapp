@@ -1,27 +1,30 @@
 import { Link, useRouter } from "expo-router";
-import { useEffect } from "react";
-import { ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
-import { ERSTE_WOCHE, inhalte, wocheninhalt, wochenpaket } from "../../inhalte";
-import { masseText, terminText } from "../../logik/anzeige";
+import { entwicklungsstufe, ERSTE_WOCHE, inhalte, wochenfakten, wocheninhalt, wochenpaket } from "../../inhalte";
+import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../../logik/anzeige";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
-import { anzeigewoche, standAlsText, standAm } from "../../logik/schwangerschaft";
+import { dauerMinuten } from "../../logik/lektion";
+import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
 import { KURS_NAME } from "../../marke";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
+import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
 import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { Ruheseite } from "../../ui/Ruheseite";
-import { abstand, radius, schrift } from "../../ui/stil";
+import { abstand, schrift } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
 import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
+import { NotfallKnopf } from "../../ui/NotfallKnopf";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
 import { GeburtNachfrage, NachfrageSeite } from "../../ui/GeburtNachfrage";
 import { NachGeburt } from "../../ui/NachGeburt";
-import { AB_WOCHE_GEBURT_EINTRAG, phase } from "../../logik/geburt";
+import { AB_WOCHE_GEBURT_EINTRAG, FRUEHGEBURT_VOR_WOCHE, phase } from "../../logik/geburt";
 import { stile, useThema } from "../../ui/thema";
 
 export default function Start() {
@@ -42,6 +45,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   const router = useRouter();
   const { height } = useWindowDimensions();
   const stand = standAm(profil!.termin, heute());
+  const [erklaert, setErklaert] = useState(false);
 
   useEffect(() => {
     meilensteine(stand.woche).catch(() => {});
@@ -57,8 +61,9 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   const paket = wochenpaket(inhalte, woche, p.land, p.rolle);
   // Q-29: Nur auf den Lernpfad verweisen, wenn dort schon etwas offen ist.
   const frueheres = inhalte.lektionen().some((l) => l.ssw < woche && wochenpaket(inhalte, l.ssw, p.land, p.rolle).length > 0);
-  const erledigt = paket.filter((l) => istAbgeschlossen(fortschritt, l.id)).length;
   const naechste = paket.find((l) => !istAbgeschlossen(fortschritt, l.id));
+  // Sind alle Inhalte der Woche noch Entwurf, steht der Hinweis einmal für alle statt in jeder Karte.
+  const alleEntwurf = [inhalt, entwicklungsstufe(inhalte, woche), wochenfakten(inhalte, woche)].every((x) => x.status === "entwurf");
   const feld = farben.felder[wochenbild(woche).feld];
 
   return (
@@ -66,16 +71,28 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
       <SafeAreaView edges={["top", "left", "right"]} style={s.seite}>
         <View style={s.leiste}>
           <Text style={s.kurs}>{KURS_NAME}</Text>
+          <NotfallKnopf />
           <SymbolKnopf name="einstellungen" titel="Einstellungen" onPress={() => router.push("/einstellungen")} />
         </View>
         <ScrollView contentContainerStyle={s.rolle} bounces={false} overScrollMode="never">
           <View style={s.held}>
-            <Text style={text.riesig} accessibilityRole="header">
-              {standAlsText(stand)}
-            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${standAlsText(stand)}, was heisst das?`}
+              accessibilityState={{ expanded: erklaert }}
+              onPress={() => setErklaert(!erklaert)}
+              style={({ pressed }) => [s.stand, pressed && s.gedrueckt]}
+            >
+              <Text style={text.riesig}>{standAlsText(stand)}</Text>
+              <View style={s.frage}>
+                <Text style={s.frageText}>?</Text>
+              </View>
+            </Pressable>
+            {erklaert && <Text style={s.erklaerung}>{wochenErklaerung(stand.woche, stand.tag)}</Text>}
             <Text style={s.unter}>
               {stand.trimester}. Trimester · {terminText(stand.tageBisTermin)}
             </Text>
+            <Schwangerschaftsweg tageBisTermin={stand.tageBisTermin} />
             {stand.woche < ERSTE_WOCHE && <Text style={s.vorab}>Die Wocheninhalte beginnen mit SSW {ERSTE_WOCHE}. Bis dahin siehst du schon einmal, was als Nächstes kommt.</Text>}
             <Fruchtbild woche={woche} groesse={Math.min(196, Math.round(height * 0.23))} />
             <Text style={s.vergleich}>
@@ -96,33 +113,25 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
                 </>
               ) : naechste ? (
                 <>
-                  <View style={s.paketKopf}>
-                    <Text style={text.klein}>{erledigt === 0 ? `${paket.length} kurze Lektionen` : "Weiter, wann es dir passt"}</Text>
-                    <View
-                      style={s.schritte}
-                      accessible
-                      accessibilityRole="progressbar"
-                      accessibilityLabel={`${erledigt} von ${paket.length} Lektionen gemacht`}
-                      aria-valuemin={0}
-                      aria-valuemax={paket.length}
-                      aria-valuenow={erledigt}
-                    >
-                      {paket.map((l) => (
-                        <View key={l.id} style={[s.schritt, istAbgeschlossen(fortschritt, l.id) && s.schrittFertig]} />
-                      ))}
-                    </View>
-                  </View>
+                  <Text style={text.klein}>
+                    Lektion {paket.indexOf(naechste) + 1} von {paket.length} · etwa {minuten(dauerMinuten(naechste))}
+                  </Text>
                   <Zwischentitel>{naechste.titel}</Zwischentitel>
-                  <Knopf titel={erledigt === 0 ? "Lektion starten" : "Weiter lernen"} onPress={() => router.push(`/lektion/${naechste.id}`)} />
+                  <Knopf titel={naechste.id in fortschritt.angefangen ? "Weitermachen" : "Lektion starten"} onPress={() => router.push(`/lektion/${naechste.id}`)} />
                 </>
               ) : (
                 <>
                   <Zwischentitel>Wochenpaket geschafft</Zwischentitel>
-                  <Absatz>Die Wachstumskarte dieser Woche liegt in deinem Album.</Absatz>
+                  <Absatz>
+                    Die Wachstumskarte dieser Woche liegt in deinem Album.{stand.woche < LETZTE_ANZEIGEWOCHE && ` ${naechstesPaketText(stand.woche, stand.tag)}`}
+                  </Absatz>
                   <Knopf titel="Album ansehen" art="neben" onPress={() => router.navigate("/album")} />
                 </>
               )}
             </Karte>
+
+            {/* Ab 37+0 kann es jeden Tag so weit sein: gut sichtbar statt ganz unten. */}
+            {stand.woche >= FRUEHGEBURT_VOR_WOCHE && !nachfrage && <Knopf titel={geburtTexte(p.mehrlinge).eintrag} art="neben" onPress={() => router.push("/geburt")} />}
 
             {gefeiert.length > 0 && (
               <Karte style={s.feier}>
@@ -141,15 +150,13 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
               </Karte>
             )}
 
-            <SoSiehtEsAus woche={woche} rolle={p.rolle} />
-
-            <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} />
+            {alleEntwurf && <EntwurfHinweis text="Entwurf: Inhalte noch nicht fachlich geprüft" />}
 
             <Karte>
               <Zwischentitel>Diese Woche</Zwischentitel>
-              <Absatz>{inhalt.ueberblick}</Absatz>
+              <Absatz>{wochentext(inhalt, p.rolle)}</Absatz>
               {inhalt.status === "entwurf" ? (
-                <EntwurfHinweis />
+                !alleEntwurf && <EntwurfHinweis />
               ) : (
                 <Text style={text.klein}>
                   Geprüft von {inhalt.geprueftVon} am {inhalt.geprueftAm}
@@ -157,12 +164,16 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
               )}
             </Karte>
 
+            <SoSiehtEsAus woche={woche} rolle={p.rolle} ohneEntwurf={alleEntwurf} />
+
+            <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} ohneEntwurf={alleEntwurf} />
+
             {p.mehrlinge && <MehrlingeHinweis />}
 
             <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
             <KeinErsatzHinweis />
             {/* QA Q-45: vor 22+0 wäre eine Geburt ein Verlust; dort nur über die Einstellungen (dev-fragen F18). */}
-            {stand.woche >= AB_WOCHE_GEBURT_EINTRAG && (
+            {stand.woche >= AB_WOCHE_GEBURT_EINTRAG && stand.woche < FRUEHGEBURT_VOR_WOCHE && (
               <Link href="/geburt" style={s.beenden}>
                 {geburtTexte(p.mehrlinge).eintrag}
               </Link>
@@ -177,10 +188,17 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   );
 }
 
+const minuten = (n: number) => (n === 1 ? "1 Minute" : `${n} Minuten`);
+
 const useStile = stile(({ farben, text }) => ({
   seite: { flex: 1 },
   voll: { flex: 1 },
   leiste: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: abstand.xl, paddingRight: abstand.m, minHeight: 48 },
+  gedrueckt: { opacity: 0.65 },
+  stand: { flexDirection: "row", alignItems: "center", gap: abstand.s },
+  frage: { width: 24, height: 24, borderRadius: 12, backgroundColor: farben.flaeche, alignItems: "center", justifyContent: "center" },
+  frageText: { ...text.kleinBetont, color: farben.akzent },
+  erklaerung: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", maxWidth: 300, marginBottom: abstand.s },
   kurs: { fontFamily: schrift.titel, fontSize: 19, lineHeight: 24, color: farben.text },
   rolle: { flexGrow: 1 },
   held: { alignItems: "center", paddingHorizontal: abstand.xl, paddingBottom: abstand.xl },
@@ -192,9 +210,5 @@ const useStile = stile(({ farben, text }) => ({
   feier: { backgroundColor: farben.felder.butter },
   feierZeile: { flexDirection: "row", alignItems: "center", gap: abstand.m },
   feierText: { ...text.normal, fontSize: 15, lineHeight: 21 },
-  paketKopf: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: abstand.s },
-  schritte: { flexDirection: "row", gap: 5 },
-  schritt: { width: 16, height: 8, borderRadius: radius.voll, backgroundColor: farben.rahmen },
-  schrittFertig: { backgroundColor: farben.spross },
   beenden: { ...text.klein, textAlign: "center", paddingVertical: abstand.m },
 }));

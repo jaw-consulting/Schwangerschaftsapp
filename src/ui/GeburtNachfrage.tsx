@@ -5,6 +5,7 @@ import { datumLang } from "../logik/datum";
 import { endeEintrag, geburtTexte } from "../logik/texte";
 import { KURS_NAME } from "../marke";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "./bausteine";
+import { NotfallKnopf } from "./NotfallKnopf";
 import { abstand } from "./stil";
 
 /**
@@ -57,6 +58,7 @@ export function Kopf() {
   return (
     <View style={s.kopf}>
       <Titel>{KURS_NAME}</Titel>
+      <NotfallKnopf />
       <SymbolKnopf name="einstellungen" titel="Einstellungen" onPress={() => router.push("/einstellungen")} />
     </View>
   );

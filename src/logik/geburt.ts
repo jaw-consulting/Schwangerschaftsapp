@@ -1,3 +1,4 @@
+import { Rolle } from "../daten/profil";
 import { Kalenderdatum, plusTage, tagesnummer } from "./datum";
 import { MAX_TAGE, TRAGZEIT_TAGE, standAm } from "./schwangerschaft";
 
@@ -9,6 +10,12 @@ import { MAX_TAGE, TRAGZEIT_TAGE, standAm } from "./schwangerschaft";
 export const NACHFRAGE_AB_TAGEN = 7;
 /** Wer "Noch schwanger" wählt, wird 3 Tage später wieder gefragt (F18.1). */
 export const WIEDER_FRAGEN_NACH_TAGEN = 3;
+/** Lektion mit den Warnzeichen im Wochenbett, je Rolle. Nach der Geburt direkt verlinkt (T-27). */
+export const WOCHENBETT_WARNZEICHEN: Record<Rolle, string> = {
+  schwanger: "ssw-39-2-warnzeichen-im-wochenbett",
+  partner: "ssw-39-p1-warnzeichen-nach-der-geburt",
+};
+
 /** Frühgeburt: vor 37+0 (S-2, F18.4). */
 export const FRUEHGEBURT_VOR_WOCHE = 37;
 export const NAME_MAX = 40;

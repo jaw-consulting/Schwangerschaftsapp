@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { Pressable, ScrollView, StyleProp, Switch, Text, View, ViewStyle } from "react-native";
+import { ReactNode, Ref } from "react";
+import { Pressable, ScrollView, ScrollViewInstance, StyleProp, Switch, Text, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { APP_NAME } from "../marke";
 import { Zeichen, Symbolname } from "./Bild";
@@ -7,12 +7,12 @@ import { abstand, radius, schrift } from "./stil";
 import { stile, useThema } from "./thema";
 
 /** Grundgerüst einer Seite. `fuss` bleibt unten stehen, damit die Hauptaktion ohne Scrollen erreichbar ist. */
-export function Seite({ children, kopf, fuss, inTabs }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean }) {
+export function Seite({ children, kopf, fuss, inTabs, rolle }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean; /** Zugriff auf die Rollfläche, um an eine Stelle zu springen. */ rolle?: Ref<ScrollViewInstance> }) {
   const s = useStile();
   return (
     <SafeAreaView style={s.seite} edges={[...(kopf ? (["top"] as const) : []), ...(inTabs || fuss ? [] : (["bottom"] as const)), "left", "right"]}>
       {kopf}
-      <ScrollView style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={rolle} style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       {fuss}
@@ -170,6 +170,7 @@ export function Auswahl<T extends string>({
           <Pressable
             key={o.wert}
             accessibilityRole="radio"
+            accessibilityLabel={richtig ? `${o.titel}, richtige Antwort` : undefined}
             accessibilityState={{ checked: aktiv }}
             onPress={() => onWahl(o.wert)}
             style={({ pressed }) => [s.option, aktiv && s.optionAktiv, richtig && s.optionRichtig, pressed && s.gedrueckt]}
@@ -250,11 +251,11 @@ const useStile = stile(({ farben, text }) => ({
     backgroundColor: farben.flaeche,
   },
   optionAktiv: { borderColor: farben.akzent },
-  optionRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzentFlaeche },
+  optionRichtig: { borderColor: farben.gut, backgroundColor: farben.gutFlaeche },
   optionText: { flex: 1 },
   punkt: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: farben.rahmen, alignItems: "center", justifyContent: "center" },
   punktAktiv: { borderColor: farben.akzent },
-  punktRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzent },
+  punktRichtig: { borderColor: farben.gut, backgroundColor: farben.gut },
   punktKern: { width: 12, height: 12, borderRadius: 6, backgroundColor: farben.akzent },
   karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.xl, gap: abstand.m },
   entwurf: { backgroundColor: farben.entwurfFlaeche, borderRadius: radius.voll, paddingVertical: 5, paddingHorizontal: 12, alignSelf: "flex-start" },

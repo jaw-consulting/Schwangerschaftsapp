@@ -43,7 +43,8 @@ export function paketFertig(f: Fortschritt, paket: Lektion[]): boolean {
 
 export function schrittMerken(f: Fortschritt, id: string, schritt: number): Fortschritt {
   if (istAbgeschlossen(f, id)) return f;
-  return { ...f, angefangen: { ...f.angefangen, [id]: schritt } };
+  // Wer zurückblättert, verliert den weitesten Stand nicht.
+  return { ...f, angefangen: { ...f.angefangen, [id]: Math.max(schritt, f.angefangen[id] ?? 0) } };
 }
 
 /**
