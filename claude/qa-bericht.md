@@ -647,3 +647,16 @@ Inhalt: main + land-rolle-aendern (c938ca6) + PR 17, 18, 19 + brief-ans-baby + B
 - Rolle und Land ändern (Einstellungen → "Rolle und Land"): Wechsel CH → DE zeigt auf der Notfallseite "Deutschland: Notruf 112". Brief und Album bleiben nach Land- und Rollenwechsel erhalten.
 
 Ergebnis: **bestanden**, keine neuen Befunde. Die Testfassung kann aus QA-Sicht an Jamal.
+
+## Prüfung 37 (23.12.2026): Frühere Einträge, Branch brief-archiv (15f6b09)
+
+Grundlage: F-13, S-1 (Verlust), D-1, D-5 und der vorläufige CPO-Entscheid F22.1 (Einträge beim Neubeginn behalten). 347 Tests, tsc und Lint grün. Geprüft im Browser bei 320 px, keine Konsolenfehler.
+
+- Ablauf: Brief in SSW 14, dann Verlust, "Neue Schwangerschaft beginnen". Zur Wahl stehen "Einträge behalten und neu beginnen", "Als PDF sichern", "Einträge löschen und neu beginnen" und "Abbrechen". Der Text sagt ehrlich, wo die Einträge danach liegen.
+- Nach "Behalten" bleiben im Speicher nur die Ablage (app.briefarchiv.1.*) und der Installationsmarker. Profil, Fortschritt und Erinnerungen sind gelöscht. Der neue Einstieg startet leer, Briefliste und Album sind leer.
+- Einstellungen zeigen "Frühere Einträge" nur, wenn es eine Ablage gibt. Die Seite ist nur zum Lesen (kein Textfeld) und hält das Neuladen aus. "Diese Einträge löschen" fragt auf der Seite nach ("Das lässt sich nicht rückgängig machen"). Danach steht "Hier liegen keine Einträge mehr", und die Zeile in den Einstellungen ist weg.
+- Code: Die Ablage wird erst geschrieben, dann zurückgelesen und verglichen, und erst danach wird gelöscht. Bei einem Fehler bleibt alles, wie es war (eigener Test). "Alle Daten löschen" und die Neuinstallation nehmen die Ablage mit, und der Hinweis nennt "auch frühere". Im Datenexport stehen die früheren Einträge. Der Installationsmarker bleibt beim Behalten erhalten, deshalb löscht der Schutz bei einer Neuinstallation die Ablage nicht aus Versehen.
+- Rolle nach der Geburt: "Ich habe geboren" / "Mein:e Partner:in hat geboren".
+- Kleinigkeit ohne Befund: Nach dem Löschen der letzten Ablage bleibt der Zähler app.briefarchiv.anzahl stehen. Er enthält keine persönlichen Daten und verschwindet mit "Alle Daten löschen".
+
+Ergebnis: **bestanden**, keine Befunde.
