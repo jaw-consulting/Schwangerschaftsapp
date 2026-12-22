@@ -33,9 +33,9 @@ const FORMATE = {
 
 const STIL = `
 @font-face{font-family:Gabarito;font-weight:700;src:url(data:font/ttf;base64,${base64(path.join(schriften, "gabarito/700Bold/Gabarito_700Bold.ttf"))})}
-*{box-sizing:border-box;margin:0}body{font-family:Gabarito;color:#1D2E25;position:relative;overflow:hidden}svg{display:block;width:100%;height:100%}
+*{box-sizing:border-box;margin:0}body{font-family:Gabarito;color:${HELL.text};position:relative;overflow:hidden}svg{display:block;width:100%;height:100%}
 h1{position:absolute;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;display:flex;align-items:center}
-.figur{position:absolute}.schirm{position:absolute;left:50%;transform:translateX(-50%);display:block;box-shadow:0 30px 90px rgba(29,46,37,.22)}`;
+.figur{position:absolute}.schirm{position:absolute;left:50%;transform:translateX(-50%);display:block;box-shadow:0 30px 90px rgba(59,45,51,.22)}`;
 
 const folie = (f, m) => `<style>${STIL}body{width:${m.b}px;height:${m.h}px;background:${HELL.felder[f.feld]}}</style>
 <h1 style="left:${m.rand}px;top:0;height:${m.kopf}px;width:${m.b - 2 * m.rand - m.figur * 0.86}px;font-size:${m.schrift}px"><span>${f.titel}</span></h1>
@@ -43,7 +43,7 @@ const folie = (f, m) => `<style>${STIL}body{width:${m.b}px;height:${m.h}px;backg
 <img class="schirm" src="${roh(f.aufnahme)}" style="top:${m.kopf}px;width:${m.schirm}px;border-radius:${m.schirm * 0.07}px">`;
 
 const reihe = ["heidelbeere", "erdbeere", "zitrone", "pfirsich", "avocado", "ananas"];
-const titelbild = `<style>${STIL}body{width:1024px;height:500px;background:#A8DCF3}</style>
+const titelbild = `<style>${STIL}body{width:1024px;height:500px;background:#F2CDD5}</style>
 <div class="figur" style="left:76px;top:62px;width:330px;height:330px">${figur(sproesslingSvg(2, "froh"))}</div>
 <h1 style="left:440px;top:96px;font-size:92px">Sprössling</h1>
 <h1 style="left:442px;top:206px;width:500px;font-size:40px;line-height:1.15">Woche für Woche durch deine Schwangerschaft</h1>
