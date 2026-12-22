@@ -1,0 +1,14 @@
+{
+  "woche": 10,
+  "schwanger": {
+    "einling": "Was möchtest du aus diesen Wochen nicht vergessen?",
+    "mehrlinge": "Was möchtest du aus diesen Wochen nicht vergessen?"
+  },
+  "partner": {
+    "einling": "Welchen kleinen Moment aus diesen Wochen möchtest du behalten?",
+    "mehrlinge": "Welchen kleinen Moment aus diesen Wochen möchtest du behalten?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

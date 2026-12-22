@@ -1,0 +1,14 @@
+{
+  "woche": 35,
+  "schwanger": {
+    "einling": "Was hat dein Körper in dieser Zeit alles geleistet?",
+    "mehrlinge": "Was hat dein Körper in dieser Zeit alles geleistet?"
+  },
+  "partner": {
+    "einling": "Wer hat dich in den letzten Monaten beeindruckt, und womit?",
+    "mehrlinge": "Wer hat dich in den letzten Monaten beeindruckt, und womit?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

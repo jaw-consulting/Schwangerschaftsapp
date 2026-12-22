@@ -1,0 +1,14 @@
+{
+  "woche": 4,
+  "schwanger": {
+    "einling": "Wie hast du erfahren, dass du schwanger bist? Erzähl von diesem Moment.",
+    "mehrlinge": "Wie hast du erfahren, dass du schwanger bist? Erzähl von diesem Moment."
+  },
+  "partner": {
+    "einling": "Wie hast du von der Schwangerschaft erfahren? Erzähl von diesem Moment.",
+    "mehrlinge": "Wie hast du von der Schwangerschaft erfahren? Erzähl von diesem Moment."
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

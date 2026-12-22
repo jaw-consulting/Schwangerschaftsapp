@@ -1,0 +1,14 @@
+{
+  "woche": 42,
+  "schwanger": {
+    "einling": "Welchen einen Satz möchtest du deinem Baby mitgeben?",
+    "mehrlinge": "Welchen einen Satz möchtest du deinen Babys mitgeben?"
+  },
+  "partner": {
+    "einling": "Welchen einen Satz möchtest du deinem Baby mitgeben?",
+    "mehrlinge": "Welchen einen Satz möchtest du deinen Babys mitgeben?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

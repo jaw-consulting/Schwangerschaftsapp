@@ -1,0 +1,14 @@
+{
+  "woche": 13,
+  "schwanger": {
+    "einling": "Was hat dich zuletzt zum Lachen gebracht?",
+    "mehrlinge": "Was hat dich zuletzt zum Lachen gebracht?"
+  },
+  "partner": {
+    "einling": "Worüber hast du zuletzt richtig gelacht?",
+    "mehrlinge": "Worüber hast du zuletzt richtig gelacht?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

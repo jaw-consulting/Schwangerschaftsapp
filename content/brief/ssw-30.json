@@ -1,0 +1,14 @@
+{
+  "woche": 30,
+  "schwanger": {
+    "einling": "Welche Namen gefallen dir? Oder bleibt das noch ein Geheimnis?",
+    "mehrlinge": "Welche Namen gefallen dir? Oder bleibt das noch ein Geheimnis?"
+  },
+  "partner": {
+    "einling": "Welche Namen gefallen dir? Oder bleibt das noch ein Geheimnis?",
+    "mehrlinge": "Welche Namen gefallen dir? Oder bleibt das noch ein Geheimnis?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

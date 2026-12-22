@@ -1,0 +1,14 @@
+{
+  "woche": 40,
+  "schwanger": {
+    "einling": "Wie fühlt sich das Warten an?",
+    "mehrlinge": "Wie fühlt sich das Warten an?"
+  },
+  "partner": {
+    "einling": "Wie fühlt sich das Warten für dich an?",
+    "mehrlinge": "Wie fühlt sich das Warten für dich an?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

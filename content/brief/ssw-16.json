@@ -1,0 +1,14 @@
+{
+  "woche": 16,
+  "schwanger": {
+    "einling": "Was isst du gerade besonders gern? Und was gar nicht mehr?",
+    "mehrlinge": "Was isst du gerade besonders gern? Und was gar nicht mehr?"
+  },
+  "partner": {
+    "einling": "Was kochst oder isst du am liebsten, wenn es gemütlich sein soll?",
+    "mehrlinge": "Was kochst oder isst du am liebsten, wenn es gemütlich sein soll?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

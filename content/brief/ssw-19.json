@@ -1,0 +1,14 @@
+{
+  "woche": 19,
+  "schwanger": {
+    "einling": "Welches Lied singst oder summst du gern?",
+    "mehrlinge": "Welches Lied singst oder summst du gern?"
+  },
+  "partner": {
+    "einling": "Welches Lied würdest du deinem Baby gern vorsingen, egal wie es klingt?",
+    "mehrlinge": "Welches Lied würdest du deinen Babys gern vorsingen, egal wie es klingt?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

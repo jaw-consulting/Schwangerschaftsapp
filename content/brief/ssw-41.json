@@ -1,0 +1,14 @@
+{
+  "woche": 41,
+  "schwanger": {
+    "einling": "Was hat dir beim Warten gutgetan?",
+    "mehrlinge": "Was hat dir beim Warten gutgetan?"
+  },
+  "partner": {
+    "einling": "Wie hast du dir die Zeit beim Warten vertrieben?",
+    "mehrlinge": "Wie hast du dir die Zeit beim Warten vertrieben?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,14 @@
+{
+  "woche": 22,
+  "schwanger": {
+    "einling": "Hast du schon Bewegungen gespürt? Wie fühlt sich das an, oder wie stellst du es dir vor?",
+    "mehrlinge": "Hast du schon Bewegungen gespürt? Wie fühlt sich das an, oder wie stellst du es dir vor?"
+  },
+  "partner": {
+    "einling": "Wie stellst du dir vor, wie es deinem Baby im Bauch geht?",
+    "mehrlinge": "Wie stellst du dir vor, wie es deinen Babys im Bauch geht?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

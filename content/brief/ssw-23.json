@@ -1,0 +1,14 @@
+{
+  "woche": 23,
+  "schwanger": {
+    "einling": "Was hat dir jemand beigebracht, das du gern weitergeben möchtest?",
+    "mehrlinge": "Was hat dir jemand beigebracht, das du gern weitergeben möchtest?"
+  },
+  "partner": {
+    "einling": "Was hast du von jemandem gelernt, das du gern weitergeben möchtest?",
+    "mehrlinge": "Was hast du von jemandem gelernt, das du gern weitergeben möchtest?"
+  },
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
