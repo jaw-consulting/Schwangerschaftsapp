@@ -68,7 +68,7 @@ describe("Urkunde als PDF (F18.5)", () => {
   const d = { name: "Lia", am: { jahr: 2027, monat: 6, tag: 29 }, mehrlinge: false, lektionen: 3, punkte: 30, kurs: "Kugelzeit", app: "Sprössling" };
   test("enthält Name, Datum und Lektionen", () => {
     const h = urkundeHtml(d);
-    for (const t of ["Lia", "geboren am 29.06.2027", "3 Lektionen, 30 Punkte"]) expect(h).toContain(t);
+    for (const t of ["Lia", "geboren am 29. Juni 2027", "3 Lektionen, 30 Punkte"]) expect(h).toContain(t);
   });
   test("Name wird maskiert, ohne Name ein neutraler Titel", () => {
     expect(urkundeHtml({ ...d, name: "<b>x</b>" })).toContain("&lt;b&gt;x&lt;/b&gt;");
