@@ -498,3 +498,20 @@ Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage 
 Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé.
 
 **Nachprüfung Q-58 (PR 10 4a9c6c7):** Drei Farbwerte geändert. notfallFlaeche hell #FFD3CB gegen pfirsich #FAE6D8 jetzt klar getrennt; Notfall-Schrift dunkel #FF9C80 deutlich oranger als Akzent. Kontraste nachgerechnet: #B02A1C auf #FFD3CB 4,83:1, #FF9C80 auf Hintergrund/Fläche/Notfallfläche dunkel 8,7/7,6/6,3:1. Farbtest, Lint grün. **Q-58 behoben.**
+
+## Prüfung 28 (22./23.12.2026): "Was hilft bei …?" – 14 Entwurfskarten gegen PR 14 (S-9) und S-5
+
+**Geprüfter Stand:** PR 14 9a0d7b2 (Spec F-14/S-9, Leitfaden-Vorlage, offene Punkte 38, nur Dokumente) und /mnt/project-files/sproessling/was-hilft-2026-12-22/karten.json (H1–H14). Alle Karten von Hand gelesen, mit Notfallseite (S-5), den Lektionen 17-4, 20-3, 26-4, 28-5, 35-2, 42-2 und den "Darf ich …?"-Einträgen (Ingwer, Kräutertee, Nasenspray) verglichen.
+
+**Ergebnis:** Inhaltlich sorgfältig und meist strenger als die Quellen, wie S-9 es verlangt. Jede Karte beginnt mit "Hol dir Hilfe, wenn …", es gibt keine Dosierungen und keine Heilversprechen, und Tees, Öle und Mittel stehen immer unter "vorher fragen". Salbei ist bewusst weggelassen. Die Krisennummern in H13 stimmen mit 28-5 überein, Ingwer, Kräutertee und Salzwasserspray passen zu "Darf ich …?". PR 14 ist als Spec stimmig mit S-1 (ausgeblendet nach Verlust), D-1 und D-6.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-59 | S-5, Lektionen 35-2/37-2/42-2 ("Bei starker Blutung wähl den Notruf") | H11 Hämorrhoiden: "Es blutet stark, oder du weisst nicht, woher das Blut kommt: ruf sofort deine Ärztin oder Klinik an." Kein Notruf bei starker Blutung, anders als überall sonst. In der Schwangerschaft kann Blut unklarer Herkunft aus der Scheide kommen. Soll: "Bei starker Blutung wähl den Notruf" ergänzen. | mittel |
+| Q-60 | S-9 ("Fieber, Brennen … nennen keine Hausmittel, sondern führen direkt zur Ärztin") | H1 und H2 haben je einen Eintrag unter "Das kann guttun" (Ausruhen, Trinken als Überbrückung). Inhaltlich sinnvoll, aber S-9 sagt "keine Hausmittel". Vorschlag: S-9 präzisieren ("nur Überbrückung bis zum Anruf, kein Hausmittel gegen die Ursache"). | niedrig |
+| Q-61 | S-9 (bei Widerspruch gilt die vorsichtigere Fassung) | H2 sagt bei Brennen "ruf noch heute an", Lektion 17-4 "lass es bald abklären". Vorschlag: 17-4 auf "noch heute" angleichen. | niedrig |
+| Q-62 | S-9 (Quelle mit Stand und Link) | 10 Quellenangaben ohne Stand (gesund.bund.de "Typische Schwangerschaftsbeschwerden" in H4–H6, H9–H14, NHS Itching in H13). H1 stützt sich für Fieber auf Seiten zu Listeriose und Kopfschmerzen und eine englische BAG-Pandemieseite. Eine Fieber-Quelle für Schwangere (z. B. familienplanung.de oder gesundheit.gv.at) wäre stärker. | niedrig |
+
+**Für den Entwickler-Auftrag (Prüfpunkte):** Karten sagen "sofort Notruf" ohne Nummer; die Karte muss den Notfall-Hinweis mit der Nummer des Landes zeigen (Leitfaden 5) und zur Notfallseite führen (S-9). Karten nach S-1 ausblenden, Suchen nicht speichern.
+
+**Für die Hebamme / Gynäkologin (gesammelt):** H4, H5 und H9 nennen Oberbauchschmerzen und plötzliche Schwellung von Gesicht und Händen als Präeklampsie-Zeichen, wie Lektion 20-3; auf der Notfallseite stehen sie nicht (offene Frage seit Prüfung 22). H3 "über der 20. Woche jeden Kopfschmerz melden" ist strenger als Notfallseite ("starke Kopfschmerzen"). "Vor der 37. Woche" wie Q-54.
