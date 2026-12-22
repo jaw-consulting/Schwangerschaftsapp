@@ -406,3 +406,25 @@ Die Gerätetests der Mitteilungen stehen noch aus (F13/F14).
 **Gegenlese-Paket (Texte-zum-Gegenlesen.docx):** Teil A und B decken alle Warnzeichen-Lektionen, die Sicherheits-Lektionen, Notrufnummern, Anlaufstellen und alle Medikamente ab. Nicht in A/B, obwohl ein Fehler dort gefährlich wäre:
 1. **Texte aus dem App-Code** (nicht in `content/`): Notfallseite ("Sofort Hilfe holen …" mit der Liste der Warnzeichen), der Notfall-Hinweis in Warnzeichen-Lektionen, Ruheseite (S-1) und die Texte zum Tod nach der Geburt (F19), der Mehrlinge-Hinweis (S-4), der Frühchen-Hinweis (S-2) und die Nachfrage nach dem Termin bzw. ab 42+0 (A-6). Am wichtigsten ist die Notfallseite.
 2. **"Darf ich …?" mit Sicherheitsbezug, heute in Teil E:** Tauchen, Fliegen (Fristen, Mehrlinge), Lange Auto fahren (Thrombose), Sauna, Auf dem Rücken schlafen, Reiten, Ski fahren, Ballsport/Kampfsport. Diese gehören zu "Weitere Texte, bei denen Sicherheit zählt" in Teil A.
+
+---
+
+## Prüfung 22 (22.12.2026): Warnzeichen überall gleich? (Notfallseite, Hinweis, Leitfaden, Lektionen)
+
+**Anlass:** CPO-Entscheid 22.12.: starke Kopfschmerzen und Sehstörungen gehören zu den Warnzeichen (in spec.md S-5 nachgetragen, Bestätigung durch Jamal offen). Verglichen: Leitfaden Abschnitt 5, `src/app/notfall.tsx` und `src/ui/NotfallHinweis.tsx` (main, PR 7, auftrag-5-geburt), Ruheseite, alle Warnzeichen-Lektionen aus PR 6 und PR 8.
+
+| Zeichen | Leitfaden 5 | Notfallseite | Notfall-Hinweis | Lektionen (Warnzeichen) |
+|---|---|---|---|---|
+| Blutung | ja | ja | ja | 5-5, P5-2, 13-3, 14-5, 20-3, P20-2, 23-3, 27-3, P27-1, P35-2, P39-1 |
+| starke (Bauch-)Schmerzen | ja | ja | ja | dieselben |
+| Fruchtwasser | ja | ja | ja | 14-5, 17-4, 20-3, P20-2, 23-3, 27-3, P27-1, P35-2 |
+| weniger Kindsbewegungen | ja | ja | ja | 14-5, 20-3, 24-2, P24-1, 27-3 |
+| starke Kopfschmerzen, Sehstörungen | ja | **nein** | **nein** | 14-5, 20-3, P20-2, P39-1 |
+| regelmässige Wehen vor SSW 37 | **nein** | **nein** | **nein** | 20-3, 23-3, 27-3, P27-1 |
+| Oberbauchschmerz, plötzliche Schwellung (Präeklampsie) | nein | nein | nein | 20-3, P20-2 |
+
+**Ergebnis:**
+- Kopfschmerzen und Sehstörungen fehlen auf Notfallseite und Hinweis. Die Entwicklung ergänzt sie (Auftrag der Koordination), Nachprüfung folgt.
+- **Q-52 (mittel):** Regelmässige oder schmerzhafte Wehen vor SSW 37 stehen in vier Warnzeichen-Lektionen, aber weder im Leitfaden noch auf Notfallseite oder Hinweis. Wer die Notfallseite öffnet, findet das häufigste Zeichen einer Frühgeburt nicht. Empfehlung: in Leitfaden 5, S-5, Notfallseite und Hinweis aufnehmen ("regelmässige Wehen vor der 37. Woche"). Oberbauchschmerz und plötzliche Schwellungen können als Teil von "starke Kopfschmerzen, Sehstörungen" in der Lektion bleiben.
+- Die Ruheseite nennt nach dem Ende bewusst nur Blutung, starke Schmerzen und Fieber, das passt. Nach einem Tod nach der Geburt wären die Wochenbett-Zeichen aus P39-1 (Atemnot, Brustschmerz, geschwollenes Bein) ebenfalls wichtig. Das sollen Autorin und Hebamme mit F19 entscheiden.
+- Die Lektionen decken je ihr Thema ab, die Übersichtslektionen 14-5 und 20-3 enthalten alle Zeichen. P20-2 nennt die Kindsbewegungen nicht, die folgen in P24-1. Das ist vertretbar.
