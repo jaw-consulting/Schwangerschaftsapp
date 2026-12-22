@@ -73,7 +73,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **S-8 Risikoschwangerschaft/Vorerkrankung:** Inhalte bleiben allgemein, mit Hinweis "bei dir kann es anders sein, frag deine Ärztin/Hebamme". Keine individuellen Empfehlungen.
 - **S-9 Beschwerden und Hausmittel (F-14; Umfang bestätigt 22.12., Einzelregeln Vorschlag CPO aus dem Konzept):**
   - Aufbau jeder Karte: "Hol dir Hilfe, wenn ..." immer zuoberst mit Weg zur Notfallseite, dann "Das kann guttun", "Lieber lassen oder vorher fragen", Quelle mit Stand und Link, "geprüft von/am".
-  - Zwei der 14 Karten (Fieber, Brennen beim Wasserlassen) nennen keine Hausmittel, sondern führen direkt zur Ärztin.
+  - Zwei der 14 Karten (Fieber, Brennen beim Wasserlassen) führen direkt zur Ärztin. Ausruhen und Trinken stehen dort nur als Überbrückung bis zum Anruf oder Termin, nie als Behandlung (CPO-Entscheid 22.12., Q-60, von Jamal änderbar).
   - Keine Dosierungen, keine Medikamententipps, keine Heilversprechen. Keine Symptom-Abfrage und keine Auswertung (D-6), keine Speicherung von Suchen (D-1). Alle sehen dieselbe Karte, unabhängig von der Woche.
   - Quellen: Behörden, dann Fachverbände, dann gesetzliche Krankenkassen. Keine Foren. In eigenen Worten schreiben und das Original im Browser öffnen, nicht einbetten, keine Behördenlogos. Widersprechen sich Quellen, gilt die vorsichtigere Fassung, bis die Fachperson entscheidet.
   - Freigabe: Hebamme liest alles, eine Gynäkologin zusätzlich den Teil "Hol dir Hilfe, wenn ...". Ohne Freigabe keine Karte an echte Nutzerinnen.
