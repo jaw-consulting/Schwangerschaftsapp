@@ -482,3 +482,5 @@ Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage 
 **Geprüfter Stand:** PR 10 3fa39ef auf main 527e81a. 215 Tests, tsc und eslint grün. Im Browser mit Land Österreich (hell), Deutschland (dunkel) und Schweiz (hell).
 
 **Ergebnis:** Bestanden, keine Befunde. Ohne Suche und Filter steht "Häufig gefragt" mit sechs Einträgen (2× Ja, 3× Mit Vorsicht, 1× Besser meiden), darunter "Alle von A bis Z". Die Länderfassung stimmt: Hartkäse in AT "Mit Vorsicht" mit AT-Text, in DE und CH "Ja" mit eigenem Text. Ein Eintrag, der oben und in der Liste steht, klappt nur dort auf, wo man tippt. Bei Suche oder Filter verschwindet "Häufig gefragt". Keine Konsolenfehler.
+
+**Nachprüfung Q-57 (PR 10 2e9a33f):** Wochenseite ("0 von 5 Lektionen gemacht", 0–5), Einstieg ("Schritt 3 von 5", 1–5) und Lektion ("Schritt 1 von 7", Wert in Prozent) haben die Rolle progressbar mit Name und Werten. axe meldet auf der Wochenseite nichts mehr. 215 Tests, tsc und eslint grün, keine Konsolenfehler. **Q-57 behoben.** Gerätetest-Prüfpunkt: wie VoiceOver und TalkBack den Balken vorlesen. Offen bleibt nur scrollable-region-focusable auf Album und Notfallseite (nur Web).
