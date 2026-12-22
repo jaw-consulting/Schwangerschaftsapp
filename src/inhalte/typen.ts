@@ -16,6 +16,8 @@ export type Wocheninhalt = Pruefstatus & {
   laengeCm: number | null;
   gewichtG: number | null;
   ueberblick: string;
+  /** Gleiche Fakten, an die Partnerperson gerichtet (T-4). */
+  ueberblickPartner: string;
   /** Ein Satz für die Sammelkarte im Album (F-11). */
   sammelkarte: string;
   quellen: Quelle[];
