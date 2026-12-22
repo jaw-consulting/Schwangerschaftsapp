@@ -451,3 +451,16 @@ Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Kno
 **Nachprüfung Q-53 (PR 7 bdeb877):** Ohne Profil stehen unten fest "144" (Schweiz, Österreich) und "112" (Deutschland), bei 320×568 ohne Scrollen sichtbar (y=498–552), hell und dunkel, Vorlesetexte "144 anrufen, Schweiz, Österreich" und "112 anrufen, Deutschland". 117 Tests, tsc und eslint grün, keine Konsolenfehler. **Q-53 behoben.**
 
 **Nachprüfung Patch "Darf ich …?" und Album (neu auf PR 7 bdeb877):** Patch lässt sich sauber einspielen, 119 Tests, tsc und eslint grün, keine Konsolenfehler. Offene Albumkarten werden als "SSW 13, noch nicht gesammelt" vorgelesen. **Q-51 behoben.** Suche, Kartenlinks und Verhalten nach S-1 wie in Prüfung 20.
+
+## Prüfung 24 (22.12.2026): Kurs SSW 28–42 und Q-50 (PR 6 f2e9c20)
+
+**Geprüfter Stand:** `claude/project-thread-u02uy8` f2e9c20 (90 Dateien neu oder geändert, 221 Lektionsdateien). 89 Tests, tsc und eslint grün. Prüfskript über alle Lektionen, die genannten Schwerpunkte (35-2, 39-2, 28-5, 30-4, 41-2, 42-2) und alle Länderfassungen (28-3, 30-3, 31-4, 36-3, 38-2) sowie "Darf ich mich impfen lassen?" (AT) von Hand gelesen. Im Browser (320×568, SSW 35, Schweiz): Lernpfad zeigt die fünf Lektionen, 35-2 mit Notfall-Hinweis 144/112, Abschluss mit Punkten, 42-2 bleibt gesperrt, keine Konsolenfehler.
+
+**Ergebnis:** Inhaltlich stark und ruhig im Ton. **Q-50 behoben** (26-3 NHS, 27-4 AT-Quelle, 23-2 AT nüchtern/8 Stunden; CH-Behördenseite fehlt, in der Leseliste vermerkt). 35-2, 39-2 und 28-5 sind Warnzeichen-Lektionen ohne Quiz, mit Notruf und Krisennummern (CH 143, DE 0800 111 0 111, AT 142). 30-4 entspricht den Empfehlungen zum sicheren Babyschlaf. 41-2 lässt die Entscheidung bei der Frau. Länderfassungen Mutterschutz, Papiere und Geburtsmeldung stimmen (AT 12 Wochen nach Kaiserschnitt/Frühgeburt/Mehrlingen, CH Meldung innert 3 Tagen, DE Vorname bis 1 Monat).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-55 | Leitfaden 5 ("nie als Quiz mit falsch, immer mit Notfall-Hinweis"), S-5 | Warnzeichen stehen in Lektionen ohne Warnzeichen-Kennzeichen, dort erscheint kein Notfall-Hinweis: 34-3 K3 (Wehen vor der 37. Woche, Blutung, Flüssigkeit), 35-1 K3 (weniger Bewegungen), 37-2 K3 (starke Blutung, Notruf), 37-3 K3 (Blutung, vor der 37. Woche), 40-2 K3 (weniger Bewegungen). 34-3, 35-1, 37-3 und 40-2 nennen keinen Notruf. 40-2 F3 fragt das Warnzeichen als Wahr/Falsch ab ("Bei weniger Bewegungen warte ich … → falsch"), 37-3 F2 streift es ("Bei mehr Blut ruf sofort an"). Soll: Warnsatz in der normalen Lektion ersetzen durch einen Verweis ("Wann du sofort anrufen solltest, steht unter Warnzeichen & Notfall") oder die Lektion als Warnzeichen-Lektion ohne Quiz führen; 40-2 F3 und 37-3 F2 durch harmlose Fragen ersetzen. | mittel |
+| Q-56 | Leitfaden 2 (sachlich richtig) | 30-3 CH K2/F2: "ab dem achten Monat nachts nicht arbeiten". Das Arbeitsgesetz (Art. 35a Abs. 4 ArG) sagt "in den acht Wochen vor der Niederkunft". Darf-ich AT Impfen: "Lebendimpfstoffe … sind nicht erlaubt", besser "werden in der Schwangerschaft nicht gegeben". | niedrig |
+
+Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage für die Ruheseite nach einem Tod nach der Geburt (siehe Prüfung 22). 42-2 ist geschrieben, aber nach F18 ab 42+0 nicht erreichbar.
