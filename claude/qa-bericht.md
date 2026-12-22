@@ -466,3 +466,35 @@ Neu: Warnzeichen auf Notfallseite als Liste, Notfall-Hinweis als Satz, Anruf-Kno
 Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage für die Ruheseite nach einem Tod nach der Geburt (siehe Prüfung 22). 42-2 ist geschrieben, aber nach F18 ab 42+0 nicht erreichbar.
 
 **Nachprüfung Q-55/Q-56 (PR 6 c998ef6):** 34-3, 37-2, 37-3 und 40-2 verweisen jetzt auf «Warnzeichen & Notfall», statt Warnzeichen selbst zu nennen. Ihre Fragen betreffen nur Harmloses. 35-1 ist eine Warnzeichen-Lektion ohne Quiz und nennt den Notruf. 30-3 CH sagt "in den acht Wochen vor dem Termin", die vier Impf-Einträge sagen "werden jetzt nicht gegeben". 89 Tests grün. **Q-55 und Q-56 behoben.**
+
+## Prüfung 25 (22.12.2026): main nach den Merges (527e81a)
+
+**Geprüfter Stand:** main 527e81a (PR 4–8, Testbuilds, Frühgeborenen-Anlaufstellen hinter fachlicher Prüfung, Patch "Darf ich …?" und Album). 212 Tests, tsc und eslint grün. Im Browser bei 320×568: Einstieg und alle Tabs als Schwangere (SSW 8 und 30, hell) und als Partner:in (SSW 30, dunkel), Lektion öffnen, Notfallseite und Einstellungen. Keine Konsolenfehler. Die Partner:in sieht "Euer Baby" und die Partner-Lektionen (SSW 30: 2 Lektionen).
+
+**Ergebnis:** Bestanden.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-57 | Barrierefreiheit (WCAG 4.1.2) | Wochenseite: Fortschrittsbalken `aria-label="0 von 2 Lektionen gemacht"` auf einem div ohne Rolle (axe aria-prohibited-attr), Vorleseprogramme ignorieren das Label. Soll: `accessibilityRole="progressbar"` (mit Wert) oder als Text. Ausserdem scrollable-region-focusable auf Album und Notfallseite (nur Web). | niedrig |
+
+## Prüfung 26 (22.12.2026): PR 10 "Häufig gefragt" (3fa39ef)
+
+**Geprüfter Stand:** PR 10 3fa39ef auf main 527e81a. 215 Tests, tsc und eslint grün. Im Browser mit Land Österreich (hell), Deutschland (dunkel) und Schweiz (hell).
+
+**Ergebnis:** Bestanden, keine Befunde. Ohne Suche und Filter steht "Häufig gefragt" mit sechs Einträgen (2× Ja, 3× Mit Vorsicht, 1× Besser meiden), darunter "Alle von A bis Z". Die Länderfassung stimmt: Hartkäse in AT "Mit Vorsicht" mit AT-Text, in DE und CH "Ja" mit eigenem Text. Ein Eintrag, der oben und in der Liste steht, klappt nur dort auf, wo man tippt. Bei Suche oder Filter verschwindet "Häufig gefragt". Keine Konsolenfehler.
+
+**Nachprüfung Q-57 (PR 10 2e9a33f):** Wochenseite ("0 von 5 Lektionen gemacht", 0–5), Einstieg ("Schritt 3 von 5", 1–5) und Lektion ("Schritt 1 von 7", Wert in Prozent) haben die Rolle progressbar mit Name und Werten. axe meldet auf der Wochenseite nichts mehr. 215 Tests, tsc und eslint grün, keine Konsolenfehler. **Q-57 behoben.** Gerätetest-Prüfpunkt: wie VoiceOver und TalkBack den Balken vorlesen. Offen bleibt nur scrollable-region-focusable auf Album und Notfallseite (nur Web).
+
+## Prüfung 27 (22.12.2026): Farbwelt Rosenholz (PR 10 cfb06b1)
+
+**Geprüfter Stand:** cfb06b1 auf 2e9a33f. 215 Tests (inkl. Kontrasttest mit gut/gutFlaeche), tsc und eslint grün. Im Browser bei 360×740 hell und dunkel: Start, Einstieg, Termin, Wochenseite, Warnzeichen-Lektion 14-5, Notfallseite, "Darf ich …?" und Einstellungen. axe color-contrast ohne Befund, keine Konsolenfehler. Icon (Spross auf Rosé), Startbild-Farben, Benachrichtigungsfarbe und Urkunden-CSS gelesen.
+
+**Ergebnis:** Bestanden. Notfallkasten, Anruf-Knopf und "Besser meiden" heben sich hell wie dunkel klar vom Rosé ab (Farbabstand ΔE2000 Notfall zu Akzent: hell 22, dunkel 14; Notruf-Knopf zu Akzent: 21/35). "Ja" ist grün und eindeutig von "Mit Vorsicht" getrennt.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-58 | S-5 (Warnzeichen klar erkennbar), Gestaltung | Hell: notfallFlaeche #FDDCCF ist fast gleich wie felder.pfirsich #FAE0D3 (ΔE 2,5); das Etikett "Mutter" bei den Wochenfakten hat damit die Farbe des Warnkastens. Dunkel: Notfall-Schrift #FFB59F liegt nah am Akzent #EDB4C3 (ΔE 14), der Link "Warnzeichen & Notfall" im Einstieg wirkt fast wie ein normaler Link. Vorschlag: pfirsich gelblicher oder notfallFlaeche röter machen, Notfall-Schrift dunkel kräftiger orange-rot. Nicht blockierend. | niedrig |
+
+Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé.
+
+**Nachprüfung Q-58 (PR 10 4a9c6c7):** Drei Farbwerte geändert. notfallFlaeche hell #FFD3CB gegen pfirsich #FAE6D8 jetzt klar getrennt; Notfall-Schrift dunkel #FF9C80 deutlich oranger als Akzent. Kontraste nachgerechnet: #B02A1C auf #FFD3CB 4,83:1, #FF9C80 auf Hintergrund/Fläche/Notfallfläche dunkel 8,7/7,6/6,3:1. Farbtest, Lint grün. **Q-58 behoben.**
