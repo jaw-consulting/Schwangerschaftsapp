@@ -23,7 +23,7 @@ export const HELL = {
   gut: "#3D6B4C",
   gutFlaeche: "#E3EFE0",
   notfall: "#B02A1C",
-  notfallFlaeche: "#FDDCCF",
+  notfallFlaeche: "#FFD3CB",
   /** Nur für den Anruf bei der Notrufnummer. */
   notruf: "#B3261E",
   notrufText: "#FFFFFF",
@@ -38,7 +38,7 @@ export const HELL = {
   /** Felder hinter den Bildern, mit normalem Text darauf. */
   felder: {
     butter: "#F9EACF",
-    pfirsich: "#FAE0D3",
+    pfirsich: "#FAE6D8",
     rosa: "#F8DDE1",
     mint: "#E5EADB",
     himmel: "#EBE2EF",
@@ -66,7 +66,7 @@ export const DUNKEL: Farben = {
   schalterKnopf: "#F1E8E6",
   gut: "#A6CFAE",
   gutFlaeche: "#2F4334",
-  notfall: "#FFB59F",
+  notfall: "#FF9C80",
   notfallFlaeche: "#51261A",
   notruf: "#C8362B",
   notrufText: "#FFFFFF",
