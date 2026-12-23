@@ -49,6 +49,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 | F-11 | Wachstumskarten-Album: pro abgeschlossenem Wochenpaket eine Sammelkarte (Baby-Grösse der Woche); am Ende vollständiges Erinnerungsalbum zusammen mit der Urkunde. Album beginnt bei der Einstiegswoche; Karten früherer Wochen erscheinen erst, wenn ein früheres Paket freiwillig gemacht wird (bestätigt 21.12.) | beauftragt (Auftrag 2, 05.12.) |
 | F-12 | Kurs verschenken: Schwangerschaftskurs als Geschenk kaufen und per Link/Code weitergeben (z. B. Babyparty, Grosseltern) | bestätigt (Umfang, 04.12.) |
 | F-13 | Brief ans Baby: pro Woche eine freiwillige Frage; Antworten nur auf dem Gerät gespeichert; fliessen ins Album; Export als PDF, Hinweis vor Löschen; verschlüsselte Sicherung erst Phase 2 | bestätigt (Umfang, 04.12.) |
+| F-14 | Nachschlagen "Was hilft bei ...?": Karten zu Alltagsbeschwerden mit Hausmitteln, im Tab "Darf ich?" mit gemeinsamer Suche. Regeln in S-9, Beispiele im Konzept: https://claude.ai/artifact/V9SjV9CdueQNczstkBfjRu | bestätigt (Umfang, Jamal 22.12.): zum Start, gratis, 14 Karten für Schwangere. Noch kein Entwickler-Auftrag |
 | — | Phase 2: Atemübungen und Klänge zur Geburtsvorbereitung | bestätigt |
 | — | Nicht vorgesehen: KI-Begleiter/Chat (Risiko falscher medizinischer Antworten, Medizinprodukt-Einstufung, Haftung); Einstufungen/Etiketten wie "Risiko hoch" im Profil; Streak-Anzeige | bestätigt (04.12.) |
 | — | Nicht im MVP: Community/Forum (Angst durch Horrorgeschichten, Moderationsaufwand), Tracker (Gewicht, Kindsbewegungen, Wehen) | bestätigt |
@@ -70,6 +71,13 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 - **S-6 Trennung der Partner-Verknüpfung:** Beide können jederzeit trennen; danach sieht niemand mehr etwas vom anderen. Nur Hinweis "Verknüpfung beendet".
 - **S-7 Alleinerziehende und alle Familienformen:** Voll nutzbar ohne Partner:in; Rolle "Partner:in" unabhängig vom Geschlecht. Ansprache "du", schlicht und respektvoll.
 - **S-8 Risikoschwangerschaft/Vorerkrankung:** Inhalte bleiben allgemein, mit Hinweis "bei dir kann es anders sein, frag deine Ärztin/Hebamme". Keine individuellen Empfehlungen.
+- **S-9 Beschwerden und Hausmittel (F-14; Umfang bestätigt 22.12., Einzelregeln Vorschlag CPO aus dem Konzept):**
+  - Aufbau jeder Karte: "Hol dir Hilfe, wenn ..." immer zuoberst mit Weg zur Notfallseite, dann "Das kann guttun", "Lieber lassen oder vorher fragen", Quelle mit Stand und Link, "geprüft von/am".
+  - Zwei der 14 Karten (Fieber, Brennen beim Wasserlassen) führen direkt zur Ärztin. Ausruhen und Trinken stehen dort nur als Überbrückung bis zum Anruf oder Termin, nie als Behandlung (CPO-Entscheid 22.12., Q-60, von Jamal änderbar).
+  - Keine Dosierungen, keine Medikamententipps, keine Heilversprechen. Keine Symptom-Abfrage und keine Auswertung (D-6), keine Speicherung von Suchen (D-1). Alle sehen dieselbe Karte, unabhängig von der Woche.
+  - Quellen: Behörden, dann Fachverbände, dann gesetzliche Krankenkassen. Keine Foren. In eigenen Worten schreiben und das Original im Browser öffnen, nicht einbetten, keine Behördenlogos. Widersprechen sich Quellen, gilt die vorsichtigere Fassung, bis die Fachperson entscheidet.
+  - Freigabe: Hebamme liest alles, eine Gynäkologin zusätzlich den Teil "Hol dir Hilfe, wenn ...". Ohne Freigabe keine Karte an echte Nutzerinnen.
+  - Nach einem Verlust ausgeblendet wie die übrige Suche (S-1). Karten für Baby und Kind entstehen je Alter neu in den Folge-Leveln, nie aus diesen Karten übernommen.
 
 ## 7. Datenschutz und Recht — bestätigt (05.12.2026)
 - **D-1 Datensparsamkeit:** Gespeichert werden nur Land, Rolle, Geburtstermin, Lernfortschritt, Verknüpfung; mit Konto zusätzlich E-Mail. Ergänzt 21.12.: Einstellungen "Fakten auch zum Vater" (ja/nein) und Uhrzeit/Art der Erinnerungen (F-09), Zeitpunkt der Einwilligung, ggf. "Schwangerschaft beendet" mit Datum. Babyname nur für die Urkunde. Keine Symptome, kein Gewicht (keine Tracker im MVP).
@@ -83,7 +91,7 @@ Status "bestätigt" gilt für den Umfang. Entwickler-Aufträge je Funktion erst,
 ## 8. Preis — bestätigt (05.12.2026, Pass 39 und Rabatt zweites Kind am 22.12.2026); Preise der Zusatzpakete siehe Abschnitt 10
 Marktvergleich (App Store DE, Dez. 2026): keleya/Glimmer Premium 34,99 €/Monat bzw. 104,99 €/6 Monate, Geburtsvorbereitungskurs 49,99 €, von vielen Krankenkassen erstattet; Pregnancy+ ca. 34,99 $/Jahr, mit Werbung. Nutzer:innen kritisieren versteckte Bezahlschranken.
 **Entscheid Jamal (22.12.):** Ein Jahrespass, 39 CHF bzw. 39 €, ein Jahr gültig, nicht für immer. Präzisiert am selben Tag: "ein einmaliges Jahresabo, das man monatlich oder einmalig zahlt". Danach gewählt: zum Start nur 39 auf einmal. Ersetzt die Vorgabe vom 04.12. (Abo 12.90/Monat, Pass 79). Zusätzliche Kurse ("DLC") bleiben Einmalkäufe. Grundlage: Marktvergleich in "Verkaufsauftritt Sprössling" (https://claude.ai/artifact/Deb87GAQP24gwey1NFqCuc).
-- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche und die ersten 2 Wochenpakete. Von Anfang an klar sichtbar, was kostet. (bestätigt 05.12.)
+- **P-1 Gratis:** Wochenseite mit Baby-Grösse, "Darf ich ...?"-Suche, "Was hilft bei ...?" (F-14, bestätigt 22.12.) und die ersten 2 Wochenpakete. Von Anfang an klar sichtbar, was kostet. (bestätigt 05.12.)
 - **P-2 Schwangerschafts-Pass (Jahrespass):** 39 CHF bzw. 39 € (DE/AT), einmal bezahlt, gültig 12 Monate ab Kauf. Die Einmalzahlung verlängert sich nicht automatisch (Lesart von "einmalig"). Das reicht auch bei einem Kauf in SSW 4 über die Geburt hinaus. Inhalt: Schwangerschaftskurs Kugelzeit komplett inkl. Partner:in und alle Funktionen. (bestätigt 22.12.)
 - **P-3 DLC-Kurse:** Einmalkauf je Kurs (Wochenbett/Rückbildung, Erziehung, Ernährung ...). Auch ohne Pass kaufbar, für Käufer:innen des Passes und Absolvent:innen vergünstigt. (bestätigt 05.12., Preise seit 22.12. in L-2 und L-6; "Abonnent:innen" am 22.12. auf den Pass übertragen)
 - **P-4 Monatliche Zahlung:** nicht zum Start (Entscheid 22.12.), kann später dazukommen. Abklärung in offenem Punkt 33.
