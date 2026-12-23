@@ -20,6 +20,26 @@ export function dauerMinuten(l: Lektion): number {
   return Math.max(1, Math.round(woerter / WOERTER_PRO_MINUTE + (l.fragen.length * SEKUNDEN_PRO_FRAGE) / 60));
 }
 
+/** Zum Beispiel "etwa 2 Minuten". */
+export function dauerText(l: Lektion): string {
+  const n = dauerMinuten(l);
+  return n === 1 ? "etwa 1 Minute" : `etwa ${n} Minuten`;
+}
+
+/** Dauer eines ganzen Pakets, zum Beispiel "5 Lektionen, zusammen etwa 6 Minuten". */
+export function paketDauerText(lektionen: Lektion[]): string {
+  if (lektionen.length === 1) return `1 Lektion, ${dauerText(lektionen[0])}`;
+  return `${lektionen.length} Lektionen, zusammen etwa ${lektionen.reduce((n, l) => n + dauerMinuten(l), 0)} Minuten`;
+}
+
+/** Kurzer Vorgeschmack auf ein Paket: ein Titel und wie viele dazukommen. Warnzeichen sind kein Vorgeschmack. */
+export function paketVorschau(lektionen: Lektion[]): string {
+  const l = lektionen.find((x) => !x.warnzeichen);
+  if (!l) return "";
+  const weitere = lektionen.length - 1;
+  return `„${l.titel}“${weitere > 0 ? ` und ${weitere} weitere` : ""}`;
+}
+
 /** Antwort: Quiz = Nummer der Antwort (1–3), Wahr/Falsch und Wischen = true/false. */
 export type Antwort = number | boolean;
 

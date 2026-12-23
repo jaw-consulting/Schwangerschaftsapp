@@ -5,6 +5,7 @@ import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, Lektion, wocheninhalt, wochenpaket } from "../../inhalte";
 import { heute } from "../../logik/datum";
 import { Fortschritt, istAbgeschlossen } from "../../logik/fortschritt";
+import { paketDauerText, paketVorschau } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../../logik/schwangerschaft";
 import { Absatz, Knopf, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Zeichen } from "../../ui/Bild";
@@ -25,6 +26,8 @@ export default function Pfad() {
   const { profil, fortschritt } = useProfil();
   const router = useRouter();
   const [frueherOffen, setFrueherOffen] = useState(false);
+  // Von den früheren Wochen ist höchstens eine aufgeklappt, sonst wird die Seite sehr lang.
+  const [offeneWoche, setOffeneWoche] = useState<number | null>(null);
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
@@ -36,6 +39,8 @@ export default function Pfad() {
   for (let w = woche - 1; w >= ERSTE_WOCHE; w--) if (paket(w).length) frueher.push(w);
   const kommend = Array.from({ length: VORSCHAU_WOCHEN }, (_, i) => woche + i + 1).filter((w) => w <= LETZTE_ANZEIGEWOCHE);
   const vergleich = (w: number) => wocheninhalt(inhalte, w, profil.land).vergleich;
+  const gemacht = (w: number) => paket(w).filter((l) => istAbgeschlossen(fortschritt, l.id)).length;
+  const gemachtText = (w: number) => `${gemacht(w)} von ${paket(w).length} gemacht`;
   const oeffnen = (id: string) => router.push(`/lektion/${id}`);
 
   return (
@@ -47,7 +52,10 @@ export default function Pfad() {
         </View>
       }
     >
-      <Zwischentitel>{nachGeburt ? `SSW ${woche}` : `SSW ${woche} · diese Woche`}</Zwischentitel>
+      <View>
+        <Zwischentitel>{nachGeburt ? `SSW ${woche}` : `SSW ${woche} · diese Woche`}</Zwischentitel>
+        {paket(woche).length > 0 && <Text style={text.klein}>{gemacht(woche) > 0 ? gemachtText(woche) : paketDauerText(paket(woche))}</Text>}
+      </View>
       {paket(woche).length ? (
         <Weg woche={woche} vergleich={vergleich(woche)} lektionen={paket(woche)} fortschritt={fortschritt} onOeffnen={oeffnen} fuehrt />
       ) : (
@@ -55,13 +63,14 @@ export default function Pfad() {
       )}
 
       {kommend.map((w) => (
-        <View key={w} style={s.gesperrt} accessible accessibilityLabel={`SSW ${w}, öffnet sich in SSW ${w}`}>
-          <View style={[s.vorschau, { backgroundColor: farben.felder[wochenbild(w).feld] }]}>
+        <View key={w} style={s.gesperrt} accessible accessibilityLabel={`SSW ${w}, öffnet sich, wenn du so weit bist. ${paketVorschau(paket(w))}`}>
+          <View style={[s.vorschau, s.blass, { backgroundColor: farben.felder[wochenbild(w).feld] }]}>
             <Fruchtbild woche={w} groesse={48} />
           </View>
           <View style={s.voll}>
             <Text style={text.betont}>SSW {w}</Text>
-            <Text style={text.klein}>Öffnet sich, wenn du so weit bist</Text>
+            {/* Zeigt, worauf man sich freuen kann (Testkunden: vorher sehen, was in den nächsten Wochen steckt). */}
+            <Text style={text.klein}>{paketVorschau(paket(w)) || "Öffnet sich, wenn du so weit bist"}</Text>
           </View>
           <Zeichen name="schloss" farbe={farben.textLeise} />
         </View>
@@ -73,12 +82,32 @@ export default function Pfad() {
           {frueherOffen && (
             <>
               <Absatz leise>Ganz freiwillig, wenn dich ein Thema interessiert.</Absatz>
-              {frueher.map((w) => (
-                <View key={w} style={s.woche}>
-                  <Zwischentitel>SSW {w}</Zwischentitel>
-                  <Weg woche={w} vergleich={vergleich(w)} lektionen={paket(w)} fortschritt={fortschritt} onOeffnen={oeffnen} />
-                </View>
-              ))}
+              {frueher.map((w) => {
+                const lektionen = paket(w);
+                const offen = offeneWoche === w;
+                return (
+                  <View key={w} style={s.woche}>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityState={{ expanded: offen }}
+                      onPress={() => setOffeneWoche(offen ? null : w)}
+                      style={({ pressed }) => [s.frueher, pressed && s.gedrueckt]}
+                    >
+                      <View style={[s.vorschau, { backgroundColor: farben.felder[wochenbild(w).feld] }]}>
+                        <Fruchtbild woche={w} groesse={48} />
+                      </View>
+                      <View style={s.voll}>
+                        <Text style={text.betont}>SSW {w}</Text>
+                        <Text style={text.klein}>{gemacht(w) > 0 ? gemachtText(w) : paketVorschau(lektionen) || paketDauerText(lektionen)}</Text>
+                      </View>
+                      <View style={offen ? s.pfeilOffen : s.pfeil}>
+                        <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
+                      </View>
+                    </Pressable>
+                    {offen && <Weg woche={w} vergleich={vergleich(w)} lektionen={lektionen} fortschritt={fortschritt} onOeffnen={oeffnen} />}
+                  </View>
+                );
+              })}
             </>
           )}
         </>
@@ -184,5 +213,9 @@ const useStile = stile(({ farben, text }) => ({
   ziel: { flexDirection: "row", alignItems: "center", gap: abstand.m, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.m },
   zielText: { ...text.klein, color: farben.text },
   gesperrt: { flexDirection: "row", alignItems: "center", gap: abstand.m, paddingRight: abstand.m },
-  vorschau: { width: HOF, height: 64, borderRadius: radius.m, borderCurve: "continuous", alignItems: "center", justifyContent: "center", opacity: 0.55 },
+  frueher: { flexDirection: "row", alignItems: "center", gap: abstand.m, paddingRight: abstand.m },
+  pfeil: { transform: [{ rotate: "90deg" }] },
+  pfeilOffen: { transform: [{ rotate: "270deg" }] },
+  vorschau: { width: HOF, height: 64, borderRadius: radius.m, borderCurve: "continuous", alignItems: "center", justifyContent: "center" },
+  blass: { opacity: 0.55 },
 }));

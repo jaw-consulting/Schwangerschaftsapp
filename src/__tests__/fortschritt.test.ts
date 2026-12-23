@@ -10,7 +10,7 @@ import {
   schrittMerken,
   serialisiereFortschritt,
 } from "../logik/fortschritt";
-import { aufloesung, dauerMinuten, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../logik/lektion";
+import { aufloesung, dauerMinuten, dauerText, paketDauerText, paketVorschau, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../logik/lektion";
 import { einstiegswoche } from "../logik/schwangerschaft";
 
 const paket = wochenpaket(dateiQuelle, 13, "CH", "schwanger");
@@ -99,7 +99,19 @@ describe("Lektionsablauf", () => {
     for (const l of dateiQuelle.lektionen()) {
       expect(dauerMinuten(l)).toBeGreaterThanOrEqual(1);
       expect(dauerMinuten(l)).toBeLessThanOrEqual(3);
+      expect(dauerText(l)).toMatch(/^etwa (1 Minute|[23] Minuten)$/);
     }
+  });
+  test("Vorschau und Dauer eines Pakets", () => {
+    const alle = dateiQuelle.lektionen();
+    const warn = alle.find((l) => l.warnzeichen)!;
+    const [a, b] = alle.filter((l) => !l.warnzeichen);
+    expect(paketVorschau([a])).toBe(`„${a.titel}“`);
+    expect(paketVorschau([warn, a, b])).toBe(`„${a.titel}“ und 2 weitere`);
+    expect(paketVorschau([warn])).toBe("");
+    expect(paketVorschau([])).toBe("");
+    expect(paketDauerText([a])).toBe(`1 Lektion, ${dauerText(a)}`);
+    expect(paketDauerText([a, b])).toBe(`2 Lektionen, zusammen etwa ${dauerMinuten(a) + dauerMinuten(b)} Minuten`);
   });
   test("Rückmeldung bei falscher Antwort ist freundlich", () => {
     expect(rueckmeldung(false)).toBe("Das denken viele.");

@@ -7,7 +7,7 @@ import { entwicklungsstufe, ERSTE_WOCHE, inhalte, wochenfakten, wocheninhalt, wo
 import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../../logik/anzeige";
 import { heute } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
-import { dauerMinuten } from "../../logik/lektion";
+import { dauerText } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zwischentitel } from "../../ui/bausteine";
@@ -112,7 +112,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
               ) : naechste ? (
                 <>
                   <Text style={text.klein}>
-                    Lektion {paket.indexOf(naechste) + 1} von {paket.length} · etwa {minuten(dauerMinuten(naechste))}
+                    Lektion {paket.indexOf(naechste) + 1} von {paket.length} · {dauerText(naechste)}
                   </Text>
                   <Zwischentitel>{naechste.titel}</Zwischentitel>
                   <Knopf titel={naechste.id in fortschritt.angefangen ? "Weitermachen" : "Lektion starten"} onPress={() => router.push(`/lektion/${naechste.id}`)} />
@@ -185,8 +185,6 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
     </View>
   );
 }
-
-const minuten = (n: number) => (n === 1 ? "1 Minute" : `${n} Minuten`);
 
 const useStile = stile(({ farben, text }) => ({
   seite: { flex: 1 },
