@@ -4,7 +4,7 @@ import { standAm } from "../logik/schwangerschaft";
 import { AB_WOCHE_GEBURT_EINTRAG } from "../logik/geburt";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
-import { alsText, heute } from "../logik/datum";
+import { alsText } from "../logik/datum";
 import { uhrzeitText } from "../logik/erinnerung";
 import { endeEintrag, geburtTexte, verlustTexte } from "../logik/texte";
 import { APP_NAME } from "../marke";
@@ -18,7 +18,7 @@ import { stile, useThema } from "../ui/thema";
 export default function Einstellungen() {
   const { farben } = useThema();
   const s = useStile();
-  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern, briefe, fruehere } = useProfil();
+  const { profil, erinnerung, datenLoeschen, vaterFaktenAendern, mehrlingeAendern, briefe, fruehere, heuteDatum } = useProfil();
   const exportieren = useDatenExport();
   const router = useRouter();
   if (!profil) return <ZumEinstieg />;
@@ -99,7 +99,7 @@ export default function Einstellungen() {
           </>
         ) : (
           // QA Q-47: erst ab 22+0, vorher wäre es ein Verlust (S-1).
-          standAm(profil.termin, heute()).woche >= AB_WOCHE_GEBURT_EINTRAG && (
+          standAm(profil.termin, heuteDatum).woche >= AB_WOCHE_GEBURT_EINTRAG && (
             <>
               <Listenzeile titel={geburtTexte(profil.mehrlinge).eintrag} onPress={() => router.push("/geburt")} />
               <View style={s.linie} />

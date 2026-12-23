@@ -17,7 +17,7 @@ export default function BriefWoche() {
   const { farben } = useThema();
   const router = useRouter();
   const { woche } = useLocalSearchParams<{ woche: string }>();
-  const { profil, briefe, briefSchreiben } = useProfil();
+  const { profil, briefe, briefSchreiben, heuteDatum } = useProfil();
   const w = Number(woche);
   const eintrag = briefe.find((b) => b.woche === w);
   const [text, setText] = useState(eintrag?.text ?? "");
@@ -25,7 +25,7 @@ export default function BriefWoche() {
   const erledigt = useRef(false);
   const vorlage = briefFrage(inhalte, w);
   // QA Q-71, Testkunden T-39: ohne Eintrag nur bis heute (nach der Geburt bis zur Geburtswoche) und nie nach einem Verlust.
-  const offeneWoche = !!profil && !profil.beendetAm && w <= briefBisWoche(profil, standAm(profil.termin, heute()).woche);
+  const offeneWoche = !!profil && !profil.beendetAm && w <= briefBisWoche(profil, standAm(profil.termin, heuteDatum).woche);
   const frage = eintrag?.frage ?? (vorlage && profil && offeneWoche ? briefFrageText(vorlage, profil.rolle, profil.mehrlinge) : null);
   const offen = !!profil && !profil.beendetAm && !!frage && text.trim() !== "" && text !== (eintrag?.text ?? "");
 

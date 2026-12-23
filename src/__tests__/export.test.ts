@@ -1,3 +1,4 @@
+import { alsText, heute } from "../logik/datum";
 import { Profil } from "../daten/profil";
 import { ERINNERUNG_AUS } from "../logik/erinnerung";
 import { datenExport } from "../logik/export";
@@ -10,7 +11,9 @@ describe("D-5 Datenexport", () => {
   test("enthält alle gespeicherten Angaben lesbar und als JSON", () => {
     const f = { ...LEER, lektionen: { a: { am: "2026-12-22T08:00:00.000Z" } }, karten: [13], abzeichen: { "erste-lektion": "2026-12-22T08:00:00.000Z" } };
     const text = datenExport(profil, f, { taeglich: true, stunde: 19, minute: 30, neueWoche: false }, namen, new Date("2026-12-23T12:00:00Z"));
-    for (const teil of ["Schweiz", "26.06.2027", "Ich bin schwanger", "21.12.2026", "Käse: Was geht?, am 22.12.2026", "10 Punkte", "Erste Lektion", "SSW 13", "ja, um 19:30", "Neue Woche: aus"]) expect(text).toContain(teil);
+    // Datum in Ortszeit (Q-35): in UTC+14 ist 10:00 UTC schon der nächste Tag. Darum hier aus der Ortszeit gerechnet.
+    const ort = (iso: string) => alsText(heute(new Date(iso)));
+    for (const teil of ["Schweiz", "26.06.2027", "Ich bin schwanger", ort("2026-12-21T10:00:00.000Z"), `Käse: Was geht?, am ${ort("2026-12-22T08:00:00.000Z")}`, "10 Punkte", "Erste Lektion", "SSW 13", "ja, um 19:30", "Neue Woche: aus"]) expect(text).toContain(teil);
     const json = JSON.parse(text.slice(text.lastIndexOf("\n") + 1));
     expect(json.profil.termin).toBe("2027-06-26");
     expect(json.fortschritt.lektionen.a.am).toBe("2026-12-22T08:00:00.000Z");

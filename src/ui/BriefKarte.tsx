@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { Text } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { briefFrage, briefFrageText, inhalte } from "../inhalte";
-import { heute } from "../logik/datum";
+import { } from "../logik/datum";
 import { standAm } from "../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Karte, Knopf, Zwischentitel } from "./bausteine";
 import { useThema } from "./thema";
@@ -14,7 +14,7 @@ import { useThema } from "./thema";
 export function BriefKarte({ ohneEntwurf }: { /** Der Hinweis steht schon für die ganze Seite. */ ohneEntwurf?: boolean }) {
   const { text } = useThema();
   const router = useRouter();
-  const { profil, briefe } = useProfil();
+  const { profil, briefe, heuteDatum } = useProfil();
   if (!profil || profil.beendetAm) return null;
   // Testkunden T-35: nach der Geburt keine neuen Fragen, aber die Einträge bleiben von der Startseite aus erreichbar.
   if (profil.geburt) {
@@ -27,7 +27,7 @@ export function BriefKarte({ ohneEntwurf }: { /** Der Hinweis steht schon für d
       </Karte>
     );
   }
-  const woche = standAm(profil.termin, heute()).woche;
+  const woche = standAm(profil.termin, heuteDatum).woche;
   const vorlage = briefFrage(inhalte, woche);
   if (!vorlage) return null;
   const eintrag = briefe.find((b) => b.woche === woche);

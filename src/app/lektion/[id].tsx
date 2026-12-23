@@ -4,7 +4,7 @@ import { Text, useWindowDimensions, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { useProfil } from "../../daten/ProfilKontext";
 import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
-import { heute } from "../../logik/datum";
+import { } from "../../logik/datum";
 import { ABZEICHEN, Ereignisse, istAbgeschlossen } from "../../logik/fortschritt";
 import { Antwort, aufloesung, istRichtig, rueckmeldung, schritte } from "../../logik/lektion";
 import { standAm, trimesterFuer } from "../../logik/schwangerschaft";
@@ -22,11 +22,11 @@ import { stile, useThema } from "../../ui/thema";
 
 export default function LektionSeite() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { profil, fortschritt } = useProfil();
+  const { profil, fortschritt, heuteDatum } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
   const l = findeLektion(inhalte, id);
-  const woche = standAm(profil.termin, heute()).woche;
+  const woche = standAm(profil.termin, heuteDatum).woche;
   if (!l) {
     return (
       <Seite kopf={<Kopf />}>

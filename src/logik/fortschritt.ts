@@ -103,6 +103,11 @@ export function serialisiereFortschritt(f: Fortschritt): string {
   return JSON.stringify(f);
 }
 
+function nurGueltige(o: unknown, gueltig: (v: unknown) => boolean): Record<string, unknown> {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return {};
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => gueltig(v)));
+}
+
 export function deserialisiereFortschritt(text: string | null): Fortschritt {
   if (!text) return LEER;
   try {
@@ -110,10 +115,11 @@ export function deserialisiereFortschritt(text: string | null): Fortschritt {
     if (f.version !== 1) return LEER;
     return {
       version: 1,
-      lektionen: f.lektionen && typeof f.lektionen === "object" ? f.lektionen : {},
-      angefangen: f.angefangen && typeof f.angefangen === "object" ? f.angefangen : {},
+      // Robustheit: einzelne kaputte Einträge weglassen statt später an ihnen zu scheitern.
+      lektionen: nurGueltige(f.lektionen, (v) => !!v && typeof v === "object" && typeof (v as { am?: unknown }).am === "string") as Fortschritt["lektionen"],
+      angefangen: nurGueltige(f.angefangen, (v) => Number.isInteger(v) && (v as number) >= 0) as Fortschritt["angefangen"],
       karten: Array.isArray(f.karten) ? f.karten.filter((k) => Number.isInteger(k)) : [],
-      abzeichen: f.abzeichen && typeof f.abzeichen === "object" ? f.abzeichen : {},
+      abzeichen: nurGueltige(f.abzeichen, (v) => typeof v === "string") as Fortschritt["abzeichen"],
       ungesehen: Array.isArray(f.ungesehen) ? f.ungesehen.filter((a): a is AbzeichenId => a in ABZEICHEN) : [],
     };
   } catch {

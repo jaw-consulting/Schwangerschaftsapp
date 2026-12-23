@@ -5,7 +5,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { entwicklungsstufe, ERSTE_WOCHE, inhalte, wochenfakten, wocheninhalt, wochenpaket } from "../../inhalte";
 import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../../logik/anzeige";
-import { heute } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { dauerMinuten } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
@@ -28,11 +27,11 @@ import { AB_WOCHE_GEBURT_EINTRAG, FRUEHGEBURT_VOR_WOCHE, phase } from "../../log
 import { stile, useThema } from "../../ui/thema";
 
 export default function Start() {
-  const { profil } = useProfil();
+  const { profil, heuteDatum } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <Ruheseite />;
   // A-6: nach der Geburt eigene Seite, nach dem Termin sanfte Nachfrage, ab 42+0 keine Wocheninhalte mehr.
-  const ph = phase(profil.termin, heute(), profil.geburt, profil.nachfrageAb);
+  const ph = phase(profil.termin, heuteDatum, profil.geburt, profil.nachfrageAb);
   if (ph === "geboren") return <NachGeburt />;
   if (ph === "ohneInhalte") return <NachfrageSeite />;
   return <Wochenseite nachfrage={ph === "nachfrage"} />;
@@ -41,10 +40,10 @@ export default function Start() {
 function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   const { farben, text } = useThema();
   const s = useStile();
-  const { profil, fortschritt, meilensteine, meilensteineGesehen } = useProfil();
+  const { profil, fortschritt, meilensteine, meilensteineGesehen, heuteDatum } = useProfil();
   const router = useRouter();
   const { height } = useWindowDimensions();
-  const stand = standAm(profil!.termin, heute());
+  const stand = standAm(profil!.termin, heuteDatum);
   const [erklaert, setErklaert] = useState(false);
 
   useEffect(() => {

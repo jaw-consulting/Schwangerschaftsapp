@@ -1,6 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { Kalenderdatum, alsText, ausEingabe, eingabeFormatieren, heute } from "../logik/datum";
+import { useProfil } from "../daten/ProfilKontext";
+import { Kalenderdatum, alsText, ausEingabe, eingabeFormatieren } from "../logik/datum";
 import { pruefeTermin, standAlsText, standAm, terminAusPeriode } from "../logik/schwangerschaft";
 import { Knopf } from "./bausteine";
 import { radius, schrift } from "./stil";
@@ -22,6 +23,7 @@ export function TerminEingabe({
   zusatz?: ReactNode;
 }) {
   const { farben } = useThema();
+  const { heuteDatum } = useProfil();
   const s = useStile();
   const [art, setArt] = useState<Art>("termin");
   const [text, setText] = useState(start ? alsText(start) : "");
@@ -29,7 +31,7 @@ export function TerminEingabe({
 
   const datum = ausEingabe(text);
   const termin = datum && (art === "termin" ? datum : terminAusPeriode(datum));
-  const pruefung = termin && pruefeTermin(termin, heute());
+  const pruefung = termin && pruefeTermin(termin, heuteDatum);
 
   const weiter = () => {
     if (!termin || !pruefung) setFehler("Bitte gib Tag, Monat und Jahr ein, zum Beispiel 14.06.2027. Die Punkte setzt die App für dich.");
@@ -61,7 +63,7 @@ export function TerminEingabe({
       {termin && pruefung?.ok && (
         <Text style={s.treffer} accessibilityLiveRegion="polite">
           {art === "periode" ? `Geburtstermin ${alsText(termin)}, heute ` : "Heute "}
-          {standAlsText(standAm(termin, heute()))}
+          {standAlsText(standAm(termin, heuteDatum))}
         </Text>
       )}
       {fehler && (

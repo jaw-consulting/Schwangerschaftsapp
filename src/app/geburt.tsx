@@ -6,7 +6,7 @@ import { auftritt } from "../ui/auftritt";
 import { Sproessling } from "../ui/Bild";
 import { stile, useThema } from "../ui/thema";
 import { useProfil } from "../daten/ProfilKontext";
-import { alsText, ausEingabe, eingabeFormatieren, heute } from "../logik/datum";
+import { alsText, ausEingabe, eingabeFormatieren } from "../logik/datum";
 import { NAME_MAX, nameBereinigen, pruefeGeburtsdatum } from "../logik/geburt";
 import { endeEintrag, geburtTexte } from "../logik/texte";
 import { Absatz, Fuss, Karte, Knopf, Seite, Titel } from "../ui/bausteine";
@@ -17,10 +17,10 @@ import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 export default function GeburtEintragen() {
   const s = useStile();
   const { farben, text } = useThema();
-  const { profil, babyIstDa } = useProfil();
+  const { profil, babyIstDa, heuteDatum } = useProfil();
   const router = useRouter();
   const [schritt, setSchritt] = useState<"gratulation" | "angaben">("gratulation");
-  const [datum, setDatum] = useState(alsText(heute()));
+  const [datum, setDatum] = useState(alsText(heuteDatum));
   const [name, setName] = useState("");
   const [gespeichert, setGespeichert] = useState(false);
   const { height } = useWindowDimensions();
@@ -36,7 +36,7 @@ export default function GeburtEintragen() {
   const speichern = async () => {
     const am = ausEingabe(datum);
     if (!am) return setFehler("Bitte gib das Datum als TT.MM.JJJJ ein.");
-    const pruefung = pruefeGeburtsdatum(profil.termin, am, heute());
+    const pruefung = pruefeGeburtsdatum(profil.termin, am, heuteDatum);
     setZuFrueh(!pruefung.ok && !!pruefung.vorWoche22);
     if (!pruefung.ok) return setFehler(pruefung.grund);
     setGespeichert(true);
