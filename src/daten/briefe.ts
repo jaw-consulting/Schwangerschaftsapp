@@ -82,9 +82,11 @@ export async function archivLaden(speicher: Speicher): Promise<BriefArchiv[]> {
 
 export async function archivLoeschen(speicher: Speicher, nr: number): Promise<void> {
   await Promise.all([...ALLE_WOCHEN.map((w) => speicher.loeschen(archivSchluessel(nr, w))), speicher.loeschen(archivInfo(nr))]);
+  // Ist danach nichts mehr abgelegt, bleibt auch kein Zähler zurück (Hinweis QA 37).
+  if (!(await archivLaden(speicher)).length) await speicher.loeschen(ARCHIV_ANZAHL);
 }
 
 export async function ganzesArchivLoeschen(speicher: Speicher): Promise<void> {
-  for (let nr = 1; nr <= MAX_ARCHIVE; nr++) await archivLoeschen(speicher, nr);
+  for (let nr = 1; nr <= MAX_ARCHIVE; nr++) await Promise.all([...ALLE_WOCHEN.map((w) => speicher.loeschen(archivSchluessel(nr, w))), speicher.loeschen(archivInfo(nr))]);
   await speicher.loeschen(ARCHIV_ANZAHL);
 }
