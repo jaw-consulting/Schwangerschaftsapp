@@ -12,7 +12,10 @@ export function NotfallKnopf() {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Warnzeichen und Notfall" onPress={() => router.push("/notfall")} hitSlop={{ top: 4, bottom: 4 }} style={({ pressed }) => [s.knopf, pressed && s.gedrueckt]}>
       <Zeichen name="telefon" farbe={farben.notfall} groesse={18} />
-      <Text style={s.text}>Notfall</Text>
+      {/* Die obere Leiste wächst mit der Systemschrift nur begrenzt mit, sonst ragt sie auf schmalen Handys aus dem Bild (Q-73). */}
+      <Text style={s.text} maxFontSizeMultiplier={1.2}>
+        Notfall
+      </Text>
     </Pressable>
   );
 }

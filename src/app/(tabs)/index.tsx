@@ -10,17 +10,16 @@ import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { dauerMinuten } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
-import { KURS_NAME } from "../../marke";
-import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, SymbolKnopf, Zwischentitel } from "../../ui/bausteine";
+import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
 import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
+import { Kopfleiste } from "../../ui/Kopfleiste";
 import { Ruheseite } from "../../ui/Ruheseite";
-import { abstand, schrift } from "../../ui/stil";
+import { abstand } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
 import { MehrlingeHinweis } from "../../ui/MehrlingeHinweis";
-import { NotfallKnopf } from "../../ui/NotfallKnopf";
 import { WochenfaktenKarte } from "../../ui/WochenfaktenKarte";
 import { GeburtNachfrage, NachfrageSeite } from "../../ui/GeburtNachfrage";
 import { NachGeburt } from "../../ui/NachGeburt";
@@ -69,11 +68,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   return (
     <View style={[s.seite, { backgroundColor: feld }]}>
       <SafeAreaView edges={["top", "left", "right"]} style={s.seite}>
-        <View style={s.leiste}>
-          <Text style={s.kurs}>{KURS_NAME}</Text>
-          <NotfallKnopf />
-          <SymbolKnopf name="einstellungen" titel="Einstellungen" onPress={() => router.push("/einstellungen")} />
-        </View>
+        <Kopfleiste />
         <ScrollView contentContainerStyle={s.rolle} bounces={false} overScrollMode="never">
           <View style={s.held}>
             <Pressable
@@ -196,14 +191,12 @@ const minuten = (n: number) => (n === 1 ? "1 Minute" : `${n} Minuten`);
 const useStile = stile(({ farben, text }) => ({
   seite: { flex: 1 },
   voll: { flex: 1 },
-  leiste: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: abstand.xl, paddingRight: abstand.m, minHeight: 48 },
   gedrueckt: { opacity: 0.65 },
   stand: { flexDirection: "row", alignItems: "center", gap: abstand.s },
   standText: { ...text.riesig, textAlign: "center", flexShrink: 1 },
   frage: { width: 24, height: 24, borderRadius: 12, backgroundColor: farben.flaeche, alignItems: "center", justifyContent: "center" },
   frageText: { ...text.kleinBetont, color: farben.akzent },
   erklaerung: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", maxWidth: 300, marginBottom: abstand.s },
-  kurs: { fontFamily: schrift.titel, fontSize: 19, lineHeight: 24, color: farben.text },
   rolle: { flexGrow: 1 },
   held: { alignItems: "center", paddingHorizontal: abstand.xl, paddingBottom: abstand.xl },
   unter: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center" },

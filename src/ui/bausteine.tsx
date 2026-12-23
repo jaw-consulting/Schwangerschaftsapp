@@ -1,5 +1,5 @@
 import { ReactNode, Ref } from "react";
-import { Pressable, ScrollView, ScrollViewInstance, StyleProp, Switch, Text, View, ViewStyle } from "react-native";
+import { Pressable, ScrollView, ScrollViewInstance, StyleProp, Switch, Text, useWindowDimensions, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { APP_NAME } from "../marke";
 import { Zeichen, Symbolname } from "./Bild";
@@ -128,9 +128,11 @@ export function Listenzeile({ titel, wert, onPress, farbe }: { titel: string; we
 export function Schalter({ titel, beschreibung, an, onAenderung }: { titel: string; beschreibung?: string; an: boolean; onAenderung: (an: boolean) => void }) {
   const { farben, text } = useThema();
   const s = useStile();
+  // Bei grosser Schrift rückt der Schalter unter den Text, statt dass Wörter mittendrin umbrechen (Q-73).
+  const { fontScale } = useWindowDimensions();
   return (
-    <View style={s.zeile}>
-      <View style={s.schalterText}>
+    <View style={[s.zeile, s.schalterZeile]}>
+      <View style={[s.schalterText, { flexBasis: 120 * fontScale }]}>
         <Text style={beschreibung ? text.betont : text.normal}>{titel}</Text>
         {beschreibung && <Text style={text.klein}>{beschreibung}</Text>}
       </View>
@@ -234,7 +236,8 @@ const useStile = stile(({ farben, text }) => ({
   zeile: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m, paddingVertical: abstand.s },
   zeileInhalt: { flex: 1, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: abstand.m },
   zeileWert: { ...text.normal, color: farben.textLeise },
-  schalterText: { flex: 1, gap: 2 },
+  schalterZeile: { flexWrap: "wrap" },
+  schalterText: { flexGrow: 1, flexShrink: 1, gap: 2 },
   auswahl: { gap: 10 },
   option: {
     minHeight: 60,
