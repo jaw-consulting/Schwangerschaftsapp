@@ -142,7 +142,7 @@ describe("Testkunden Runde 5", () => {
 
 describe("Testkunden Runde 9", () => {
   test("T-47: getrennt, falsch geschrieben, englisch", () => {
-    for (const t of ["bauch schmerz", "bauch schmerzen", "bauchschmertzen", "fruchwasser", "wasser kommt", "wasser geht ab", "kein bewegung", "kann nicht atmen", "sehe schlecht", "onmacht", "weheh", "bleeding", "pain", "water broke", "baby not moving"])
+    for (const t of ["bauch schmerz", "bauch schmerzen", "bauchschmertzen", "fruchwasser", "wasser kommt", "wasser geht ab", "kein bewegung", "kann nicht atmen", "sehe schlecht", "onmacht", "weheh", "bleeding", "pain", "water broke", "baby not moving", "frucht wasser", "baby moves less", "headache", "head ache", "blurry vision"])
       expect([t, warnung(t)]).toEqual([t, "notfall"]);
   });
   test("T-47: harmlose Suchen ohne Alarm", () => {

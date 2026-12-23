@@ -264,9 +264,16 @@ const WARN_GRUPPEN = [
   ["water", "broke"],
   ["baby", "not", "moving"],
   ["not", "moving"],
+  // QA Q-75
+  ["frucht", "wasser"],
+  ["moves", "less"],
+  ["moving", "less"],
+  ["head", "ache"],
+  ["blurry"],
 ];
 /** Ganze Wörter, keine Wortanfänge: "pain" ja, "painkiller" nein. */
-const WARN_GENAU = ["bleeding", "pain", "contractions", "emergency", "blood"];
+// Englisch gibt es keine Einträge; dort ist der Hinweis sicherer als "kein Eintrag" (QA Q-75).
+const WARN_GENAU = ["bleeding", "pain", "contractions", "emergency", "blood", "headache", "headaches", "migraine"];
 
 /** Suchen, bei denen die Krisennummer des Landes zuoberst steht (T-28). Entwurf für die Fachprüfung (F21). */
 const KRISE_WORTANFAENGE = ["selbstmord", "suizid", "umbringen", "ritzen", "lebensmued", "sterben"];
