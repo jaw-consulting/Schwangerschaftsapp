@@ -1,6 +1,7 @@
 import { Link, useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { FruehgeborenenHinweis } from "./Fruehgeborene";
+import { Kopfleiste } from "./Kopfleiste";
 import { stile } from "./thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { datumLang } from "../logik/datum";
@@ -8,7 +9,6 @@ import { istFruehgeburt, WOCHENBETT_WARNZEICHEN } from "../logik/geburt";
 import { geburtTexte, verlustTexte } from "../logik/texte";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite } from "./bausteine";
 import { Sproessling } from "./Bild";
-import { Kopfleiste } from "./Kopfleiste";
 import { abstand } from "./stil";
 
 /**
