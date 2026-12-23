@@ -704,3 +704,14 @@ Ergebnis: **bestanden.**
 - e40519f (T-44/T-46): Praktische Themen stehen vor "Körper & Baby". Bei einer zusätzlichen Lektion heisst es jetzt "und eine weitere" statt "und 1 weitere".
 
 Ergebnis: **bestanden**, keine Befunde.
+
+## Prüfung 41 (23.12.2026): Robustheit, robustheit (bf37a7d, 2909810) in testfassung-23-12 (17f05c1)
+
+Alle 359 Tests laufen grün, und zwar in den Zeitzonen UTC, UTC+14 (Kiritimati), UTC−8 (Los Angeles) und Zürich. tsc und Lint sind ebenfalls grün. Der Symlink node_modules ist nicht mehr im Repo, und .gitignore enthält "node_modules".
+
+Im Browser geprüft (320 px):
+- **Speicher nicht lesbar:** Beim Neuladen schlägt das Lesen von app.* fehl. Die App zeigt dann "Deine Daten sind gerade nicht lesbar. Sie sind nicht gelöscht …", dazu "Nochmal versuchen" und die Knöpfe 144 und 112. Das Profil bleibt erhalten. Ist der Speicher wieder lesbar, führt "Nochmal versuchen" direkt zur Wochenseite (SSW 20+0). Vorher führte dieser Fall zum Einstieg, der die Daten überschrieben hätte. Das ist jetzt behoben.
+- **Mitternacht:** Mit Browser-Uhr um 23:59:30 zeigt die Wochenseite SSW 19+6. Nach 60 Sekunden steht dort ohne Neuladen SSW 20+0, und der Lernpfad zeigt SSW 20.
+- **Müll im Speicher:** Zeiger und Ablage des Fortschritts sowie app.brief.20 wurden mit kaputten Werten überschrieben. Die App startet trotzdem ohne Fehler, und Wochenseite und Brief-Liste erscheinen normal.
+
+Ergebnis: **bestanden**, keine Befunde. Auf dem Gerät noch prüfen: gesperrtes iPhone mit Schlüsselbund nach dem ersten Entsperren.
