@@ -172,7 +172,7 @@ export default function Suche() {
                 style={({ pressed }) => [s.eintrag, s.zeile, pressed && s.gedrueckt]}
               >
                 <View style={s.hilfeText}>
-                  <Text style={s.frage}>Was hilft bei …?</Text>
+                  <Text style={[s.frage, s.frageInSpalte]}>Was hilft bei …?</Text>
                   <Text style={s.leise}>Übelkeit, Sodbrennen, Rückenschmerzen und mehr</Text>
                 </View>
                 <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
@@ -258,6 +258,8 @@ const useStile = stile(({ farben, text: textstil }) => ({
   // Reicht der Platz nicht (kleines Handy, grosse Schrift), rutscht die Antwort unter die Frage.
   kopf: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10, padding: abstand.l },
   frage: { ...textstil.betont, flexGrow: 1, flexShrink: 1, flexBasis: 150 },
+  // In einer Spalte würde flexBasis zur Höhe (Lücke unter dem Titel, Hinweis Verkauf 23.12.).
+  frageInSpalte: { flexGrow: 0, flexBasis: "auto" },
   marke: { flexDirection: "row", alignItems: "center", gap: 5, paddingLeft: 8, paddingRight: 11, paddingVertical: 4, borderRadius: 14 },
   markeText: { fontFamily: schrift.textFett, fontSize: 14, lineHeight: 19 },
   antwort: { gap: abstand.m, paddingHorizontal: abstand.l, paddingBottom: abstand.l },
