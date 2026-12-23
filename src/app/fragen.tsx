@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, Pressable, Text, TextInput, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { FRAGE_MAX, fragenSortiert, MAX_FRAGEN } from "../logik/arztfragen";
@@ -19,6 +19,20 @@ export default function Fragen() {
   const { farben } = useThema();
   const { profil, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen } = useProfil();
   const [neu, setNeu] = useState("");
+  const [loeschFrage, setLoeschFrage] = useState<number | null>(null);
+
+  // Hinweis Gestaltung: Wer tippt und zurückgeht, verliert nichts. Der Text wird beim Verlassen still als Frage gesichert.
+  const stand = useRef({ neu, frageHinzufuegen });
+  useEffect(() => {
+    stand.current = { neu, frageHinzufuegen };
+  });
+  useEffect(
+    () => () => {
+      const z = stand.current;
+      if (z.neu.trim()) z.frageHinzufuegen(z.neu).catch(() => {});
+    },
+    [],
+  );
   if (!profil) return <ZumEinstieg />;
   const { offen, erledigt } = fragenSortiert(fragen);
   const voll = fragen.length >= MAX_FRAGEN;
@@ -32,21 +46,45 @@ export default function Fragen() {
   };
 
   const zeile = (platz: number, text: string, fertig: boolean) => (
-    <View key={platz} style={s.zeile}>
-      <Pressable
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: fertig }}
-        accessibilityLabel={text}
-        accessibilityHint={fertig ? "Als offen markieren" : "Als gefragt abhaken"}
-        onPress={() => frageAbhaken(platz, !fertig).catch(fehlgeschlagen)}
-        style={({ pressed }) => [s.haken, pressed && s.gedrueckt]}
-      >
-        <View style={[s.kaestchen, fertig && s.kaestchenAn]}>{fertig && <Zeichen name="haken" farbe={farben.akzentText} groesse={16} stark />}</View>
-        <Text style={[s.text, fertig && s.textErledigt]}>{text}</Text>
-      </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Frage löschen: ${text}`} onPress={() => frageLoeschen(platz).catch(fehlgeschlagen)} hitSlop={6} style={s.loeschen}>
-        <Zeichen name="kreuz" farbe={farben.textLeise} groesse={16} />
-      </Pressable>
+    <View key={platz} style={s.zeileMitFrage}>
+      <View style={s.zeile}>
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: fertig }}
+          accessibilityLabel={text}
+          accessibilityHint={fertig ? "Als offen markieren" : "Als gefragt abhaken"}
+          onPress={() => frageAbhaken(platz, !fertig).catch(fehlgeschlagen)}
+          style={({ pressed }) => [s.haken, pressed && s.gedrueckt]}
+        >
+          <View style={[s.kaestchen, fertig && s.kaestchenAn]}>{fertig && <Zeichen name="haken" farbe={farben.akzentText} groesse={16} stark />}</View>
+          <Text style={[s.text, fertig && s.textErledigt]}>{text}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Frage löschen: ${text}`}
+          onPress={() => (fertig ? frageLoeschen(platz).catch(fehlgeschlagen) : setLoeschFrage(platz))}
+          hitSlop={6}
+          style={s.loeschen}
+        >
+          <Zeichen name="kreuz" farbe={farben.textLeise} groesse={16} />
+        </Pressable>
+      </View>
+      {/* Hinweis Gestaltung: offene Fragen nicht mit einem Vertipper verlieren. */}
+      {loeschFrage === platz && (
+        <View style={s.rueckfrage}>
+          <Absatz>Diese Frage löschen?</Absatz>
+          <Knopf
+            titel="Ja, löschen"
+            art="gefahr"
+            onPress={() =>
+              frageLoeschen(platz)
+                .then(() => setLoeschFrage(null))
+                .catch(fehlgeschlagen)
+            }
+          />
+          <Knopf titel="Abbrechen" art="neben" onPress={() => setLoeschFrage(null)} />
+        </View>
+      )}
     </View>
   );
 
@@ -102,12 +140,22 @@ const useStile = stile(({ farben, text }) => ({
     backgroundColor: farben.flaeche,
   },
   gruppe: { gap: abstand.s },
-  zeile: { flexDirection: "row", alignItems: "center", gap: abstand.s, backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous", paddingRight: abstand.s },
+  zeile: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: abstand.s,
+    backgroundColor: farben.flaeche,
+    borderRadius: radius.m,
+    borderCurve: "continuous",
+    paddingRight: abstand.s,
+  },
   haken: { flex: 1, flexDirection: "row", alignItems: "center", gap: abstand.m, minHeight: 52, padding: abstand.m },
   gedrueckt: { opacity: 0.65 },
   kaestchen: { width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: farben.textLeise, alignItems: "center", justifyContent: "center" },
   kaestchenAn: { backgroundColor: farben.akzent, borderColor: farben.akzent },
   text: { ...text.normal, flex: 1 },
   textErledigt: { color: farben.textLeise, textDecorationLine: "line-through" },
+  zeileMitFrage: { gap: abstand.s },
+  rueckfrage: { gap: abstand.s, paddingHorizontal: abstand.s },
   loeschen: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
 }));
