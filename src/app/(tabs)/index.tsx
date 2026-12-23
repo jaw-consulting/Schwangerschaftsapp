@@ -14,6 +14,7 @@ import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
 import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
+import { BriefKarte } from "../../ui/BriefKarte";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
@@ -164,6 +165,8 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
             <SoSiehtEsAus woche={woche} rolle={p.rolle} ohneEntwurf={alleEntwurf} />
 
             <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} ohneEntwurf={alleEntwurf} />
+
+            <BriefKarte ohneEntwurf={alleEntwurf} />
 
             {p.mehrlinge && <MehrlingeHinweis />}
 
