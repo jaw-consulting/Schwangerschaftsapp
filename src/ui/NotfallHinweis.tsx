@@ -19,7 +19,7 @@ export function NotfallHinweis({ land, nachEnde = false, nachGeburt = false }: {
         <Text style={s.text}>Bei starken Blutungen, starken Schmerzen oder Fieber: sofort Ärztin, Hebamme oder Notruf {nummern}.</Text>
       ) : (
         <Text style={s.text}>
-          Bei Blutungen, starken Schmerzen, Fruchtwasserabgang, weniger Kindsbewegungen, starken Kopfschmerzen oder Sehstörungen wie Flimmern, oder wenn der Bauch vor der 37. Woche regelmässig hart wird: sofort Ärztin, Hebamme oder Notruf {nummern}.
+          Bei Blutungen, starken Schmerzen, starken Kopfschmerzen oder Sehstörungen (Blitze, Flimmern, unscharfes Sehen), oder wenn Flüssigkeit aus der Scheide läuft (Fruchtwasser), das Baby sich weniger bewegt als sonst oder der Bauch vor der 37. Woche regelmässig hart wird: sofort Ärztin, Hebamme oder Notruf {nummern}.
         </Text>
       )}
       {!nachEnde && (
