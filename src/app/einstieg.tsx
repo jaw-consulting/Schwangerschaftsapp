@@ -135,7 +135,7 @@ export default function Einstieg() {
             <Punkt>Land, Rolle und Geburtstermin</Punkt>
             <Punkt>deine Auswahl: Fakten zum Vater, Zwillinge oder mehr, Uhrzeit deiner Erinnerungen</Punkt>
             <Punkt>welche Lektionen du gemacht hast</Punkt>
-            <Punkt>falls du schreibst: deine Einträge im Brief ans Baby</Punkt>
+            <Punkt>falls du schreibst: deine Einträge im Brief ans Baby und deine Fragen für den Arzttermin</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
             <Punkt>nach der Geburt, falls du es einträgst: Geburtsdatum und freiwillig den Namen des Babys, nur für die Urkunde</Punkt>
           </Karte>

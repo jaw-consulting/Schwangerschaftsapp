@@ -10,6 +10,7 @@ import { geburtTexte, verlustTexte } from "../logik/texte";
 import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite } from "./bausteine";
 import { Sproessling } from "./Bild";
 import { BriefKarte } from "./BriefKarte";
+import { FragenKarte } from "./FragenKarte";
 import { abstand } from "./stil";
 
 /**
@@ -44,6 +45,7 @@ export function NachGeburt() {
       <Knopf titel="Warnzeichen nach der Geburt" art="gefahr" onPress={() => router.push(`/lektion/${WOCHENBETT_WARNZEICHEN[profil.rolle]}`)} />
       <Knopf titel="Album ansehen" art="neben" onPress={() => router.push("/album")} />
       <BriefKarte />
+      <FragenKarte />
       <Karte>
         <Absatz>Alle Lektionen bleiben für dich offen. Lies gern nach, wann immer du Zeit und Lust hast.</Absatz>
         <Knopf titel="Zum Lernpfad" art="neben" onPress={() => router.push("/pfad")} />

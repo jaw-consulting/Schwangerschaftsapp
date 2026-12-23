@@ -18,7 +18,7 @@ import { stile } from "./thema";
  */
 export function Ruheseite() {
   const s = useStile();
-  const { profil, datenLoeschen, endeZuruecknehmen, briefe, fruehere, neuBeginnenMitEintraegen } = useProfil();
+  const { profil, datenLoeschen, endeZuruecknehmen, briefe, fruehere, neuBeginnenMitEintraegen, fragen } = useProfil();
   const [versehen, setVersehen] = useState(false);
   const [eintraegeOffen, setEintraegeOffen] = useState(false);
   const [neuMitBriefen, setNeuMitBriefen] = useState(false);
@@ -134,6 +134,13 @@ export function Ruheseite() {
             Deine Einträge sind noch da
           </Text>
         ))}
+
+      {/* F-16: Fragen bleiben für die Nachkontrolle leise erreichbar, ohne Aufforderung. */}
+      {fragen.length > 0 && (
+        <Text style={s.leise} accessibilityRole="link" onPress={() => router.push("/fragen")}>
+          Fragen für den Arzttermin
+        </Text>
+      )}
 
       {/* Testkunden T-41: auch nach einem weiteren Verlust leise erreichbar, ohne Aufforderung. */}
       {fruehere.length > 0 && (

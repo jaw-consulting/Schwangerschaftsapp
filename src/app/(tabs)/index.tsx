@@ -15,6 +15,7 @@ import { wochenbild } from "../../ui/bilder/fruechte";
 import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
 import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
 import { BriefKarte } from "../../ui/BriefKarte";
+import { FragenKarte } from "../../ui/FragenKarte";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
@@ -180,6 +181,8 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
             <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} ohneEntwurf={alleEntwurf} />
 
             <BriefKarte ohneEntwurf={alleEntwurf} />
+
+            <FragenKarte />
 
             {p.mehrlinge && (
               <View onLayout={(e) => void (hinweisLage.current.hinweis = e.nativeEvent.layout.y)}>

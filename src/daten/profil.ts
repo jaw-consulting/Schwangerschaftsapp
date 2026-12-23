@@ -1,6 +1,7 @@
 import { Kalenderdatum, ausIso, alsIso } from "../logik/datum";
 import { Geburt, nameBereinigen } from "../logik/geburt";
 import { LAENDER, Land } from "../inhalte/typen";
+import { alleFragenLoeschen } from "./arztfragen";
 import { alleBriefeLoeschen, ganzesArchivLoeschen } from "./briefe";
 
 export type Rolle = "schwanger" | "partner";
@@ -123,5 +124,7 @@ export async function allesLoeschen(
   await profilSpeicher.loeschen(PROFIL_SCHLUESSEL);
   // F-13: Briefe ans Baby gehören zu den Daten der Person und gehen mit (vorher Hinweis in der App).
   await alleBriefeLoeschen(profilSpeicher);
+  // F-16: Fragen für den Arzttermin gehören zu den Daten dieser Schwangerschaft.
+  await alleFragenLoeschen(profilSpeicher);
   if (!archivBehalten) await ganzesArchivLoeschen(profilSpeicher);
 }

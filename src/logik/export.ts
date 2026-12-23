@@ -2,6 +2,7 @@ import { Profil } from "../daten/profil";
 import { alsIso, alsText, heute } from "./datum";
 import { Erinnerung, uhrzeitText } from "./erinnerung";
 import { ABZEICHEN, AbzeichenId, Fortschritt, punkte } from "./fortschritt";
+import { Arztfrage, fragenExportZeilen } from "./arztfragen";
 import { BriefEintrag, briefExportZeilen } from "./brief";
 
 /**
@@ -16,6 +17,7 @@ export function datenExport(
   erstelltAm: Date,
   briefe: BriefEintrag[] = [],
   fruehere: { abgelegtAm: string; eintraege: BriefEintrag[] }[] = [],
+  fragen: Arztfrage[] = [],
 ): string {
   // Ortszeit des Geräts, nicht UTC (QA Q-35).
   const datum = (iso: string) => alsText(heute(new Date(iso)));
@@ -42,6 +44,7 @@ export function datenExport(
   if (abzeichen.length) zeilen.push("", "Abzeichen", ...abzeichen.map(([id, am]) => `- ${ABZEICHEN[id]?.titel ?? id}, am ${datum(am)}`));
   if (f.karten.length) zeilen.push("", "Wachstumskarten", `- SSW ${[...f.karten].sort((a, b) => a - b).join(", ")}`);
 
+  zeilen.push(...fragenExportZeilen(fragen, datum));
   zeilen.push(...briefExportZeilen(briefe, datum));
   for (const a of fruehere) {
     const z = briefExportZeilen(a.eintraege, datum);
@@ -55,6 +58,7 @@ export function datenExport(
     erinnerung: e,
     fortschritt: { lektionen: f.lektionen, angefangen: f.angefangen, karten: f.karten, abzeichen: f.abzeichen },
     briefe: [...briefe].sort((a, b) => a.woche - b.woche),
+    arztfragen: [...fragen].sort((a, b) => a.am.localeCompare(b.am)).map(({ text, erledigt, am }) => ({ text, erledigt, am })),
     fruehereBriefe: fruehere.map((a) => ({ abgelegtAm: a.abgelegtAm, eintraege: [...a.eintraege].sort((x, y) => x.woche - y.woche) })),
   };
   zeilen.push("", "Dieselben Daten maschinenlesbar (JSON):", JSON.stringify(maschinenlesbar));
