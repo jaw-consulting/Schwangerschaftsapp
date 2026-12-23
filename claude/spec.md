@@ -136,3 +136,8 @@ Konzept: https://claude.ai/artifact/Agxw6CqXRE7StYAsFMGjtH. Noch kein Entwickler
   - Beobachtungen bleiben auf dem Gerät, sind exportier- und löschbar und steuern kein Angebot. Warnzeichen sehen immer alle Eltern.
   - Das Begleiter-Gefühl entsteht ohne KI: Name, Themenwahl, Rückfrage und Chronik.
   - Erste Fassung nur in der Kuschelzeit ab dem 4. Monat, mit 16 Bausteinen. Eine Fachperson für Kinderpsychologie prüft Fragen und Bausteine.
+- **L-8 Leitwerte (Ziel Jamal 22.12.):** Die App hilft Familien, Kinder mit wenig Medien und Fernsehen und mit gesunder Ernährung aufzuziehen, und gibt Verhaltenstipps für Eltern und Kinder. Gesunde Rezepte sind ab dem ersten Kauf gratis (eigenes Konzept). Umsetzung (Vorschläge, noch nicht bestätigt, siehe Konzept):
+  - In allen drei Levels je Etappe eine Lektion zu Medien und zwei zu Verhalten, dazu je Level 10 Karten "Statt Bildschirm". Das zählt zu den geplanten 200 Lektionen und 120 Karten.
+  - Die App zeigt die offizielle Empfehlung zur Bildschirmzeit des eigenen Landes mit Quelle. Unterschiede werden nicht geglättet.
+  - Texte machen keine Vorwürfe und nennen immer eine Alternative für den Alltag.
+  - Die App lebt es vor: keine Inhalte für Kinder am Bildschirm, nach einer Lektion kein Vorschlag für die nächste, keine Belohnung für Dauer oder tägliches Öffnen.
