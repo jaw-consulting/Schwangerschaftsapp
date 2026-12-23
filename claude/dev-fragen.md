@@ -183,3 +183,11 @@ Umgesetzt (Branch auftrag-5-geburt): Eintrag "Mein Baby ist gestorben" (bei Mehr
 2. Stichworte zu den 14 Karten "Was hilft bei …?" (z. B. Kopfweh, Brechreiz, Kotzen, Wassereinlagerungen) hat der Entwickler ergänzt.
 3. Ruheseite (T-16): Leiser Link "Das war ein Versehen". Darunter steht auf Antippen: "Dann nimmt Sprössling diesen Eintrag zurück. Deine Angaben, dein Lernfortschritt und deine Erinnerungen sind wieder da wie vorher." Dazu der Knopf "Eintrag zurücknehmen".
 4. Offen für die Inhalte (T-22): Für Durchfall und Jucken gibt es keine Karte. Starkes Jucken kann ein ernstes Zeichen sein, bitte zuerst fachlich klären.
+
+### F22 – Nachtarbeit 23.12.: offene Produktfragen (vorsichtige Fassung gebaut)
+1. Brief ans Baby bei "Neue Schwangerschaft beginnen" (Testkunden T-32): Die Einträge lassen sich heute nicht in eine neue Schwangerschaft mitnehmen, weil sie je Woche gespeichert sind. Gebaut ist deshalb: Wer Einträge hat, muss selbst wählen, entweder "Einträge als PDF sichern" oder "Einträge löschen und neu beginnen". Sollen sie stattdessen als "frühere Einträge" erhalten bleiben? Das wäre ein Archiv, das wir zusätzlich bauen müssten.
+2. Rolle und Land sind in den Einstellungen jetzt änderbar (Branch land-rolle-aendern), als Korrektur einer falschen Wahl beim Einstieg. Fortschritt, Album und Briefe bleiben, Lektionen, Notrufnummer und Hilfsangebote richten sich neu aus. Bitte bestätigen, dass ein Rollenwechsel so gewollt ist.
+3. Für spec D-1 (QA/CPO): Die Liste der gespeicherten Daten sollte die Einträge im Brief ans Baby nennen. In der App unter Datenschutz steht es schon (T-36).
+Antwort 23.12. (Koordinator als CPO, vorläufig, Jamal kann ändern):
+- Zu 1: Archiv "Frühere Einträge" bauen, nur lesbar, unauffällig in den Einstellungen, erscheint nie von selbst. PDF bleibt Angebot, Löschen nur als eigene Wahl. Gebaut auf Branch brief-archiv. Album: bewusst nicht mitgenommen. Es enthält keine eigenen Texte, nur Wachstumskarten mit Babygrössen aus den Lektionen. Sie nach einem Verlust in einer neuen Schwangerschaft wieder zu zeigen, widerspräche S-1 (keine Baby-Inhalte ungefragt).
+- Zu 2: Ja, wie gebaut.
