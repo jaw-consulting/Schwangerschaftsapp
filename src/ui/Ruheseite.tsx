@@ -133,6 +133,13 @@ export function Ruheseite() {
           </Text>
         ))}
 
+      {/* Testkunden T-41: auch nach einem weiteren Verlust leise erreichbar, ohne Aufforderung. */}
+      {fruehere.length > 0 && (
+        <Text style={s.leise} accessibilityRole="link" onPress={() => router.push("/brief/frueher")}>
+          Frühere Einträge
+        </Text>
+      )}
+
       {/* Testkunden T-16: leiser Weg zurück, wenn das Ende aus Versehen bestätigt wurde. Keine Aufforderung. Text: Entwurf. */}
       {versehen ? (
         <View style={s.wahl}>
