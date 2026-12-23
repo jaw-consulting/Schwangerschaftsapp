@@ -677,3 +677,5 @@ Ergebnis: **bestanden**, keine Befunde.
 | Q-73 | Gestaltung, Barrierefreiheit (grosse Schrift) | Bei etwa 150 % Schrift auf 320 pt: Der Einstellungsknopf oben rechts in der Kopfzeile der Wochenseite ragt teilweise aus dem Bild ("Kugelzeit", "Notfall" und Knopf passen nicht nebeneinander). Ausserdem bricht in den Schalterzeilen "Wochenfakten" mitten im Wort um ("Wochenfa / kten"). Vorschlag: Kopfzeile mit maxFontSizeMultiplier begrenzen oder umbrechen lassen. Schalterzeilen wie die Listenzeile umbrechen lassen. | niedrig |
 
 Ergebnis: **bestanden**, Q-73 niedrig an die Gestaltung.
+
+**Nachprüfung Q-73 (PR 18 4c12bf8):** 220 Tests, tsc und Lint sind grün. Bei 213 px rücken die Schalter unter den Text, und "Wochenfakten auch zum Vater" bricht nicht mehr mitten im Wort um. Die Kopfleiste ist im Web auf das 1,2-Fache begrenzt (maxFontSizeMultiplier), das habe ich bei 267 px nachgestellt. "Kugelzeit", "Notfall" und das Einstellungszeichen passen dort nebeneinander. **Q-73 behoben.** Am Gerät noch prüfen: 150 % Systemschrift auf 320 pt.
