@@ -84,9 +84,12 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
               onPress={() => setErklaert(!erklaert)}
               style={({ pressed }) => [s.stand, pressed && s.gedrueckt]}
             >
-              <Text style={text.riesig}>{standAlsText(stand)}</Text>
+              {/* Schon sehr gross: wächst mit der Systemschrift nur begrenzt mit, damit es auf eine Zeile passt (Testkunden T-43). */}
+              <Text style={s.standText} maxFontSizeMultiplier={1.3}>
+                {standAlsText(stand)}
+              </Text>
               <View style={s.frage}>
-                <Text style={s.frageText}>?</Text>
+                <Text style={s.frageText} maxFontSizeMultiplier={1.2}>?</Text>
               </View>
             </Pressable>
             {erklaert && <Text style={s.erklaerung}>{wochenErklaerung(stand.woche, stand.tag)}</Text>}
@@ -199,6 +202,7 @@ const useStile = stile(({ farben, text }) => ({
   leiste: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: abstand.xl, paddingRight: abstand.m, minHeight: 48 },
   gedrueckt: { opacity: 0.65 },
   stand: { flexDirection: "row", alignItems: "center", gap: abstand.s },
+  standText: { ...text.riesig, textAlign: "center", flexShrink: 1 },
   frage: { width: 24, height: 24, borderRadius: 12, backgroundColor: farben.flaeche, alignItems: "center", justifyContent: "center" },
   frageText: { ...text.kleinBetont, color: farben.akzent },
   erklaerung: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", maxWidth: 300, marginBottom: abstand.s },
@@ -208,7 +212,7 @@ const useStile = stile(({ farben, text }) => ({
   unter: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center" },
   vorab: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: abstand.s, maxWidth: 320 },
   vergleich: { ...text.abschnitt, fontSize: 23, lineHeight: 28, textAlign: "center", maxWidth: 310 },
-  masse: { ...text.normal, fontSize: 15, lineHeight: 21, marginTop: abstand.xs },
+  masse: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: abstand.xs },
   blatt: { flexGrow: 1, backgroundColor: farben.hintergrund, borderTopLeftRadius: 32, borderTopRightRadius: 32, borderCurve: "continuous", padding: abstand.l, paddingBottom: abstand.xxl, gap: abstand.l },
   feier: { backgroundColor: farben.felder.butter },
   feierZeile: { flexDirection: "row", alignItems: "center", gap: abstand.m },

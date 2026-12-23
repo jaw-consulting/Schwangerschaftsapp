@@ -114,11 +114,12 @@ export function Listenzeile({ titel, wert, onPress, farbe }: { titel: string; we
   const s = useStile();
   return (
     <Pressable disabled={!onPress} accessibilityRole={onPress ? "button" : undefined} onPress={onPress} style={({ pressed }) => [s.zeile, pressed && s.gedrueckt]}>
-      <Text style={[text.normal, s.zeileTitel, !wert && s.zeileAllein, farbe != null && { color: farbe }]}>{titel}</Text>
-      <View style={s.zeileRechts}>
+      {/* Passt der Wert bei grosser Schrift nicht daneben, rückt er unter den Titel (Testkunden T-42). */}
+      <View style={s.zeileInhalt}>
+        <Text style={[text.normal, farbe != null && { color: farbe }]}>{titel}</Text>
         {wert && <Text style={s.zeileWert}>{wert}</Text>}
-        {onPress && <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />}
       </View>
+      {onPress && <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />}
     </Pressable>
   );
 }
@@ -231,10 +232,8 @@ const useStile = stile(({ farben, text }) => ({
   knopfText: { fontFamily: schrift.titel, fontSize: 18, lineHeight: 23, textAlign: "center", flexShrink: 1 },
   symbolKnopf: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   zeile: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m, paddingVertical: abstand.s },
-  zeileTitel: { flexShrink: 0, maxWidth: "75%" },
-  zeileAllein: { flex: 1, maxWidth: "100%" },
-  zeileRechts: { flexDirection: "row", alignItems: "center", gap: abstand.xs, flexShrink: 1 },
-  zeileWert: { ...text.normal, color: farben.textLeise, textAlign: "right", flexShrink: 1 },
+  zeileInhalt: { flex: 1, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: abstand.m },
+  zeileWert: { ...text.normal, color: farben.textLeise },
   schalterText: { flex: 1, gap: 2 },
   auswahl: { gap: 10 },
   option: {
