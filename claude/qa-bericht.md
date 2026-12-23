@@ -765,3 +765,5 @@ Inhalt: Warnsuche T-47, Hinweis bei Gefühlen T-53 und T-55, Einwilligung mit Br
 | Q-75 | S-5 (Warnzeichen führen immer zum Notfall-Hinweis), T-47 | Lücken bei getrennter Schreibweise und auf Englisch: "frucht wasser", "baby moves less", "headache", "head ache" und "blurry vision" ergeben nur "kein Eintrag". Getrenntes "blut ung" klappt dagegen. Ausgerechnet die S-5-Zeichen Kopfschmerzen und Sehstörungen fehlen auf Englisch ganz. Der Notfall-Knopf bleibt sichtbar, darum ist das nicht hoch. | mittel |
 
 Ergebnis: **bestanden mit Q-75** (mittel). Q-75 hält die Probe nicht auf, gehört aber in die nächste Runde.
+
+**Nachprüfung Q-75 (probe-main-23-12 e4a47cb, testfassung-23-12 42b9b65 mit gleichem Inhalt):** Ergebnis: 364 Tests, tsc und Lint grün, kein node_modules im Repo. Diese Suchen zeigen jetzt den Notfall-Hinweis: "blurry vision", "headache", "head ache", "baby moves less", "frucht wasser" und "starke kopfschmerzen". "kopfweh" und "kopfschmerzen" führen wie gewollt zur Karte Kopfschmerzen (mit Hinweis, wann man anrufen soll, P28). Kein Alarm bei "head", "vision", "babymoon" und "weinessig". **Q-75 behoben.** Jamals Fassung e4a47cb ist damit geprüft.
