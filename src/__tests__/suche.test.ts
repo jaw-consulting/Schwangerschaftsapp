@@ -152,6 +152,8 @@ describe("Testkunden Runde 9", () => {
   test("T-53: Gefühle bekommen den ruhigen Hinweis, Krise bleibt Krise", () => {
     for (const t of ["ich habe angst", "panik", "traurig", "depression", "weinen", "ich mache mir sorgen"]) expect([t, warnung(t)]).toEqual([t, "gefuehl"]);
     expect(warnung("ich will sterben")).toBe("krise");
+    expect(warnung("weinessig")).toBeNull();
+    expect(warnung("ich weine oft")).toBe("gefuehl");
   });
   test("T-53/T-54: 'weinen' findet keinen Wein, 'fasten' kein Fast Food zuerst", () => {
     expect(fragen("weinen").some((f) => /wein/i.test(f))).toBe(false);

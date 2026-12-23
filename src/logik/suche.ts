@@ -284,7 +284,9 @@ const KRISE_GRUPPEN = [
 const KRISE_GENAU = ["ich kann nicht mehr", "kann nicht mehr", "ich mag nicht mehr", "ich will sterben"];
 
 /** Testkunden T-53: Gefühle bekommen einen ruhigen Hinweis mit Gesprächsangebot, kein Rot. Entwurf für die Hebamme (F21). */
-const GEFUEHL_WORTANFAENGE = ["angst", "aengst", "panik", "traurig", "depress", "weinen", "weine", "verzweif", "ueberfordert", "einsam", "hoffnungslos", "sorgen"];
+const GEFUEHL_WORTANFAENGE = ["angst", "aengst", "panik", "traurig", "depress", "verzweif", "ueberfordert", "einsam", "hoffnungslos", "sorgen"];
+/** Ganze Wörter: "weine" ja, "Weinessig" nein (T-55). */
+const GEFUEHL_GENAU = ["weine", "weinen", "weinte", "heule", "heulen"];
 const GEFUEHL_GRUPPEN = [
   ["mache", "mir", "sorgen"],
   ["fuehle", "mich", "schlecht"],
@@ -318,7 +320,7 @@ export function warnung(text: string): Warnung {
   const blut = woerter.some((w) => w.startsWith("blut") && !BLUT_ALLTAG.some((b) => w.startsWith(b)));
   if (blut || trifftAuf(woerter, WARN_WORTANFAENGE, WARN_GRUPPEN, WARN_WORTENDEN)) return "notfall";
   if (woerter.some((w) => WARN_GENAU.includes(w) || (!BLUT_ALLTAG.some((b) => w.startsWith(b)) && warnwortMitTippfehler(w)))) return "notfall";
-  return trifftAuf(woerter, GEFUEHL_WORTANFAENGE, GEFUEHL_GRUPPEN) ? "gefuehl" : null;
+  return woerter.some((w) => GEFUEHL_GENAU.includes(w)) || trifftAuf(woerter, GEFUEHL_WORTANFAENGE, GEFUEHL_GRUPPEN) ? "gefuehl" : null;
 }
 
 export function istWarnzeichenSuche(text: string): boolean {
