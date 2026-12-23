@@ -728,3 +728,26 @@ Inhalt: main + PR 17, 18 (bis e40519f), 19 + Brief ans Baby, Frühere Einträge,
 - Geburt (Frühgeburt) mit Urkunde, Hinweis für Frühgeborene und "Warnzeichen nach der Geburt". Tod nach der Geburt führt zur Ruheseite ohne Glückwünsche und ohne Wochenbett-Knopf.
 
 Ergebnis: **bestanden**. Aus QA-Sicht kann Jamal diese Fassung testen.
+
+## Prüfung 43 (23.12.2026): Patch testrunde-9 (T-48, T-50, T-51) auf probe-main-23-12 (a4b8b0a), Schwerpunkt S-5
+
+Der Patch lässt sich sauber anwenden. 360 Tests, tsc und Lint sind grün.
+
+Abgleich mit S-5: Notfallseite und roter Hinweis nennen weiter alle sieben Zeichen. Keines fehlt, keines klingt schwächer.
+
+| S-5 / Leitfaden 5 | Neu (einfache Worte) | Urteil |
+|---|---|---|
+| Blutungen | Blutungen | gleich |
+| starke Schmerzen | starke Schmerzen | gleich |
+| Fruchtwasserabgang | Flüssigkeit läuft aus der Scheide (Fruchtwasser) | verständlicher, Fachwort bleibt |
+| weniger Kindsbewegungen | das Baby bewegt sich weniger als sonst | gleich stark, "als sonst" ist hilfreich |
+| starke Kopfschmerzen | starke Kopfschmerzen | gleich |
+| Sehstörungen wie Flimmern | Sehstörungen: Blitze, Flimmern oder unscharfes Sehen | etwas breiter, gut |
+| regelmässige Wehen vor SSW 37 | der Bauch wird vor der 37. Woche regelmässig hart | gleich |
+
+- Die Einleitung "Melde dich sofort … oder ruf den Notruf an, wenn du eines davon bemerkst" passt grammatisch zu den neuen Formen. "sofort" und die Nummer je Land bleiben, z. B. AT 144 und 112.
+- warnzeichen.test.ts prüft alle sieben jetzt mit Mustern. Im Quellcode steht kein alter Wortlaut mehr (Fruchtwasserabgang, Sehstörungen wie Flimmern, weniger Kindsbewegungen).
+- Folgearbeit nach S-5 ("dieselben Zeichen"): Die Zeichen sind dieselben, nur der Wortlaut ist neu. Leitfaden 5 und die Warnzeichen-Lektionen sollten beim nächsten Inhaltsdurchgang denselben einfachen Wortlaut bekommen. Bis dahin ist das kein Widerspruch.
+- Für die Hebamme: Kann "Flüssigkeit läuft aus der Scheide" mit dem häufigen Urinverlust gegen Ende der Schwangerschaft verwechselt werden? Und sollen "Doppelbilder" bei den Sehstörungen dazu?
+
+Ergebnis: **bestanden**, keine Befunde.
