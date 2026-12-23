@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, Lektion, wocheninhalt, wochenpaket } from "../../inhalte";
-import { } from "../../logik/datum";
 import { Fortschritt, istAbgeschlossen } from "../../logik/fortschritt";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../../logik/schwangerschaft";
 import { Absatz, Knopf, Seite, Titel, Zwischentitel } from "../../ui/bausteine";

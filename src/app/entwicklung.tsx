@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { ScrollViewInstance, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { entwicklungsstufe, inhalte } from "../inhalte";
-import { } from "../logik/datum";
 import { anzeigewoche, standAm } from "../logik/schwangerschaft";
 import { EntwurfHinweis, Fuss, Karte, Seite } from "../ui/bausteine";
 import { Babybild } from "../ui/Bild";
