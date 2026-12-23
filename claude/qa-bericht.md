@@ -751,3 +751,17 @@ Abgleich mit S-5: Notfallseite und roter Hinweis nennen weiter alle sieben Zeich
 - Für die Hebamme: Kann "Flüssigkeit läuft aus der Scheide" mit dem häufigen Urinverlust gegen Ende der Schwangerschaft verwechselt werden? Und sollen "Doppelbilder" bei den Sehstörungen dazu?
 
 Ergebnis: **bestanden**, keine Befunde.
+
+## Prüfung 44 (23.12.2026): runde-9 (1381a4c, über probe-main-23-12 a4b8b0a)
+
+Inhalt: Warnsuche T-47, Hinweis bei Gefühlen T-53 und T-55, Einwilligung mit Brief T-52, weinen und fasten T-54, Patch testrunde-9 aus Prüfung 43. Tests: 364, tsc und Lint grün. Kein node_modules im Repo. Im Browser 320 px, CH, AT und DE, keine Konsolenfehler.
+
+- **Gefühle:** "ich habe angst", "angst vor der geburt", "traurig", "panik", "ich weine nur noch" und "weinen" zeigen den ruhigen Hinweis auf weisser Karte ohne alert-Rolle. Der Knopf ruft je Land an: CH 143 (Die Dargebotene Hand), AT 142 und DE 0800 111 0 111 (TelefonSeelsorge). Wo es um mehr geht, hat der stärkere Hinweis Vorrang: "angst ich will nicht mehr" zeigt die Krisennummer, "angst und blutung" den Notfall. "weinessig", "weintrauben" und "fasten" lösen keinen Hinweis aus.
+- **Warnsuche:** Folgende Suchen führen zum Notfall: "blutnug", "blut ung", "fruchtwaser", "fruchtblase geplatzt", "bleeding", "water broke", "contractions", "pain", "baby not moving" und "wehen". Kein Fehlalarm gibt es bei "blutorange", "bauchlage", "eisen" und "kaffee".
+- Die Einwilligung nennt den Brief ans Baby.
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-75 | S-5 (Warnzeichen führen immer zum Notfall-Hinweis), T-47 | Lücken bei getrennter Schreibweise und auf Englisch: "frucht wasser", "baby moves less", "headache", "head ache" und "blurry vision" ergeben nur "kein Eintrag". Getrenntes "blut ung" klappt dagegen. Ausgerechnet die S-5-Zeichen Kopfschmerzen und Sehstörungen fehlen auf Englisch ganz. Der Notfall-Knopf bleibt sichtbar, darum ist das nicht hoch. | mittel |
+
+Ergebnis: **bestanden mit Q-75** (mittel). Q-75 hält die Probe nicht auf, gehört aber in die nächste Runde.
