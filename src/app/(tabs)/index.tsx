@@ -1,12 +1,12 @@
 import { Link, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, ScrollViewInstance, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { entwicklungsstufe, ERSTE_WOCHE, inhalte, wochenfakten, wocheninhalt, wochenpaket } from "../../inhalte";
 import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../../logik/anzeige";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
-import { dauerMinuten } from "../../logik/lektion";
+import { dauerText } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
 import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zwischentitel } from "../../ui/bausteine";
@@ -45,6 +45,9 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   const { height } = useWindowDimensions();
   const stand = standAm(profil!.termin, heuteDatum);
   const [erklaert, setErklaert] = useState(false);
+  // T-50: Sprung von der Grösse zum Mehrlingshinweis weiter unten.
+  const rolle = useRef<ScrollViewInstance>(null);
+  const hinweisLage = useRef({ blatt: 0, hinweis: 0 });
 
   useEffect(() => {
     meilensteine(stand.woche).catch(() => {});
@@ -69,7 +72,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
     <View style={[s.seite, { backgroundColor: feld }]}>
       <SafeAreaView edges={["top", "left", "right"]} style={s.seite}>
         <Kopfleiste />
-        <ScrollView contentContainerStyle={s.rolle} bounces={false} overScrollMode="never">
+        <ScrollView ref={rolle} contentContainerStyle={s.rolle} bounces={false} overScrollMode="never">
           <View style={s.held}>
             <Pressable
               accessibilityRole="button"
@@ -94,12 +97,22 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
             {stand.woche < ERSTE_WOCHE && <Text style={s.vorab}>Die Wocheninhalte beginnen mit SSW {ERSTE_WOCHE}. Bis dahin siehst du schon einmal, was als Nächstes kommt.</Text>}
             <Fruchtbild woche={woche} groesse={Math.min(196, Math.round(height * 0.23))} />
             <Text style={s.vergleich}>
-              {baby} ist etwa so gross wie {inhalt.vergleich}
+              {p.mehrlinge ? "Ein einzelnes Baby" : baby} ist etwa so gross wie {inhalt.vergleich}
             </Text>
             {masse && <Text style={s.masse}>{masse}</Text>}
+            {p.mehrlinge && (
+              <Pressable
+                accessibilityRole="button"
+                hitSlop={4}
+                onPress={() => rolle.current?.scrollTo({ y: hinweisLage.current.blatt + hinweisLage.current.hinweis - abstand.l, animated: true })}
+                style={({ pressed }) => [s.mehrlinge, pressed && s.gedrueckt]}
+              >
+                <Text style={s.mehrlingeText}>Bei Zwillingen und mehr oft anders</Text>
+              </Pressable>
+            )}
           </View>
 
-          <View style={s.blatt}>
+          <View style={s.blatt} onLayout={(e) => void (hinweisLage.current.blatt = e.nativeEvent.layout.y)}>
             {nachfrage && <GeburtNachfrage ueberfaellig={false} />}
 
             <Karte>
@@ -112,7 +125,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
               ) : naechste ? (
                 <>
                   <Text style={text.klein}>
-                    Lektion {paket.indexOf(naechste) + 1} von {paket.length} · etwa {minuten(dauerMinuten(naechste))}
+                    Lektion {paket.indexOf(naechste) + 1} von {paket.length} · {dauerText(naechste)}
                   </Text>
                   <Zwischentitel>{naechste.titel}</Zwischentitel>
                   <Knopf titel={naechste.id in fortschritt.angefangen ? "Weitermachen" : "Lektion starten"} onPress={() => router.push(`/lektion/${naechste.id}`)} />
@@ -168,7 +181,11 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
 
             <BriefKarte ohneEntwurf={alleEntwurf} />
 
-            {p.mehrlinge && <MehrlingeHinweis />}
+            {p.mehrlinge && (
+              <View onLayout={(e) => void (hinweisLage.current.hinweis = e.nativeEvent.layout.y)}>
+                <MehrlingeHinweis />
+              </View>
+            )}
 
             <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
             <KeinErsatzHinweis />
@@ -188,8 +205,6 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   );
 }
 
-const minuten = (n: number) => (n === 1 ? "1 Minute" : `${n} Minuten`);
-
 const useStile = stile(({ farben, text }) => ({
   seite: { flex: 1 },
   voll: { flex: 1 },
@@ -205,6 +220,8 @@ const useStile = stile(({ farben, text }) => ({
   vorab: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: abstand.s, maxWidth: 320 },
   vergleich: { ...text.abschnitt, fontSize: 23, lineHeight: 28, textAlign: "center", maxWidth: 310 },
   masse: { ...text.normal, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: abstand.xs },
+  mehrlinge: { minHeight: 40, justifyContent: "center" },
+  mehrlingeText: { ...text.kleinBetont, color: farben.akzent, textAlign: "center", textDecorationLine: "underline" },
   blatt: { flexGrow: 1, backgroundColor: farben.hintergrund, borderTopLeftRadius: 32, borderTopRightRadius: 32, borderCurve: "continuous", padding: abstand.l, paddingBottom: abstand.xxl, gap: abstand.l },
   feier: { backgroundColor: farben.felder.butter },
   feierZeile: { flexDirection: "row", alignItems: "center", gap: abstand.m },

@@ -7,15 +7,18 @@ import { Absatz, Fuss, Knopf, Seite, Titel } from "../ui/bausteine";
 import { radius } from "../ui/stil";
 import { stile } from "../ui/thema";
 
-/** Warnzeichen aus dem Redaktionsleitfaden 5 (S-5). Entwurf, bis die Hebamme gegengelesen hat. */
+/**
+ * Warnzeichen aus dem Redaktionsleitfaden 5 (S-5), in einfachen Worten (Testkunden T-48): Das Fachwort bleibt dabei.
+ * Entwurf, bis die Hebamme gegengelesen hat. Dieselben Zeichen stehen in ui/NotfallHinweis.tsx.
+ */
 const WARNZEICHEN = [
   "Blutungen",
-  "starken Schmerzen",
-  "Fruchtwasserabgang",
-  "weniger Kindsbewegungen",
-  "starken Kopfschmerzen",
-  "Sehstörungen wie Flimmern",
-  "einem Bauch, der vor der 37. Woche regelmässig hart wird",
+  "starke Schmerzen",
+  "Flüssigkeit läuft aus der Scheide (Fruchtwasser)",
+  "das Baby bewegt sich weniger als sonst",
+  "starke Kopfschmerzen",
+  "Sehstörungen: Blitze, Flimmern oder unscharfes Sehen",
+  "der Bauch wird vor der 37. Woche regelmässig hart",
 ];
 
 export default function Notfall() {
@@ -55,7 +58,7 @@ export default function Notfall() {
     >
       <View style={s.box}>
         <Titel>Sofort Hilfe holen</Titel>
-        <Text style={s.wichtig}>Melde dich sofort bei deiner Ärztin, deinem Arzt oder deiner Hebamme, oder ruf den Notruf bei:</Text>
+        <Text style={s.wichtig}>Melde dich sofort bei deiner Ärztin, deinem Arzt oder deiner Hebamme, oder ruf den Notruf an, wenn du eines davon bemerkst:</Text>
         <View role="list" style={s.liste}>
           {WARNZEICHEN.map((w) => (
             <View key={w} style={s.zeile} role="listitem">

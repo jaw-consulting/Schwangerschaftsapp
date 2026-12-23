@@ -9,7 +9,7 @@ import { landAusZeitzone } from "../logik/land";
 import { ERINNERUNG_AUS, Erinnerung } from "../logik/erinnerung";
 import { ErinnerungWahl } from "../ui/ErinnerungWahl";
 import { Absatz, Auswahl, Fuss, Karte, KeinErsatzHinweis, Knopf, Schalter, Seite, SymbolKnopf, Titel } from "../ui/bausteine";
-import { Sproessling, Zeichen } from "../ui/Bild";
+import { Sproessling, Symbolname, Zeichen } from "../ui/Bild";
 import { abstand, radius } from "../ui/stil";
 import { TerminEingabe } from "../ui/TerminEingabe";
 import { APP_NAME } from "../marke";
@@ -41,7 +41,7 @@ export default function Einstieg() {
   const [abgelehnt, setAbgelehnt] = useState(false);
 
   // Q-30: Auf kleinen Bildschirmen schrumpft das Bild, damit der Text über dem Knopf Platz hat.
-  const buehne = height < 640 ? 130 : Math.min(280, Math.round(height * 0.33));
+  const buehne = height < 640 ? 88 : Math.min(240, Math.round(height * 0.28));
   const nr = REIHENFOLGE.indexOf(schritt);
   if (profil) return <Redirect href="/" />;
   const weiter = () => setSchritt(REIHENFOLGE[nr + 1]);
@@ -118,7 +118,11 @@ export default function Einstieg() {
           <Text style={[text.titel, s.zentriert]} accessibilityRole="header">
             Willkommen bei {APP_NAME}
           </Text>
-          <Text style={s.mittig}>Jeden Tag ein paar Minuten Wissen, das zur Schwangerschaftswoche passt.</Text>
+          <View style={s.angebot}>
+            <Angebot zeichen="woche">So wächst das Baby, dazu jede Woche kurze Lektionen</Angebot>
+            <Angebot zeichen="lupe">Darf ich …? Antworten auf einen Blick</Angebot>
+            <Angebot zeichen="telefon">Warnzeichen und Notruf griffbereit</Angebot>
+          </View>
           <Text style={[text.klein, s.zentriert]}>Du brauchst kein Konto. Deine Angaben bleiben auf diesem Gerät.</Text>
         </View>
       )}
@@ -131,6 +135,7 @@ export default function Einstieg() {
             <Punkt>Land, Rolle und Geburtstermin</Punkt>
             <Punkt>deine Auswahl: Fakten zum Vater, Zwillinge oder mehr, Uhrzeit deiner Erinnerungen</Punkt>
             <Punkt>welche Lektionen du gemacht hast</Punkt>
+            <Punkt>falls du schreibst: deine Einträge im Brief ans Baby</Punkt>
             <Punkt>falls du es uns mitteilst: dass deine Schwangerschaft geendet hat, mit Datum</Punkt>
             <Punkt>nach der Geburt, falls du es einträgst: Geburtsdatum und freiwillig den Namen des Babys, nur für die Urkunde</Punkt>
           </Karte>
@@ -222,6 +227,18 @@ export default function Einstieg() {
   );
 }
 
+/** Eine Zeile auf der Willkommensseite: was die App kann (Testkunden T-51). */
+function Angebot({ zeichen, children }: { zeichen: Symbolname; children: string }) {
+  const { farben } = useThema();
+  const s = useStile();
+  return (
+    <View style={s.punkt}>
+      <Zeichen name={zeichen} farbe={farben.akzent} />
+      <Text style={s.punktText}>{children}</Text>
+    </View>
+  );
+}
+
 function Punkt({ children }: { children: ReactNode }) {
   const { farben } = useThema();
   const s = useStile();
@@ -246,7 +263,7 @@ const useStile = stile(({ farben, text }) => ({
   schrittDa: { backgroundColor: farben.spross },
   willkommen: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
   buehne: { borderRadius: radius.voll, backgroundColor: farben.felder.himmel, alignItems: "center", justifyContent: "center" },
-  mittig: { ...text.normal, textAlign: "center" },
+  angebot: { gap: abstand.s, alignSelf: "stretch", paddingHorizontal: abstand.s },
   zentriert: { textAlign: "center" },
   punkt: { flexDirection: "row", gap: abstand.m },
   punktText: { ...text.normal, flex: 1 },

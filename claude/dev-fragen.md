@@ -172,3 +172,22 @@ Gebaut wurde jeweils die zurückhaltendste Fassung. Bitte bestätigen oder korri
 ### F19 – Tod eines Babys nach der Geburt — CPO-Entscheid 21.12.2026, Jamal kann ihn umstossen
 Nach "Das Baby ist da" passt "Schwangerschaft hat geendet" nicht mehr. Entscheid: eigener, leicht erreichbarer Weg zur Ruheseite (Startseite nach der Geburt unten und Einstellungen), mit eigener Bezeichnung und eigenem kurzem Text. Verhalten wie S-1: keine Erinnerungen, keine Figuren, keine Gratulation, keine Urkunde, nichts ungefragt löschen.
 Umgesetzt (Branch auftrag-5-geburt): Eintrag "Mein Baby ist gestorben" (bei Mehrlingen "Mein Baby oder meine Babys sind gestorben"), Bestätigung "Es tut uns unendlich leid" ohne Begründungspflicht, danach Ruheseite mit eigenem ersten Satz. **Alle Texte sind Entwurf**, bis Autorin und Hebamme sie gelesen haben. Offen für Autorin und Hebamme (QA Q-48): Der Eintrag bei Mehrlingen "Mein Baby oder meine Babys sind gestorben" ist sprachlich schief. Ausserdem stellt er die ganze App auf die Ruheseite, auch wenn nur ein Zwilling gestorben ist und das andere Kind lebt. Bitte Formulierung und gewünschtes Verhalten für diesen Fall festlegen.
+
+### F20 – "Brief ans Baby" (F-13) — vorläufige CPO-Entscheide 22.12.2026 (Koordinator, nicht Jamal; Jamal kann sie ändern)
+1. Inhalt: Die Wochenfragen schreibt der Kurs-Thread als Entwurf (PR 17, content/brief/ssw-XX.json, je eine Fassung für schwanger/partner und einling/mehrlinge).
+2. Nach einem Verlust bleiben die Briefe erhalten. Es kommen keine Wochenfragen und keine Erinnerungen mehr. Auf der Ruheseite steht unten und unauffällig "Deine Einträge sind noch da". "Ansehen" und "Als PDF sichern" erscheinen erst nach dem Antippen. "Neu beginnen" löscht die Briefe nur nach einer eigenen, klaren Entscheidung (Testkunden T-17).
+3. Partner:innen: Jede Person schreibt ihren eigenen Brief auf ihrem Gerät. Geteilt wird nichts.
+
+### F21 – Entwürfe aus der Nachtarbeit 22./23.12., bitte von Autorin und Hebamme lesen lassen
+1. Suchwörter, bei denen "Darf ich …?" zuoberst den Notfall-Hinweis zeigt (Testkunden T-19), in src/logik/suche.ts: Blut/Blutung, Bauchschmerzen, Unterleib, Fruchtwasser, Blasensprung, Kindsbewegungen, Bewegungen, Sehstörung, Flimmern, Wehen, Kontraktion, Ohnmacht, bewusstlos, Atemnot, Krampfanfall. Fehlt etwas, oder ist etwas zu viel?
+2. Stichworte zu den 14 Karten "Was hilft bei …?" (z. B. Kopfweh, Brechreiz, Kotzen, Wassereinlagerungen) hat der Entwickler ergänzt.
+3. Ruheseite (T-16): Leiser Link "Das war ein Versehen". Darunter steht auf Antippen: "Dann nimmt Sprössling diesen Eintrag zurück. Deine Angaben, dein Lernfortschritt und deine Erinnerungen sind wieder da wie vorher." Dazu der Knopf "Eintrag zurücknehmen".
+4. Offen für die Inhalte (T-22): Für Durchfall und Jucken gibt es keine Karte. Starkes Jucken kann ein ernstes Zeichen sein, bitte zuerst fachlich klären.
+
+### F22 – Nachtarbeit 23.12.: offene Produktfragen (vorsichtige Fassung gebaut)
+1. Brief ans Baby bei "Neue Schwangerschaft beginnen" (Testkunden T-32): Die Einträge lassen sich heute nicht in eine neue Schwangerschaft mitnehmen, weil sie je Woche gespeichert sind. Gebaut ist deshalb: Wer Einträge hat, muss selbst wählen, entweder "Einträge als PDF sichern" oder "Einträge löschen und neu beginnen". Sollen sie stattdessen als "frühere Einträge" erhalten bleiben? Das wäre ein Archiv, das wir zusätzlich bauen müssten.
+2. Rolle und Land sind in den Einstellungen jetzt änderbar (Branch land-rolle-aendern), als Korrektur einer falschen Wahl beim Einstieg. Fortschritt, Album und Briefe bleiben, Lektionen, Notrufnummer und Hilfsangebote richten sich neu aus. Bitte bestätigen, dass ein Rollenwechsel so gewollt ist.
+3. Für spec D-1 (QA/CPO): Die Liste der gespeicherten Daten sollte die Einträge im Brief ans Baby nennen. In der App unter Datenschutz steht es schon (T-36).
+Antwort 23.12. (Koordinator als CPO, vorläufig, Jamal kann ändern):
+- Zu 1: Archiv "Frühere Einträge" bauen, nur lesbar, unauffällig in den Einstellungen, erscheint nie von selbst. PDF bleibt Angebot, Löschen nur als eigene Wahl. Gebaut auf Branch brief-archiv. Album: bewusst nicht mitgenommen. Es enthält keine eigenen Texte, nur Wachstumskarten mit Babygrössen aus den Lektionen. Sie nach einem Verlust in einer neuen Schwangerschaft wieder zu zeigen, widerspräche S-1 (keine Baby-Inhalte ungefragt).
+- Zu 2: Ja, wie gebaut.

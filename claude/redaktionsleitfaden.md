@@ -45,6 +45,18 @@ Quelle(n) + geprüft von/am
 ```
 Medikamente: nie Dosierungen, immer "Frag deine Ärztin, Hebamme oder Apotheke".
 
+### Vorlage "Was hilft bei ...?" (F-14)
+```
+Beschwerde: Erkältung
+Hol dir Hilfe, wenn: (immer zuerst; was sofort, was am gleichen Tag)
+Das kann guttun: 3–5 Hausmittel, je ein kurzer Satz
+Lieber lassen oder vorher fragen: ...
+Quelle(n): Name, Stand der Seite, Link + Datum abgerufen
+Prüfnotiz: (nur intern) wo wir strenger sind als die Quelle oder Quellen sich widersprechen
+Status: Entwurf | geprüft von ... am ...
+```
+"Kann guttun", nie "heilt". Nicht abschreiben, sondern selbst formulieren. Ätherische Öle, Heiltees und Medikamente: immer "vorher fragen".
+
 ## 4. Ton
 - Du-Form, ruhig, warm, kurz. Wie eine gute Freundin mit Fachwissen.
 - Keine Angst machen, keine Horrorgeschichten, keine Statistiken ohne Einordnung.

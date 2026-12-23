@@ -498,3 +498,209 @@ Hinweis für F19: 39-2 (Warnzeichen im Wochenbett) wäre die passende Grundlage 
 Gerätetest-Prüfpunkt: Startbild und Icon auf iOS/Android, Urkunde-PDF in Rosé.
 
 **Nachprüfung Q-58 (PR 10 4a9c6c7):** Drei Farbwerte geändert. notfallFlaeche hell #FFD3CB gegen pfirsich #FAE6D8 jetzt klar getrennt; Notfall-Schrift dunkel #FF9C80 deutlich oranger als Akzent. Kontraste nachgerechnet: #B02A1C auf #FFD3CB 4,83:1, #FF9C80 auf Hintergrund/Fläche/Notfallfläche dunkel 8,7/7,6/6,3:1. Farbtest, Lint grün. **Q-58 behoben.**
+
+## Prüfung 28 (22./23.12.2026): "Was hilft bei …?" – 14 Entwurfskarten gegen PR 14 (S-9) und S-5
+
+**Geprüfter Stand:** PR 14 9a0d7b2 (Spec F-14/S-9, Leitfaden-Vorlage, offene Punkte 38, nur Dokumente) und /mnt/project-files/sproessling/was-hilft-2026-12-22/karten.json (H1–H14). Alle Karten von Hand gelesen, mit Notfallseite (S-5), den Lektionen 17-4, 20-3, 26-4, 28-5, 35-2, 42-2 und den "Darf ich …?"-Einträgen (Ingwer, Kräutertee, Nasenspray) verglichen.
+
+**Ergebnis:** Inhaltlich sorgfältig und meist strenger als die Quellen, wie S-9 es verlangt. Jede Karte beginnt mit "Hol dir Hilfe, wenn …", es gibt keine Dosierungen und keine Heilversprechen, und Tees, Öle und Mittel stehen immer unter "vorher fragen". Salbei ist bewusst weggelassen. Die Krisennummern in H13 stimmen mit 28-5 überein, Ingwer, Kräutertee und Salzwasserspray passen zu "Darf ich …?". PR 14 ist als Spec stimmig mit S-1 (ausgeblendet nach Verlust), D-1 und D-6.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-59 | S-5, Lektionen 35-2/37-2/42-2 ("Bei starker Blutung wähl den Notruf") | H11 Hämorrhoiden: "Es blutet stark, oder du weisst nicht, woher das Blut kommt: ruf sofort deine Ärztin oder Klinik an." Kein Notruf bei starker Blutung, anders als überall sonst. In der Schwangerschaft kann Blut unklarer Herkunft aus der Scheide kommen. Soll: "Bei starker Blutung wähl den Notruf" ergänzen. | mittel |
+| Q-60 | S-9 ("Fieber, Brennen … nennen keine Hausmittel, sondern führen direkt zur Ärztin") | H1 und H2 haben je einen Eintrag unter "Das kann guttun" (Ausruhen, Trinken als Überbrückung). Inhaltlich sinnvoll, aber S-9 sagt "keine Hausmittel". Vorschlag: S-9 präzisieren ("nur Überbrückung bis zum Anruf, kein Hausmittel gegen die Ursache"). | niedrig |
+| Q-61 | S-9 (bei Widerspruch gilt die vorsichtigere Fassung) | H2 sagt bei Brennen "ruf noch heute an", Lektion 17-4 "lass es bald abklären". Vorschlag: 17-4 auf "noch heute" angleichen. | niedrig |
+| Q-62 | S-9 (Quelle mit Stand und Link) | 10 Quellenangaben ohne Stand (gesund.bund.de "Typische Schwangerschaftsbeschwerden" in H4–H6, H9–H14, NHS Itching in H13). H1 stützt sich für Fieber auf Seiten zu Listeriose und Kopfschmerzen und eine englische BAG-Pandemieseite. Eine Fieber-Quelle für Schwangere (z. B. familienplanung.de oder gesundheit.gv.at) wäre stärker. | niedrig |
+
+**Für den Entwickler-Auftrag (Prüfpunkte):** Karten sagen "sofort Notruf" ohne Nummer; die Karte muss den Notfall-Hinweis mit der Nummer des Landes zeigen (Leitfaden 5) und zur Notfallseite führen (S-9). Karten nach S-1 ausblenden, Suchen nicht speichern.
+
+**Für die Hebamme / Gynäkologin (gesammelt):** H4, H5 und H9 nennen Oberbauchschmerzen und plötzliche Schwellung von Gesicht und Händen als Präeklampsie-Zeichen, wie Lektion 20-3; auf der Notfallseite stehen sie nicht (offene Frage seit Prüfung 22). H3 "über der 20. Woche jeden Kopfschmerz melden" ist strenger als Notfallseite ("starke Kopfschmerzen"). "Vor der 37. Woche" wie Q-54.
+
+**Nachprüfung Q-59 bis Q-62 (Karten Fassung 2, PR 14 4aab13c, PR 17 f92b600):** H11 nennt bei starker Blutung den Notruf und weist auf mögliches Blut aus der Scheide hin. H1, H6 und H10 sind gleich ergänzt. S-9 ist präzisiert (Ausruhen und Trinken nur als Überbrückung), H1 und H2 formulieren es so. Alle Quellen haben einen Stand, für Fieber gibt es neu die NHS-Seite für Schwangere. Lektion 17-4 sagt beim Brennen jetzt "noch heute" und stimmt damit mit H2 überein (PR 17, Tests grün). **Q-59, Q-60, Q-61 und Q-62 behoben.** Die Fragen an die Fachpersonen stehen in der Word-Datei Fassung 2.
+
+## Prüfung 29 (23.12.2026): F-14 "Was hilft bei …?" (Branch was-hilft-bei 5e23488)
+
+**Geprüfter Stand:** 5e23488 auf main c5b8acf. 219 Tests, tsc und eslint grün. Die 14 Dateien in content/was-hilft stimmen wörtlich mit karten.json Fassung 2 überein (Hilfe, Kann guttun, Lieber lassen). Im Browser bei 320×568 mit AT (hell), DE (dunkel) und CH (hell).
+
+**Ergebnis:** Bestanden, keine Befunde. Gegen S-9 geprüft:
+- "Was hilft bei …?" steht unter "Häufig gefragt", dazu gibt es den Filter "Beschwerden" mit allen 14 Karten, jede als Entwurf markiert.
+- Die gemeinsame Suche findet Umgangswörter (kopfweh, brechreiz, wadenkrampf, hämorrhoiden). "fieber" zeigt die Karte und den Eintrag Paracetamol. Ohne Treffer kommt der Hinweis auf die Ärztin und die Notfallseite.
+- Auf der Karte steht "Hol dir Hilfe, wenn …" zuoberst, mit Knopf zur Notfallseite und Notruf je Land (CH/AT "144 oder 112", DE "112"). Darunter folgen "Das kann guttun", "Lieber lassen", Quellen mit Stand und Abrufdatum, die sich in einem neuen Fenster öffnen, sowie "Noch nicht von einer Hebamme geprüft". Keine Prüfnotiz sichtbar.
+- Suchen ändern den Gerätespeicher nicht (D-1), eine unbekannte Karten-Adresse führt zur Wochenseite. Nach S-1 sind Suche und Karten durch die Ruheseite ersetzt.
+- axe ohne Befund, keine Konsolenfehler.
+
+## Prüfung 30 (23.12.2026): PR 18 Wochenseite und Lektion nach Testkunden Runde 1 (426ac93)
+
+**Geprüfter Stand:** PR 18 426ac93 auf main c5b8acf. 218 Tests, tsc und eslint grün. Im Browser bei 320×568 mit SSW 20+0, 21+6, 22+0, 36+6 (dunkel) und 37+0.
+
+**Ergebnis:** Bestanden.
+- Der Entwurf-Hinweis steht auf der Wochenseite einmal. "Notfall" steht oben rechts in der Kopfzeile, "Warnzeichen & Notfall" zusätzlich unten.
+- "Das Baby ist da" fehlt bis 21+6, erscheint ab 22+0 bis 36+6 als Link unten und ab 37+0 als Knopf unter "Lektion starten" (F18, S-2).
+- In der Lektion kann man zurückblättern. Eine beantwortete Frage bleibt mit Rückmeldung beantwortet, und nach dem Neuladen bleibt der weiteste Stand erhalten. Die Anzeige "Lektion 1 von 5 · etwa 1 Minute" ersetzt den Balken.
+- Das neue "?" bei der SSW erklärt "20+0 heisst: 20 Wochen sind vorbei. Jetzt läuft die 21. Woche." Gut verständlich.
+- axe auf der Wochenseite ohne Befund, keine Konsolenfehler. In der Lektion meldet axe bei Wahr/Falsch aria-required-attr (bekannte Web-Eigenheit: aria-checked fehlt im Web, siehe frühere Prüfungen).
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-63 | Barrierefreiheit (WCAG 4.1.2) | Der Erklär-Knopf bei der SSW heisst für Vorleseprogramme nur "SSW 20+0". Dass er eine Erklärung auf- und zuklappt, hört man nicht. Soll: Label "SSW 20+0, was heisst das?" mit Zustand aufgeklappt/zugeklappt (accessibilityState expanded). | niedrig |
+
+## Prüfung 31 (23.12.2026): PR 19 Wochentexte für Partner:innen (b8d6620)
+
+**Geprüfter Stand:** PR 19 b8d6620 auf main c5b8acf. 255 Tests, tsc und eslint grün. Alle 39 Texte `ueberblickPartner` neben dem bestehenden `ueberblick` gelesen, dazu die 13 geänderten Partner-Lektionen.
+
+**Ergebnis:** Bestanden. Die Fakten sind in allen Wochen gleich wie im bestehenden Text: Grössen, Entwicklung, 200 g pro Woche, 37+0 nicht mehr Frühgeburt, Zuckertest, Ultraschall. Die Vorschläge für die Woche sind konkret, freundlich und drängen nicht (Massage nur "anbieten", Hand auflegen "wenn sie mag"). SSW 10 (Schwindel) stimmt, SSW 35 ("Wird es deutlich ruhiger, ruft sofort …") ebenfalls. In den 13 Lektionen ersetzt "deine Partnerin" das unklare "sie" sauber, ohne Sinnänderung.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-64 | S-5 (CPO 22.12.: regelmässige Wehen vor SSW 37) | SSW 32, beide Fassungen: "Der Bauch kann ab und zu kurz hart werden … Wenn das oft kommt oder in Ruhe nicht nachlässt, ruf(t) die Hebamme oder Ärztin an." Ohne "sofort" und ohne den Bezug zur 37. Woche, anders als die Notfallseite und Lektion 27-3. Vorschlag: "Wird er vor der 37. Woche regelmässig hart, ruf(t) sofort an." | niedrig |
+
+Hinweis: Die Anzeige je Rolle ist noch nicht gebaut. Nach dem Einbau prüfe ich, dass Partner:innen den Partnertext sehen und Schwangere den bisherigen.
+
+**Nachprüfung Q-64 (PR 19 5813813):** SSW 32 sagt in beiden Fassungen "Wird er vor der 37. Woche regelmässig hart … ruf(t) sofort …". Ein Test sichert "sofort" in SSW 32 und 35 für beide Rollen, 255 Tests sind grün. **Q-64 behoben.**
+
+**Nachträge PR 18 (bis 852c314):** Der Erklär-Knopf heisst "SSW 20+0, was heisst das?" und erklärt die Abkürzung. Im Web fehlt aria-expanded, das ist bei echten Geräten erneut zu prüfen. /entwicklung öffnet bei der aktuellen Stufe (SSW 8, 18–21, 36–42), der Hinweis "Ungefähre Zeichnung" und der Entwurf-Hinweis stehen fest unten. 219 Tests grün. **Q-63 behoben.**
+
+## Prüfung 32 (23.12.2026): Testkunden-Befunde, Branch testkunden-1 (0d02d93)
+
+**Geprüfter Stand:** testkunden-1 0d02d93 (auf was-hilft-bei, mit PR 19). 266 Tests, tsc und eslint grün. Im Browser bei 320×568 mit 26 Suchwörtern aus den Testkunden-Berichten, Datumseingabe, Rolle Partner:in und Einstieg in SSW 14, 31 und 40.
+
+**Ergebnis:** Weitgehend behoben.
+- T-2: Falsche Treffer klappen nicht mehr auf, bei keinem Suchwort ist ein Eintrag von selbst offen.
+- T-3: Tippfehler wie "Kafee", "mozarella" und "sushii" ergeben "Meintest du …?".
+- T-19: "blut", "blutung", "bauchschmerzen", "wehen", "fruchtwasser" und "sehstörung" zeigen zuerst den Notfall-Satz.
+- T-20: "mir ist schlecht", "kotzen", "rücken tut weh" und "wasser in den beinen" finden die passende "Was hilft"-Karte.
+- T-9: "14.6.27" wird zu "14.06.27", "1.6.2027" zu "01.06.2027".
+- T-10: Die Partnerin sieht "Ich kenne nur die letzte Periode".
+- T-11: Wer in SSW 31 oder 40 einsteigt, wird nicht mehr zum Trimester begrüsst.
+- T-21: Der Hilfe-Kasten zeigt den Anruf-Knopf klar. axe meldet auf der Karte nichts.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-65 | T-4, Rolle Partner:in | Auf testkunden-1 sieht die Partnerin in SSW 24 weiterhin "wird bei dir meist ein Test … angeboten". `wochentext()` ist gebaut, aber die Wochenseite liest noch `inhalt.ueberblick` (index.tsx:150). Die Anzeige kommt mit PR 18 (852c314). Beim Zusammenführen bitte darauf achten, dass beide Teile in main landen. Ich prüfe danach. | hoch (bis zum Zusammenführen) |
+| Q-66 | T-1 | "Grüntee" zeigt "Meintest du … Kaffee trinken" und darunter "Genau dazu haben wir noch keinen Eintrag", obwohl der Kaffee-Eintrag Grüntee ausdrücklich nennt. Soll: als direkter Treffer (Stichwort). "reis" findet nur "Fliegen" und "Lange Auto fahren" (Reisen). Avocado, Honig, Bad, Hund, Eisen und Vitamin D fehlen noch, kommen aber mit PR 17. | niedrig |
+
+## Prüfung 33 (23.12.2026): PR 18 nach der Geburt (4a6a2a4)
+
+**Geprüfter Stand:** PR 18 4a6a2a4. 220 Tests, tsc und eslint grün. Im Browser bei 320×568 für beide Rollen: Geburt in SSW 30 (früh), Startseite danach, Notfallseite, Lektion SSW 36, dann Tod nach der Geburt (F19) und Ruheseite.
+
+**Ergebnis:** Bestanden mit einem Befund.
+- Nach der Geburt steht "Notfall" oben. Der Knopf "Warnzeichen nach der Geburt" führt je Rolle zur passenden Lektion (39-2 bzw. 39-p1), von der Startseite und von der Notfallseite.
+- Spätere Lektionen (SSW 36) sind nach einer frühen Geburt offen (S-2, F18.3). Der Frühchen-Hinweis erscheint.
+- Nach dem Tod des Babys zeigen Ruheseite und Notfallseite weder den Wochenbett-Knopf noch "Notfall" oben. Keine Konsolenfehler.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-67 | S-5, Leitfaden 5 (Hinweis passend zur Lage) | Wer nach der Geburt "Warnzeichen nach der Geburt" öffnet, sieht oben in der Lektion den Notfall-Hinweis der Schwangerschaft ("Fruchtwasserabgang, weniger Kindsbewegungen, … Bauch vor der 37. Woche"). Nach der Geburt passt das nicht und verwirrt im Ernstfall. Soll: Nach der Geburt eine Wochenbett-Fassung des Hinweises, zum Beispiel wie die Ruheseite "starke Blutungen, starke Schmerzen, Fieber" mit Notruf. Den genauen Wortlaut legt die Hebamme fest (T-27). | mittel |
+
+**Nachprüfung Q-67 (PR 18, Meldung Gestaltung):** Ist eine Geburt eingetragen, zeigt der Hinweis den Satz der Ruheseite mit Link zur Notfallseite. Nachprüfung im Browser folgt mit dem nächsten Gesamtdurchlauf.
+
+## Prüfung 34 (23.12.2026): PR 17 Inhalte (28c50b2)
+
+**Geprüfter Stand:** PR 17 28c50b2 auf main. 215 Tests, tsc und eslint grün, Prüfskript ohne Befund bei "Darf ich …?" (keine Dosierungen, Medikamente immer mit Verweis auf Ärztin/Apotheke). Gelesen: 47 neue Einträge, 25 erweiterte Stichwortlisten, 39 Brief-Fragen, SSW 8, Lektion 17-4.
+
+**Ergebnis:** Bestanden. Die Schwerpunkte stimmen:
+- Schmerzgel: kein Diclofenac im letzten Drittel. Antibiotika: nur verschrieben, keine Reste. Hustenmittel: Alkohol in Säften erwähnt.
+- Mückenschutz: Kleidung zuerst, Spray nach Beratung. Röntgen: sagen, dass man schwanger ist. Wärmflasche: nicht über starke Bauchschmerzen.
+- Massage: bei Verdacht auf Thrombose nicht massieren. Schwer heben und Fasten mit ruhigem Ton, alkoholfreies Bier mit 0,0 %.
+- Wer schon Achterbahn gefahren ist, Wein im Essen hatte oder Teig genascht hat, wird nicht beschuldigt.
+- Die Brief-Fragen der frühen Wochen setzen kein gutes Ende voraus. Sie fragen nach Erlebtem und Gefühlen ("Alle dürfen hier stehen"). Die Mehrlingsfassungen stimmen.
+- Die Stichworte Melatonin, Trampolin, Schlitteln, Schinken (in beiden Einträgen) und "rohes Fleisch" (Steak, Text nennt Tatar) passen.
+
+| # | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-68 | S-9 / Konsistenz mit "Was hilft" H9, H14 | "Salbeitee" ist neu ein Stichwort von "Kräutertee trinken? Mit Vorsicht: Ja, in Massen". Die "Was hilft"-Karten lassen Salbei bewusst weg, weil er frühe Wehen auslösen könnte. Soll: Salbei im Kräutertee-Text als "besser meiden bzw. vorher fragen" nennen oder das Stichwort entfernen. Ähnlich "Speck" bei Salami ("besser meiden"): gebratener Speck ist wie Salami auf der Pizza okay. | niedrig |
+| Q-69 | Leitfaden (Quellen: Behörden, Fachverbände, Kassen) | Mehrere neue Einträge stützen sich nur auf nicht-amtliche oder ausländische Seiten: Achterbahn (americanpregnancy.org), Honig (Cleveland Clinic), Bauchlage (Nationwide Children's), Kleintiere (Gesundheitsamt South Dakota), Antibiotika, Hustenmittel und Heuschnupfen (Apotheken-Portale). Ist in der Leseliste offen. Vor der Freigabe ersetzen oder durch die Hebamme bestätigen. | niedrig |
+| Q-70 | Länderfassungen (Leitfaden 6) | "Vitamin D nehmen" (land: alle, "Ja") unterscheidet CH/DE/AT im Text; "schwer heben" nennt die Schweizer 5-Kilo-Regel für alle Länder. Besser je eine Länderfassung, wie bei Impfen. "Baden: nicht wärmer als 40 Grad" bitte von der Hebamme bestätigen lassen (oft genannt werden 37–38 Grad). | niedrig |
+
+**Nachprüfung Q-67 (PR 18 d8f5a5e):** Nach der Geburt zeigt der Hinweis in "Warnzeichen nach der Geburt" je Rolle "Bei starken Blutungen, starken Schmerzen oder Fieber: sofort … Notruf 144 oder 112" mit Link zur Notfallseite. Vor der Geburt (14-5) bleibt die Schwangerschafts-Fassung, auf der Ruheseite ändert sich nichts. 220 Tests grün. **Q-67 behoben** (Wortlaut Entwurf, Hebamme).
+
+**Nachprüfung Q-68 bis Q-70 (PR 17 1e341ea):** Kräutertee nennt Salbei unter "vorher fragen". Salami unterscheidet roh und ganz durchgebraten. "Schwer heben" gibt es je Land: CH 5 kg beschwerlich (SECO), DE regelmässig 5 kg und gelegentlich 10 kg (MuSchG), AT Verbot schwerer Lasten (AK). "Vitamin D" gibt es je Land: CH "Ja", DE und AT "Mit Vorsicht" mit Bedingungen. Honig stützt sich auf das BfR, Antibiotika zusätzlich auf familienplanung.de. 215 Tests grün. **Q-68 und Q-70 behoben**, Q-69 teilweise (Achterbahn, Bauchlage, Kleintiere, Husten und Heuschnupfen ohne Behördenquelle, in der Leseliste). Die 40 Grad beim Baden prüft die Hebamme.
+
+## Prüfung 35 (23.12.2026): F-13 Brief ans Baby, Branch brief-ans-baby (e0bba60)
+
+Grundlage: spec F-13 (pro Woche eine freiwillige Frage, nur auf dem Gerät, im Album, PDF, Hinweis vor Löschen), S-1 (Verlust), D-1/D-5. Der Branch baut auf testkunden-1 auf. Geprüft: 341 Tests, tsc und Lint grün, Web-Export im Browser (320 px), je Rolle schwanger und Partner:in, keine Konsolenfehler.
+
+- Liste ab Einstiegswoche bis heute mit Entwurf-Hinweis und Satz "bleibt nur auf diesem Gerät". Schreiben, Speichern, Neuladen und direkter Aufruf zeigen den Text wieder. Mehr als 600 Zeichen lassen sich nicht eingeben. Jede Woche liegt unter eigenem Schlüssel (app.brief.12), sonst nichts Neues im Speicher.
+- Album hat die Zeile "Brief ans Baby". Im PDF und im Export werden Sonderzeichen sicher umgewandelt (Test mit `<b>` und Anführungszeichen).
+- "Alle Daten löschen" nennt die Briefe und rät zum PDF vorher (Text im Code, der Dialog ist im Web stumm).
+- Nach dem Verlust: keine Wochenfrage, die Ruheseite zeigt unten leise "Deine Einträge sind noch da", erst nach dem Antippen "Ansehen" und "Als PDF sichern". Liste und Einzelseite sind nur zum Lesen.
+- Mitgeprüft aus testkunden-1: T-24 (alle Warnzeichen-Wörter führen zum Notfall), T-25 (kein Fehlalarm bei Bauchlage, Bewegung, Blutorange, Blutzucker, Blutabnahme), T-26, T-28 (Krisennummer 143 bei "selbstmord", "ich will nicht mehr", "ich kann nicht mehr"; "kann nicht mehr schlafen" führt zur Schlafkarte) und T-31 ("1462027" wird 14.06.2027) sind behoben.
+- Noch nicht prüfbar: Die Brief-Karte auf der Wochenseite baut die Gestaltung ein.
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-71 | F-13 "pro Woche eine Frage" | Über die Adresse /brief/30 lässt sich in SSW 12 schon die Frage von SSW 30 beantworten. Die Liste zeigt nur bis heute, darum ist das kaum erreichbar. Besser auf heute begrenzen oder bewusst so lassen. | niedrig |
+| Q-72 | F-13 "passend zu Rolle" (Inhalt PR 17) | 14 von 39 Wochenfragen sind für Schwangere und Partner:innen gleich (z. B. SSW 12, 30, 38). Das passt, wenn die Frage für beide gilt; die Autorin sollte es beim Gegenlesen bewusst bestätigen. | niedrig |
+
+Ergebnis: **bestanden**, keine Befunde hoch oder mittel.
+
+**Nachprüfung Q-71 (brief-ans-baby 223bf84):** /brief/30 zeigt in SSW 12 "Für diese Woche gibt es noch keine Frage" und kein Textfeld; die aktuelle Woche bleibt beschreibbar. **Q-71 behoben.** Spec D-1 nennt jetzt die Briefe (F-13).
+
+## Prüfung 36 (23.12.2026): Gesamtdurchlauf Testfassung testfassung-23-12 (0c6e792)
+
+Inhalt: main + land-rolle-aendern (c938ca6) + PR 17, 18, 19 + brief-ans-baby + Brief-Karte der Gestaltung. 348 Tests, tsc und Lint grün, Web-Export im Browser (320 px), keine Konsolenfehler. axe meldet nur "region" (Web-Hülle).
+
+- **Q-65 behoben:** Partner:in sieht in SSW 24 und 32 den Partner-Wochentext ("deiner Partnerin …", SSW 32 mit "ruft sofort die Hebamme oder Ärztin an"). Nach einem Rollenwechsel in den Einstellungen wechseln Wochentext und Lektionen ("Die Hand auf dem Bauch").
+- **Q-66 behoben:** "Grüntee" zeigt direkt "Kaffee trinken" (Grüntee steht im Text). "reis" führt zu Fliegen und Lange Auto fahren, das passt zu "Reise".
+- Suche: "hingefallen", "bin gefallen" führen zum Notfall, "alles sinnlos" zur Krisennummer 143, "Blutarmut" zu Eisen ohne Alarm, "Blutorange" ohne Alarm.
+- Brief-Karte steht auf der Wochenseite; Brief ans Baby im Album mit Zahl der Einträge.
+- Rolle und Land ändern (Einstellungen → "Rolle und Land"): Wechsel CH → DE zeigt auf der Notfallseite "Deutschland: Notruf 112". Brief und Album bleiben nach Land- und Rollenwechsel erhalten.
+
+Ergebnis: **bestanden**, keine neuen Befunde. Die Testfassung kann aus QA-Sicht an Jamal.
+
+## Prüfung 37 (23.12.2026): Frühere Einträge, Branch brief-archiv (15f6b09)
+
+Grundlage: F-13, S-1 (Verlust), D-1, D-5 und der vorläufige CPO-Entscheid F22.1 (Einträge beim Neubeginn behalten). 347 Tests, tsc und Lint grün. Geprüft im Browser bei 320 px, keine Konsolenfehler.
+
+- Ablauf: Brief in SSW 14, dann Verlust, "Neue Schwangerschaft beginnen". Zur Wahl stehen "Einträge behalten und neu beginnen", "Als PDF sichern", "Einträge löschen und neu beginnen" und "Abbrechen". Der Text sagt ehrlich, wo die Einträge danach liegen.
+- Nach "Behalten" bleiben im Speicher nur die Ablage (app.briefarchiv.1.*) und der Installationsmarker. Profil, Fortschritt und Erinnerungen sind gelöscht. Der neue Einstieg startet leer, Briefliste und Album sind leer.
+- Einstellungen zeigen "Frühere Einträge" nur, wenn es eine Ablage gibt. Die Seite ist nur zum Lesen (kein Textfeld) und hält das Neuladen aus. "Diese Einträge löschen" fragt auf der Seite nach ("Das lässt sich nicht rückgängig machen"). Danach steht "Hier liegen keine Einträge mehr", und die Zeile in den Einstellungen ist weg.
+- Code: Die Ablage wird erst geschrieben, dann zurückgelesen und verglichen, und erst danach wird gelöscht. Bei einem Fehler bleibt alles, wie es war (eigener Test). "Alle Daten löschen" und die Neuinstallation nehmen die Ablage mit, und der Hinweis nennt "auch frühere". Im Datenexport stehen die früheren Einträge. Der Installationsmarker bleibt beim Behalten erhalten, deshalb löscht der Schutz bei einer Neuinstallation die Ablage nicht aus Versehen.
+- Rolle nach der Geburt: "Ich habe geboren" / "Mein:e Partner:in hat geboren".
+- Kleinigkeit ohne Befund: Nach dem Löschen der letzten Ablage bleibt der Zähler app.briefarchiv.anzahl stehen. Er enthält keine persönlichen Daten und verschwindet mit "Alle Daten löschen".
+
+Ergebnis: **bestanden**, keine Befunde.
+
+**Nachprüfung P37 / T-40 (brief-archiv b3de7b3, in testfassung-23-12 4b6e92a):** 355 Tests, tsc und Lint grün. Drei Neubeginne hintereinander im Browser durchgespielt. Beim ersten wurden die Einträge behalten, beim zweiten gelöscht, beim dritten wieder behalten. Die Ablage zeigt danach den ersten und den dritten Brief, den zweiten nicht. Der zweite Neubeginn hat die erste Ablage also nicht gelöscht. Nach dem Löschen beider Ablagen bleibt kein Schlüssel app.briefarchiv.* zurück, auch der Zähler nicht. Nur "Alle Daten löschen" und die Neuinstallation rufen das Löschen ohne archivBehalten auf. **T-40 behoben**, Testfassung aus QA-Sicht weiter bereit.
+
+**Nachprüfung T-41 (testfassung-23-12 2becca9):** 355 Tests, tsc und Lint grün. Der Link "Frühere Einträge" auf der Ruheseite fehlt, solange es keine Ablage gibt. Nach Brief, Verlust, "behalten und neu beginnen" und einem zweiten Verlust erscheint er leise unten und führt zur Ablage mit dem ersten Brief. axe meldet nur "region" (nur im Web). **T-41 behoben**, Testfassung bereit.
+
+## Prüfung 38 (23.12.2026): PR 18 grosse Schrift (7ea43b5, T-42/T-43, auch in testfassung-23-12 3a6785a)
+
+220 Tests, tsc und Lint grün. Grosse Systemschrift ist im Web nicht direkt einstellbar. Ich habe sie deshalb mit schmaleren Fenstern nachgestellt: 246 px entsprechen etwa 130 % auf 320 pt, 213 px etwa 150 %. Bei 320 und 267 px ist alles sauber.
+
+- Einstellungen bei etwa 130 %: Steht der Wert nicht mehr neben dem Titel, rückt er darunter, z. B. bei "Rolle / Ich bin schwanger" und "Geburtstermin". Nichts ist abgeschnitten, nichts scrollt seitlich. **T-42 ok.**
+- Wochenseite: Die SSW-Anzeige ist mittig, und die Zeile "ca. 30 cm · ca. 600 g" ist ebenfalls mittig. Bei sehr schmaler Breite bricht "SSW 24+0" auf zwei Zeilen um. Es bleibt aber gut lesbar, darum ist das kein Befund. **T-43 ok.**
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-73 | Gestaltung, Barrierefreiheit (grosse Schrift) | Bei etwa 150 % Schrift auf 320 pt: Der Einstellungsknopf oben rechts in der Kopfzeile der Wochenseite ragt teilweise aus dem Bild ("Kugelzeit", "Notfall" und Knopf passen nicht nebeneinander). Ausserdem bricht in den Schalterzeilen "Wochenfakten" mitten im Wort um ("Wochenfa / kten"). Vorschlag: Kopfzeile mit maxFontSizeMultiplier begrenzen oder umbrechen lassen. Schalterzeilen wie die Listenzeile umbrechen lassen. | niedrig |
+
+Ergebnis: **bestanden**, Q-73 niedrig an die Gestaltung.
+
+**Nachprüfung Q-73 (PR 18 4c12bf8):** 220 Tests, tsc und Lint sind grün. Bei 213 px rücken die Schalter unter den Text, und "Wochenfakten auch zum Vater" bricht nicht mehr mitten im Wort um. Die Kopfleiste ist im Web auf das 1,2-Fache begrenzt (maxFontSizeMultiplier), das habe ich bei 267 px nachgestellt. "Kugelzeit", "Notfall" und das Einstellungszeichen passen dort nebeneinander. **Q-73 behoben.** Am Gerät noch prüfen: 150 % Systemschrift auf 320 pt.
+
+## Prüfung 39 (23.12.2026): Zugänglichkeit, zugaenglichkeit-1 (ca09683) in testfassung-23-12 (f4ce968, dann c290885)
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-74 | Bauweise, Testbuild | Der Merge 041e9d0 in testfassung-23-12 nahm einen Symlink `node_modules` ins Repo (Ziel /home/claude/…). npm ci, tsc und der Branchwechsel schlugen fehl, ein EAS-Build wäre ebenso gescheitert. Ursache: .gitignore hatte "node_modules/", das keinen Symlink trifft. | hoch |
+
+**Q-74 behoben** in c290885: Der Symlink ist entfernt, .gitignore enthält "node_modules". Jamals Testfassung (3a6785a) war nicht betroffen.
+
+Browser bei 320 px, axe auf 13 Seiten (Einstieg, Woche, Notfall, Suche, Pfad, Album, Einstellungen, Brief, Was hilft, Ruheseite), 355 Tests grün:
+- Alles Tippbare hat einen Namen. Rolle und Land sind Gruppen ("Deine Rolle", "Wo lebst du?"). Die Warnzeichen sind eine Liste. Die Ruheseite hat keine alert-Rolle mehr, und die Hilfsangebote sind Überschriften.
+- Tippflächen sind ab 44 px gross. Ausnahmen: der Notfall-Knopf im Kopf (36 px, auf dem Gerät mit hitSlop 44) und der Link "Warnzeichen & Notfall" im Einstieg mit 43 px, das ist vernachlässigbar. Schalter sind im Web 40×20, auf dem Gerät gilt die ganze Zeile. Das bitte beim Gerätetest ansehen.
+- axe meldet "aria-required-attr" bei den Auswahlknöpfen. Das ist bekannt und betrifft nur das Web.
+- Hinweis ohne Befund: axe meldet "label-content-name-mismatch" bei "Häufig gefragt", Lernpfad und Brief. Der vorgelesene Name ist länger als der sichtbare Text, zum Beispiel "Darf ich Kaffee trinken? Mit Vorsicht" statt "Kaffee trinken". Für die Sprachsteuerung wäre es besser, wenn der Name mit dem sichtbaren Text beginnt.
+
+Ergebnis: **bestanden.**
+
+## Prüfung 40 (23.12.2026): Lernpfad mit Vorschau, PR 18 (8b263ac, e40519f)
+
+221 Tests, tsc und Lint grün. Im Browser geprüft: schwanger in SSW 20 und 41, Partner:in in SSW 33.
+- Im Kopf stehen Anzahl und Dauer ("5 Lektionen, zusammen etwa 5 Minuten"). Kommende Wochen zeigen einen Titel als Vorgeschmack, nie eine Warnzeichen-Lektion. SSW 42 ist die letzte Woche.
+- "Frühere Wochen ansehen" klappt die Liste auf. Jede Woche klappt einzeln auf und zeigt alle Lektionen. Der Hinweis lautet "Ganz freiwillig".
+- e40519f (T-44/T-46): Praktische Themen stehen vor "Körper & Baby". Bei einer zusätzlichen Lektion heisst es jetzt "und eine weitere" statt "und 1 weitere".
+
+Ergebnis: **bestanden**, keine Befunde.
