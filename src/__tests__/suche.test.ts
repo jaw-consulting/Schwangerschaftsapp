@@ -139,3 +139,23 @@ describe("Testkunden Runde 5", () => {
     expect(warnung("hat mir gut gefallen")).toBeNull();
   });
 });
+
+describe("Testkunden Runde 9", () => {
+  test("T-47: getrennt, falsch geschrieben, englisch", () => {
+    for (const t of ["bauch schmerz", "bauch schmerzen", "bauchschmertzen", "fruchwasser", "wasser kommt", "wasser geht ab", "kein bewegung", "kann nicht atmen", "sehe schlecht", "onmacht", "weheh", "bleeding", "pain", "water broke", "baby not moving"])
+      expect([t, warnung(t)]).toEqual([t, "notfall"]);
+  });
+  test("T-47: harmlose Suchen ohne Alarm", () => {
+    for (const t of ["wasser kochen", "wasser lassen", "painkiller", "schmerzgel", "bewegungsmangel", "sehen", "wehwehchen", "kaffee", "eisen", "fisch", "sport", "sauna", "blutdruck", "obst"])
+      expect([t, warnung(t)]).toEqual([t, null]);
+  });
+  test("T-53: Gefühle bekommen den ruhigen Hinweis, Krise bleibt Krise", () => {
+    for (const t of ["ich habe angst", "panik", "traurig", "depression", "weinen", "ich mache mir sorgen"]) expect([t, warnung(t)]).toEqual([t, "gefuehl"]);
+    expect(warnung("ich will sterben")).toBe("krise");
+  });
+  test("T-53/T-54: 'weinen' findet keinen Wein, 'fasten' kein Fast Food zuerst", () => {
+    expect(fragen("weinen").some((f) => /wein/i.test(f))).toBe(false);
+    const f = fragen("fasten");
+    if (f.length) expect(f[0]).not.toMatch(/Fast Food/);
+  });
+});

@@ -167,8 +167,12 @@ export function kurzfrage(frage: string): string {
  * Suchwort plus einfache Einzahl-Formen ("eier" → "ei", "kaesesorten" bleibt), verglichen mit Wortanfängen (QA Q-14):
  * "Ei" trifft nicht mehr "Wein" oder "Weichkäse", "Eier" findet Einträge mit "Ei".
  */
+/** Testkunden T-53/T-54: Wörter, deren Stamm etwas anderes meint ("weinen" ist nicht "Wein", "fasten" nicht "Fast Food"). */
+const NICHT_KUERZEN = new Set(["weinen", "fasten"]);
+
 export function wortformen(w: string): string[] {
   const formen = new Set([w]);
+  if (NICHT_KUERZEN.has(w)) return [w];
   // "en" und "s" erst ab 4 Buchstaben Stamm: sonst wird "eisen" zu "eis" und "reis" zu "rei…" (Testkunden T-2).
   const mindest: Record<string, number> = { en: 4, er: 2, n: 3, e: 3, s: 4 };
   for (const endung of ["en", "er", "n", "e", "s"]) {
@@ -245,7 +249,24 @@ const WARN_GRUPPEN = [
   ["bauch", "hart"],
   ["harter", "bauch"],
   ["keine", "luft"],
+  // Testkunden T-47: getrennt geschrieben, umgangssprachlich, kurz.
+  ["bauch", "schmerz"],
+  ["fruchtwasser"],
+  ["wasser", "kommt"],
+  ["wasser", "geht", "ab"],
+  ["wasser", "laeuft"],
+  ["kein", "beweg"],
+  ["nicht", "atmen"],
+  ["schlecht", "luft"],
+  ["sehe", "schlecht"],
+  ["sehe", "verschwommen"],
+  // Häufige englische Suchen (Expats in CH, DE, AT).
+  ["water", "broke"],
+  ["baby", "not", "moving"],
+  ["not", "moving"],
 ];
+/** Ganze Wörter, keine Wortanfänge: "pain" ja, "painkiller" nein. */
+const WARN_GENAU = ["bleeding", "pain", "contractions", "emergency", "blood"];
 
 /** Suchen, bei denen die Krisennummer des Landes zuoberst steht (T-28). Entwurf für die Fachprüfung (F21). */
 const KRISE_WORTANFAENGE = ["selbstmord", "suizid", "umbringen", "ritzen", "lebensmued", "sterben"];
@@ -262,19 +283,42 @@ const KRISE_GRUPPEN = [
 /** Genau diese Sätze (ohne weiteres Wort): "ich kann nicht mehr" ja, "kann nicht mehr schlafen" nicht. */
 const KRISE_GENAU = ["ich kann nicht mehr", "kann nicht mehr", "ich mag nicht mehr", "ich will sterben"];
 
+/** Testkunden T-53: Gefühle bekommen einen ruhigen Hinweis mit Gesprächsangebot, kein Rot. Entwurf für die Hebamme (F21). */
+const GEFUEHL_WORTANFAENGE = ["angst", "aengst", "panik", "traurig", "depress", "weinen", "weine", "verzweif", "ueberfordert", "einsam", "hoffnungslos", "sorgen"];
+const GEFUEHL_GRUPPEN = [
+  ["mache", "mir", "sorgen"],
+  ["fuehle", "mich", "schlecht"],
+  ["geht", "mir", "schlecht"],
+];
+
 function trifftAuf(woerter: string[], anfaenge: string[], gruppen: string[][], enden: string[] = []): boolean {
   if (woerter.some((w) => anfaenge.some((a) => w.startsWith(a)) || enden.some((e) => w.length > e.length && w.endsWith(e)))) return true;
   return gruppen.some((g) => g.every((teil) => woerter.some((w) => w.startsWith(teil))));
 }
 
-export type Warnung = "notfall" | "krise" | null;
+/**
+ * Testkunden T-47: Tippfehler in Warnwörtern ("bauchschmertzen", "fruchwasser", "onmacht", "weheh").
+ * Gleicher erster Buchstabe, Wortanfang mit höchstens 1 Fehler (2 ab 10 Buchstaben), nur für Warnwörter ab 5 Buchstaben.
+ */
+function warnwortMitTippfehler(w: string): boolean {
+  return WARN_WORTANFAENGE.some((a) => {
+    if (a.length < 5 || w.length < a.length - 1 || w[0] !== a[0]) return false;
+    const erlaubt = a.length >= 10 ? 2 : 1;
+    // Wortanfang gleicher Länge vergleichen, dazu je eine Länge mehr und weniger (fehlender oder doppelter Buchstabe).
+    return [a.length - 1, a.length, a.length + 1].some((n) => n <= w.length && abstand(w.slice(0, n), a) <= erlaubt);
+  });
+}
+
+export type Warnung = "notfall" | "krise" | "gefuehl" | null;
 
 export function warnung(text: string): Warnung {
   const woerter = normalisieren(text).split(" ").filter(Boolean);
   if (!woerter.length) return null;
   if (KRISE_GENAU.includes(woerter.join(" ")) || trifftAuf(woerter, KRISE_WORTANFAENGE, KRISE_GRUPPEN)) return "krise";
   const blut = woerter.some((w) => w.startsWith("blut") && !BLUT_ALLTAG.some((b) => w.startsWith(b)));
-  return blut || trifftAuf(woerter, WARN_WORTANFAENGE, WARN_GRUPPEN, WARN_WORTENDEN) ? "notfall" : null;
+  if (blut || trifftAuf(woerter, WARN_WORTANFAENGE, WARN_GRUPPEN, WARN_WORTENDEN)) return "notfall";
+  if (woerter.some((w) => WARN_GENAU.includes(w) || (!BLUT_ALLTAG.some((b) => w.startsWith(b)) && warnwortMitTippfehler(w)))) return "notfall";
+  return trifftAuf(woerter, GEFUEHL_WORTANFAENGE, GEFUEHL_GRUPPEN) ? "gefuehl" : null;
 }
 
 export function istWarnzeichenSuche(text: string): boolean {

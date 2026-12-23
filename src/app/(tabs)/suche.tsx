@@ -6,6 +6,7 @@ import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort, WasHilft } from "../..
 import { haeufigGefragt, kurzfrage, warnung, sichererTreffer, suchen, vorschlaege, wasHilftSuchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
+import { GefuehlHinweis } from "../../ui/GefuehlHinweis";
 import { KrisenHinweis } from "../../ui/KrisenHinweis";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
 import { Farben } from "../../ui/farben";
@@ -127,6 +128,7 @@ export default function Suche() {
       {/* T-19: Bei Suchwörtern zu Warnzeichen steht zuerst der Notfall-Hinweis, nie nur "kein Eintrag". */}
       {warnart === "krise" && <KrisenHinweis land={profil.land} />}
       {warnart === "notfall" && <NotfallHinweis land={profil.land} />}
+      {warnart === "gefuehl" && <GefuehlHinweis land={profil.land} />}
       {hilfe.length > 0 && (
         <>
           <Zwischentitel>Was hilft bei …?</Zwischentitel>
@@ -155,7 +157,8 @@ export default function Suche() {
           </Absatz>}
           {warnart !== "krise" && (
             <>
-              <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
+              {/* T-53: bei Gefühlen kein roter Notfall-Knopf, der Hinweis oben ist ruhig. */}
+              {warnart !== "gefuehl" && <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />}
               <Knopf titel="Alle Einträge ansehen" art="neben" onPress={() => eingeben("")} />
             </>
           )}
