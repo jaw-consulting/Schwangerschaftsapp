@@ -1,7 +1,7 @@
 import { AppState } from "react-native";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Land, Lektion } from "../inhalte/typen";
-import { Kalenderdatum, heute } from "../logik/datum";
+import { Kalenderdatum, alsIso, ausIso, heute } from "../logik/datum";
 import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import { einstiegswoche } from "../logik/schwangerschaft";
@@ -29,7 +29,14 @@ import { ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, Profil, Rolle, allesLoes
 type Neu = Omit<Profil, "beendetAm" | "geburt" | "nachfrageAb">;
 
 type ProfilWert = {
+  /** Heutiges Datum (ISO). Ändert sich um Mitternacht und beim Zurückkehren in die App. */
+  tag: string;
+  /** Heute als Kalenderdatum. In Seiten statt heute() verwenden, damit sie beim Tageswechsel neu rechnen. */
+  heuteDatum: Kalenderdatum;
   geladen: boolean;
+  /** Robustheit: Der Speicher liess sich nicht lesen (z. B. Handy noch gesperrt). Dann nie zum Einstieg, sonst würde überschrieben. */
+  ladefehler: boolean;
+  nochmalLaden(): void;
   profil: Profil | null;
   fortschritt: Fortschritt;
   erinnerung: Erinnerung;
@@ -72,6 +79,8 @@ const jetzt = () => new Date().toISOString();
 
 export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [geladen, setGeladen] = useState(false);
+  const [ladefehler, setLadefehler] = useState(false);
+  const [versuch, setVersuch] = useState(0);
   const [profil, setProfil] = useState<Profil | null>(null);
   const [fortschritt, setFortschritt] = useState<Fortschritt>(LEER);
   const [erinnerung, setErinnerung] = useState<Erinnerung>(ERINNERUNG_AUS);
@@ -99,9 +108,12 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
         aktuell.current = f;
         setFortschritt(f);
       })
-      .catch(() => setProfil(null))
+      .then(() => setLadefehler(false))
+      .catch(() => setLadefehler(true))
       .finally(() => setGeladen(true));
-  }, []);
+  }, [versuch]);
+
+  const nochmalLaden = useCallback(() => setVersuch((v) => v + 1), []);
 
   const fortschrittSetzen = useCallback(async (f: Fortschritt) => {
     if (f === aktuell.current) return;
@@ -112,10 +124,22 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
 
   // Zurück in der App (z. B. nach dem Erlauben von Mitteilungen in den Handy-Einstellungen): neu einplanen.
   const [aktiviert, setAktiviert] = useState(0);
+  // Robustheit: Neuer Tag (über Mitternacht offen, Rückkehr am nächsten Tag, Zeitzone gewechselt) zeichnet alle Seiten neu.
+  const [tag, setTag] = useState(() => alsIso(heute()));
   useEffect(() => {
-    const abo = AppState.addEventListener("change", (z) => z === "active" && setAktiviert((n) => n + 1));
+    const abo = AppState.addEventListener("change", (z) => {
+      if (z !== "active") return;
+      setAktiviert((n) => n + 1);
+      setTag(alsIso(heute()));
+    });
     return () => abo.remove();
   }, []);
+  useEffect(() => {
+    const jetztZeit = new Date();
+    const mitternacht = new Date(jetztZeit.getFullYear(), jetztZeit.getMonth(), jetztZeit.getDate() + 1, 0, 0, 5);
+    const t = setTimeout(() => setTag(alsIso(heute())), mitternacht.getTime() - jetztZeit.getTime());
+    return () => clearTimeout(t);
+  }, [tag]);
 
   // Bei jedem Start und jeder Änderung neu einplanen (Fenster von 28 Tagen, S-1 und S-3 inklusive).
   useEffect(() => {
@@ -133,7 +157,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
         })
       : [];
     (plan.length ? benachrichtigungen.einplanen(plan) : benachrichtigungen.allesAbsagen()).catch(() => {});
-  }, [geladen, profil, erinnerung, aktiviert]);
+  }, [tag, geladen, ladefehler, nochmalLaden, profil, erinnerung, aktiviert]);
 
   const erinnerungSetzen = useCallback(async (e: Erinnerung) => {
     const ein = e.taeglich || e.neueWoche;
@@ -296,8 +320,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen }),
-    [geladen, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

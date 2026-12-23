@@ -9,6 +9,7 @@ import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { ProfilAnbieter, useProfil } from "../daten/ProfilKontext";
+import { Ladefehler } from "../ui/Ladefehler";
 import { schrift } from "../ui/stil";
 import { useThema } from "../ui/thema";
 
@@ -16,7 +17,7 @@ SplashScreen.preventAutoHideAsync();
 
 function Navigation() {
   const { farben } = useThema();
-  const { geladen } = useProfil();
+  const { geladen, ladefehler, nochmalLaden } = useProfil();
   const [schriftDa, schriftFehler] = useFonts({ Gabarito_700Bold, Figtree_400Regular, Figtree_600SemiBold });
   // Fehlt eine Schrift, läuft die App mit der Systemschrift weiter.
   const bereit = geladen && (schriftDa || schriftFehler != null);
@@ -32,6 +33,7 @@ function Navigation() {
 
   // Ohne Profil leiten die Seiten selbst zum Einstieg um (siehe ui/umleitung.tsx).
   if (!bereit) return null;
+  if (ladefehler) return <Ladefehler nochmal={nochmalLaden} />;
 
   return (
     <Stack

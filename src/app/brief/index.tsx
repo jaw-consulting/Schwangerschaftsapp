@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, ERSTE_WOCHE, inhalte, LETZTE_WOCHE } from "../../inhalte";
 import { briefBisWoche, briefWochen } from "../../logik/brief";
-import { heute } from "../../logik/datum";
+import { } from "../../logik/datum";
 import { einstiegswoche, standAm } from "../../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Knopf, Seite, Titel } from "../../ui/bausteine";
 import { Zeichen } from "../../ui/Bild";
@@ -20,11 +20,11 @@ export default function Briefe() {
   const s = useStile();
   const { farben } = useThema();
   const router = useRouter();
-  const { profil, briefe } = useProfil();
+  const { profil, briefe, heuteDatum } = useProfil();
   const pdf = useBriefPdf();
   if (!profil) return <ZumEinstieg />;
   const ruhe = profil.beendetAm !== null;
-  const aktuell = standAm(profil.termin, heute()).woche;
+  const aktuell = standAm(profil.termin, heuteDatum).woche;
   const geschrieben = new Map(briefe.map((b) => [b.woche, b]));
   const wochen = ruhe
     ? [...geschrieben.keys()].sort((a, b) => b - a)

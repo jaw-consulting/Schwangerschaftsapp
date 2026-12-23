@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { entwicklungsstufe, inhalte } from "../inhalte";
-import { heute } from "../logik/datum";
+import { } from "../logik/datum";
 import { anzeigewoche, standAm } from "../logik/schwangerschaft";
 import { EntwurfHinweis, Karte, Seite } from "../ui/bausteine";
 import { Babybild } from "../ui/Bild";
@@ -14,10 +14,10 @@ import { stile, useThema } from "../ui/thema";
 export default function Entwicklung() {
   const { text } = useThema();
   const s = useStile();
-  const { profil } = useProfil();
+  const { profil, heuteDatum } = useProfil();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
-  const woche = anzeigewoche(standAm(profil.termin, heute()));
+  const woche = anzeigewoche(standAm(profil.termin, heuteDatum));
   const jetzt = entwicklungsstufe(inhalte, woche).id;
   const stufen = inhalte.entwicklung();
 

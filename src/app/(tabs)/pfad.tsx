@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, Lektion, wocheninhalt, wochenpaket } from "../../inhalte";
-import { heute } from "../../logik/datum";
+import { } from "../../logik/datum";
 import { Fortschritt, istAbgeschlossen } from "../../logik/fortschritt";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../../logik/schwangerschaft";
 import { Absatz, Knopf, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
@@ -22,7 +22,7 @@ const BOGEN = [0, 30, 44, 30, 0, 18];
 export default function Pfad() {
   const { farben, text } = useThema();
   const s = useStile();
-  const { profil, fortschritt } = useProfil();
+  const { profil, fortschritt, heuteDatum } = useProfil();
   const router = useRouter();
   const [frueherOffen, setFrueherOffen] = useState(false);
   if (!profil) return <ZumEinstieg />;
@@ -30,7 +30,7 @@ export default function Pfad() {
 
   // Nach der Geburt bleiben alle Lektionen offen (S-2, dev-fragen F18.3).
   const nachGeburt = profil.geburt !== null;
-  const woche = nachGeburt ? LETZTE_ANZEIGEWOCHE : anzeigewoche(standAm(profil.termin, heute()));
+  const woche = nachGeburt ? LETZTE_ANZEIGEWOCHE : anzeigewoche(standAm(profil.termin, heuteDatum));
   const paket = (w: number) => wochenpaket(inhalte, w, profil.land, profil.rolle);
   const frueher: number[] = [];
   for (let w = woche - 1; w >= ERSTE_WOCHE; w--) if (paket(w).length) frueher.push(w);
