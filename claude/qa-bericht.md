@@ -715,3 +715,5 @@ Im Browser geprüft (320 px):
 - **Müll im Speicher:** Zeiger und Ablage des Fortschritts sowie app.brief.20 wurden mit kaputten Werten überschrieben. Die App startet trotzdem ohne Fehler, und Wochenseite und Brief-Liste erscheinen normal.
 
 Ergebnis: **bestanden**, keine Befunde. Auf dem Gerät noch prüfen: gesperrtes iPhone mit Schlüsselbund nach dem ersten Entsperren.
+
+**Nachprüfung "Was hilft bei …?"-Zeile (testfassung-23-12 467f8dc):** Geändert ist nur suche.tsx. Tests, tsc und Lint sind grün, es laufen 359 Tests (gemeldet waren 360). Im Browser ist die Zeile bei 320 und 390 px 98 px hoch. Darüber steht keine Lücke mehr, und "Häufig gefragt" sieht sauber aus. **Ok.**
