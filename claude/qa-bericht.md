@@ -679,3 +679,28 @@ Ergebnis: **bestanden**, keine Befunde.
 Ergebnis: **bestanden**, Q-73 niedrig an die Gestaltung.
 
 **Nachprüfung Q-73 (PR 18 4c12bf8):** 220 Tests, tsc und Lint sind grün. Bei 213 px rücken die Schalter unter den Text, und "Wochenfakten auch zum Vater" bricht nicht mehr mitten im Wort um. Die Kopfleiste ist im Web auf das 1,2-Fache begrenzt (maxFontSizeMultiplier), das habe ich bei 267 px nachgestellt. "Kugelzeit", "Notfall" und das Einstellungszeichen passen dort nebeneinander. **Q-73 behoben.** Am Gerät noch prüfen: 150 % Systemschrift auf 320 pt.
+
+## Prüfung 39 (23.12.2026): Zugänglichkeit, zugaenglichkeit-1 (ca09683) in testfassung-23-12 (f4ce968, dann c290885)
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-74 | Bauweise, Testbuild | Der Merge 041e9d0 in testfassung-23-12 nahm einen Symlink `node_modules` ins Repo (Ziel /home/claude/…). npm ci, tsc und der Branchwechsel schlugen fehl, ein EAS-Build wäre ebenso gescheitert. Ursache: .gitignore hatte "node_modules/", das keinen Symlink trifft. | hoch |
+
+**Q-74 behoben** in c290885: Der Symlink ist entfernt, .gitignore enthält "node_modules". Jamals Testfassung (3a6785a) war nicht betroffen.
+
+Browser bei 320 px, axe auf 13 Seiten (Einstieg, Woche, Notfall, Suche, Pfad, Album, Einstellungen, Brief, Was hilft, Ruheseite), 355 Tests grün:
+- Alles Tippbare hat einen Namen. Rolle und Land sind Gruppen ("Deine Rolle", "Wo lebst du?"). Die Warnzeichen sind eine Liste. Die Ruheseite hat keine alert-Rolle mehr, und die Hilfsangebote sind Überschriften.
+- Tippflächen sind ab 44 px gross. Ausnahmen: der Notfall-Knopf im Kopf (36 px, auf dem Gerät mit hitSlop 44) und der Link "Warnzeichen & Notfall" im Einstieg mit 43 px, das ist vernachlässigbar. Schalter sind im Web 40×20, auf dem Gerät gilt die ganze Zeile. Das bitte beim Gerätetest ansehen.
+- axe meldet "aria-required-attr" bei den Auswahlknöpfen. Das ist bekannt und betrifft nur das Web.
+- Hinweis ohne Befund: axe meldet "label-content-name-mismatch" bei "Häufig gefragt", Lernpfad und Brief. Der vorgelesene Name ist länger als der sichtbare Text, zum Beispiel "Darf ich Kaffee trinken? Mit Vorsicht" statt "Kaffee trinken". Für die Sprachsteuerung wäre es besser, wenn der Name mit dem sichtbaren Text beginnt.
+
+Ergebnis: **bestanden.**
+
+## Prüfung 40 (23.12.2026): Lernpfad mit Vorschau, PR 18 (8b263ac, e40519f)
+
+221 Tests, tsc und Lint grün. Im Browser geprüft: schwanger in SSW 20 und 41, Partner:in in SSW 33.
+- Im Kopf stehen Anzahl und Dauer ("5 Lektionen, zusammen etwa 5 Minuten"). Kommende Wochen zeigen einen Titel als Vorgeschmack, nie eine Warnzeichen-Lektion. SSW 42 ist die letzte Woche.
+- "Frühere Wochen ansehen" klappt die Liste auf. Jede Woche klappt einzeln auf und zeigt alle Lektionen. Der Hinweis lautet "Ganz freiwillig".
+- e40519f (T-44/T-46): Praktische Themen stehen vor "Körper & Baby". Bei einer zusätzlichen Lektion heisst es jetzt "und eine weitere" statt "und 1 weitere".
+
+Ergebnis: **bestanden**, keine Befunde.
