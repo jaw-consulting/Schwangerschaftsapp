@@ -32,12 +32,16 @@ export function paketDauerText(lektionen: Lektion[]): string {
   return `${lektionen.length} Lektionen, zusammen etwa ${lektionen.reduce((n, l) => n + dauerMinuten(l), 0)} Minuten`;
 }
 
-/** Kurzer Vorgeschmack auf ein Paket: ein Titel und wie viele dazukommen. Warnzeichen sind kein Vorgeschmack. */
+/**
+ * Kurzer Vorgeschmack auf ein Paket: ein Titel und wie viele dazukommen. Warnzeichen sind kein Vorgeschmack.
+ * Praktische Themen gehen vor, "Körper & Baby" steht fast immer zuerst und sagt wenig (Testkunden T-44).
+ */
 export function paketVorschau(lektionen: Lektion[]): string {
-  const l = lektionen.find((x) => !x.warnzeichen);
+  const moeglich = lektionen.filter((x) => !x.warnzeichen);
+  const l = moeglich.find((x) => x.thema !== "Körper & Baby") ?? moeglich[0];
   if (!l) return "";
   const weitere = lektionen.length - 1;
-  return `„${l.titel}“${weitere > 0 ? ` und ${weitere} weitere` : ""}`;
+  return `„${l.titel}“${weitere > 1 ? ` und ${weitere} weitere` : weitere === 1 ? " und eine weitere" : ""}`;
 }
 
 /** Antwort: Quiz = Nummer der Antwort (1–3), Wahr/Falsch und Wischen = true/false. */

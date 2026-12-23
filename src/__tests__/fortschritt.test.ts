@@ -105,9 +105,12 @@ describe("Lektionsablauf", () => {
   test("Vorschau und Dauer eines Pakets", () => {
     const alle = dateiQuelle.lektionen();
     const warn = alle.find((l) => l.warnzeichen)!;
-    const [a, b] = alle.filter((l) => !l.warnzeichen);
+    const [a, b] = alle.filter((l) => !l.warnzeichen && l.thema !== "Körper & Baby");
+    const baby = alle.find((l) => !l.warnzeichen && l.thema === "Körper & Baby")!;
     expect(paketVorschau([a])).toBe(`„${a.titel}“`);
     expect(paketVorschau([warn, a, b])).toBe(`„${a.titel}“ und 2 weitere`);
+    expect(paketVorschau([baby, a])).toBe(`„${a.titel}“ und eine weitere`);
+    expect(paketVorschau([baby])).toBe(`„${baby.titel}“`);
     expect(paketVorschau([warn])).toBe("");
     expect(paketVorschau([])).toBe("");
     expect(paketDauerText([a])).toBe(`1 Lektion, ${dauerText(a)}`);
