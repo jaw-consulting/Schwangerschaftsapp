@@ -717,3 +717,14 @@ Im Browser geprüft (320 px):
 Ergebnis: **bestanden**, keine Befunde. Auf dem Gerät noch prüfen: gesperrtes iPhone mit Schlüsselbund nach dem ersten Entsperren.
 
 **Nachprüfung "Was hilft bei …?"-Zeile (testfassung-23-12 467f8dc):** Geändert ist nur suche.tsx. Tests, tsc und Lint sind grün, es laufen 359 Tests (gemeldet waren 360). Im Browser ist die Zeile bei 320 und 390 px 98 px hoch. Darüber steht keine Lücke mehr, und "Häufig gefragt" sieht sauber aus. **Ok.**
+
+## Prüfung 42 (23.12.2026): Jamals Testfassung, probe-main-23-12 (a4b8b0a)
+
+Inhalt: main + PR 17, 18 (bis e40519f), 19 + Brief ans Baby, Frühere Einträge, Rolle und Land ändern, Zugänglichkeit, Robustheit. 360 Tests, tsc und Lint grün. Kein node_modules im Repo. Durchlauf im Browser bei 320 px, ohne Konsolenfehler:
+- Partner:in SSW 24 und 32 mit Partner-Wochentext. Schwangere SSW 20 mit Brief-Karte. Künftige Briefwoche gesperrt.
+- Suche: Grüntee führt zu Kaffee, "hingefallen" zum Notfall, "alles sinnlos" zur Nummer 143.
+- Land CH → DE zeigt Notruf 112. Der Brief bleibt beim Wechsel erhalten.
+- Ablauf Verlust → Behalten → zweiter Verlust zeigt den Link "Frühere Einträge" und führt zur Ablage.
+- Geburt (Frühgeburt) mit Urkunde, Hinweis für Frühgeborene und "Warnzeichen nach der Geburt". Tod nach der Geburt führt zur Ruheseite ohne Glückwünsche und ohne Wochenbett-Knopf.
+
+Ergebnis: **bestanden**. Aus QA-Sicht kann Jamal diese Fassung testen.
