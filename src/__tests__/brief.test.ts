@@ -116,3 +116,26 @@ describe("F22.1 Frühere Einträge", () => {
     expect(sp.daten.size).toBe(0);
   });
 });
+
+describe("Testkunden T-40: frühere Einträge überstehen jeden Neubeginn", () => {
+  test("Zweiter Neubeginn ohne neue Briefe: Archiv bleibt", async () => {
+    const sp = speicher();
+    await briefeArchivieren(sp, [eintrag(22, "erstes Baby")], null, new Date());
+    await allesLoeschen(sp, speicher(), { archivBehalten: true });
+    expect((await archivLaden(sp))[0].eintraege[0].text).toBe("erstes Baby");
+  });
+  test("Neue Briefe löschen und neu beginnen: neue weg, frühere bleiben", async () => {
+    const sp = speicher();
+    await briefeArchivieren(sp, [eintrag(22, "erstes Baby")], null, new Date());
+    await briefSpeichern(sp, eintrag(10, "zweites"));
+    await allesLoeschen(sp, speicher(), { archivBehalten: true });
+    expect(await briefeLaden(sp)).toEqual([]);
+    expect((await archivLaden(sp)).map((a) => a.eintraege[0].text)).toEqual(["erstes Baby"]);
+  });
+  test("Letzte Ablage gelöscht: kein Zähler bleibt zurück", async () => {
+    const sp = speicher();
+    await briefeArchivieren(sp, [eintrag(9)], null, new Date());
+    await archivLoeschen(sp, 1);
+    expect(sp.daten.size).toBe(0);
+  });
+});

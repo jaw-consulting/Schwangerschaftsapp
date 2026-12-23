@@ -45,7 +45,8 @@ type ProfilWert = {
   /** S-4 */
   mehrlingeAendern(ja: boolean): Promise<void>;
   landRolleAendern(land: Land, rolle: Rolle): Promise<void>;
-  datenLoeschen(): Promise<void>;
+  /** Mit archivBehalten (jeder Neubeginn, Testkunden T-40) bleiben die frühen Einträge; nur "Alle Daten löschen" nimmt sie mit. */
+  datenLoeschen(optionen?: { archivBehalten?: boolean }): Promise<void>;
   /** F22.1: neu beginnen, die Einträge ans Baby wandern ins Archiv "Frühere Einträge". */
   neuBeginnenMitEintraegen(): Promise<void>;
   fruehere: BriefArchiv[];
@@ -236,12 +237,12 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setProfil(neu);
   }, [profil]);
 
-  const datenLoeschen = useCallback(async () => {
+  const datenLoeschen = useCallback(async ({ archivBehalten = false }: { archivBehalten?: boolean } = {}) => {
     await benachrichtigungen.allesAbsagen().catch(() => {});
-    await allesLoeschen(geraeteSpeicher, fortschrittSpeicher);
+    await allesLoeschen(geraeteSpeicher, fortschrittSpeicher, { archivBehalten });
     setErinnerung(ERINNERUNG_AUS);
     setBriefe([]);
-    setFruehere([]);
+    if (!archivBehalten) setFruehere([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);

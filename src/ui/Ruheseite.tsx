@@ -18,13 +18,14 @@ import { stile } from "./thema";
  */
 export function Ruheseite() {
   const s = useStile();
-  const { profil, datenLoeschen, endeZuruecknehmen, briefe, neuBeginnenMitEintraegen } = useProfil();
+  const { profil, datenLoeschen, endeZuruecknehmen, briefe, fruehere, neuBeginnenMitEintraegen } = useProfil();
   const [versehen, setVersehen] = useState(false);
   const [eintraegeOffen, setEintraegeOffen] = useState(false);
   const [neuMitBriefen, setNeuMitBriefen] = useState(false);
   const briefPdf = useBriefPdf();
   // F-13 / T-17: Wer löscht oder neu beginnt, erfährt vorher, dass auch die Briefe gehen.
-  const briefHinweis = briefe.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : "";
+  const briefHinweis =
+    briefe.length || fruehere.length ? " Auch deine Einträge im Brief ans Baby werden gelöscht, auch frühere. Sichere sie vorher als PDF, wenn du sie behalten möchtest." : "";
   const router = useRouter();
   const exportieren = useDatenExport();
   if (!profil) return null;
@@ -32,7 +33,8 @@ export function Ruheseite() {
 
   const neuBeginnen = async (behalten: boolean) => {
     try {
-      await (behalten ? neuBeginnenMitEintraegen() : datenLoeschen());
+      // T-40: Ein Neubeginn lässt frühere Einträge immer stehen.
+      await (behalten ? neuBeginnenMitEintraegen() : datenLoeschen({ archivBehalten: true }));
       if (router.canDismiss()) router.dismissAll();
       router.replace("/einstieg");
     } catch {
@@ -97,7 +99,12 @@ export function Ruheseite() {
             titel="Neue Schwangerschaft beginnen"
             art="neben"
             onPress={() =>
-              briefe.length ? setNeuMitBriefen(true) : loeschen("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.`)
+              briefe.length
+                ? setNeuMitBriefen(true)
+                : Alert.alert("Neu beginnen?", `Die bisherigen Angaben und dein Lernfortschritt werden gelöscht, und ${APP_NAME} startet mit dem Einstieg.${fruehere.length ? " Frühere Einträge bleiben." : ""}`, [
+                    { text: "Abbrechen", style: "cancel" },
+                    { text: "Ja", onPress: () => neuBeginnen(false) },
+                  ])
             }
           />
         )}
