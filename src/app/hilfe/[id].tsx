@@ -110,6 +110,6 @@ const useStile = stile(({ farben, text }) => ({
   punktText: { ...text.normal, flex: 1 },
   punktStark: { fontFamily: schrift.textFett },
   quelle: { gap: 2 },
-  link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, textDecorationLine: "underline" },
+  link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, textDecorationLine: "underline", paddingVertical: 11 },
   leise: text.klein,
 }));

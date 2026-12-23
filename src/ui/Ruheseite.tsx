@@ -65,7 +65,9 @@ export function Ruheseite() {
 
       {land.hilfsangebote.map((h) => (
         <Karte key={h.name}>
-          <Text style={s.name}>{h.name}</Text>
+          <Text style={s.name} accessibilityRole="header">
+            {h.name}
+          </Text>
           <Absatz leise>{h.beschreibung}</Absatz>
           {h.telefon && <Knopf titel={`${h.telefon} anrufen`} art="neben" onPress={() => Linking.openURL(`tel:${h.telefon!.replace(/\s/g, "")}`)} />}
           {h.url && (
@@ -171,8 +173,8 @@ export function Ruheseite() {
 
 const useStile = stile(({ farben, text: textstil }) => ({
   name: textstil.betont,
-  link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, paddingVertical: 6 },
+  link: { fontFamily: schrift.textFett, color: farben.akzent, fontSize: 16, lineHeight: 22, paddingVertical: 11 },
   wahl: { gap: 10, marginTop: 12 },
   wahlTitel: textstil.betont,
-  leise: { ...textstil.klein, textDecorationLine: "underline", paddingVertical: 10, alignSelf: "flex-start" },
+  leise: { ...textstil.klein, textDecorationLine: "underline", paddingVertical: 12, alignSelf: "flex-start" },
 }));
