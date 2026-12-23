@@ -4,7 +4,6 @@ import { Text, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { useProfil } from "../../daten/ProfilKontext";
 import { inhalte, lektion as findeLektion, wocheninhalt, wochenpaket } from "../../inhalte";
-import { } from "../../logik/datum";
 import { ABZEICHEN, Ereignisse, istAbgeschlossen } from "../../logik/fortschritt";
 import { Antwort, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../../logik/lektion";
 import { standAm, trimesterFuer } from "../../logik/schwangerschaft";

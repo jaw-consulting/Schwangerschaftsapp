@@ -3,7 +3,6 @@ import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, ERSTE_WOCHE, inhalte, LETZTE_WOCHE } from "../../inhalte";
 import { briefBisWoche, briefWochen } from "../../logik/brief";
-import { } from "../../logik/datum";
 import { einstiegswoche, standAm } from "../../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Knopf, Seite, Titel } from "../../ui/bausteine";
 import { Zeichen } from "../../ui/Bild";

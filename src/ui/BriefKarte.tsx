@@ -2,7 +2,6 @@ import { useRouter } from "expo-router";
 import { Text } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { briefFrage, briefFrageText, inhalte } from "../inhalte";
-import { } from "../logik/datum";
 import { standAm } from "../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Karte, Knopf, Zwischentitel } from "./bausteine";
 import { useThema } from "./thema";

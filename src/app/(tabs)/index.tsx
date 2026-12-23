@@ -5,7 +5,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, wocheninhalt, wochenpaket } from "../../inhalte";
 import { masseText, terminText } from "../../logik/anzeige";
-import { } from "../../logik/datum";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { anzeigewoche, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
