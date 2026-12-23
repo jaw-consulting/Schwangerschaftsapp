@@ -1,0 +1,30 @@
+{
+  "frage": "Darf ich Mittel gegen Heuschnupfen nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Spray mit Salzwasser spült Pollen aus der Nase. Einige Allergiemittel sind möglich, andere nicht. Frag deine Ärztin, Hebamme oder Apotheke, welches passt, auch wenn du dein Mittel schon lange nimmst. Bei Atemnot ruf sofort den Notruf.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Heuschnupfen",
+    "Allergie",
+    "Antihistaminikum",
+    "Pollen",
+    "Augentropfen",
+    "Medikament"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "apotheken.de: Heuschnupfen bei Schwangeren lindern",
+      "url": "https://apotheken.de/news/14045-heuschnupfen-bei-schwangeren-lindern",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "NHS: Medicines in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

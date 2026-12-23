@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich eine Wärmflasche benutzen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, am Rücken oder an den Waden tut sie vielen gut. Füll sie nicht kochend heiss und leg ein Tuch dazwischen. Hast du starke oder anhaltende Bauchschmerzen, überdecke sie nicht mit Wärme, sondern ruf sofort deine Ärztin oder Klinik an.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Bettflasche",
+    "Wärmekissen",
+    "Heizkissen",
+    "Kirschkernkissen",
+    "Wärme",
+    "Rückenschmerzen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

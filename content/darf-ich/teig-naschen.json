@@ -1,0 +1,31 @@
+{
+  "frage": "Darf ich rohen Teig naschen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser warten, bis alles gebacken ist. Im rohen Mehl können Keime stecken, in rohen Eiern Salmonellen. Das gilt auch für Keks- und Kuchenteig. Hast du schon genascht, bleib ruhig und melde dich bei Durchfall oder Fieber.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Kuchenteig",
+    "Guetzliteig",
+    "Keksteig",
+    "Plätzchen",
+    "Cookie Dough",
+    "Mehl",
+    "backen"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BfR: Escherichia coli in Mehl und Teig",
+      "url": "https://www.BFR.bund.de/cm/343/escherichia-coli-in-mehl-und-teig-was-ist-wichtig-fuer-einen-genuss-ohne-reue.pdf",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

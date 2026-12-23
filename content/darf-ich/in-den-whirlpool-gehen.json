@@ -1,0 +1,29 @@
+{
+  "frage": "Darf ich in den Whirlpool gehen?",
+  "kurzantwort": "nein",
+  "erklaerung": "Besser meiden. Das Wasser ist oft sehr warm und du kannst überhitzen, austrocknen oder ohnmächtig werden. Eine Badewanne mit höchstens 40 Grad oder das normale Schwimmbecken sind gute Alternativen.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Jacuzzi",
+    "Hot Tub",
+    "Hotpot",
+    "Sprudelbad",
+    "Wellness"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Pregnancy, Birth and Baby (AU): Things to avoid during pregnancy",
+      "url": "https://www.pregnancybirthbaby.org.au/things-to-avoid-during-pregnancy",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich eine Zecke selbst entfernen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, so rasch wie möglich. Zieh sie mit einer Pinzette langsam und gerade heraus, ohne Öl oder Salbe. Merk dir Datum und Stelle. Wird die Haut rot oder bekommst du Kopfweh, Gelenkschmerzen oder Fieber, ruf gleich deine Ärztin an.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Zecken",
+    "Zeckenstich",
+    "Zeckenbiss",
+    "Borreliose",
+    "FSME"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "BAG: FAQ Zecken und übertragene Krankheiten",
+      "url": "https://www.bag.admin.ch/de/faq-zeckenuebertragene-krankheiten",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

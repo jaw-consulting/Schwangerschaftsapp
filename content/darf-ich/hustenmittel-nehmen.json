@@ -1,0 +1,32 @@
+{
+  "frage": "Darf ich Hustenmittel nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Warme Getränke und feuchte Luft sind ein guter Anfang. Einige Hustenmittel sind möglich, andere nicht, und manche Säfte enthalten Alkohol. Frag deine Ärztin, Hebamme oder Apotheke, welches passt. Bei Fieber, Atemnot oder langem Husten lass dich untersuchen.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Husten",
+    "Hustensaft",
+    "Hustentropfen",
+    "Schleimlöser",
+    "Erkältung",
+    "Halsweh",
+    "Medikament",
+    "Hustenbonbons"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Apotheken Umschau: Schwanger und krank, was darf ich einnehmen?",
+      "url": "https://www.apotheken-umschau.de/familie/schwangerschaft/beschwerden/schwanger-und-krank-was-darf-ich-einnehmen-793087.html",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "NHS: Medicines in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

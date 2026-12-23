@@ -1,0 +1,32 @@
+{
+  "frage": "Darf ich Mittel gegen Sodbrennen nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Einige sind möglich, aber nicht alle. Frag deine Ärztin, Hebamme oder Apotheke, bevor du etwas nimmst. Nimmst du auch Eisen oder Folsäure, braucht es dazwischen Abstand. Oft helfen schon kleine Mahlzeiten und ein erhöhter Oberkörper.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Sodbrennen",
+    "Magensäure",
+    "Säureblocker",
+    "Antazida",
+    "Magenbrennen",
+    "Medikament",
+    "Rennie",
+    "Pantoprazol"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "NHS: Indigestion and heartburn in pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/indigestion-and-heartburn/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

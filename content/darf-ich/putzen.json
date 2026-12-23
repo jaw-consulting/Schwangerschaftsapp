@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich putzen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, mit milden Mitteln, wenig davon und offenem Fenster. Handschuhe schützen die Haut. Sprühreiniger und Desinfektionsmittel besser weglassen, sie können Haut und Atemwege reizen. Schwere Arbeiten und wacklige Leitern überlass anderen.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Putzmittel",
+    "Reinigungsmittel",
+    "Haushalt",
+    "Desinfektionsmittel"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Umweltberatung Österreich: Gesunder Start ins Leben",
+      "url": "https://konsumentenfragen.at/konsumentenfragen/Zentrale_Elemente/Materialien/Gesunder_Start_ins_Leben.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

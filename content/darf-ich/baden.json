@@ -1,0 +1,25 @@
+{
+  "frage": "Darf ich baden?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ein warmes Bad tut vielen gut. Das Wasser sollte nicht wärmer als 40 Grad sein. Steig heraus, sobald dir heiss oder schwindlig wird, und steh langsam auf. Eine rutschfeste Matte gibt Halt.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Bad",
+    "Badewanne",
+    "Vollbad",
+    "heisses Bad",
+    "Wanne",
+    "Thermalbad"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "familienplanung.de: Entspannung und Schlaf",
+      "url": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/entspannung-und-schlaf/",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

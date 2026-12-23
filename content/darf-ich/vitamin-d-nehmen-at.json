@@ -1,0 +1,22 @@
+{
+  "frage": "Darf ich Vitamin D nehmen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "In Österreich wird es empfohlen, wenn du selten draussen bist oder dunkle Haut hast. Vorher sollte dein Wert im Blut geprüft werden, denn zu viel kann schaden. Frag deine Ärztin, Hebamme oder Apotheke, bevor du etwas nimmst.",
+  "kategorie": "medikament",
+  "stichworte": [
+    "Vitamine",
+    "Vitamin-D-Tropfen",
+    "Nahrungsergänzung"
+  ],
+  "land": "AT",
+  "quellen": [
+    {
+      "titel": "gesundheit.gv.at: Vitamin D",
+      "url": "https://www.gesundheit.gv.at/leben/ernaehrung/info/vitamine-mineralstoffe/fettloesliche-vitamine/vitamin-d",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

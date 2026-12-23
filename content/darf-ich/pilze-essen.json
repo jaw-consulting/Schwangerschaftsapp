@@ -1,0 +1,24 @@
+{
+  "frage": "Darf ich Pilze essen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Champignons und andere Zuchtpilze gern, gut geputzt und durchgegart. Wild gesammelte Pilze besser meiden, weil sie Schwermetalle und Radioaktivität enthalten können.",
+  "kategorie": "essen",
+  "stichworte": [
+    "Champignons",
+    "Steinpilze",
+    "Eierschwämme",
+    "Pfifferlinge",
+    "Waldpilze"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "AGES: Vermeidung von Lebensmittelinfektionen in der Schwangerschaft (2020)",
+      "url": "https://www.richtigessenvonanfangan.at/wp-content/uploads/2023/10/2020-04-14_Empfehlungen_zur_Vermeidung_von_LM-Infektionen_in_der_Schwangerschaft_FINAL.pdf",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

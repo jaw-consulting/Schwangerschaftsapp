@@ -1,0 +1,23 @@
+{
+  "frage": "Darf ich mit dem Hund kuscheln?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja. Wasch dir danach die Hände, vor allem vor dem Essen. Lass dir nicht übers Gesicht lecken und halte Impfungen und Entwurmung aktuell. Zieht der Hund stark an der Leine, geht vielleicht jemand mit.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Hund",
+    "Haustier",
+    "Gassi",
+    "Welpe"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "INSPQ (Québec): Preventing parasites, pets and gardening",
+      "url": "https://www.inspq.qc.ca/en/tiny-tot/pregnancy/health-safety/precautions/parasites",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

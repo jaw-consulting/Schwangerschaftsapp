@@ -1,0 +1,33 @@
+{
+  "frage": "Darf ich Hamster und andere Kleintiere versorgen?",
+  "kurzantwort": "vorsicht",
+  "erklaerung": "Den Käfig von Hamstern, Mäusen oder Meerschweinchen putzt besser jemand anderes, weil manche Nager ein Virus übertragen können. Auch Reptilien wie Schildkröten besser nicht anfassen. Nach jedem Kontakt gründlich Hände waschen.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Hamster",
+    "Maus",
+    "Meerschweinchen",
+    "Nager",
+    "Schildkröte",
+    "Schlange",
+    "Reptilien",
+    "Käfig",
+    "Haustier"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "South Dakota Department of Health: Protect yourself from infections",
+      "url": "https://doh.sd.gov/topics/maternal-child-health/womens-health/pregnancy/expecting-a-baby/prenatal-care/protect-yourself-from-infections/",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "INSPQ (Québec): Preventing parasites, pets and gardening",
+      "url": "https://www.inspq.qc.ca/en/tiny-tot/pregnancy/health-safety/precautions/parasites",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}

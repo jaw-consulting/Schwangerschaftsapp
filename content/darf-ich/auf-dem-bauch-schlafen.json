@@ -1,0 +1,28 @@
+{
+  "frage": "Darf ich auf dem Bauch schlafen?",
+  "kurzantwort": "ja",
+  "erklaerung": "Ja, solange es für dich bequem ist. Mit wachsendem Bauch wird es meist von selbst unbequem. Dann hilft die Seitenlage mit einem Kissen unter dem Bauch oder zwischen den Knien.",
+  "kategorie": "alltag",
+  "stichworte": [
+    "Schlafen",
+    "Bauchlage",
+    "Bauchschläferin",
+    "Schlafposition"
+  ],
+  "land": "alle",
+  "quellen": [
+    {
+      "titel": "Nationwide Children's Hospital: Sleeping Positions During Pregnancy",
+      "url": "https://www.nationwidechildrens.org/family-resources-education/family-resources-library/sleeping-positions-during-pregnancy",
+      "abgerufenAm": "2026-12-22"
+    },
+    {
+      "titel": "gesund.bund.de: Typische Schwangerschaftsbeschwerden",
+      "url": "https://gesund.bund.de/typische-schwangerschaftsbeschwerden",
+      "abgerufenAm": "2026-12-22"
+    }
+  ],
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null
+}
