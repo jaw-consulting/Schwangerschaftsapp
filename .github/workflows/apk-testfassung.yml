@@ -1,0 +1,60 @@
+# Installierbare Android-Testfassung (APK) ohne Expo- oder Google-Konto.
+# Läuft bei jedem Push auf den Branch apk-testfassung oder per "Run workflow".
+# Signiert nur mit dem Test-Schlüssel; nicht für den Play Store.
+# Die App-Kennung ch.sproessling.testfassung gilt nur für diese Testfassung und legt die spätere Kennung nicht fest.
+name: APK Testfassung
+on:
+  push:
+    branches: [apk-testfassung]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm test
+      - name: Test-Kennung setzen
+        run: |
+          node -e '
+            const fs = require("fs");
+            const a = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            a.expo.android.package = "ch.sproessling.testfassung";
+            a.expo.android.versionCode = Number(process.env.GITHUB_RUN_NUMBER);
+            a.expo.name = "Sprössling Test";
+            fs.writeFileSync("app.json", JSON.stringify(a, null, 2));
+          '
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+      - name: APK bauen
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Datei benennen
+        run: |
+          mkdir -p ausgabe
+          cp android/app/build/outputs/apk/release/app-release.apk "ausgabe/sproessling-test-${GITHUB_RUN_NUMBER}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sproessling-test-apk
+          path: ausgabe/*.apk
+          retention-days: 30
+      - name: Als Vorab-Version im privaten Repo ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "testfassung-${GITHUB_RUN_NUMBER}" ausgabe/*.apk \
+            --prerelease --target "${GITHUB_SHA}" \
+            --title "Testfassung ${GITHUB_RUN_NUMBER} (Android, nur zum Testen)" \
+            --notes "Nur zum Testen. Auf dem Android-Handy herunterladen und öffnen, Installation aus dieser Quelle erlauben."
