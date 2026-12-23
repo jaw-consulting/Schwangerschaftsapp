@@ -767,3 +767,18 @@ Inhalt: Warnsuche T-47, Hinweis bei Gefühlen T-53 und T-55, Einwilligung mit Br
 Ergebnis: **bestanden mit Q-75** (mittel). Q-75 hält die Probe nicht auf, gehört aber in die nächste Runde.
 
 **Nachprüfung Q-75 (probe-main-23-12 e4a47cb, testfassung-23-12 42b9b65 mit gleichem Inhalt):** Ergebnis: 364 Tests, tsc und Lint grün, kein node_modules im Repo. Diese Suchen zeigen jetzt den Notfall-Hinweis: "blurry vision", "headache", "head ache", "baby moves less", "frucht wasser" und "starke kopfschmerzen". "kopfweh" und "kopfschmerzen" führen wie gewollt zur Karte Kopfschmerzen (mit Hinweis, wann man anrufen soll, P28). Kein Alarm bei "head", "vision", "babymoon" und "weinessig". **Q-75 behoben.** Jamals Fassung e4a47cb ist damit geprüft.
+
+## Prüfung 45 (23.12.2026): F-16 Fragen für den Arzttermin, Branch arztfragen (9e99194, dann dbb0216)
+
+Grundlage: spec F-16 (bestätigt 23.12.), D-1, D-5. 369 Tests, tsc und Lint grün, kein node_modules im Repo. Im Browser bei 320 px geprüft, keine Konsolenfehler.
+
+- Notieren: Leere Eingaben werden nicht übernommen. Mehr als 200 Zeichen lassen sich nicht eingeben. Sonderzeichen erscheinen als Text. Enter fügt hinzu. Jede Frage liegt unter einem eigenen Schlüssel (app.frage.0 …). Bei 30 Fragen ist Schluss mit "Die Liste ist voll".
+- Abhaken verschiebt die Frage unter "Schon gefragt", und das überlebt ein Neuladen. "Erledigte entfernen" löscht nur die erledigten. Eine offene Frage wird erst nach "Diese Frage löschen? Ja, löschen / Abbrechen" gelöscht. Der Lösch-Knopf heisst "Frage löschen: …" und ist 44 px gross.
+- Getippter Text ohne Tippen auf "Hinzufügen" wird beim Zurückgehen gesichert ("1 offene Frage").
+- Wochenseite: Die schmale Zeile zeigt nur die Anzahl, nie den Text ("Notier dir, was du fragen möchtest" bzw. "30 offene Fragen").
+- Datenschutz nennt die Fragen. Nach einem Verlust steht auf der Ruheseite ein leiser Link "Fragen für den Arzttermin" für die Nachkontrolle.
+- Im Code geprüft: Export (Offene zuerst, Erledigte markiert), "Alle Daten löschen", Neubeginn und Neuinstallation löschen die Fragen mit. Kaputte Einträge werden verworfen.
+- axe: nur "aria-required-attr" am Kästchen (aria-checked fehlt im Web, bekannt) und "region".
+- Spec D-1 um die Fragen ergänzt.
+
+Ergebnis: **bestanden**, keine Befunde. Offen bei Jamal laut F-16: Umsetzungsvorschlag Karte auf der Wochenseite und Link auf der Ruheseite.
