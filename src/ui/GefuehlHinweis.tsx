@@ -27,6 +27,7 @@ export function GefuehlHinweis({ land }: { land: Land }) {
 }
 
 const useStile = stile(({ farben }) => ({
-  box: { backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous", padding: 16, gap: 10 },
+  // Ruhiger Grund wie von der Gestaltung vorgeschlagen (hell und dunkel).
+  box: { backgroundColor: farben.felder.flieder, borderRadius: radius.m, borderCurve: "continuous", padding: 16, gap: 10 },
   text: { fontFamily: schrift.text, color: farben.text, fontSize: 15, lineHeight: 21 },
 }));
