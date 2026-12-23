@@ -151,18 +151,21 @@ export function Auswahl<T extends string>({
   optionen,
   wert,
   onWahl,
+  beschriftung,
   loesung,
 }: {
   optionen: { wert: T; titel: string }[];
   wert: T | null;
   onWahl: (w: T) => void;
+  /** Name der Gruppe für Screenreader, wenn kein sichtbarer Titel direkt davor steht. */
+  beschriftung?: string;
   /** Nach der Antwort: die richtige Option wird mit Haken gezeigt. */
   loesung?: T;
 }) {
   const { farben, text } = useThema();
   const s = useStile();
   return (
-    <View style={s.auswahl} accessibilityRole="radiogroup">
+    <View style={s.auswahl} accessibilityRole="radiogroup" accessibilityLabel={beschriftung}>
       {optionen.map((o) => {
         const aktiv = o.wert === wert;
         const richtig = loesung === o.wert;

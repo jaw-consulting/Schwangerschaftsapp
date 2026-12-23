@@ -166,10 +166,11 @@ export default function Einstieg() {
             ]}
             wert={rolle}
             onWahl={setRolle}
+            beschriftung="Deine Rolle"
           />
           <View style={s.gruppe}>
             <Text style={text.betont}>Wo lebst du?</Text>
-            <View style={s.laender} accessibilityRole="radiogroup">
+            <View style={s.laender} accessibilityRole="radiogroup" accessibilityLabel="Wo lebst du?">
               {inhalte.laender().map((l) => (
                 <Pressable
                   key={l.code}
@@ -249,8 +250,8 @@ const useStile = stile(({ farben, text }) => ({
   zentriert: { textAlign: "center" },
   punkt: { flexDirection: "row", gap: abstand.m },
   punktText: { ...text.normal, flex: 1 },
-  link: { ...text.betont, color: farben.akzent, textDecorationLine: "underline" },
+  link: { ...text.betont, color: farben.akzent, textDecorationLine: "underline", paddingVertical: 10 },
   info: { backgroundColor: farben.akzentFlaeche },
   fehler: { ...text.betont, color: farben.notfall },
-  notfall: { ...text.kleinBetont, color: farben.notfall, textAlign: "center", paddingVertical: abstand.xs },
+  notfall: { ...text.kleinBetont, color: farben.notfall, textAlign: "center", paddingVertical: 12 },
 }));

@@ -44,11 +44,12 @@ export default function LandRolleAendern() {
           ]}
           wert={rolle}
           onWahl={setRolle}
+          beschriftung="Wer bist du?"
         />
       </View>
       <View style={s.gruppe}>
         <Text style={text.betont}>Wo lebst du?</Text>
-        <Auswahl<Land> optionen={inhalte.laender().map((l) => ({ wert: l.code, titel: l.name }))} wert={land} onWahl={setLand} />
+        <Auswahl<Land> optionen={inhalte.laender().map((l) => ({ wert: l.code, titel: l.name }))} wert={land} onWahl={setLand} beschriftung="Wo lebst du?" />
         <Text style={text.klein}>Notrufnummer, Vorsorge und Hilfsangebote richten sich nach dem Land.</Text>
       </View>
       <Absatz leise>Dein Fortschritt, dein Album und deine Einträge bleiben erhalten.</Absatz>

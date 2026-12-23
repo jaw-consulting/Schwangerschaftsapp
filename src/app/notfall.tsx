@@ -38,7 +38,9 @@ export default function Notfall() {
                 const orte = laender.filter((l) => l.notruf === nummer).map((l) => l.name).join(", ");
                 return (
                   <View key={nummer} style={s.nummer}>
-                    <Text style={s.orte}>{orte}</Text>
+                    <Text style={s.orte} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+                      {orte}
+                    </Text>
                     <Knopf titel={nummer} ansage={`${nummer} anrufen, ${orte}`} art="notruf" symbol="telefon" onPress={() => anrufen(nummer)} />
                   </View>
                 );
@@ -51,12 +53,14 @@ export default function Notfall() {
       <View style={s.box}>
         <Titel>Sofort Hilfe holen</Titel>
         <Text style={s.wichtig}>Melde dich sofort bei deiner Ärztin, deinem Arzt oder deiner Hebamme, oder ruf den Notruf bei:</Text>
-        {WARNZEICHEN.map((w) => (
-          <View key={w} style={s.zeile}>
-            <View style={s.punkt} />
-            <Text style={s.zeichen}>{w}</Text>
-          </View>
-        ))}
+        <View role="list" style={s.liste}>
+          {WARNZEICHEN.map((w) => (
+            <View key={w} style={s.zeile} role="listitem">
+              <View style={s.punkt} />
+              <Text style={s.zeichen}>{w}</Text>
+            </View>
+          ))}
+        </View>
       </View>
       {!land && laender.map((l) => <Angaben key={l.code} l={l} />)}
       <Absatz leise>Wenn du unsicher bist, ruf lieber einmal zu viel an. Dafür sind Ärztinnen, Ärzte und Hebammen da.</Absatz>
@@ -80,6 +84,7 @@ function Angaben({ l }: { l: Landinfo }) {
 const useStile = stile(({ farben, text }) => ({
   box: { backgroundColor: farben.notfallFlaeche, borderRadius: radius.l, borderCurve: "continuous", padding: 20, gap: 10 },
   wichtig: text.betont,
+  liste: { gap: 10 },
   zeile: { flexDirection: "row", gap: 10 },
   punkt: { width: 7, height: 7, borderRadius: 4, backgroundColor: farben.notfall, marginTop: 9 },
   zeichen: { ...text.betont, flex: 1 },

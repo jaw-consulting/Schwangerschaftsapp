@@ -13,7 +13,7 @@ export function NotfallHinweis({ land, nachEnde = false }: { land: Land; nachEnd
   const l = landinfo(inhalte, land);
   const nummern = l.notrufAlternativ ? `${l.notruf} oder ${l.notrufAlternativ}` : l.notruf;
   return (
-    <View style={s.box} accessibilityRole="alert">
+    <View style={s.box} accessibilityRole={nachEnde ? undefined : "alert"}>
       {nachEnde ? (
         <Text style={s.text}>Bei starken Blutungen, starken Schmerzen oder Fieber: sofort Ärztin, Hebamme oder Notruf {nummern}.</Text>
       ) : (
