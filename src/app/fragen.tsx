@@ -105,7 +105,7 @@ const useStile = stile(({ farben, text }) => ({
   zeile: { flexDirection: "row", alignItems: "center", gap: abstand.s, backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous", paddingRight: abstand.s },
   haken: { flex: 1, flexDirection: "row", alignItems: "center", gap: abstand.m, minHeight: 52, padding: abstand.m },
   gedrueckt: { opacity: 0.65 },
-  kaestchen: { width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: farben.rahmen, alignItems: "center", justifyContent: "center" },
+  kaestchen: { width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: farben.textLeise, alignItems: "center", justifyContent: "center" },
   kaestchenAn: { backgroundColor: farben.akzent, borderColor: farben.akzent },
   text: { ...text.normal, flex: 1 },
   textErledigt: { color: farben.textLeise, textDecorationLine: "line-through" },

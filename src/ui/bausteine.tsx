@@ -197,6 +197,21 @@ export function Karte({ children, style }: { children: ReactNode; style?: StyleP
   return <View style={[s.karte, style]}>{children}</View>;
 }
 
+/** Schmale Karte, die auf eine andere Seite führt: Titel, eine Zeile darunter, Pfeil. */
+export function Zeilenkarte({ titel, unter, onPress }: { titel: string; unter: string; onPress: () => void }) {
+  const { farben, text } = useThema();
+  const s = useStile();
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.zeilenkarte, pressed && s.gedrueckt]}>
+      <View style={s.zeilenkarteText}>
+        <Text style={text.betont}>{titel}</Text>
+        <Text style={text.klein}>{unter}</Text>
+      </View>
+      <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
+    </Pressable>
+  );
+}
+
 export function EntwurfHinweis({ text: hinweis = "Entwurf: Inhalt noch nicht fachlich geprüft" }: { text?: string }) {
   const s = useStile();
   return (
@@ -262,6 +277,8 @@ const useStile = stile(({ farben, text }) => ({
   punktAktiv: { borderColor: farben.akzent },
   punktRichtig: { borderColor: farben.gut, backgroundColor: farben.gut },
   punktKern: { width: 12, height: 12, borderRadius: 6, backgroundColor: farben.akzent },
+  zeilenkarte: { flexDirection: "row", alignItems: "center", gap: abstand.m, backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.l, paddingHorizontal: abstand.xl },
+  zeilenkarteText: { flex: 1, minWidth: 0, gap: 2 },
   karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.xl, gap: abstand.m },
   entwurf: { backgroundColor: farben.entwurfFlaeche, borderRadius: radius.voll, paddingVertical: 5, paddingHorizontal: 12, alignSelf: "flex-start" },
   entwurfText: { fontFamily: schrift.textFett, color: farben.entwurf, fontSize: 13, lineHeight: 18 },
