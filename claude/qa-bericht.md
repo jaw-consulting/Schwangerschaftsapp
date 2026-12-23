@@ -662,3 +662,5 @@ Grundlage: F-13, S-1 (Verlust), D-1, D-5 und der vorläufige CPO-Entscheid F22.1
 Ergebnis: **bestanden**, keine Befunde.
 
 **Nachprüfung P37 / T-40 (brief-archiv b3de7b3, in testfassung-23-12 4b6e92a):** 355 Tests, tsc und Lint grün. Drei Neubeginne hintereinander im Browser durchgespielt. Beim ersten wurden die Einträge behalten, beim zweiten gelöscht, beim dritten wieder behalten. Die Ablage zeigt danach den ersten und den dritten Brief, den zweiten nicht. Der zweite Neubeginn hat die erste Ablage also nicht gelöscht. Nach dem Löschen beider Ablagen bleibt kein Schlüssel app.briefarchiv.* zurück, auch der Zähler nicht. Nur "Alle Daten löschen" und die Neuinstallation rufen das Löschen ohne archivBehalten auf. **T-40 behoben**, Testfassung aus QA-Sicht weiter bereit.
+
+**Nachprüfung T-41 (testfassung-23-12 2becca9):** 355 Tests, tsc und Lint grün. Der Link "Frühere Einträge" auf der Ruheseite fehlt, solange es keine Ablage gibt. Nach Brief, Verlust, "behalten und neu beginnen" und einem zweiten Verlust erscheint er leise unten und führt zur Ablage mit dem ersten Brief. axe meldet nur "region" (nur im Web). **T-41 behoben**, Testfassung bereit.
