@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Sprössling Landingpage</title>
-<meta name="claude:search" content="Entwurf der Landingpage für Sprössling, eine Schwangerschafts-App. Besucherinnen schieben einen Regler durch die Wochen und sehen die passende Frucht, darunter stehen Lektionen, die Suche Darf ich, das Album, Datenschutz und häufige Fragen. Heller Stil in Rosenholz und gezeichneten Fruchtfiguren.">
-<meta name="description" content="Sprössling begleitet dich Woche für Woche durch deine erste Schwangerschaft: kleine Lektionen, schnelle Antworten auf «Darf ich …?», ohne Werbung und ohne Konto.">
+<meta name="claude:search" content="Entwurf der Landingpage für Sprössling, eine Schwangerschafts-App. Besucherinnen schieben einen Regler durch die Wochen und sehen die passende Frucht, darunter stehen Lektionen, die Suche Darf ich, das Album, Was hilft bei, der Brief ans Baby, Texte für Partnerinnen und Partner, Datenschutz und häufige Fragen. Heller Stil in Rosenholz und gezeichneten Fruchtfiguren.">
+<meta name="description" content="Sprössling begleitet dich Woche für Woche durch deine erste Schwangerschaft: kleine Lektionen, schnelle Antworten auf «Darf ich …?», ohne Werbung und ohne Tracking.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="bilder/sproessling.svg">
 <style>
@@ -57,6 +57,9 @@ input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(
 .buehne{border-radius:40px;padding:44px 24px 0;overflow:hidden;height:500px;display:flex;justify-content:center;align-items:start}
 .buehne img{width:min(310px,100%)}
 .teil:nth-of-type(even)>div:first-child{order:2}
+.auch{margin-top:clamp(72px,10vw,140px)}
+.mehr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.mehr .buehne{height:400px;padding:32px 24px 0;margin-bottom:22px}.mehr h3{margin-bottom:8px}
 .ruhe{background:var(--akzent);color:#fff}
 .ruhe dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin:44px 0 0}
 dt{font:700 24px/1.2 Gabarito,system-ui,sans-serif;margin-bottom:6px}dd{margin:0;max-width:30em}
@@ -71,7 +74,7 @@ footer{background:var(--ink);color:#fff;padding:48px max(5vw,20px);font-size:16p
 footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 @media(max-width:760px){
  body{font-size:17px}nav div a:first-child{display:none}
- .held,.waehler,.teil,.still .innen,.ruhe dl{grid-template-columns:minmax(0,1fr)}
+ .held,.waehler,.teil,.mehr,.still .innen,.ruhe dl{grid-template-columns:minmax(0,1fr)}
  .held{gap:28px}.held .text{padding:12px 0 0}.held p{font-size:18px}
  .held .schirm{width:270px;margin-bottom:-150px}.held .figur{display:none}.huegel{height:80px}
  .waehler>div:last-child{order:-1}#bild{width:220px}
@@ -118,12 +121,18 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
       <div class="buehne" style="background:#f9eacf"><img class="schirm" src="bilder/lektion-kurz.jpg" width="660" height="930" loading="lazy" alt="Lektion in der App: Die Karte «Hart gekochtes Ei» ist beantwortet, unten steht die Erklärung."></div>
     </div>
     <div class="teil">
-      <div><h2>Darf ich …?</h2><p>Sushi, Kaffee, joggen: Such danach und du siehst sofort Ja, Mit Vorsicht oder Besser meiden. Ein Tipp öffnet die kurze Begründung.</p></div>
+      <div><h2>Darf ich …?</h2><p>Sushi, Kaffee, joggen: Über 120 Fragen aus dem Alltag sind schon drin. Such danach und du siehst sofort Ja, Mit Vorsicht oder Besser meiden. Ein Tipp öffnet die kurze Begründung.</p></div>
       <div class="buehne" style="background:#fae6d8"><img class="schirm" src="bilder/suche.jpg" width="660" height="1320" loading="lazy" alt="Suche «Darf ich …?» mit häufigen Fragen, zum Beispiel Kaffee trinken, Hartkäse essen und Schwimmen gehen."></div>
     </div>
     <div class="teil">
       <div><h2>Ein Album, das mitwächst</h2><p>Hast du alle Lektionen einer Woche gemacht, kommt ihre Karte in dein Album. Pausen sind immer in Ordnung. Du verlierst nichts, und es gibt keine Serien, die abreissen.</p></div>
       <div class="buehne" style="background:#ebe2ef"><img class="schirm" src="bilder/album.jpg" width="660" height="1320" loading="lazy" alt="Album mit gesammelten Karten für SSW 12 und SSW 13."></div>
+    </div>
+    <h2 class="auch">Das ist auch dabei</h2>
+    <div class="mehr">
+      <div><div class="buehne" style="background:#f8dde1"><img class="schirm" src="bilder/beschwerden.jpg" width="660" height="1320" loading="lazy" alt="Liste «Was hilft bei …?» mit Beschwerden wie Erkältung und Rückenschmerzen."></div><h3>Was hilft bei …?</h3><p>Übelkeit, Sodbrennen, Rückenschmerzen: Du liest, was guttun kann und wann du Hilfe holen solltest. Die Quellen stehen dabei.</p></div>
+      <div><div class="buehne" style="background:#f9eacf"><img class="schirm" src="bilder/brief.jpg" width="660" height="1320" loading="lazy" alt="Brief ans Baby mit zwei beantworteten Wochenfragen."></div><h3>Ein Brief ans Baby</h3><p>Jede Woche eine Frage an dich. Antworte, wenn du magst. Deine Zeilen bleiben auf deinem Handy, und du kannst sie als PDF sichern.</p></div>
+      <div><div class="buehne" style="background:#e5eadb"><img class="schirm" src="bilder/partner.jpg" width="660" height="1320" loading="lazy" alt="Wochenseite für Partner:innen: Euer Baby ist etwa so gross wie ein Pfirsich."></div><h3>Eigene Texte für Partner:innen</h3><p>Wähl beim Start deine Rolle. Dann passen die Wochentexte und Lektionen zu dir, auch wenn du nicht selbst schwanger bist.</p></div>
     </div>
   </div>
 </section>
@@ -132,8 +141,8 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
     <h2>Deine Schwangerschaft gehört dir</h2>
     <dl>
       <div><dt>Keine Werbung</dt><dd>Auch keine Produkttipps, die als Ratgeber verkleidet sind.</dd></div>
-      <div><dt>Kein Konto</dt><dd>Land, Rolle und Geburtstermin eingeben, und es geht los.</dd></div>
-      <div><dt>Kein Tracking</dt><dd>Deine Angaben liegen verschlüsselt auf deinem Handy, nicht auf unserem Server.</dd></div>
+      <div><dt>Ohne Konto starten</dt><dd>Land, Rolle und Geburtstermin eingeben, und es geht los. Ein Konto brauchst du erst, wenn du den ganzen Kurs kaufst.</dd></div>
+      <div><dt>Kein Tracking</dt><dd>Deine Angaben zur Schwangerschaft liegen verschlüsselt auf deinem Handy, nicht auf unserem Server.</dd></div>
       <div><dt>Alles löschbar</dt><dd>Ein Knopf in den Einstellungen entfernt alle deine Daten.</dd></div>
     </dl>
   </div>
@@ -149,7 +158,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
     <h2>Häufige Fragen</h2>
     <div class="liste">
       <details open><summary>Wann kommt Sprössling?</summary><p>Wir arbeiten noch an den Inhalten. Die App startet erst, wenn eine Hebamme alles gegengelesen hat.</p></details>
-      <details><summary>Was kostet die App?</summary><p>Die Wochenseite und die Suche «Darf ich …?» bleiben gratis. Auch die ersten zwei Wochenpakete kosten nichts. Der ganze Kurs kostet 39 Franken oder 39 Euro und gilt 12 Monate ab dem Kauf. Er verlängert sich nicht von selbst. Dein Album und deine Einträge behältst du auch danach.</p></details>
+      <details><summary>Was kostet die App?</summary><p>Die Wochenseite, «Darf ich …?» und «Was hilft bei …?» bleiben gratis. Auch die ersten zwei Wochenpakete kosten nichts. Der ganze Kurs kostet 39 Franken oder 39 Euro und gilt 12 Monate ab dem Kauf. Er verlängert sich nicht von selbst. Dein Album und deine Einträge behältst du auch danach.</p></details>
       <details><summary>Ersetzt die App meine Hebamme oder Ärztin?</summary><p>Nein. Sprössling gibt allgemeine Informationen. Bei Beschwerden oder Fragen zu deiner Gesundheit sprich mit deiner Ärztin, deinem Arzt oder deiner Hebamme. Bei Notfällen wähl den Notruf.</p></details>
       <details><summary>Für welche Länder ist die App?</summary><p>Für die Schweiz, Deutschland und Österreich. Du wählst dein Land am Anfang, damit zum Beispiel die Notrufnummer stimmt.</p></details>
       <details><summary>Kann ich mitten in der Schwangerschaft anfangen?</summary><p>Ja. Du startest in deiner aktuellen Woche. Frühere Wochen kannst du ansehen, wenn sie dich interessieren.</p></details>

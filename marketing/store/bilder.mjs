@@ -20,10 +20,11 @@ const FOLIEN = [
   { aufnahme: "woche", titel: "Sieh dein Baby Woche für Woche wachsen", feld: "himmel", bild: sproesslingSvg(2, "froh") },
   { aufnahme: "lektion", titel: "Lerne in kleinen Lektionen", feld: "butter", bild: svg("zitrone") },
   { aufnahme: "suche", titel: "Darf ich das? Schlag es kurz nach", feld: "pfirsich", bild: svg("avocado") },
+  { aufnahme: "beschwerden", titel: "Was hilft und wann du besser anrufst", feld: "rosa", bild: svg("heidelbeere") },
+  { aufnahme: "brief", titel: "Ein Brief ans Baby, Woche für Woche", feld: "himmel", bild: sproesslingSvg(1, "froh") },
   { aufnahme: "pfad", titel: "Geh deinen Weg im eigenen Tempo", feld: "mint", bild: svg("apfel") },
   { aufnahme: "album", titel: "Sammle für jede Woche eine Karte", feld: "flieder", bild: svg("erdbeere") },
-  { aufnahme: "dunkel", titel: "Auch nachts sanft für die Augen", feld: "himmel", bild: svg("heidelbeere") },
-  { aufnahme: "einstieg", titel: "Kein Konto nötig, keine Werbung", feld: "rosa", bild: sproesslingSvg(2, "wach") },
+  { aufnahme: "einstieg", titel: "Ohne Konto starten, ohne Werbung", feld: "butter", bild: sproesslingSvg(2, "wach") },
 ];
 // Google: Text höchstens 20 % des Bildes, Seitenverhältnis höchstens 2:1.
 const FORMATE = {
@@ -61,6 +62,8 @@ const rendern = async (html, b, h, datei) => {
   fs.mkdirSync(path.dirname(datei), { recursive: true });
   await seite.screenshot({ path: datei });
 };
+// Höchstens 8 Bilder für Google, 10 für Apple. Alte Bilder weg, damit nach dem Umordnen keine liegen bleiben.
+for (const name of Object.keys(FORMATE)) for (const d of fs.readdirSync(path.join(hier, name))) if (/^\d-/.test(d)) fs.rmSync(path.join(hier, name, d));
 for (const [name, m] of Object.entries(FORMATE)) {
   for (const [i, f] of FOLIEN.entries()) await rendern(folie(f, m), m.b, m.h, path.join(hier, name, `${i + 1}-${f.aufnahme}.png`));
 }
@@ -69,7 +72,7 @@ await rendern(titelbild, 1024, 500, path.join(hier, "google/titelbild.png"));
 // Landingpage: Aufnahmen verkleinert als JPEG, Figuren als SVG.
 const web = path.join(hier, "../landingpage/bilder");
 fs.mkdirSync(web, { recursive: true });
-for (const [n, h] of [["woche", 1320], ["lektion-kurz", 930], ["suche", 1320], ["album", 1320]]) {
+for (const [n, h] of [["woche", 1320], ["lektion-kurz", 930], ["suche", 1320], ["album", 1320], ["beschwerden", 1320], ["brief", 1320], ["partner", 1320]]) {
   await seite.setViewportSize({ width: 660, height: h });
   await seite.setContent(`<body style="margin:0"><img src="${roh(n)}" style="width:660px;display:block">`);
   await seite.evaluate(() => document.images[0].decode());
