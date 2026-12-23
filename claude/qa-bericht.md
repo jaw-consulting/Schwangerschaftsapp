@@ -664,3 +664,16 @@ Ergebnis: **bestanden**, keine Befunde.
 **Nachprüfung P37 / T-40 (brief-archiv b3de7b3, in testfassung-23-12 4b6e92a):** 355 Tests, tsc und Lint grün. Drei Neubeginne hintereinander im Browser durchgespielt. Beim ersten wurden die Einträge behalten, beim zweiten gelöscht, beim dritten wieder behalten. Die Ablage zeigt danach den ersten und den dritten Brief, den zweiten nicht. Der zweite Neubeginn hat die erste Ablage also nicht gelöscht. Nach dem Löschen beider Ablagen bleibt kein Schlüssel app.briefarchiv.* zurück, auch der Zähler nicht. Nur "Alle Daten löschen" und die Neuinstallation rufen das Löschen ohne archivBehalten auf. **T-40 behoben**, Testfassung aus QA-Sicht weiter bereit.
 
 **Nachprüfung T-41 (testfassung-23-12 2becca9):** 355 Tests, tsc und Lint grün. Der Link "Frühere Einträge" auf der Ruheseite fehlt, solange es keine Ablage gibt. Nach Brief, Verlust, "behalten und neu beginnen" und einem zweiten Verlust erscheint er leise unten und führt zur Ablage mit dem ersten Brief. axe meldet nur "region" (nur im Web). **T-41 behoben**, Testfassung bereit.
+
+## Prüfung 38 (23.12.2026): PR 18 grosse Schrift (7ea43b5, T-42/T-43, auch in testfassung-23-12 3a6785a)
+
+220 Tests, tsc und Lint grün. Grosse Systemschrift ist im Web nicht direkt einstellbar. Ich habe sie deshalb mit schmaleren Fenstern nachgestellt: 246 px entsprechen etwa 130 % auf 320 pt, 213 px etwa 150 %. Bei 320 und 267 px ist alles sauber.
+
+- Einstellungen bei etwa 130 %: Steht der Wert nicht mehr neben dem Titel, rückt er darunter, z. B. bei "Rolle / Ich bin schwanger" und "Geburtstermin". Nichts ist abgeschnitten, nichts scrollt seitlich. **T-42 ok.**
+- Wochenseite: Die SSW-Anzeige ist mittig, und die Zeile "ca. 30 cm · ca. 600 g" ist ebenfalls mittig. Bei sehr schmaler Breite bricht "SSW 24+0" auf zwei Zeilen um. Es bleibt aber gut lesbar, darum ist das kein Befund. **T-43 ok.**
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-73 | Gestaltung, Barrierefreiheit (grosse Schrift) | Bei etwa 150 % Schrift auf 320 pt: Der Einstellungsknopf oben rechts in der Kopfzeile der Wochenseite ragt teilweise aus dem Bild ("Kugelzeit", "Notfall" und Knopf passen nicht nebeneinander). Ausserdem bricht in den Schalterzeilen "Wochenfakten" mitten im Wort um ("Wochenfa / kten"). Vorschlag: Kopfzeile mit maxFontSizeMultiplier begrenzen oder umbrechen lassen. Schalterzeilen wie die Listenzeile umbrechen lassen. | niedrig |
+
+Ergebnis: **bestanden**, Q-73 niedrig an die Gestaltung.
