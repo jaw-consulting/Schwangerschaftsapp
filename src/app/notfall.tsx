@@ -1,6 +1,8 @@
+import { useRouter } from "expo-router";
 import { Linking, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, Landinfo } from "../inhalte";
+import { WOCHENBETT_WARNZEICHEN } from "../logik/geburt";
 import { Absatz, Fuss, Knopf, Seite, Titel } from "../ui/bausteine";
 import { radius } from "../ui/stil";
 import { stile } from "../ui/thema";
@@ -18,6 +20,7 @@ const WARNZEICHEN = [
 
 export default function Notfall() {
   const s = useStile();
+  const router = useRouter();
   const { profil } = useProfil();
   const laender = inhalte.laender();
   const land = profil && laender.find((l) => l.code === profil.land);
@@ -62,6 +65,8 @@ export default function Notfall() {
           ))}
         </View>
       </View>
+      {/* Die Liste oben gilt für die Schwangerschaft. Eigene Zeichen fürs Wochenbett prüft die Hebamme (T-27). */}
+      {profil?.geburt && !profil.beendetAm && <Knopf titel="Warnzeichen nach der Geburt" art="gefahr" onPress={() => router.push(`/lektion/${WOCHENBETT_WARNZEICHEN[profil.rolle]}`)} />}
       {!land && laender.map((l) => <Angaben key={l.code} l={l} />)}
       <Absatz leise>Wenn du unsicher bist, ruf lieber einmal zu viel an. Dafür sind Ärztinnen, Ärzte und Hebammen da.</Absatz>
     </Seite>

@@ -10,7 +10,7 @@ import {
   schrittMerken,
   serialisiereFortschritt,
 } from "../logik/fortschritt";
-import { istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../logik/lektion";
+import { aufloesung, dauerMinuten, dauerText, paketDauerText, paketVorschau, istRichtig, richtigeAntwortText, rueckmeldung, schritte } from "../logik/lektion";
 import { einstiegswoche } from "../logik/schwangerschaft";
 
 const paket = wochenpaket(dateiQuelle, 13, "CH", "schwanger");
@@ -43,6 +43,7 @@ describe("Fortschritt", () => {
   test("angefangene Lektion merkt sich den Schritt und vergisst ihn nach Abschluss", () => {
     const f = schrittMerken(LEER, paket[0].id, 3);
     expect(f.angefangen[paket[0].id]).toBe(3);
+    expect(schrittMerken(f, paket[0].id, 1).angefangen[paket[0].id]).toBe(3);
     const fertig = lektionAbschliessen(f, paket[0], paket, am).fortschritt;
     expect(fertig.angefangen[paket[0].id]).toBeUndefined();
     expect(schrittMerken(fertig, paket[0].id, 1)).toBe(fertig);
@@ -91,9 +92,32 @@ describe("Lektionsablauf", () => {
     const wi = { typ: "wischen" as const, aussage: "x", okay: false, erklaerung: "e" };
     expect(istRichtig(wi, true)).toBe(false);
     expect(richtigeAntwortText(wi)).toBe("Besser meiden");
+    expect(aufloesung(wi)).toBe("Richtig ist: Besser meiden.");
+    expect(aufloesung({ typ: "wahrfalsch", aussage: "a", wahr: false, erklaerung: "e" })).toBe("Die Aussage stimmt nicht.");
+  });
+  test("Dauer: jede Lektion ist kurz, mindestens eine Minute", () => {
+    for (const l of dateiQuelle.lektionen()) {
+      expect(dauerMinuten(l)).toBeGreaterThanOrEqual(1);
+      expect(dauerMinuten(l)).toBeLessThanOrEqual(3);
+      expect(dauerText(l)).toMatch(/^etwa (1 Minute|[23] Minuten)$/);
+    }
+  });
+  test("Vorschau und Dauer eines Pakets", () => {
+    const alle = dateiQuelle.lektionen();
+    const warn = alle.find((l) => l.warnzeichen)!;
+    const [a, b] = alle.filter((l) => !l.warnzeichen && l.thema !== "Körper & Baby");
+    const baby = alle.find((l) => !l.warnzeichen && l.thema === "Körper & Baby")!;
+    expect(paketVorschau([a])).toBe(`„${a.titel}“`);
+    expect(paketVorschau([warn, a, b])).toBe(`„${a.titel}“ und 2 weitere`);
+    expect(paketVorschau([baby, a])).toBe(`„${a.titel}“ und eine weitere`);
+    expect(paketVorschau([baby])).toBe(`„${baby.titel}“`);
+    expect(paketVorschau([warn])).toBe("");
+    expect(paketVorschau([])).toBe("");
+    expect(paketDauerText([a])).toBe(`1 Lektion, ${dauerText(a)}`);
+    expect(paketDauerText([a, b])).toBe(`2 Lektionen, zusammen etwa ${dauerMinuten(a) + dauerMinuten(b)} Minuten`);
   });
   test("Rückmeldung bei falscher Antwort ist freundlich", () => {
-    expect(rueckmeldung(false)).toBe("Gute Frage, viele denken das.");
+    expect(rueckmeldung(false)).toBe("Das denken viele.");
   });
 });
 

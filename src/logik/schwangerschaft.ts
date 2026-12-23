@@ -28,6 +28,16 @@ export function trimesterFuer(woche: number): Trimester {
   return 3;
 }
 
+/** Länge der drei Trimester in Tagen und wie viel davon vorbei ist (0 bis 1). */
+export function trimesterAnteile(tageBisTermin: number): { tage: number; anteil: number }[] {
+  const vergangen = TRAGZEIT_TAGE - tageBisTermin;
+  const grenzen = [0, 13 * 7, 28 * 7, TRAGZEIT_TAGE];
+  return [0, 1, 2].map((i) => {
+    const tage = grenzen[i + 1] - grenzen[i];
+    return { tage, anteil: Math.min(1, Math.max(0, (vergangen - grenzen[i]) / tage)) };
+  });
+}
+
 export function standAm(termin: Kalenderdatum, datum: Kalenderdatum): Stand {
   const tageBisTermin = tagesnummer(termin) - tagesnummer(datum);
   const vergangen = TRAGZEIT_TAGE - tageBisTermin;

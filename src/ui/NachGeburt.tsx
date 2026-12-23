@@ -1,14 +1,14 @@
 import { Link, useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { FruehgeborenenHinweis } from "./Fruehgeborene";
+import { Kopfleiste } from "./Kopfleiste";
 import { stile } from "./thema";
 import { useProfil } from "../daten/ProfilKontext";
 import { datumLang } from "../logik/datum";
-import { istFruehgeburt } from "../logik/geburt";
+import { istFruehgeburt, WOCHENBETT_WARNZEICHEN } from "../logik/geburt";
 import { geburtTexte, verlustTexte } from "../logik/texte";
-import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Titel } from "./bausteine";
+import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite } from "./bausteine";
 import { Sproessling } from "./Bild";
-import { Kopf } from "./GeburtNachfrage";
 import { abstand } from "./stil";
 
 /**
@@ -24,12 +24,14 @@ export function NachGeburt() {
   const t = geburtTexte(profil.mehrlinge);
 
   return (
-    <Seite inTabs kopf={<Kopf />}>
+    <Seite inTabs kopf={<Kopfleiste />}>
       <View style={s.kopf}>
         <View style={s.kreis}>
           <Sproessling stufe={3} laune="froh" groesse={110} />
         </View>
-        <Titel>{name ? `Willkommen, ${name}` : "Herzlichen Glückwunsch"}</Titel>
+        <Text style={s.titel} accessibilityRole="header">
+          {name ? `Willkommen, ${name}` : "Herzlichen Glückwunsch"}
+        </Text>
         <Text style={s.datum}>geboren am {datumLang(am)}</Text>
       </View>
 
@@ -38,6 +40,7 @@ export function NachGeburt() {
       )}
 
       <Knopf titel="Urkunde ansehen" onPress={() => router.push("/urkunde")} />
+      <Knopf titel="Warnzeichen nach der Geburt" art="gefahr" onPress={() => router.push(`/lektion/${WOCHENBETT_WARNZEICHEN[profil.rolle]}`)} />
       <Knopf titel="Album ansehen" art="neben" onPress={() => router.push("/album")} />
       <Karte>
         <Absatz>Alle Lektionen bleiben für dich offen. Lies gern nach, wann immer du Zeit und Lust hast.</Absatz>
@@ -54,6 +57,7 @@ export function NachGeburt() {
 const useStile = stile(({ farben, text }) => ({
   kopf: { alignItems: "center", gap: abstand.s },
   kreis: { width: 160, height: 160, borderRadius: 80, alignItems: "center", justifyContent: "center", backgroundColor: farben.felder.rosa },
+  titel: { ...text.titel, textAlign: "center" },
   datum: { ...text.betont, textAlign: "center" },
   leise: { ...text.kleinBetont, color: farben.textLeise, textAlign: "center", paddingVertical: abstand.m },
 }));

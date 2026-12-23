@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { Pressable, ScrollView, StyleProp, Switch, Text, View, ViewStyle } from "react-native";
+import { ReactNode, Ref } from "react";
+import { Pressable, ScrollView, ScrollViewInstance, StyleProp, Switch, Text, useWindowDimensions, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { APP_NAME } from "../marke";
 import { Zeichen, Symbolname } from "./Bild";
@@ -7,12 +7,12 @@ import { abstand, radius, schrift } from "./stil";
 import { stile, useThema } from "./thema";
 
 /** Grundgerüst einer Seite. `fuss` bleibt unten stehen, damit die Hauptaktion ohne Scrollen erreichbar ist. */
-export function Seite({ children, kopf, fuss, inTabs }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean }) {
+export function Seite({ children, kopf, fuss, inTabs, rolle }: { children: ReactNode; kopf?: ReactNode; fuss?: ReactNode; inTabs?: boolean; /** Zugriff auf die Rollfläche, um an eine Stelle zu springen. */ rolle?: Ref<ScrollViewInstance> }) {
   const s = useStile();
   return (
     <SafeAreaView style={s.seite} edges={[...(kopf ? (["top"] as const) : []), ...(inTabs || fuss ? [] : (["bottom"] as const)), "left", "right"]}>
       {kopf}
-      <ScrollView style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={rolle} style={s.rolle} contentContainerStyle={s.inhalt} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       {fuss}
@@ -114,11 +114,12 @@ export function Listenzeile({ titel, wert, onPress, farbe }: { titel: string; we
   const s = useStile();
   return (
     <Pressable disabled={!onPress} accessibilityRole={onPress ? "button" : undefined} onPress={onPress} style={({ pressed }) => [s.zeile, pressed && s.gedrueckt]}>
-      <Text style={[text.normal, s.zeileTitel, !wert && s.zeileAllein, farbe != null && { color: farbe }]}>{titel}</Text>
-      <View style={s.zeileRechts}>
+      {/* Passt der Wert bei grosser Schrift nicht daneben, rückt er unter den Titel (Testkunden T-42). */}
+      <View style={s.zeileInhalt}>
+        <Text style={[text.normal, farbe != null && { color: farbe }]}>{titel}</Text>
         {wert && <Text style={s.zeileWert}>{wert}</Text>}
-        {onPress && <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />}
       </View>
+      {onPress && <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />}
     </Pressable>
   );
 }
@@ -127,9 +128,11 @@ export function Listenzeile({ titel, wert, onPress, farbe }: { titel: string; we
 export function Schalter({ titel, beschreibung, an, onAenderung }: { titel: string; beschreibung?: string; an: boolean; onAenderung: (an: boolean) => void }) {
   const { farben, text } = useThema();
   const s = useStile();
+  // Bei grosser Schrift rückt der Schalter unter den Text, statt dass Wörter mittendrin umbrechen (Q-73).
+  const { fontScale } = useWindowDimensions();
   return (
-    <View style={s.zeile}>
-      <View style={s.schalterText}>
+    <View style={[s.zeile, s.schalterZeile]}>
+      <View style={[s.schalterText, { flexBasis: 120 * fontScale }]}>
         <Text style={beschreibung ? text.betont : text.normal}>{titel}</Text>
         {beschreibung && <Text style={text.klein}>{beschreibung}</Text>}
       </View>
@@ -173,6 +176,7 @@ export function Auswahl<T extends string>({
           <Pressable
             key={o.wert}
             accessibilityRole="radio"
+            accessibilityLabel={richtig ? `${o.titel}, richtige Antwort` : undefined}
             accessibilityState={{ checked: aktiv }}
             onPress={() => onWahl(o.wert)}
             style={({ pressed }) => [s.option, aktiv && s.optionAktiv, richtig && s.optionRichtig, pressed && s.gedrueckt]}
@@ -233,11 +237,10 @@ const useStile = stile(({ farben, text }) => ({
   knopfText: { fontFamily: schrift.titel, fontSize: 18, lineHeight: 23, textAlign: "center", flexShrink: 1 },
   symbolKnopf: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   zeile: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.m, paddingVertical: abstand.s },
-  zeileTitel: { flexShrink: 0, maxWidth: "75%" },
-  zeileAllein: { flex: 1, maxWidth: "100%" },
-  zeileRechts: { flexDirection: "row", alignItems: "center", gap: abstand.xs, flexShrink: 1 },
-  zeileWert: { ...text.normal, color: farben.textLeise, textAlign: "right", flexShrink: 1 },
-  schalterText: { flex: 1, gap: 2 },
+  zeileInhalt: { flex: 1, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: abstand.m },
+  zeileWert: { ...text.normal, color: farben.textLeise },
+  schalterZeile: { flexWrap: "wrap" },
+  schalterText: { flexGrow: 1, flexShrink: 1, gap: 2 },
   auswahl: { gap: 10 },
   option: {
     minHeight: 60,
@@ -253,11 +256,11 @@ const useStile = stile(({ farben, text }) => ({
     backgroundColor: farben.flaeche,
   },
   optionAktiv: { borderColor: farben.akzent },
-  optionRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzentFlaeche },
+  optionRichtig: { borderColor: farben.gut, backgroundColor: farben.gutFlaeche },
   optionText: { flex: 1 },
   punkt: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: farben.rahmen, alignItems: "center", justifyContent: "center" },
   punktAktiv: { borderColor: farben.akzent },
-  punktRichtig: { borderColor: farben.akzent, backgroundColor: farben.akzent },
+  punktRichtig: { borderColor: farben.gut, backgroundColor: farben.gut },
   punktKern: { width: 12, height: 12, borderRadius: 6, backgroundColor: farben.akzent },
   karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.xl, gap: abstand.m },
   entwurf: { backgroundColor: farben.entwurfFlaeche, borderRadius: radius.voll, paddingVertical: 5, paddingHorizontal: 12, alignSelf: "flex-start" },

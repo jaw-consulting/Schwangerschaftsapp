@@ -1,6 +1,6 @@
 import { dateiQuelle, ERSTE_WOCHE, inhaltsfehler, LETZTE_WOCHE, landinfo, wocheninhalt, wochenpaket } from "../inhalte/quelle";
 import { Inhaltsquelle, LAENDER, Lektion, Wocheninhalt } from "../inhalte/typen";
-import { masseText, terminText } from "../logik/anzeige";
+import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../logik/anzeige";
 
 const mit = (aenderung: Partial<Inhaltsquelle>): Inhaltsquelle => ({ ...dateiQuelle, ...aenderung });
 const ersteLektion = () => dateiQuelle.lektionen()[0];
@@ -106,12 +106,24 @@ describe("Lektionen", () => {
 
 describe("Anzeige", () => {
   test("Masse", () => {
-    expect(masseText({ laengeCm: 7.4, gewichtG: 23 })).toBe("ca. 7,4 cm · ca. 23 g");
-    expect(masseText({ laengeCm: 51.2, gewichtG: 3400 })).toBe("ca. 51,2 cm · ca. 3,4 kg");
-    expect(masseText({ laengeCm: 0.1, gewichtG: null })).toBe("ca. 0,1 cm");
+    expect(masseText({ woche: 13, laengeCm: 7.4, gewichtG: 23 })).toBe("ca. 7,4 cm (Scheitel bis Po) · ca. 23 g");
+    expect(masseText({ woche: 40, laengeCm: 51.2, gewichtG: 3400 })).toBe("ca. 51 cm (Kopf bis Fuss) · ca. 3,4 kg");
+    expect(masseText({ woche: 4, laengeCm: 0.1, gewichtG: null })).toBe("ca. 0,1 cm (Scheitel bis Po)");
+  });
+  test("Wochentext in der Ansprache der Rolle, sonst der gemeinsame Text", () => {
+    const w = { ueberblick: "dein Bauch", ueberblickPartner: "ihr Bauch" };
+    expect(wochentext(w, "schwanger")).toBe("dein Bauch");
+    expect(wochentext(w, "partner")).toBe("ihr Bauch");
+    expect(wochentext({ ueberblick: "dein Bauch" }, "partner")).toBe("dein Bauch");
+  });
+  test("SSW in Worten und nächstes Paket", () => {
+    expect(wochenErklaerung(8, 3)).toBe("SSW heisst Schwangerschaftswoche. 8+3 bedeutet: 8 Wochen und 3 Tage sind vorbei, jetzt läuft die 9. Woche.");
+    expect(wochenErklaerung(20, 0)).toBe("SSW heisst Schwangerschaftswoche. 20+0 bedeutet: 20 Wochen sind vorbei, jetzt läuft die 21. Woche.");
+    expect(naechstesPaketText(13, 6)).toBe("Das nächste Paket öffnet sich morgen, mit SSW 14.");
+    expect(naechstesPaketText(13, 0)).toBe("Das nächste Paket öffnet sich in 7 Tagen, mit SSW 14.");
   });
   test("Termintext ohne Druck", () => {
-    expect(terminText(10)).toBe("Noch 10 Tage bis zum Geburtstermin");
+    expect(terminText(10)).toBe("Noch 10 Tage bis zum Termin");
     expect(terminText(0)).toBe("Heute ist der Geburtstermin");
     expect(terminText(-3)).toBe("Der Geburtstermin war vor 3 Tagen");
   });

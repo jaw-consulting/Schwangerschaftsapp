@@ -1,10 +1,10 @@
 import { useRouter } from "expo-router";
-import { Alert, StyleSheet, View } from "react-native";
+import { Alert, StyleSheet } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { datumLang } from "../logik/datum";
 import { endeEintrag, geburtTexte } from "../logik/texte";
-import { KURS_NAME } from "../marke";
-import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "./bausteine";
+import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Zwischentitel } from "./bausteine";
+import { Kopfleiste } from "./Kopfleiste";
 import { abstand } from "./stil";
 
 /**
@@ -43,7 +43,7 @@ export function GeburtNachfrage({ ueberfaellig }: { ueberfaellig: boolean }) {
 export function NachfrageSeite() {
   const router = useRouter();
   return (
-    <Seite inTabs kopf={<Kopf />}>
+    <Seite inTabs kopf={<Kopfleiste />}>
       <GeburtNachfrage ueberfaellig />
       <Knopf titel="Warnzeichen & Notfall" art="gefahr" symbol="telefon" onPress={() => router.push("/notfall")} />
       <KeinErsatzHinweis />
@@ -51,18 +51,6 @@ export function NachfrageSeite() {
   );
 }
 
-/** Kopf mit Zugang zu den Einstellungen für Seiten ohne Wochenleiste. */
-export function Kopf() {
-  const router = useRouter();
-  return (
-    <View style={s.kopf}>
-      <Titel>{KURS_NAME}</Titel>
-      <SymbolKnopf name="einstellungen" titel="Einstellungen" onPress={() => router.push("/einstellungen")} />
-    </View>
-  );
-}
-
 const s = StyleSheet.create({
   karte: { gap: abstand.m },
-  kopf: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: abstand.xl, paddingTop: abstand.s },
 });

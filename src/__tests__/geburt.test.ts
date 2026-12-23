@@ -5,7 +5,7 @@ import { plusTage } from "../logik/datum";
 import { erinnerungsplan } from "../logik/erinnerung";
 import { datenExport } from "../logik/export";
 import { LEER } from "../logik/fortschritt";
-import { istFruehgeburt, nameBereinigen, phase, pruefeGeburtsdatum, spaeterFragen } from "../logik/geburt";
+import { istFruehgeburt, nameBereinigen, phase, pruefeGeburtsdatum, spaeterFragen, WOCHENBETT_WARNZEICHEN } from "../logik/geburt";
 
 
 const termin = { jahr: 2027, monat: 6, tag: 26 };
@@ -99,4 +99,12 @@ describe("Frühgeborene je Land (F18.4)", () => {
   test("ohne Quelle mit Link meldet die Prüfung einen Fehler", () => {
     expect(inhaltsfehler(mit("entwurf", [{ titel: "Q", url: null, abgerufenAm: null }])).join("\n")).toContain("Quelle mit Link fehlt");
   });
+});
+
+test("T-27: Warnzeichen fürs Wochenbett gibt es für beide Rollen", () => {
+  for (const [rolle, id] of Object.entries(WOCHENBETT_WARNZEICHEN)) {
+    const l = dateiQuelle.lektionen().find((x) => x.id === id);
+    expect(l?.warnzeichen).toBe(true);
+    expect(["alle", "beide", rolle]).toContain(l?.zielgruppe);
+  }
 });
