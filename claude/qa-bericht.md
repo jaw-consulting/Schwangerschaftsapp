@@ -704,3 +704,66 @@ Ergebnis: **bestanden.**
 - e40519f (T-44/T-46): Praktische Themen stehen vor "Körper & Baby". Bei einer zusätzlichen Lektion heisst es jetzt "und eine weitere" statt "und 1 weitere".
 
 Ergebnis: **bestanden**, keine Befunde.
+
+## Prüfung 41 (23.12.2026): Robustheit, robustheit (bf37a7d, 2909810) in testfassung-23-12 (17f05c1)
+
+Alle 359 Tests laufen grün, und zwar in den Zeitzonen UTC, UTC+14 (Kiritimati), UTC−8 (Los Angeles) und Zürich. tsc und Lint sind ebenfalls grün. Der Symlink node_modules ist nicht mehr im Repo, und .gitignore enthält "node_modules".
+
+Im Browser geprüft (320 px):
+- **Speicher nicht lesbar:** Beim Neuladen schlägt das Lesen von app.* fehl. Die App zeigt dann "Deine Daten sind gerade nicht lesbar. Sie sind nicht gelöscht …", dazu "Nochmal versuchen" und die Knöpfe 144 und 112. Das Profil bleibt erhalten. Ist der Speicher wieder lesbar, führt "Nochmal versuchen" direkt zur Wochenseite (SSW 20+0). Vorher führte dieser Fall zum Einstieg, der die Daten überschrieben hätte. Das ist jetzt behoben.
+- **Mitternacht:** Mit Browser-Uhr um 23:59:30 zeigt die Wochenseite SSW 19+6. Nach 60 Sekunden steht dort ohne Neuladen SSW 20+0, und der Lernpfad zeigt SSW 20.
+- **Müll im Speicher:** Zeiger und Ablage des Fortschritts sowie app.brief.20 wurden mit kaputten Werten überschrieben. Die App startet trotzdem ohne Fehler, und Wochenseite und Brief-Liste erscheinen normal.
+
+Ergebnis: **bestanden**, keine Befunde. Auf dem Gerät noch prüfen: gesperrtes iPhone mit Schlüsselbund nach dem ersten Entsperren.
+
+**Nachprüfung "Was hilft bei …?"-Zeile (testfassung-23-12 467f8dc):** Geändert ist nur suche.tsx. Tests, tsc und Lint sind grün, es laufen 359 Tests (gemeldet waren 360). Im Browser ist die Zeile bei 320 und 390 px 98 px hoch. Darüber steht keine Lücke mehr, und "Häufig gefragt" sieht sauber aus. **Ok.**
+
+## Prüfung 42 (23.12.2026): Jamals Testfassung, probe-main-23-12 (a4b8b0a)
+
+Inhalt: main + PR 17, 18 (bis e40519f), 19 + Brief ans Baby, Frühere Einträge, Rolle und Land ändern, Zugänglichkeit, Robustheit. 360 Tests, tsc und Lint grün. Kein node_modules im Repo. Durchlauf im Browser bei 320 px, ohne Konsolenfehler:
+- Partner:in SSW 24 und 32 mit Partner-Wochentext. Schwangere SSW 20 mit Brief-Karte. Künftige Briefwoche gesperrt.
+- Suche: Grüntee führt zu Kaffee, "hingefallen" zum Notfall, "alles sinnlos" zur Nummer 143.
+- Land CH → DE zeigt Notruf 112. Der Brief bleibt beim Wechsel erhalten.
+- Ablauf Verlust → Behalten → zweiter Verlust zeigt den Link "Frühere Einträge" und führt zur Ablage.
+- Geburt (Frühgeburt) mit Urkunde, Hinweis für Frühgeborene und "Warnzeichen nach der Geburt". Tod nach der Geburt führt zur Ruheseite ohne Glückwünsche und ohne Wochenbett-Knopf.
+
+Ergebnis: **bestanden**. Aus QA-Sicht kann Jamal diese Fassung testen.
+
+## Prüfung 43 (23.12.2026): Patch testrunde-9 (T-48, T-50, T-51) auf probe-main-23-12 (a4b8b0a), Schwerpunkt S-5
+
+Der Patch lässt sich sauber anwenden. 360 Tests, tsc und Lint sind grün.
+
+Abgleich mit S-5: Notfallseite und roter Hinweis nennen weiter alle sieben Zeichen. Keines fehlt, keines klingt schwächer.
+
+| S-5 / Leitfaden 5 | Neu (einfache Worte) | Urteil |
+|---|---|---|
+| Blutungen | Blutungen | gleich |
+| starke Schmerzen | starke Schmerzen | gleich |
+| Fruchtwasserabgang | Flüssigkeit läuft aus der Scheide (Fruchtwasser) | verständlicher, Fachwort bleibt |
+| weniger Kindsbewegungen | das Baby bewegt sich weniger als sonst | gleich stark, "als sonst" ist hilfreich |
+| starke Kopfschmerzen | starke Kopfschmerzen | gleich |
+| Sehstörungen wie Flimmern | Sehstörungen: Blitze, Flimmern oder unscharfes Sehen | etwas breiter, gut |
+| regelmässige Wehen vor SSW 37 | der Bauch wird vor der 37. Woche regelmässig hart | gleich |
+
+- Die Einleitung "Melde dich sofort … oder ruf den Notruf an, wenn du eines davon bemerkst" passt grammatisch zu den neuen Formen. "sofort" und die Nummer je Land bleiben, z. B. AT 144 und 112.
+- warnzeichen.test.ts prüft alle sieben jetzt mit Mustern. Im Quellcode steht kein alter Wortlaut mehr (Fruchtwasserabgang, Sehstörungen wie Flimmern, weniger Kindsbewegungen).
+- Folgearbeit nach S-5 ("dieselben Zeichen"): Die Zeichen sind dieselben, nur der Wortlaut ist neu. Leitfaden 5 und die Warnzeichen-Lektionen sollten beim nächsten Inhaltsdurchgang denselben einfachen Wortlaut bekommen. Bis dahin ist das kein Widerspruch.
+- Für die Hebamme: Kann "Flüssigkeit läuft aus der Scheide" mit dem häufigen Urinverlust gegen Ende der Schwangerschaft verwechselt werden? Und sollen "Doppelbilder" bei den Sehstörungen dazu?
+
+Ergebnis: **bestanden**, keine Befunde.
+
+## Prüfung 44 (23.12.2026): runde-9 (1381a4c, über probe-main-23-12 a4b8b0a)
+
+Inhalt: Warnsuche T-47, Hinweis bei Gefühlen T-53 und T-55, Einwilligung mit Brief T-52, weinen und fasten T-54, Patch testrunde-9 aus Prüfung 43. Tests: 364, tsc und Lint grün. Kein node_modules im Repo. Im Browser 320 px, CH, AT und DE, keine Konsolenfehler.
+
+- **Gefühle:** "ich habe angst", "angst vor der geburt", "traurig", "panik", "ich weine nur noch" und "weinen" zeigen den ruhigen Hinweis auf weisser Karte ohne alert-Rolle. Der Knopf ruft je Land an: CH 143 (Die Dargebotene Hand), AT 142 und DE 0800 111 0 111 (TelefonSeelsorge). Wo es um mehr geht, hat der stärkere Hinweis Vorrang: "angst ich will nicht mehr" zeigt die Krisennummer, "angst und blutung" den Notfall. "weinessig", "weintrauben" und "fasten" lösen keinen Hinweis aus.
+- **Warnsuche:** Folgende Suchen führen zum Notfall: "blutnug", "blut ung", "fruchtwaser", "fruchtblase geplatzt", "bleeding", "water broke", "contractions", "pain", "baby not moving" und "wehen". Kein Fehlalarm gibt es bei "blutorange", "bauchlage", "eisen" und "kaffee".
+- Die Einwilligung nennt den Brief ans Baby.
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-75 | S-5 (Warnzeichen führen immer zum Notfall-Hinweis), T-47 | Lücken bei getrennter Schreibweise und auf Englisch: "frucht wasser", "baby moves less", "headache", "head ache" und "blurry vision" ergeben nur "kein Eintrag". Getrenntes "blut ung" klappt dagegen. Ausgerechnet die S-5-Zeichen Kopfschmerzen und Sehstörungen fehlen auf Englisch ganz. Der Notfall-Knopf bleibt sichtbar, darum ist das nicht hoch. | mittel |
+
+Ergebnis: **bestanden mit Q-75** (mittel). Q-75 hält die Probe nicht auf, gehört aber in die nächste Runde.
+
+**Nachprüfung Q-75 (probe-main-23-12 e4a47cb, testfassung-23-12 42b9b65 mit gleichem Inhalt):** Ergebnis: 364 Tests, tsc und Lint grün, kein node_modules im Repo. Diese Suchen zeigen jetzt den Notfall-Hinweis: "blurry vision", "headache", "head ache", "baby moves less", "frucht wasser" und "starke kopfschmerzen". "kopfweh" und "kopfschmerzen" führen wie gewollt zur Karte Kopfschmerzen (mit Hinweis, wann man anrufen soll, P28). Kein Alarm bei "head", "vision", "babymoon" und "weinessig". **Q-75 behoben.** Jamals Fassung e4a47cb ist damit geprüft.
