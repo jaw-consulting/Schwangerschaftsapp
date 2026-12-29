@@ -61,7 +61,7 @@ export function datenExport(
     erinnerung: e,
     fortschritt: { lektionen: f.lektionen, angefangen: f.angefangen, karten: f.karten, abzeichen: f.abzeichen },
     briefe: [...briefe].sort((a, b) => a.woche - b.woche),
-    arztfragen: [...fragen].sort((a, b) => a.am.localeCompare(b.am)).map(({ text, erledigt, am }) => ({ text, erledigt, am })),
+    arztfragen: [...fragen].sort((a, b) => a.am.localeCompare(b.am)).map(({ text, erledigt, am, antwort }) => ({ text, erledigt, am, antwort: antwort ?? null })),
     kliniktasche: tasche,
     fruehereBriefe: fruehere.map((a) => ({ abgelegtAm: a.abgelegtAm, eintraege: [...a.eintraege].sort((x, y) => x.woche - y.woche) })),
   };

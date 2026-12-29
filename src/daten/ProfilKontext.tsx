@@ -7,7 +7,7 @@ import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import { einstiegswoche } from "../logik/schwangerschaft";
 import { BriefEintrag, briefBereinigen } from "../logik/brief";
-import { Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
+import { antwortBereinigen, Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
 import { frageLoeschen as frageEntfernen, fragenLaden, frageSpeichern } from "./arztfragen";
 import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
@@ -65,6 +65,8 @@ type ProfilWert = {
   /** F-16: Fragen für den Arzttermin. */
   fragen: Arztfrage[];
   /** Kliniktasche: ids der abgehakten Punkte. */
+  /** Antwort aus dem Termin notieren oder (leer) entfernen. */
+  frageAntworten: (platz: number, antwort: string) => Promise<void>;
   tasche: string[];
   tascheAbhaken: (id: string, an: boolean) => Promise<void>;
   frageHinzufuegen(text: string): Promise<boolean>;
@@ -337,6 +339,19 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [fragen],
   );
 
+  const frageAntworten = useCallback(
+    async (platz: number, antwort: string) => {
+      const f = fragen.find((x) => x.platz === platz);
+      if (!f) return;
+      const sauber = antwortBereinigen(antwort);
+      const { antwort: _alt, ...ohne } = f;
+      const neu: Arztfrage = sauber ? { ...ohne, antwort: sauber } : ohne;
+      await frageSpeichern(geraeteSpeicher, neu);
+      setFragen((alt) => alt.map((x) => (x.platz === platz ? neu : x)));
+    },
+    [fragen],
+  );
+
   const frageLoeschen = useCallback(async (platz: number) => {
     await frageEntfernen(geraeteSpeicher, platz);
     setFragen((alt) => alt.filter((x) => x.platz !== platz));
@@ -386,8 +401,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }
