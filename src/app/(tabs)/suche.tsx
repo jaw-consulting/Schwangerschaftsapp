@@ -7,6 +7,7 @@ import { lektionenSuchen } from "../../logik/lektionssuche";
 import { haeufigGefragt, kurzfrage, warnung, sichererTreffer, suchen, vorschlaege, wasHilftSuchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
+import { AufFragenliste } from "../../ui/AufFragenliste";
 import { GefuehlHinweis } from "../../ui/GefuehlHinweis";
 import { LektionsTrefferListe, useSuchbareLektionen } from "../../ui/LektionsTreffer";
 import { KrisenHinweis } from "../../ui/KrisenHinweis";
@@ -78,7 +79,7 @@ export default function Suche() {
       {eintraege.map((e) => {
         const k = vorsatz + e.id;
         const offen = geklappt[k] ?? (vorsatz === "" && vonSelbstOffen(e));
-        return <Eintrag key={k} e={e} offen={offen} onPress={() => setGeklappt({ ...geklappt, [k]: !offen })} />;
+        return <Eintrag key={k} e={e} offen={offen} mitFrage={warnart !== "notfall" && warnart !== "krise"} onPress={() => setGeklappt({ ...geklappt, [k]: !offen })} />;
       })}
     </View>
   );
@@ -221,7 +222,7 @@ function HilfeEintrag({ k, onPress, einzeln }: { k: WasHilft; onPress: () => voi
   );
 }
 
-function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: () => void }) {
+function Eintrag({ e, offen, onPress, mitFrage }: { e: DarfIch; offen: boolean; onPress: () => void; mitFrage: boolean }) {
   const { farben } = useThema();
   const s = useStile();
   const a = antworten(farben)[e.kurzantwort];
@@ -244,6 +245,8 @@ function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: (
         <View style={s.antwort}>
           <Absatz>{e.erklaerung}</Absatz>
           {e.kategorie === "medikament" && <Text style={s.medikament}>Frag deine Ärztin, Hebamme oder Apotheke, bevor du ein Medikament nimmst.</Text>}
+          {/* T-56: bei "Mit Vorsicht" und Medikamenten die Frage gleich für den Termin merken. */}
+          {mitFrage && (e.kurzantwort === "vorsicht" || e.kategorie === "medikament") && <AufFragenliste frage={e.frage} />}
           {e.status === "entwurf" ? <EntwurfHinweis /> : <Text style={s.leise}>Geprüft von {e.geprueftVon} am {e.geprueftAm}</Text>}
         </View>
       )}

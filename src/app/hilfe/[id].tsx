@@ -3,6 +3,7 @@ import { Linking, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { inhalte, landinfo, wasHilftKarte } from "../../inhalte";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
+import { AufFragenliste } from "../../ui/AufFragenliste";
 import { abstand, radius, schrift } from "../../ui/stil";
 import { stile } from "../../ui/thema";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
@@ -58,6 +59,9 @@ export default function WasHilftSeite() {
           </View>
         </>
       )}
+
+      {/* T-56: Fragen zur Beschwerde für den nächsten Termin merken, weit weg vom roten Hilfe-Kasten oben. */}
+      <AufFragenliste frage={`Was hilft bei ${k.beschwerde}?`} />
 
       <Zwischentitel>Quellen</Zwischentitel>
       <View style={s.liste}>
