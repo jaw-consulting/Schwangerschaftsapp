@@ -4,6 +4,7 @@ import { Alert, Linking, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { inhalte, landinfo } from "../inhalte";
 import { Absatz, Karte, Knopf, Seite, Titel } from "./bausteine";
+import { NEUTRAL_SICHERN } from "../logik/brief";
 import { schrift } from "./stil";
 import { verlustTexte } from "../logik/texte";
 import { NotfallHinweis } from "./NotfallHinweis";
@@ -127,6 +128,7 @@ export function Ruheseite() {
           <View style={s.wahl}>
             <Text style={s.wahlTitel}>Deine Einträge sind noch da</Text>
             <Knopf titel="Ansehen" art="neben" onPress={() => router.push("/brief")} />
+            {briefPdf && <Text style={s.leise}>{NEUTRAL_SICHERN}</Text>}
             {briefPdf && <Knopf titel="Als PDF sichern" art="neben" onPress={briefPdf} />}
           </View>
         ) : (

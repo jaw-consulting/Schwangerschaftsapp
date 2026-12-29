@@ -2,7 +2,7 @@ import { Stack, useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { briefFrage, briefFrageText, ERSTE_WOCHE, inhalte, LETZTE_WOCHE } from "../../inhalte";
-import { briefBisWoche, briefWochen } from "../../logik/brief";
+import { briefBisWoche, briefWochen, NEUTRAL_SICHERN } from "../../logik/brief";
 import { einstiegswoche, standAm } from "../../logik/schwangerschaft";
 import { Absatz, EntwurfHinweis, Knopf, Seite, Titel } from "../../ui/bausteine";
 import { Zeichen } from "../../ui/Bild";
@@ -69,7 +69,13 @@ export default function Briefe() {
         })}
       </View>
 
-      {pdf && <Knopf titel="Als PDF sichern" art="neben" onPress={pdf} />}
+      {pdf && (
+        <>
+          {/* T-58 / CPO F11 (4.12.): klar sagen, dass die Einträge nur auf diesem Gerät liegen. Nach einem Verlust neutral. */}
+          <Absatz leise>{profil.beendetAm ? NEUTRAL_SICHERN : "Geht das Handy verloren, sind auch deine Einträge weg. Sichere sie ab und zu als PDF."}</Absatz>
+          <Knopf titel="Als PDF sichern" art="neben" onPress={pdf} />
+        </>
+      )}
     </Seite>
   );
 }

@@ -83,3 +83,6 @@ export function briefExportZeilen(eintraege: BriefEintrag[], datum: (iso: string
 export function briefBisWoche(p: { termin: Kalenderdatum; geburt: { am: Kalenderdatum } | null }, aktuell: number): number {
   return p.geburt ? Math.min(aktuell, standAm(p.termin, p.geburt.am).woche) : aktuell;
 }
+
+/** T-58: Hinweis beim PDF nach einem Verlust, ohne Druck und ohne Hinweis auf das Baby. */
+export const NEUTRAL_SICHERN = "Deine Einträge liegen nur auf diesem Gerät. Als PDF kannst du sie zusätzlich sichern.";
