@@ -782,3 +782,32 @@ Grundlage: spec F-16 (bestätigt 23.12.), D-1, D-5. 369 Tests, tsc und Lint grü
 - Spec D-1 um die Fragen ergänzt.
 
 Ergebnis: **bestanden**, keine Befunde. Offen bei Jamal laut F-16: Umsetzungsvorschlag Karte auf der Wochenseite und Link auf der Ruheseite.
+
+## Prüfung 46 (29./30.12.2026): Nacht-Branch nacht-29-12 (8a4c4db, dann 9c9b951), vorläufig nach dev-fragen F23
+
+Grundlage: Spec S-5, D-1, D-5 und S-1, dazu F-05 und F-16. Lektionssuche und Kliniktasche stehen noch nicht in der Spec und sind nach F23 geprüft. Tests: 386, auch in UTC+14 und UTC−8 grün. tsc und Lint grün, kein node_modules im Repo. Browser bei 320 px, CH, DE und AT, keine Konsolenfehler.
+
+**Lektionssuche** (Lupe im Lernpfad, "In Lektionen suchen")
+- Treffer kommen nur bis zur aktuellen Woche und nur aus der eigenen Rolle ("tasche" in SSW 34: schwanger 3 Lektionen, Partner:in nur "Die Tasche, auch deine").
+- Kommende Wochen erscheinen als "Kommt in SSW …", höchstens 3 Zeilen, ohne Warnzeichen-Lektion.
+- "wehen" und "blutung" zeigen den Notfall-Hinweis, "selbstmord" die Nummer 143, "ich habe angst" den Gefühls-Hinweis. Unter dem Hinweis stehen weiter passende Lektionen.
+- Ohne Treffer: "Dazu haben wir bisher keine Lektion …". Gespeichert wird nichts, es entsteht kein neuer Schlüssel.
+- "Darf ich …?" zeigt "In deinen Lektionen" mit bis zu 3 Treffern.
+
+**Auf meine Fragenliste (T-56)**
+- Der Knopf erscheint bei Kaffee, Ibuprofen, Übelkeit und Sodbrennen.
+- Er fehlt bei "blutung" (Notfall), bei "selbstmord" und bei "Ja"-Antworten (Beckenboden).
+- Nach dem Tippen steht "✓ Steht auf deiner Liste". Ein zweites Mal entsteht kein Doppel, in der Fragenliste steht "Darf ich Kaffee trinken?".
+
+**Kliniktasche und Papiere**
+- Die Zeile auf der Wochenseite gibt es ab SSW 30, nicht in SSW 29. Partner:innen sehen sie auch, mit "Packt / Hakt ab" und der Gruppe "Für deine Partnerin".
+- Die Papiere richten sich nach dem Land: CH Familienbüchlein, DE Mutterpass, AT e-card und Eltern-Kind-Pass.
+- Gespeichert werden nur die Haken unter app.kliniktasche, zum Beispiel {"gepackt":["de-mutterpass",…]}. Sie überstehen ein Neuladen.
+- 3 Tage nach der Geburt: Die Zeile heisst "Papiere nach der Geburt", die Seite zeigt nur die 5 Papiere, der Haken bleibt. 43 Tage nach der Geburt: Die Zeile fehlt, und /kliniktasche führt zur Startseite.
+- Nach einem Verlust: Auf der Ruheseite steht nichts davon, und /kliniktasche führt zur Ruheseite.
+
+**Weiteres**
+- Frage des Tages (T-59): Im Code ist sie nur nach dem fertigen Paket sichtbar, ohne Medikamente und ohne Warnzeichen-Treffer.
+- Hinweis für den Inhaltsdurchgang: Der Text von Lektion 20 ("Warnzeichen in der zweiten Hälfte") sagt noch "Fruchtwasserabgang". Das gehört zur schon notierten Angleichung an die einfachen Worte (P43).
+
+Ergebnis: **bestanden**, keine Befunde. Offen bei Jamal laut F23: Dürfen kommende Themen als gesperrte Zeile sichtbar sein? Autorin und Hebamme sollen die Papiere je Land gegenlesen.
