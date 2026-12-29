@@ -1,6 +1,7 @@
 import { AppState } from "react-native";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Land, Lektion } from "../inhalte/typen";
+import { Land, Lektion, Zielgruppe } from "../inhalte/typen";
+import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wochenpaket } from "../inhalte";
 import { Kalenderdatum, alsIso, ausIso, heute } from "../logik/datum";
 import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
@@ -8,6 +9,7 @@ import { einstiegswoche } from "../logik/schwangerschaft";
 import { BriefEintrag, briefBereinigen } from "../logik/brief";
 import { Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
 import { frageLoeschen as frageEntfernen, fragenLaden, frageSpeichern } from "./arztfragen";
+import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
   AbzeichenId,
@@ -15,6 +17,7 @@ import {
   Fortschritt,
   LEER,
   gesehen,
+  paketFertig,
   deserialisiereFortschritt,
   lektionAbschliessen as abschliessen,
   meilensteine as meilensteinePruefen,
@@ -61,6 +64,9 @@ type ProfilWert = {
   fruehere: BriefArchiv[];
   /** F-16: Fragen für den Arzttermin. */
   fragen: Arztfrage[];
+  /** Kliniktasche: ids der abgehakten Punkte. */
+  tasche: string[];
+  tascheAbhaken: (id: string, an: boolean) => Promise<void>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -94,6 +100,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [briefe, setBriefe] = useState<BriefEintrag[]>([]);
   const [fruehere, setFruehere] = useState<BriefArchiv[]>([]);
   const [fragen, setFragen] = useState<Arztfrage[]>([]);
+  const [tasche, setTasche] = useState<string[]>([]);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
@@ -107,10 +114,12 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           briefeLaden(geraeteSpeicher).catch(() => [] as BriefEintrag[]),
           archivLaden(geraeteSpeicher).catch(() => [] as BriefArchiv[]),
           fragenLaden(geraeteSpeicher).catch(() => [] as Arztfrage[]),
+          geraeteSpeicher.lesen(TASCHE_SCHLUESSEL).then(deserialisiereTasche).catch(() => [] as string[]),
         ]),
       )
-      .then(([p, f, e, b, a, q]) => {
+      .then(([p, f, e, b, a, q, t]) => {
         setFragen(q);
+        setTasche(t);
         setFruehere(a);
         setProfil(p);
         setErinnerung(e);
@@ -151,6 +160,9 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     return () => clearTimeout(t);
   }, [tag]);
 
+  // T-57: nur neu einplanen, wenn ein Wochenpaket fertig wird, nicht bei jedem Schritt einer Lektion.
+  const fertig = useMemo(() => (profil ? fertigeWochen(fortschritt, profil.land, profil.rolle).join(",") : ""), [fortschritt, profil]);
+
   // Bei jedem Start und jeder Änderung neu einplanen (Fenster von 28 Tagen, S-1 und S-3 inklusive).
   useEffect(() => {
     if (!geladen) return;
@@ -164,10 +176,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           heute: heute(jetztDatum),
           stunde: jetztDatum.getHours(),
           minute: jetztDatum.getMinutes(),
+          fertigeWochen: fertig ? fertig.split(",").map(Number) : [],
         })
       : [];
     (plan.length ? benachrichtigungen.einplanen(plan) : benachrichtigungen.allesAbsagen()).catch(() => {});
-  }, [tag, geladen, ladefehler, nochmalLaden, profil, erinnerung, aktiviert]);
+  }, [tag, geladen, ladefehler, nochmalLaden, profil, erinnerung, aktiviert, fertig]);
 
   const erinnerungSetzen = useCallback(async (e: Erinnerung) => {
     const ein = e.taeglich || e.neueWoche;
@@ -277,6 +290,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setErinnerung(ERINNERUNG_AUS);
     setBriefe([]);
     setFragen([]);
+    setTasche([]);
     if (!archivBehalten) setFruehere([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
@@ -292,6 +306,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setErinnerung(ERINNERUNG_AUS);
     setBriefe([]);
     setFragen([]);
+    setTasche([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -326,6 +341,15 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await frageEntfernen(geraeteSpeicher, platz);
     setFragen((alt) => alt.filter((x) => x.platz !== platz));
   }, []);
+
+  const tascheAbhaken = useCallback(
+    async (id: string, an: boolean) => {
+      const neu = abhaken(tasche, id, an);
+      await geraeteSpeicher.schreiben(TASCHE_SCHLUESSEL, serialisiereTasche(neu));
+      setTasche(neu);
+    },
+    [tasche],
+  );
 
   const fruehereLoeschen = useCallback(async (nr: number) => {
     await archivLoeschen(geraeteSpeicher, nr);
@@ -362,8 +386,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }
@@ -372,4 +396,14 @@ export function useProfil(): ProfilWert {
   const w = useContext(Kontext);
   if (!w) throw new Error("useProfil ausserhalb von ProfilAnbieter");
   return w;
+}
+
+/** Wochen, deren Paket ganz gemacht ist (T-57). Wochen ohne Lektionen zählen nicht. */
+function fertigeWochen(f: Fortschritt, land: Land, rolle: Zielgruppe): number[] {
+  const wochen: number[] = [];
+  for (let w = ERSTE_WOCHE; w <= LETZTE_WOCHE; w++) {
+    const paket = wochenpaket(inhalte, w, land, rolle);
+    if (paket.length && paketFertig(f, paket)) wochen.push(w);
+  }
+  return wochen;
 }

@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { BriefFrage, DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
+import { BriefFrage, DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Kliniktasche, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -272,4 +272,40 @@ export function briefFrage(quelle: Inhaltsquelle, woche: number): BriefFrage | u
 
 export function briefFrageText(b: BriefFrage, rolle: Zielgruppe, mehrlinge: boolean): string {
   return b[rolle][mehrlinge ? "mehrlinge" : "einling"];
+}
+
+/**
+ * Liste für Kliniktasche und Papiere, nur mit den Punkten für dieses Land. Für Partner:innen mit eigenen Überschriften (T-62).
+ * `nurPapiere`: nach der Geburt bleiben nur die Papiere (T-65).
+ */
+export function kliniktasche(land: Land, rolle: Zielgruppe = "schwanger", nurPapiere = false): Kliniktasche {
+  const k = gebuendelt.kliniktasche as Kliniktasche;
+  return {
+    ...k,
+    gruppen: k.gruppen
+      .filter((g) => !nurPapiere || g.id === "papiere")
+      .map((g) => ({
+        ...g,
+        titel: rolle === "partner" && g.titelPartner ? g.titelPartner : g.titel,
+        // T-66: Hinweis passend zu Rolle und Zeitpunkt.
+        unter: (nurPapiere && g.unterNachGeburt) || (rolle === "partner" && g.unterPartner) || g.unter,
+        punkte: g.punkte.filter((p) => (p.land === "alle" || p.land === land) && !(nurPapiere && p.nurVorGeburt)),
+      })),
+  };
+}
+
+/** Prüft die Liste beim Start wie die übrigen Inhalte: eindeutige ids, bekannte Länder, keine leeren Texte. */
+export function pruefeKliniktasche(k: Kliniktasche = gebuendelt.kliniktasche as Kliniktasche): string[] {
+  const fehler: string[] = [];
+  const ids = new Set<string>();
+  for (const g of k.gruppen) {
+    if (!g.titel || !g.punkte.length) fehler.push(`kliniktasche ${g.id}: Titel oder Punkte fehlen`);
+    for (const p of g.punkte) {
+      if (ids.has(p.id)) fehler.push(`kliniktasche: id ${p.id} doppelt`);
+      ids.add(p.id);
+      if (!["alle", "CH", "DE", "AT"].includes(p.land)) fehler.push(`kliniktasche ${p.id}: Land ${p.land}`);
+      if (!p.text.trim()) fehler.push(`kliniktasche ${p.id}: Text fehlt`);
+    }
+  }
+  return fehler;
 }

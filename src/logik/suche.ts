@@ -25,14 +25,14 @@ const FUELLWOERTER = new Set(["darf", "ich", "kann", "man", "in", "der", "die", 
  * Die sinnvollen Suchwörter einer Eingabe. Einzelne Buchstaben bleiben, wenn sie zu einem Wort gehören
  * ("Vitamin D"), damit "Vitamin D" nicht als "Vitamin" sucht (Testkunden T-2).
  */
-function suchwoerter(text: string): string[] {
+export function suchwoerter(text: string): string[] {
   const alle = normalisieren(text).split(" ").filter(Boolean);
   const ohneFuell = alle.filter((w) => !FUELLWOERTER.has(w));
   return ohneFuell.length === 1 && ohneFuell[0].length === 1 ? [] : ohneFuell;
 }
 
 /** Ein Suchwort passt auf ein Wort im Eintrag: gleich, Wortanfang, einfache Mehrzahl oder Ende eines zusammengesetzten Worts. */
-function passtWort(w: string, x: string): boolean {
+export function passtWort(w: string, x: string): boolean {
   // Einzelne Buchstaben nur als ganzes Wort: "Vitamin D" trifft nicht "Vitamin A" über "der".
   if (w.length === 1) return x === w;
   if (x.startsWith(w)) return true;
@@ -332,4 +332,14 @@ export function warnung(text: string): Warnung {
 
 export function istWarnzeichenSuche(text: string): boolean {
   return warnung(text) !== null;
+}
+
+/**
+ * Testrunde 10, T-59: nach dem fertigen Wochenpaket eine "Darf ich …?"-Frage, pro Tag fest, ohne Punkte und Serie.
+ * Erwartet das Ergebnis von suchen() ohne Suchwort. Keine Medikamente und nichts, das nach Warnzeichen klingt.
+ */
+export function frageDesTages(liste: DarfIch[], tagesnummer: number): DarfIch | null {
+  const auswahl = liste.filter((e) => e.kategorie !== "medikament" && !istWarnzeichenSuche(e.frage) && !istWarnzeichenSuche(e.stichworte.join(" ")));
+  if (!auswahl.length) return null;
+  return auswahl[((tagesnummer % auswahl.length) + auswahl.length) % auswahl.length];
 }

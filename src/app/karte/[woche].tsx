@@ -8,7 +8,7 @@ import { auftritt } from "../../ui/auftritt";
 import { EntwurfHinweis, Karte, Seite, Zwischentitel } from "../../ui/bausteine";
 import { Babybild, Fruchtbild } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
-import { UNGEFAEHR } from "../../ui/SoSiehtEsAus";
+import { UNGEFAEHR } from "../../ui/DieseWoche";
 import { abstand, radius } from "../../ui/stil";
 import { ZumEinstieg, ZumStart } from "../../ui/umleitung";
 import { stile, useThema } from "../../ui/thema";

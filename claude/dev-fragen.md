@@ -191,3 +191,11 @@ Umgesetzt (Branch auftrag-5-geburt): Eintrag "Mein Baby ist gestorben" (bei Mehr
 Antwort 23.12. (Koordinator als CPO, vorläufig, Jamal kann ändern):
 - Zu 1: Archiv "Frühere Einträge" bauen, nur lesbar, unauffällig in den Einstellungen, erscheint nie von selbst. PDF bleibt Angebot, Löschen nur als eigene Wahl. Gebaut auf Branch brief-archiv. Album: bewusst nicht mitgenommen. Es enthält keine eigenen Texte, nur Wachstumskarten mit Babygrössen aus den Lektionen. Sie nach einem Verlust in einer neuen Schwangerschaft wieder zu zeigen, widerspräche S-1 (keine Baby-Inhalte ungefragt).
 - Zu 2: Ja, wie gebaut.
+
+### F23 – Nachtarbeit 29./30.12.: Annahmen beim Bau (vorsichtige Fassung, Branch nacht-29-12)
+Gebaut auf Freigabe des Koordinators nach Jamals "Mach so viel du kannst alleine" (29.12.). Nicht in main.
+1. Lektionssuche: Gefunden werden nur Lektionen bis zur aktuellen Woche (wie die Sperre der Lektionsseite). Kommende Wochen zeigt die Suche nur als gesperrte Zeile "Kommt in SSW …", höchstens drei, ohne Warnzeichen-Lektionen (T-61). Bitte bestätigen, dass künftige Themen so sichtbar sein dürfen.
+2. Kliniktasche: Die Papiere je Land (content/kliniktasche.json) sind ein Entwurf mit Quellen. Autorin und Hebamme sollten sie gegenlesen, besonders AT (elektronischer Eltern-Kind-Pass) und die Urkunden für Unverheiratete.
+3. Kliniktasche: Sichtbar ab SSW 30 für beide Rollen. Für Partner:innen heissen die Gruppen "Für deine Partnerin" und "Für dich", wie in Lektion P33-1. Nach der Geburt bleiben 42 Tage lang nur die Papiere, nach einem Verlust erscheint die Liste nie. Gespeichert werden nur die Haken.
+4. Frage des Tages (T-59): Sie erscheint nur nach dem fertigen Wochenpaket und wechselt täglich. Ausgenommen sind Medikamente und alles, was die Warnzeichen-Erkennung trifft. Es gibt keine Punkte und keine Serie.
+5. Tägliche Erinnerung (T-57): Nach dem fertigen Wochenpaket kommt bis zur neuen Woche keine tägliche Erinnerung mehr. Der Wochenhinweis bleibt.

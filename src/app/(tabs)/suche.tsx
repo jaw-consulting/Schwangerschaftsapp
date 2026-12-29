@@ -1,12 +1,15 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
 import { DarfIch, DarfIchKategorie, inhalte, Kurzantwort, WasHilft } from "../../inhalte";
+import { lektionenSuchen } from "../../logik/lektionssuche";
 import { haeufigGefragt, kurzfrage, warnung, sichererTreffer, suchen, vorschlaege, wasHilftSuchen } from "../../logik/suche";
 import { Absatz, EntwurfHinweis, KeinErsatzHinweis, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Symbolname, Zeichen } from "../../ui/Bild";
+import { AufFragenliste } from "../../ui/AufFragenliste";
 import { GefuehlHinweis } from "../../ui/GefuehlHinweis";
+import { LektionsTrefferListe, useSuchbareLektionen } from "../../ui/LektionsTreffer";
 import { KrisenHinweis } from "../../ui/KrisenHinweis";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
 import { Farben } from "../../ui/farben";
@@ -42,11 +45,22 @@ export default function Suche() {
   const s = useStile();
   const router = useRouter();
   const { profil } = useProfil();
-  const [text, setText] = useState("");
+  const { q, n } = useLocalSearchParams<{ q?: string; n?: string }>();
+  const [text, setText] = useState(typeof q === "string" ? q : "");
   const [fokus, setFokus] = useState(false);
   const [kategorie, setKategorie] = useState<Filter | null>(null);
   /** Von Hand auf- oder zugeklappt, sonst gilt SOFORT_OFFEN. */
   const [geklappt, setGeklappt] = useState<Record<string, boolean>>({});
+  // T-59: Die "Frage des Tages" öffnet die Suche mit dieser Frage, auch wenn der Tab schon offen war (n ändert sich je Tipp).
+  const [uebernommen, setUebernommen] = useState(n);
+  if (n !== uebernommen) {
+    setUebernommen(n);
+    if (typeof q === "string" && q) {
+      setText(q);
+      setGeklappt({});
+    }
+  }
+  const suchbar = useSuchbareLektionen();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
@@ -62,6 +76,8 @@ export default function Suche() {
   // T-1/T-3: Tippfehler und Wörter aus der Erklärung nur als "Meintest du …?", immer zugeklappt.
   const vielleicht = sucht && treffer.length === 0 && hilfe.length === 0 ? vorschlaege(inhalte.darfIch(), text, profil.land) : [];
   const warnart = sucht ? warnung(text) : null;
+  // Wunsch Testkundschaft: dieselbe Suche findet auch Lektionen bis zu dieser Woche. Bei einer Krise steht nur der Hinweis da.
+  const lektionen = sucht && warnart !== "krise" ? lektionenSuchen(suchbar.offen, text) : [];
   const eingeben = (t: string) => {
     setText(t);
     setGeklappt({});
@@ -73,9 +89,20 @@ export default function Suche() {
       {eintraege.map((e) => {
         const k = vorsatz + e.id;
         const offen = geklappt[k] ?? (vorsatz === "" && vonSelbstOffen(e));
-        return <Eintrag key={k} e={e} offen={offen} onPress={() => setGeklappt({ ...geklappt, [k]: !offen })} />;
+        return <Eintrag key={k} e={e} offen={offen} mitFrage={warnart !== "notfall" && warnart !== "krise"} onPress={() => setGeklappt({ ...geklappt, [k]: !offen })} />;
       })}
     </View>
+  );
+
+  const LEKTIONEN_KURZ = 3;
+  const lektionsAbschnitt = (
+    <>
+      <Zwischentitel>In deinen Lektionen</Zwischentitel>
+      <LektionsTrefferListe treffer={lektionen.slice(0, LEKTIONEN_KURZ)} />
+      {lektionen.length > LEKTIONEN_KURZ && (
+        <Knopf titel={`Alle ${lektionen.length} Lektionen zeigen`} art="neben" onPress={() => router.push({ pathname: "/lektionen-suche", params: { q: text } })} />
+      )}
+    </>
   );
 
   return (
@@ -151,9 +178,10 @@ export default function Suche() {
             </>
           )}
           {/* T-26: Unter einem Notfall- oder Krisenhinweis kein "kein Eintrag". */}
+          {lektionen.length > 0 && lektionsAbschnitt}
           {!warnart && <Absatz>
             {/* Testkunden: Der Satz ohne Treffer soll nie beruhigen. Text: Entwurf. */}
-            {vielleicht.length > 0 ? "Genau dazu haben wir keinen Eintrag." : "Dazu haben wir keinen Eintrag."} Das heisst nicht, dass es harmlos ist. Wenn du Beschwerden hast oder unsicher bist, ruf deine Ärztin, deinen Arzt oder deine Hebamme an.
+            {lektionen.length > 0 ? "In „Darf ich …?“ gibt es dazu keinen Eintrag." : vielleicht.length > 0 ? "Genau dazu haben wir keinen Eintrag." : "Dazu haben wir keinen Eintrag."} Das heisst nicht, dass es harmlos ist. Wenn du Beschwerden hast oder unsicher bist, ruf deine Ärztin, deinen Arzt oder deine Hebamme an.
           </Absatz>}
           {warnart !== "krise" && (
             <>
@@ -186,6 +214,7 @@ export default function Suche() {
           {liste(treffer)}
         </>
       )}
+      {(treffer.length > 0 || hilfe.length > 0) && lektionen.length > 0 && lektionsAbschnitt}
       <KeinErsatzHinweis />
     </Seite>
   );
@@ -203,7 +232,7 @@ function HilfeEintrag({ k, onPress, einzeln }: { k: WasHilft; onPress: () => voi
   );
 }
 
-function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: () => void }) {
+function Eintrag({ e, offen, onPress, mitFrage }: { e: DarfIch; offen: boolean; onPress: () => void; mitFrage: boolean }) {
   const { farben } = useThema();
   const s = useStile();
   const a = antworten(farben)[e.kurzantwort];
@@ -226,6 +255,8 @@ function Eintrag({ e, offen, onPress }: { e: DarfIch; offen: boolean; onPress: (
         <View style={s.antwort}>
           <Absatz>{e.erklaerung}</Absatz>
           {e.kategorie === "medikament" && <Text style={s.medikament}>Frag deine Ärztin, Hebamme oder Apotheke, bevor du ein Medikament nimmst.</Text>}
+          {/* T-56: bei "Mit Vorsicht" und Medikamenten die Frage gleich für den Termin merken. */}
+          {mitFrage && (e.kurzantwort === "vorsicht" || e.kategorie === "medikament") && <AufFragenliste frage={e.frage} />}
           {e.status === "entwurf" ? <EntwurfHinweis /> : <Text style={s.leise}>Geprüft von {e.geprueftVon} am {e.geprueftAm}</Text>}
         </View>
       )}
