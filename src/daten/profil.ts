@@ -2,6 +2,7 @@ import { Kalenderdatum, ausIso, alsIso } from "../logik/datum";
 import { Geburt, nameBereinigen } from "../logik/geburt";
 import { LAENDER, Land } from "../inhalte/typen";
 import { alleFragenLoeschen } from "./arztfragen";
+import { TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { alleBriefeLoeschen, ganzesArchivLoeschen } from "./briefe";
 
 export type Rolle = "schwanger" | "partner";
@@ -126,5 +127,7 @@ export async function allesLoeschen(
   await alleBriefeLoeschen(profilSpeicher);
   // F-16: Fragen für den Arzttermin gehören zu den Daten dieser Schwangerschaft.
   await alleFragenLoeschen(profilSpeicher);
+  // Haken der Kliniktasche gehören zu dieser Schwangerschaft.
+  await profilSpeicher.loeschen(TASCHE_SCHLUESSEL);
   if (!archivBehalten) await ganzesArchivLoeschen(profilSpeicher);
 }

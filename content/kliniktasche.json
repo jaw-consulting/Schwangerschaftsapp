@@ -1,0 +1,75 @@
+{
+  "_hinweis": "Wunsch Testkundschaft (Sandra): Liste zum Abhaken für Kliniktasche und Papiere. ENTWURF für Autorin und Hebamme, besonders die Papiere je Land. Die id eines Punkts nie ändern, sonst verliert die App den Haken.",
+  "status": "entwurf",
+  "geprueftVon": null,
+  "geprueftAm": null,
+  "quellen": [
+    { "titel": "Stadtspital Zürich: Checkliste Geburt", "url": "https://www.stadt-zuerich.ch/stadtspital/de/leistungsangebot/geburt-schwangerschaft/geburt-triemli-zuerich/checkliste-geburt.html", "abgerufenAm": "2026-12-29" },
+    { "titel": "ch.ch: Geburt anmelden", "url": "https://www.ch.ch/de/geburt-anmelden", "abgerufenAm": "2026-12-29" },
+    { "titel": "familienportal.nrw: Checkliste Was gehört in die Kliniktasche", "url": "https://www.familienportal.nrw/sites/default/files/2026-04/02_Checkliste_Was_gehoert_in_die_Kliniktasche_0.pdf", "abgerufenAm": "2026-12-29" },
+    { "titel": "gesundheit.gv.at: Elektronischer Eltern-Kind-Pass", "url": "https://www.gesundheit.gv.at/service/elektronischer-eltern-kind-pass.html", "abgerufenAm": "2026-12-29" }
+  ],
+  "gruppen": [
+    {
+      "id": "papiere",
+      "titel": "Papiere",
+      "unter": "Frag dort nach, wo du gebären möchtest, was sie genau brauchen.",
+      "punkte": [
+        { "id": "ch-ausweis", "land": "CH", "text": "Identitätskarte oder Pass" },
+        { "id": "ch-krankenkasse", "land": "CH", "text": "Krankenkassenkarte" },
+        { "id": "ch-familie", "land": "CH", "text": "Familienbüchlein oder Familienausweis, wenn ihr verheiratet seid" },
+        { "id": "ch-anerkennung", "land": "CH", "text": "Unverheiratet: Anerkennung des Kindes, falls schon gemacht" },
+        { "id": "ch-vorsorge", "land": "CH", "text": "Unterlagen aus der Vorsorge, falls du welche bekommen hast" },
+        { "id": "de-mutterpass", "land": "DE", "text": "Mutterpass" },
+        { "id": "de-karte", "land": "DE", "text": "Gesundheitskarte der Krankenkasse" },
+        { "id": "de-ausweis", "land": "DE", "text": "Personalausweis oder Pass" },
+        { "id": "de-urkunden", "land": "DE", "text": "Für die Geburtsurkunde: Eheurkunde, sonst deine Geburtsurkunde" },
+        { "id": "de-anerkennung", "land": "DE", "text": "Unverheiratet: Vaterschaftsanerkennung, falls schon gemacht" },
+        { "id": "de-einweisung", "land": "DE", "text": "Einweisung der Praxis, falls du eine hast" },
+        { "id": "at-ecard", "land": "AT", "text": "e-card" },
+        { "id": "at-ausweis", "land": "AT", "text": "Lichtbildausweis" },
+        { "id": "at-ekp", "land": "AT", "text": "Eltern-Kind-Pass (elektronisch oder dein Heft)" },
+        { "id": "at-urkunden", "land": "AT", "text": "Für die Geburtsurkunde: deine Geburtsurkunde, Staatsbürgerschaftsnachweis, wenn verheiratet die Heiratsurkunde" },
+        { "id": "at-anerkennung", "land": "AT", "text": "Unverheiratet: Vaterschaftsanerkennung, falls schon gemacht" },
+        { "id": "medikamente-liste", "land": "alle", "text": "Liste deiner Medikamente und Allergien, falls du welche hast" }
+      ]
+    },
+    {
+      "id": "fuer-dich",
+      "titel": "Für dich",
+      "punkte": [
+        { "id": "kleidung-bequem", "land": "alle", "text": "Bequemes, weites Shirt oder Nachthemd" },
+        { "id": "socken", "land": "alle", "text": "Warme Socken und Hausschuhe" },
+        { "id": "jacke", "land": "alle", "text": "Strickjacke oder Bademantel" },
+        { "id": "still-bh", "land": "alle", "text": "Still-BH oder weiches Bustier" },
+        { "id": "unterhosen", "land": "alle", "text": "Bequeme, hohe Unterhosen" },
+        { "id": "toilettensachen", "land": "alle", "text": "Zahnbürste, Haargummi, Lippenpflege" },
+        { "id": "brille", "land": "alle", "text": "Brille oder Kontaktlinsen" },
+        { "id": "eigene-medikamente", "land": "alle", "text": "Deine eigenen Medikamente" },
+        { "id": "handy", "land": "alle", "text": "Handy und ein langes Ladekabel" },
+        { "id": "snacks", "land": "alle", "text": "Etwas zu essen und zu trinken" },
+        { "id": "heimweg-du", "land": "alle", "text": "Bequeme Kleider für den Heimweg" }
+      ]
+    },
+    {
+      "id": "fuers-baby",
+      "titel": "Fürs Baby",
+      "unter": "Windeln und Pflege bekommst du meist vor Ort.",
+      "punkte": [
+        { "id": "baby-body", "land": "alle", "text": "Body und Strampler für den Heimweg" },
+        { "id": "baby-muetze", "land": "alle", "text": "Mütze und Socken" },
+        { "id": "baby-jacke", "land": "alle", "text": "Jacke oder Decke, je nach Wetter" },
+        { "id": "babyschale", "land": "alle", "text": "Babyschale fürs Auto, wenn ihr mit dem Auto heimfahrt" }
+      ]
+    },
+    {
+      "id": "begleitung",
+      "titel": "Für deine Begleitung",
+      "punkte": [
+        { "id": "begleit-essen", "land": "alle", "text": "Essen und Trinken" },
+        { "id": "begleit-shirt", "land": "alle", "text": "Ein frisches Shirt" },
+        { "id": "begleit-parken", "land": "alle", "text": "Karte oder Münzen für den Parkplatz" }
+      ]
+    }
+  ]
+}

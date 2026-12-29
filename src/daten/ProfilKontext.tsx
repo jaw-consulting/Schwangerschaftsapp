@@ -8,6 +8,7 @@ import { einstiegswoche } from "../logik/schwangerschaft";
 import { BriefEintrag, briefBereinigen } from "../logik/brief";
 import { Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
 import { frageLoeschen as frageEntfernen, fragenLaden, frageSpeichern } from "./arztfragen";
+import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
   AbzeichenId,
@@ -61,6 +62,9 @@ type ProfilWert = {
   fruehere: BriefArchiv[];
   /** F-16: Fragen für den Arzttermin. */
   fragen: Arztfrage[];
+  /** Kliniktasche: ids der abgehakten Punkte. */
+  tasche: string[];
+  tascheAbhaken: (id: string, an: boolean) => Promise<void>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -94,6 +98,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [briefe, setBriefe] = useState<BriefEintrag[]>([]);
   const [fruehere, setFruehere] = useState<BriefArchiv[]>([]);
   const [fragen, setFragen] = useState<Arztfrage[]>([]);
+  const [tasche, setTasche] = useState<string[]>([]);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
@@ -107,10 +112,12 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           briefeLaden(geraeteSpeicher).catch(() => [] as BriefEintrag[]),
           archivLaden(geraeteSpeicher).catch(() => [] as BriefArchiv[]),
           fragenLaden(geraeteSpeicher).catch(() => [] as Arztfrage[]),
+          geraeteSpeicher.lesen(TASCHE_SCHLUESSEL).then(deserialisiereTasche).catch(() => [] as string[]),
         ]),
       )
-      .then(([p, f, e, b, a, q]) => {
+      .then(([p, f, e, b, a, q, t]) => {
         setFragen(q);
+        setTasche(t);
         setFruehere(a);
         setProfil(p);
         setErinnerung(e);
@@ -277,6 +284,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setErinnerung(ERINNERUNG_AUS);
     setBriefe([]);
     setFragen([]);
+    setTasche([]);
     if (!archivBehalten) setFruehere([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
@@ -292,6 +300,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setErinnerung(ERINNERUNG_AUS);
     setBriefe([]);
     setFragen([]);
+    setTasche([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -326,6 +335,15 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await frageEntfernen(geraeteSpeicher, platz);
     setFragen((alt) => alt.filter((x) => x.platz !== platz));
   }, []);
+
+  const tascheAbhaken = useCallback(
+    async (id: string, an: boolean) => {
+      const neu = abhaken(tasche, id, an);
+      await geraeteSpeicher.schreiben(TASCHE_SCHLUESSEL, serialisiereTasche(neu));
+      setTasche(neu);
+    },
+    [tasche],
+  );
 
   const fruehereLoeschen = useCallback(async (nr: number) => {
     await archivLoeschen(geraeteSpeicher, nr);
@@ -362,8 +380,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

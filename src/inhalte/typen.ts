@@ -136,3 +136,8 @@ export interface Inhaltsquelle {
   entwicklung(): Entwicklungsstufe[];
   fakten(): Wochenfakten[];
 }
+
+/** Wunsch Testkundschaft: Liste zum Abhaken für Kliniktasche und Papiere. Inhalte je Land sind Entwurf. */
+export type TaschenPunkt = { id: string; land: Land | "alle"; text: string };
+export type TaschenGruppe = { id: string; titel: string; unter?: string; punkte: TaschenPunkt[] };
+export type Kliniktasche = Pruefstatus & { quellen: Quelle[]; gruppen: TaschenGruppe[] };

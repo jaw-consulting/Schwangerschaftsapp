@@ -16,6 +16,7 @@ import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
 import { DieseWoche } from "../../ui/DieseWoche";
 import { BriefKarte } from "../../ui/BriefKarte";
 import { FragenKarte } from "../../ui/FragenKarte";
+import { TaschenKarte } from "../../ui/TaschenKarte";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
@@ -171,6 +172,8 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
             <BriefKarte ohneEntwurf={alleEntwurf} />
 
             <FragenKarte />
+
+            <TaschenKarte woche={stand.woche} />
 
             {p.mehrlinge && (
               <View onLayout={(e) => void (hinweisLage.current.hinweis = e.nativeEvent.layout.y)}>
