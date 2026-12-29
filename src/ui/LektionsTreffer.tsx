@@ -86,7 +86,7 @@ const useStile = stile(({ farben, text }) => ({
   liste: { gap: 10 },
   zeile: { flexDirection: "row", alignItems: "center", gap: 10, padding: abstand.l, backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous" },
   gedrueckt: { opacity: 0.65 },
-  gesperrt: { backgroundColor: "transparent", borderWidth: 2, borderColor: farben.flaeche },
+  gesperrt: { backgroundColor: "transparent", borderWidth: 2, borderColor: farben.rahmen },
   text: { flex: 1, minWidth: 0, gap: 2 },
   woche: text.kleinBetont,
   titel: text.betont,

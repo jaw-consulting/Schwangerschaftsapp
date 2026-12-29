@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { lektionenSuchen } from "../logik/lektionssuche";
 import { warnung } from "../logik/suche";
@@ -13,6 +13,9 @@ import { NotfallHinweis } from "../ui/NotfallHinweis";
 import { abstand, radius, schrift } from "../ui/stil";
 import { stile, useThema } from "../ui/thema";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
+
+/** Zum Antippen statt Tippen. Bewusst nur Alltagsthemen, keine Warnzeichen. */
+const VORSCHLAEGE = ["Schlaf", "Eisen", "Beckenboden", "Bewegung", "Kaffee", "Müde"];
 
 /**
  * Wunsch Testkundschaft (Sandra): in allen Lektionen bis zur aktuellen Woche nach einem Thema suchen.
@@ -63,9 +66,18 @@ export default function LektionenSuche() {
       {warnart === "notfall" && <NotfallHinweis land={profil.land} />}
       {warnart === "gefuehl" && <GefuehlHinweis land={profil.land} />}
       {!sucht ? (
-        <Absatz leise>
-          {profil.geburt ? "Such ein Thema in allen Lektionen." : "Such ein Thema in allen Lektionen bis zu dieser Woche. Kommende Wochen öffnen sich, wenn du so weit bist."}
-        </Absatz>
+        <>
+          <Absatz leise>
+            {profil.geburt ? "Such ein Thema in allen Lektionen." : "Such ein Thema in allen Lektionen bis zu dieser Woche. Kommende Wochen öffnen sich, wenn du so weit bist."}
+          </Absatz>
+          <View style={s.vorschlaege}>
+            {VORSCHLAEGE.filter((v) => lektionenSuchen(lektionen.offen, v).length > 0).map((v) => (
+              <Pressable key={v} accessibilityRole="button" accessibilityLabel={`Nach ${v} suchen`} onPress={() => setText(v)} style={({ pressed }) => [s.vorschlag, pressed && s.gedrueckt]}>
+                <Text style={s.vorschlagText}>{v}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </>
       ) : (
         <>
           {treffer.length > 0 && (
@@ -87,7 +99,11 @@ export default function LektionenSuche() {
   );
 }
 
-const useStile = stile(({ farben }) => ({
+const useStile = stile(({ farben, text }) => ({
+  vorschlaege: { flexDirection: "row", flexWrap: "wrap", gap: abstand.s },
+  vorschlag: { minHeight: 44, justifyContent: "center", paddingHorizontal: abstand.l, borderRadius: radius.voll, backgroundColor: farben.akzentFlaeche },
+  vorschlagText: { ...text.betont, color: farben.akzent },
+  gedrueckt: { opacity: 0.65 },
   oben: { paddingHorizontal: abstand.xl, paddingTop: abstand.s, paddingBottom: abstand.s },
   suchfeld: {
     flexDirection: "row",

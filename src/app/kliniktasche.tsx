@@ -38,22 +38,24 @@ export default function KliniktascheSeite() {
         <View key={g.id} style={s.gruppe}>
           <Zwischentitel>{g.titel}</Zwischentitel>
           {g.unter && <Absatz leise>{g.unter}</Absatz>}
-          {g.punkte.map((p) => {
-            const an = tasche.includes(p.id);
-            return (
-              <Pressable
-                key={p.id}
-                accessibilityRole="checkbox"
-                accessibilityState={{ checked: an }}
-                accessibilityLabel={p.text}
-                onPress={() => tascheAbhaken(p.id, !an).catch(fehlgeschlagen)}
-                style={({ pressed }) => [s.zeile, pressed && s.gedrueckt]}
-              >
-                <View style={[s.kaestchen, an && s.kaestchenAn]}>{an && <Zeichen name="haken" farbe={farben.akzentText} groesse={16} stark />}</View>
-                <Text style={[s.text, an && s.textErledigt]}>{p.text}</Text>
-              </Pressable>
-            );
-          })}
+          <View style={s.karte}>
+            {g.punkte.map((p, i) => {
+              const an = tasche.includes(p.id);
+              return (
+                <Pressable
+                  key={p.id}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: an }}
+                  accessibilityLabel={p.text}
+                  onPress={() => tascheAbhaken(p.id, !an).catch(fehlgeschlagen)}
+                  style={({ pressed }) => [s.zeile, i > 0 && s.linie, pressed && s.gedrueckt]}
+                >
+                  <View style={[s.kaestchen, an && s.kaestchenAn]}>{an && <Zeichen name="haken" farbe={farben.akzentText} groesse={16} stark />}</View>
+                  <Text style={[s.text, an && s.textErledigt]}>{p.text}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
       ))}
     </Seite>
@@ -62,16 +64,15 @@ export default function KliniktascheSeite() {
 
 const useStile = stile(({ farben, text }) => ({
   gruppe: { gap: abstand.s },
+  karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", paddingHorizontal: abstand.l, paddingVertical: abstand.xs },
   zeile: {
     flexDirection: "row",
     alignItems: "center",
     gap: abstand.m,
     minHeight: 52,
-    padding: abstand.m,
-    backgroundColor: farben.flaeche,
-    borderRadius: radius.m,
-    borderCurve: "continuous",
+    paddingVertical: abstand.s,
   },
+  linie: { borderTopWidth: 1, borderTopColor: farben.rahmen },
   gedrueckt: { opacity: 0.65 },
   kaestchen: { width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: farben.textLeise, alignItems: "center", justifyContent: "center" },
   kaestchenAn: { backgroundColor: farben.akzent, borderColor: farben.akzent },
