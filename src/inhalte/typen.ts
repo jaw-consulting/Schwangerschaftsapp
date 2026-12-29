@@ -138,6 +138,6 @@ export interface Inhaltsquelle {
 }
 
 /** Wunsch Testkundschaft: Liste zum Abhaken für Kliniktasche und Papiere. Inhalte je Land sind Entwurf. */
-export type TaschenPunkt = { id: string; land: Land | "alle"; text: string };
-export type TaschenGruppe = { id: string; titel: string; /** Überschrift für Partner:innen (T-62). */ titelPartner?: string; unter?: string; punkte: TaschenPunkt[] };
+export type TaschenPunkt = { id: string; land: Land | "alle"; text: string; /** fällt nach der Geburt weg (T-66) */ nurVorGeburt?: boolean };
+export type TaschenGruppe = { id: string; titel: string; /** Überschrift für Partner:innen (T-62). */ titelPartner?: string; unter?: string; unterPartner?: string; unterNachGeburt?: string; punkte: TaschenPunkt[] };
 export type Kliniktasche = Pruefstatus & { quellen: Quelle[]; gruppen: TaschenGruppe[] };

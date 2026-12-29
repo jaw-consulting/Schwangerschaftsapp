@@ -42,6 +42,12 @@ describe("Kliniktasche", () => {
     expect(titel).toContain("Für dich");
     expect(kliniktasche("CH", "schwanger").gruppen.map((g) => g.titel)).toContain("Für deine Begleitung");
     expect(kliniktasche("DE", "schwanger", true).gruppen.map((g) => g.id)).toEqual(["papiere"]);
+    // T-66
+    expect(kliniktasche("CH", "partner").gruppen[0].unter).toMatch(/^Fragt dort nach/);
+    const nach = kliniktasche("CH", "schwanger", true).gruppen[0];
+    expect(nach.unter).toMatch(/Amt/);
+    expect(nach.punkte.map((p) => p.id)).not.toContain("medikamente-liste");
+    expect(kliniktasche("CH").gruppen[0].punkte.map((p) => p.id)).toContain("medikamente-liste");
   });
 
   test("Alle Daten löschen nimmt die Haken mit", async () => {

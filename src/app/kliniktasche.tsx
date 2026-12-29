@@ -1,3 +1,4 @@
+import { Stack } from "expo-router";
 import { Alert, Pressable, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { Absatz, EntwurfHinweis, Seite, Zwischentitel } from "../ui/bausteine";
@@ -29,6 +30,8 @@ export default function KliniktascheSeite() {
 
   return (
     <Seite>
+      {/* T-66: nach der Geburt heisst die Seite wie die Zeile auf der Wochenseite. */}
+      {nurPapiere && <Stack.Screen options={{ title: "Papiere nach der Geburt" }} />}
       <Absatz>{einleitung}</Absatz>
       <Absatz leise>
         {gepackt} von {alle} erledigt · bleibt nur auf diesem Gerät

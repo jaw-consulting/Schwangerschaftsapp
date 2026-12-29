@@ -284,7 +284,13 @@ export function kliniktasche(land: Land, rolle: Zielgruppe = "schwanger", nurPap
     ...k,
     gruppen: k.gruppen
       .filter((g) => !nurPapiere || g.id === "papiere")
-      .map((g) => ({ ...g, titel: rolle === "partner" && g.titelPartner ? g.titelPartner : g.titel, punkte: g.punkte.filter((p) => p.land === "alle" || p.land === land) })),
+      .map((g) => ({
+        ...g,
+        titel: rolle === "partner" && g.titelPartner ? g.titelPartner : g.titel,
+        // T-66: Hinweis passend zu Rolle und Zeitpunkt.
+        unter: (nurPapiere && g.unterNachGeburt) || (rolle === "partner" && g.unterPartner) || g.unter,
+        punkte: g.punkte.filter((p) => (p.land === "alle" || p.land === land) && !(nurPapiere && p.nurVorGeburt)),
+      })),
   };
 }
 
