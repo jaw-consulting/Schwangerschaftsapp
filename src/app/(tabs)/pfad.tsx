@@ -6,7 +6,7 @@ import { ERSTE_WOCHE, inhalte, Lektion, wocheninhalt, wochenpaket } from "../../
 import { Fortschritt, istAbgeschlossen } from "../../logik/fortschritt";
 import { paketDauerText, paketVorschau } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../../logik/schwangerschaft";
-import { Absatz, Knopf, Seite, Titel, Zwischentitel } from "../../ui/bausteine";
+import { Absatz, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Zeichen } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { abstand, radius, schrift } from "../../ui/stil";
@@ -46,8 +46,10 @@ export default function Pfad() {
     <Seite
       inTabs
       kopf={
-        <View style={s.kopf}>
+        <View style={[s.kopf, s.kopfZeile]}>
           <Titel>Lernpfad</Titel>
+          {/* Wunsch Testkundschaft: Themen aus früheren Wochen wiederfinden. */}
+          <SymbolKnopf name="lupe" titel="In Lektionen suchen" farbe={farben.akzent} onPress={() => router.push("/lektionen-suche")} />
         </View>
       }
     >
@@ -196,6 +198,7 @@ const MITTE = HOF / 2 - 3;
 
 const useStile = stile(({ farben, text }) => ({
   kopf: { paddingHorizontal: abstand.xl, minHeight: 60, justifyContent: "center" },
+  kopfZeile: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: abstand.s },
   voll: { flex: 1 },
   woche: { gap: abstand.m },
   gedrueckt: { opacity: 0.65 },
