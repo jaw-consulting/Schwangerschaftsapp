@@ -1,5 +1,5 @@
 import gebuendelt from "./generiert/inhalte.json";
-import { BriefFrage, DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Inhaltsquelle, Kliniktasche, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
+import { BriefFrage, DarfIch, Entwicklungsstufe, Frage, Hilfsangebot, Geburtswunschbogen, Inhaltsquelle, Kliniktasche, Landinfo, LAENDER, Land, Lektion, Person, Pruefstatus, WasHilft, Wochenfakten, Wocheninhalt, Zielgruppe } from "./typen";
 
 export const ERSTE_WOCHE = 4;
 export const LETZTE_WOCHE = 42;
@@ -306,6 +306,23 @@ export function pruefeKliniktasche(k: Kliniktasche = gebuendelt.kliniktasche as 
       if (!["alle", "CH", "DE", "AT"].includes(p.land)) fehler.push(`kliniktasche ${p.id}: Land ${p.land}`);
       if (!p.text.trim()) fehler.push(`kliniktasche ${p.id}: Text fehlt`);
     }
+  }
+  return fehler;
+}
+
+export function geburtswunschbogen(): Geburtswunschbogen {
+  return gebuendelt.geburtswuensche as Geburtswunschbogen;
+}
+
+export function pruefeGeburtswuensche(b: Geburtswunschbogen = geburtswunschbogen()): string[] {
+  const fehler: string[] = [];
+  const ids = new Set<string>();
+  for (const f of b.fragen) {
+    if (ids.has(f.id)) fehler.push(`geburtswuensche: id ${f.id} doppelt`);
+    ids.add(f.id);
+    if (!f.frage.trim() || (!f.optionen.length && !f.freitext)) fehler.push(`geburtswuensche ${f.id}: Frage, Antworten oder Textfeld fehlen`);
+    const o = new Set(f.optionen.map((x) => x.id));
+    if (o.size !== f.optionen.length) fehler.push(`geburtswuensche ${f.id}: Antwort-id doppelt`);
   }
   return fehler;
 }

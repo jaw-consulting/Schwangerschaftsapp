@@ -9,6 +9,7 @@ import { einstiegswoche } from "../logik/schwangerschaft";
 import { BriefEintrag, briefBereinigen } from "../logik/brief";
 import { antwortBereinigen, Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
 import { frageLoeschen as frageEntfernen, fragenLaden, frageSpeichern } from "./arztfragen";
+import { deserialisiereWuensche, Geburtswuensche, KEINE_WUENSCHE, serialisiereWuensche, WUENSCHE_SCHLUESSEL } from "../logik/geburtswuensche";
 import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
@@ -69,6 +70,10 @@ type ProfilWert = {
   frageAntworten: (platz: number, antwort: string) => Promise<void>;
   tasche: string[];
   tascheAbhaken: (id: string, an: boolean) => Promise<void>;
+  /** Meine Geburtswünsche (nur auf dem Gerät). */
+  wuensche: Geburtswuensche;
+  /** Ändert vom neuesten Stand aus, damit schnelle Änderungen nacheinander nichts überschreiben. */
+  wuenscheAendern: (aendern: (w: Geburtswuensche) => Geburtswuensche) => Promise<void>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -103,6 +108,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [fruehere, setFruehere] = useState<BriefArchiv[]>([]);
   const [fragen, setFragen] = useState<Arztfrage[]>([]);
   const [tasche, setTasche] = useState<string[]>([]);
+  const [wuensche, setWuensche] = useState<Geburtswuensche>(KEINE_WUENSCHE);
+  const wuenscheJetzt = useRef<Geburtswuensche>(KEINE_WUENSCHE);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
@@ -117,9 +124,12 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           archivLaden(geraeteSpeicher).catch(() => [] as BriefArchiv[]),
           fragenLaden(geraeteSpeicher).catch(() => [] as Arztfrage[]),
           geraeteSpeicher.lesen(TASCHE_SCHLUESSEL).then(deserialisiereTasche).catch(() => [] as string[]),
+          geraeteSpeicher.lesen(WUENSCHE_SCHLUESSEL).then(deserialisiereWuensche).catch(() => KEINE_WUENSCHE),
         ]),
       )
-      .then(([p, f, e, b, a, q, t]) => {
+      .then(([p, f, e, b, a, q, t, gw]) => {
+        wuenscheJetzt.current = gw;
+        setWuensche(gw);
         setFragen(q);
         setTasche(t);
         setFruehere(a);
@@ -293,6 +303,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setBriefe([]);
     setFragen([]);
     setTasche([]);
+    wuenscheJetzt.current = KEINE_WUENSCHE;
+    setWuensche(KEINE_WUENSCHE);
     if (!archivBehalten) setFruehere([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
@@ -309,6 +321,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setBriefe([]);
     setFragen([]);
     setTasche([]);
+    wuenscheJetzt.current = KEINE_WUENSCHE;
+    setWuensche(KEINE_WUENSCHE);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -366,6 +380,13 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [tasche],
   );
 
+  const wuenscheAendern = useCallback(async (aendern: (w: Geburtswuensche) => Geburtswuensche) => {
+    const neu = aendern(wuenscheJetzt.current);
+    wuenscheJetzt.current = neu;
+    setWuensche(neu);
+    await geraeteSpeicher.schreiben(WUENSCHE_SCHLUESSEL, serialisiereWuensche(neu));
+  }, []);
+
   const fruehereLoeschen = useCallback(async (nr: number) => {
     await archivLoeschen(geraeteSpeicher, nr);
     setFruehere((alt) => alt.filter((a) => a.nr !== nr));
@@ -401,8 +422,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

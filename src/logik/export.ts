@@ -20,6 +20,8 @@ export function datenExport(
   fragen: Arztfrage[] = [],
   /** T-64: abgehakte Punkte der Kliniktasche, als Text der Liste (unbekannte ids als id). */
   tasche: string[] = [],
+  /** Geburtswünsche als lesbare Zeilen (Frage, Antworten). */
+  wuensche: { frage: string; antworten: string[] }[] = [],
 ): string {
   // Ortszeit des Geräts, nicht UTC (QA Q-35).
   const datum = (iso: string) => alsText(heute(new Date(iso)));
@@ -47,6 +49,7 @@ export function datenExport(
   if (f.karten.length) zeilen.push("", "Wachstumskarten", `- SSW ${[...f.karten].sort((a, b) => a - b).join(", ")}`);
 
   zeilen.push(...fragenExportZeilen(fragen, datum));
+  if (wuensche.length) zeilen.push("", "Meine Geburtswünsche", ...wuensche.flatMap((w) => [`- ${w.frage}`, ...w.antworten.map((a) => `  ${a}`)]));
   if (tasche.length) zeilen.push("", "Kliniktasche: abgehakt", ...tasche.map((t) => `- ${t}`));
   zeilen.push(...briefExportZeilen(briefe, datum));
   for (const a of fruehere) {
@@ -63,6 +66,7 @@ export function datenExport(
     briefe: [...briefe].sort((a, b) => a.woche - b.woche),
     arztfragen: [...fragen].sort((a, b) => a.am.localeCompare(b.am)).map(({ text, erledigt, am, antwort }) => ({ text, erledigt, am, antwort: antwort ?? null })),
     kliniktasche: tasche,
+    geburtswuensche: wuensche,
     fruehereBriefe: fruehere.map((a) => ({ abgelegtAm: a.abgelegtAm, eintraege: [...a.eintraege].sort((x, y) => x.woche - y.woche) })),
   };
   zeilen.push("", "Dieselben Daten maschinenlesbar (JSON):", JSON.stringify(maschinenlesbar));

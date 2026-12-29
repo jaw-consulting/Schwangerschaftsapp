@@ -3,6 +3,7 @@ import { Geburt, nameBereinigen } from "../logik/geburt";
 import { LAENDER, Land } from "../inhalte/typen";
 import { alleFragenLoeschen } from "./arztfragen";
 import { TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
+import { WUENSCHE_SCHLUESSEL } from "../logik/geburtswuensche";
 import { alleBriefeLoeschen, ganzesArchivLoeschen } from "./briefe";
 
 export type Rolle = "schwanger" | "partner";
@@ -129,5 +130,6 @@ export async function allesLoeschen(
   await alleFragenLoeschen(profilSpeicher);
   // Haken der Kliniktasche gehören zu dieser Schwangerschaft.
   await profilSpeicher.loeschen(TASCHE_SCHLUESSEL);
+  await profilSpeicher.loeschen(WUENSCHE_SCHLUESSEL);
   if (!archivBehalten) await ganzesArchivLoeschen(profilSpeicher);
 }

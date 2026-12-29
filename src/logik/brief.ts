@@ -52,7 +52,7 @@ export function briefWochen(einstieg: number, aktuell: number, geschrieben: numb
   return [...wochen].sort((a, b) => b - a);
 }
 
-const escape = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+export const escape = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 /** A4-Seite(n) mit allen Briefen, älteste zuerst. Für "Als PDF sichern". */
 export function briefHtml(eintraege: BriefEintrag[], titel: string, datum: (iso: string) => string): string {

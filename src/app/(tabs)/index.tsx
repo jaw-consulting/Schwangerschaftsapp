@@ -19,6 +19,7 @@ import { DieseWoche } from "../../ui/DieseWoche";
 import { BriefKarte } from "../../ui/BriefKarte";
 import { FragenKarte } from "../../ui/FragenKarte";
 import { TaschenKarte } from "../../ui/TaschenKarte";
+import { WuenscheKarte } from "../../ui/WuenscheKarte";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
@@ -182,6 +183,8 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
             <FragenKarte />
 
             <TaschenKarte />
+
+            <WuenscheKarte />
 
             {p.mehrlinge && (
               <View onLayout={(e) => void (hinweisLage.current.hinweis = e.nativeEvent.layout.y)}>
