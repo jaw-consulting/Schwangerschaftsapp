@@ -4,7 +4,7 @@ import { Pressable, ScrollView, ScrollViewInstance, Text, useWindowDimensions, V
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProfil } from "../../daten/ProfilKontext";
 import { entwicklungsstufe, ERSTE_WOCHE, inhalte, wochenfakten, wocheninhalt, wochenpaket } from "../../inhalte";
-import { masseText, naechstesPaketText, terminText, wochenErklaerung, wochentext } from "../../logik/anzeige";
+import { masseText, naechstesPaketText, terminText, wochenErklaerung } from "../../logik/anzeige";
 import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { dauerText } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
@@ -13,7 +13,7 @@ import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zwischentitel 
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
-import { SoSiehtEsAus } from "../../ui/SoSiehtEsAus";
+import { DieseWoche } from "../../ui/DieseWoche";
 import { BriefKarte } from "../../ui/BriefKarte";
 import { FragenKarte } from "../../ui/FragenKarte";
 import { Ruheseite } from "../../ui/Ruheseite";
@@ -164,19 +164,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
 
             {alleEntwurf && <EntwurfHinweis text="Entwurf: Inhalte noch nicht fachlich geprüft" />}
 
-            <Karte>
-              <Zwischentitel>Diese Woche</Zwischentitel>
-              <Absatz>{wochentext(inhalt, p.rolle)}</Absatz>
-              {inhalt.status === "entwurf" ? (
-                !alleEntwurf && <EntwurfHinweis />
-              ) : (
-                <Text style={text.klein}>
-                  Geprüft von {inhalt.geprueftVon} am {inhalt.geprueftAm}
-                </Text>
-              )}
-            </Karte>
-
-            <SoSiehtEsAus woche={woche} rolle={p.rolle} ohneEntwurf={alleEntwurf} />
+            <DieseWoche woche={woche} inhalt={inhalt} rolle={p.rolle} ohneEntwurf={alleEntwurf} />
 
             <WochenfaktenKarte woche={woche} mitVater={p.vaterFakten} ohneEntwurf={alleEntwurf} />
 

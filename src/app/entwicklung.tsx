@@ -5,7 +5,7 @@ import { entwicklungsstufe, inhalte } from "../inhalte";
 import { anzeigewoche, standAm } from "../logik/schwangerschaft";
 import { EntwurfHinweis, Fuss, Karte, Seite } from "../ui/bausteine";
 import { Babybild } from "../ui/Bild";
-import { UNGEFAEHR } from "../ui/SoSiehtEsAus";
+import { UNGEFAEHR } from "../ui/DieseWoche";
 import { abstand, radius, schrift } from "../ui/stil";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 import { stile, useThema } from "../ui/thema";
