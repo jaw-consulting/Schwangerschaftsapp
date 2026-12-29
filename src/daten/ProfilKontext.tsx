@@ -1,6 +1,7 @@
 import { AppState } from "react-native";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Land, Lektion } from "../inhalte/typen";
+import { Land, Lektion, Zielgruppe } from "../inhalte/typen";
+import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wochenpaket } from "../inhalte";
 import { Kalenderdatum, alsIso, ausIso, heute } from "../logik/datum";
 import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
@@ -16,6 +17,7 @@ import {
   Fortschritt,
   LEER,
   gesehen,
+  paketFertig,
   deserialisiereFortschritt,
   lektionAbschliessen as abschliessen,
   meilensteine as meilensteinePruefen,
@@ -158,6 +160,9 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     return () => clearTimeout(t);
   }, [tag]);
 
+  // T-57: nur neu einplanen, wenn ein Wochenpaket fertig wird, nicht bei jedem Schritt einer Lektion.
+  const fertig = useMemo(() => (profil ? fertigeWochen(fortschritt, profil.land, profil.rolle).join(",") : ""), [fortschritt, profil]);
+
   // Bei jedem Start und jeder Änderung neu einplanen (Fenster von 28 Tagen, S-1 und S-3 inklusive).
   useEffect(() => {
     if (!geladen) return;
@@ -171,10 +176,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           heute: heute(jetztDatum),
           stunde: jetztDatum.getHours(),
           minute: jetztDatum.getMinutes(),
+          fertigeWochen: fertig ? fertig.split(",").map(Number) : [],
         })
       : [];
     (plan.length ? benachrichtigungen.einplanen(plan) : benachrichtigungen.allesAbsagen()).catch(() => {});
-  }, [tag, geladen, ladefehler, nochmalLaden, profil, erinnerung, aktiviert]);
+  }, [tag, geladen, ladefehler, nochmalLaden, profil, erinnerung, aktiviert, fertig]);
 
   const erinnerungSetzen = useCallback(async (e: Erinnerung) => {
     const ein = e.taeglich || e.neueWoche;
@@ -390,4 +396,14 @@ export function useProfil(): ProfilWert {
   const w = useContext(Kontext);
   if (!w) throw new Error("useProfil ausserhalb von ProfilAnbieter");
   return w;
+}
+
+/** Wochen, deren Paket ganz gemacht ist (T-57). Wochen ohne Lektionen zählen nicht. */
+function fertigeWochen(f: Fortschritt, land: Land, rolle: Zielgruppe): number[] {
+  const wochen: number[] = [];
+  for (let w = ERSTE_WOCHE; w <= LETZTE_WOCHE; w++) {
+    const paket = wochenpaket(inhalte, w, land, rolle);
+    if (paket.length && paketFertig(f, paket)) wochen.push(w);
+  }
+  return wochen;
 }

@@ -33,6 +33,8 @@ export type PlanEingabe = {
   heute: Kalenderdatum;
   stunde: number;
   minute: number;
+  /** Testrunde 10, T-57: Wochen, deren Paket fertig ist. Dort keine täglichen Texte, die eine Lektion versprechen. */
+  fertigeWochen?: number[];
 };
 
 /**
@@ -77,9 +79,13 @@ export function erinnerungsplan(e: PlanEingabe): Geplant[] {
   }
 
   if (s.taeglich) {
+    const fertig = new Set(e.fertigeWochen ?? []);
+    const nullterTag = tagesnummer(wochenbeginn(e.termin, 0));
     for (let n = start; n < ende; n++) {
       // Am Tag eines Wochenhinweises nur eine Nachricht.
       if (wochenTage.has(n)) continue;
+      // T-57: Ist das Wochenpaket fertig, bleibt es bis zur neuen Woche still.
+      if (fertig.has(Math.floor((n - nullterTag) / 7))) continue;
       if (n === start && !istSpaeter(s.stunde, s.minute, e.stunde, e.minute)) continue;
       plan.push({ art: "taeglich", datum: plusTage(e.heute, n - start), stunde: s.stunde, minute: s.minute, titel: ERINNERUNG_TITEL, text: TAGESTEXTE[n % TAGESTEXTE.length] });
     }

@@ -34,6 +34,14 @@ describe("Erinnerungen (F-09, A-5)", () => {
     expect(alsIso(abends[0].datum)).toBe(alsIso(plusTage(heute, 1)));
   });
 
+  test("T-57: Ist das Wochenpaket fertig, bis zur neuen Woche keine täglichen Texte", () => {
+    const woche = standAm(termin, heute).woche;
+    const plan = erinnerungsplan({ ...basis, einstellung: beides, fertigeWochen: [woche] });
+    expect(plan.filter((g) => g.art === "taeglich" && standAm(termin, g.datum).woche === woche)).toEqual([]);
+    expect(plan.some((g) => g.art === "taeglich" && standAm(termin, g.datum).woche === woche + 1)).toBe(true);
+    expect(plan.some((g) => g.art === "woche" && standAm(termin, g.datum).woche === woche + 1)).toBe(true);
+  });
+
   test("Wochenhinweis am ersten Tag der Woche, ersetzt an dem Tag die tägliche", () => {
     const plan = erinnerungsplan({ ...basis, einstellung: beides });
     const wochen = plan.filter((g) => g.art === "woche");
