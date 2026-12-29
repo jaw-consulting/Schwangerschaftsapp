@@ -9,7 +9,9 @@ import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { dauerText } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
-import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zwischentitel } from "../../ui/bausteine";
+import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zeilenkarte, Zwischentitel } from "../../ui/bausteine";
+import { frageDesTages, kurzfrage, suchen } from "../../logik/suche";
+import { tagesnummer } from "../../logik/datum";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { Schwangerschaftsweg } from "../../ui/Schwangerschaftsweg";
@@ -66,6 +68,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
   // Q-29: Nur auf den Lernpfad verweisen, wenn dort schon etwas offen ist.
   const frueheres = inhalte.lektionen().some((l) => l.ssw < woche && wochenpaket(inhalte, l.ssw, p.land, p.rolle).length > 0);
   const naechste = paket.find((l) => !istAbgeschlossen(fortschritt, l.id));
+  const tagesfrage = naechste ? null : frageDesTages(suchen(inhalte.darfIch(), "", profil!.land), tagesnummer(heuteDatum));
   // Sind alle Inhalte der Woche noch Entwurf, steht der Hinweis einmal für alle statt in jeder Karte.
   const alleEntwurf = [inhalt, entwicklungsstufe(inhalte, woche), wochenfakten(inhalte, woche)].every((x) => x.status === "entwurf");
   const feld = farben.felder[wochenbild(woche).feld];
@@ -143,6 +146,11 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
               )}
             </Karte>
 
+            {/* T-59: nach dem fertigen Paket eine kleine Frage für heute, ohne Punkte und Serie (Aussehen: Gestaltung). */}
+            {paket.length > 0 && !naechste && tagesfrage && (
+              <Zeilenkarte titel={tagesfrage.frage} unter="Frage des Tages" onPress={() => router.navigate({ pathname: "/suche", params: { q: kurzfrage(tagesfrage.frage), n: String(Date.now()) } })} />
+            )}
+
             {/* Ab 37+0 kann es jeden Tag so weit sein: gut sichtbar statt ganz unten. */}
             {stand.woche >= FRUEHGEBURT_VOR_WOCHE && !nachfrage && <Knopf titel={geburtTexte(p.mehrlinge).eintrag} art="neben" onPress={() => router.push("/geburt")} />}
 
@@ -173,7 +181,7 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
 
             <FragenKarte />
 
-            <TaschenKarte woche={stand.woche} />
+            <TaschenKarte />
 
             {p.mehrlinge && (
               <View onLayout={(e) => void (hinweisLage.current.hinweis = e.nativeEvent.layout.y)}>

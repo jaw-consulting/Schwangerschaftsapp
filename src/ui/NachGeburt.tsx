@@ -11,6 +11,7 @@ import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite } from "./bausteine";
 import { Sproessling } from "./Bild";
 import { BriefKarte } from "./BriefKarte";
 import { FragenKarte } from "./FragenKarte";
+import { TaschenKarte } from "./TaschenKarte";
 import { abstand } from "./stil";
 
 /**
@@ -46,6 +47,7 @@ export function NachGeburt() {
       <Knopf titel="Album ansehen" art="neben" onPress={() => router.push("/album")} />
       <BriefKarte />
       <FragenKarte />
+      <TaschenKarte />
       <Karte>
         <Absatz>Alle Lektionen bleiben für dich offen. Lies gern nach, wann immer du Zeit und Lust hast.</Absatz>
         <Knopf titel="Zum Lernpfad" art="neben" onPress={() => router.push("/pfad")} />

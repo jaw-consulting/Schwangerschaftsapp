@@ -11,6 +11,8 @@ import { Absatz, Auswahl, EntwurfHinweis, Fuss, Knopf, Seite, SymbolKnopf, Titel
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
+import { TaschenKarte } from "../../ui/TaschenKarte";
+import { TASCHEN_LEKTIONEN } from "../../logik/kliniktasche";
 import { abstand, radius, schrift } from "../../ui/stil";
 import { auftritt } from "../../ui/auftritt";
 import { Blaetterregen } from "../../ui/Blaetterregen";
@@ -141,6 +143,12 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
             )}
             <Titel>{karte != null ? "Wochenpaket geschafft!" : "Geschafft!"}</Titel>
             {karte == null && <Text style={s.endeText}>{l.lernziel}</Text>}
+            {/* T-63: nach der Lektion zum Packen gleich zur Liste. */}
+            {TASCHEN_LEKTIONEN.includes(l.id) && (
+              <View style={s.tasche}>
+                <TaschenKarte unter="Zur Liste zum Abhaken" />
+              </View>
+            )}
             {ereignisse && (
               <>
                 {karte != null && <Text style={s.endeText}>Die Wachstumskarte für SSW {karte} liegt jetzt in deinem Album.</Text>}
@@ -298,6 +306,7 @@ const useStile = stile(({ farben, text }) => ({
   antwortTitel: { flex: 1 },
   antwortText: { ...text.normal, fontSize: 16, lineHeight: 23 },
   ende: { flex: 1, alignItems: "center", justifyContent: "center", gap: abstand.l },
+  tasche: { alignSelf: "stretch" },
   jubel: { borderRadius: radius.voll, backgroundColor: farben.akzentFlaeche, alignItems: "center", justifyContent: "center" },
   neueKarte: { alignItems: "center", borderRadius: radius.l, borderCurve: "continuous", paddingVertical: abstand.xl, paddingHorizontal: abstand.xxl, boxShadow: "0 12px 32px " + farben.schatten },
   neueKarteName: { ...text.abschnitt, textAlign: "center" },

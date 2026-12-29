@@ -1,7 +1,7 @@
 import { allesLoeschen, Speicher } from "../daten/profil";
 import { kliniktasche } from "../inhalte";
 import { pruefeKliniktasche } from "../inhalte/quelle";
-import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL, tascheZeigen } from "../logik/kliniktasche";
+import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL, taschenUmfang } from "../logik/kliniktasche";
 
 describe("Kliniktasche", () => {
   test("Inhalt ist gültig und als Entwurf markiert", () => {
@@ -27,12 +27,21 @@ describe("Kliniktasche", () => {
     expect(serialisiereTasche(kliniktasche("DE").gruppen.flatMap((x) => x.punkte.map((p) => p.id))).length).toBeLessThan(2048);
   });
 
-  test("nur schwanger, ab SSW 30, vor der Geburt, nie nach einem Verlust", () => {
-    expect(tascheZeigen(29, "schwanger", false, false)).toBe(false);
-    expect(tascheZeigen(30, "schwanger", false, false)).toBe(true);
-    expect(tascheZeigen(35, "partner", false, false)).toBe(false);
-    expect(tascheZeigen(35, "schwanger", true, false)).toBe(false);
-    expect(tascheZeigen(35, "schwanger", false, true)).toBe(false);
+  test("ab SSW 30 alles, nach der Geburt 6 Wochen nur Papiere, nie nach einem Verlust", () => {
+    expect(taschenUmfang(29, null, false)).toBeNull();
+    expect(taschenUmfang(30, null, false)).toBe("alles");
+    expect(taschenUmfang(35, null, true)).toBeNull();
+    expect(taschenUmfang(41, 3, false)).toBe("papiere");
+    expect(taschenUmfang(41, 42, false)).toBeNull();
+    expect(taschenUmfang(41, 3, true)).toBeNull();
+  });
+
+  test("Partner:innen: eigene Überschriften; nach der Geburt nur Papiere", () => {
+    const titel = kliniktasche("CH", "partner").gruppen.map((g) => g.titel);
+    expect(titel).toContain("Für deine Partnerin");
+    expect(titel).toContain("Für dich");
+    expect(kliniktasche("CH", "schwanger").gruppen.map((g) => g.titel)).toContain("Für deine Begleitung");
+    expect(kliniktasche("DE", "schwanger", true).gruppen.map((g) => g.id)).toEqual(["papiere"]);
   });
 
   test("Alle Daten löschen nimmt die Haken mit", async () => {

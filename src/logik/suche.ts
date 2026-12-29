@@ -333,3 +333,13 @@ export function warnung(text: string): Warnung {
 export function istWarnzeichenSuche(text: string): boolean {
   return warnung(text) !== null;
 }
+
+/**
+ * Testrunde 10, T-59: nach dem fertigen Wochenpaket eine "Darf ich …?"-Frage, pro Tag fest, ohne Punkte und Serie.
+ * Erwartet das Ergebnis von suchen() ohne Suchwort. Keine Medikamente und nichts, das nach Warnzeichen klingt.
+ */
+export function frageDesTages(liste: DarfIch[], tagesnummer: number): DarfIch | null {
+  const auswahl = liste.filter((e) => e.kategorie !== "medikament" && !istWarnzeichenSuche(e.frage) && !istWarnzeichenSuche(e.stichworte.join(" ")));
+  if (!auswahl.length) return null;
+  return auswahl[((tagesnummer % auswahl.length) + auswahl.length) % auswahl.length];
+}

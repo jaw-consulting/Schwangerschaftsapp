@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useProfil } from "../../daten/ProfilKontext";
@@ -45,11 +45,21 @@ export default function Suche() {
   const s = useStile();
   const router = useRouter();
   const { profil } = useProfil();
-  const [text, setText] = useState("");
+  const { q, n } = useLocalSearchParams<{ q?: string; n?: string }>();
+  const [text, setText] = useState(typeof q === "string" ? q : "");
   const [fokus, setFokus] = useState(false);
   const [kategorie, setKategorie] = useState<Filter | null>(null);
   /** Von Hand auf- oder zugeklappt, sonst gilt SOFORT_OFFEN. */
   const [geklappt, setGeklappt] = useState<Record<string, boolean>>({});
+  // T-59: Die "Frage des Tages" öffnet die Suche mit dieser Frage, auch wenn der Tab schon offen war (n ändert sich je Tipp).
+  const [uebernommen, setUebernommen] = useState(n);
+  if (n !== uebernommen) {
+    setUebernommen(n);
+    if (typeof q === "string" && q) {
+      setText(q);
+      setGeklappt({});
+    }
+  }
   const suchbar = useSuchbareLektionen();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
@@ -67,7 +77,7 @@ export default function Suche() {
   const vielleicht = sucht && treffer.length === 0 && hilfe.length === 0 ? vorschlaege(inhalte.darfIch(), text, profil.land) : [];
   const warnart = sucht ? warnung(text) : null;
   // Wunsch Testkundschaft: dieselbe Suche findet auch Lektionen bis zu dieser Woche. Bei einer Krise steht nur der Hinweis da.
-  const lektionen = sucht && warnart !== "krise" ? lektionenSuchen(suchbar, text) : [];
+  const lektionen = sucht && warnart !== "krise" ? lektionenSuchen(suchbar.offen, text) : [];
   const eingeben = (t: string) => {
     setText(t);
     setGeklappt({});

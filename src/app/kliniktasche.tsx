@@ -1,33 +1,37 @@
 import { Alert, Pressable, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
-import { kliniktasche } from "../inhalte";
 import { Absatz, EntwurfHinweis, Seite, Zwischentitel } from "../ui/bausteine";
 import { Zeichen } from "../ui/Bild";
 import { abstand, radius } from "../ui/stil";
 import { stile, useThema } from "../ui/thema";
+import { useTasche } from "../ui/TaschenKarte";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 const fehlgeschlagen = () => Alert.alert("Das Speichern hat nicht geklappt", "Bitte versuch es noch einmal.");
 
 /**
  * Wunsch Testkundschaft (Sandra): Kliniktasche und Papiere abhaken. Gespeichert sind nur die Haken, nur auf diesem Gerät.
- * Die Punkte je Land sind ein Entwurf für Autorin und Hebamme. Nach einem Verlust nie zu sehen.
+ * Die Punkte je Land sind ein Entwurf für Autorin und Hebamme. Nach einem Verlust nie zu sehen, nach der Geburt eine Weile nur die Papiere.
  */
 export default function KliniktascheSeite() {
   const s = useStile();
   const { farben } = useThema();
   const { profil, tasche, tascheAbhaken } = useProfil();
+  const t = useTasche();
   if (!profil) return <ZumEinstieg />;
-  if (profil.beendetAm) return <ZumStart />;
-  const liste = kliniktasche(profil.land);
-  const alle = liste.gruppen.flatMap((g) => g.punkte);
-  const gepackt = alle.filter((p) => tasche.includes(p.id)).length;
+  if (!t) return <ZumStart />;
+  const { liste, gepackt, alle, nurPapiere } = t;
+  const einleitung = nurPapiere
+    ? "Diese Papiere braucht ihr für die Geburtsurkunde und die Anmeldung des Babys."
+    : profil.rolle === "partner"
+      ? "Packt die Tasche in Ruhe, etwa ab der 33. Woche. Hakt ab, was schon drin ist."
+      : "Pack die Tasche in Ruhe, etwa ab der 33. Woche. Hak ab, was schon drin ist.";
 
   return (
     <Seite>
-      <Absatz>Pack die Tasche in Ruhe, etwa ab der 34. Woche. Hak ab, was schon drin ist.</Absatz>
+      <Absatz>{einleitung}</Absatz>
       <Absatz leise>
-        {gepackt} von {alle.length} erledigt · bleibt nur auf diesem Gerät
+        {gepackt} von {alle} erledigt · bleibt nur auf diesem Gerät
       </Absatz>
       {liste.status === "entwurf" && <EntwurfHinweis />}
       {liste.gruppen.map((g) => (

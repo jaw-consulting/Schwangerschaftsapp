@@ -274,10 +274,18 @@ export function briefFrageText(b: BriefFrage, rolle: Zielgruppe, mehrlinge: bool
   return b[rolle][mehrlinge ? "mehrlinge" : "einling"];
 }
 
-/** Liste für Kliniktasche und Papiere, nur mit den Punkten für dieses Land. */
-export function kliniktasche(land: Land): Kliniktasche {
+/**
+ * Liste für Kliniktasche und Papiere, nur mit den Punkten für dieses Land. Für Partner:innen mit eigenen Überschriften (T-62).
+ * `nurPapiere`: nach der Geburt bleiben nur die Papiere (T-65).
+ */
+export function kliniktasche(land: Land, rolle: Zielgruppe = "schwanger", nurPapiere = false): Kliniktasche {
   const k = gebuendelt.kliniktasche as Kliniktasche;
-  return { ...k, gruppen: k.gruppen.map((g) => ({ ...g, punkte: g.punkte.filter((p) => p.land === "alle" || p.land === land) })) };
+  return {
+    ...k,
+    gruppen: k.gruppen
+      .filter((g) => !nurPapiere || g.id === "papiere")
+      .map((g) => ({ ...g, titel: rolle === "partner" && g.titelPartner ? g.titelPartner : g.titel, punkte: g.punkte.filter((p) => p.land === "alle" || p.land === land) })),
+  };
 }
 
 /** Prüft die Liste beim Start wie die übrigen Inhalte: eindeutige ids, bekannte Länder, keine leeren Texte. */
