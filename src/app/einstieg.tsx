@@ -23,7 +23,7 @@ const VORSCHLAG: Erinnerung = { taeglich: true, stunde: 19, minute: 0, neueWoche
 export default function Einstieg() {
   const { text } = useThema();
   const s = useStile();
-  const { profil, einrichten, erinnerungSetzen } = useProfil();
+  const { profil, einrichten, erinnerungSetzen, sicherungEinwilligen } = useProfil();
   const router = useRouter();
   const { height } = useWindowDimensions();
   // QA Q-77: "Ich habe eine Sicherung" führt zuerst durch die aktuelle Einwilligung.
@@ -173,7 +173,8 @@ export default function Einstieg() {
             onPress={() => {
               const am = new Date().toISOString();
               if (mitSicherung) {
-                router.push({ pathname: "/sicherung", params: { einwilligung: am } });
+                sicherungEinwilligen();
+                router.push("/sicherung");
                 return;
               }
               setEinwilligungAm(am);
