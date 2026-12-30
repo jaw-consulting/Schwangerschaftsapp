@@ -79,7 +79,7 @@ type ProfilWert = {
   /** Sicherung für den Handywechsel: alles sammeln (unverschlüsselt, nur im Speicher) bzw. einspielen und neu laden. */
   sicherungSammeln: () => Promise<SicherungsInhalt>;
   /** Gibt false zurück, wenn Erinnerungen an sind, das neue Handy aber keine Mitteilungen erlaubt (T-69). */
-  sicherungEinspielen: (inhalt: SicherungsInhalt) => Promise<boolean>;
+  sicherungEinspielen: (inhalt: SicherungsInhalt, einwilligungErneutAm?: string) => Promise<boolean>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -395,9 +395,9 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
 
   const sicherungHolen = useCallback(() => sicherungSammeln(geraeteSpeicher, fortschrittSpeicher, new Date()), []);
 
-  const sicherungZurueck = useCallback(async (inhalt: SicherungsInhalt) => {
+  const sicherungZurueck = useCallback(async (inhalt: SicherungsInhalt, einwilligungErneutAm?: string) => {
     await benachrichtigungen.allesAbsagen().catch(() => {});
-    await einspielen(geraeteSpeicher, fortschrittSpeicher, inhalt);
+    await einspielen(geraeteSpeicher, fortschrittSpeicher, inhalt, einwilligungErneutAm);
     // Neu laden wie beim Start; die Seiten bleiben stehen, bis die Daten da sind.
     setVersuch((v) => v + 1);
     // T-69: Auf dem neuen Handy fehlt die Erlaubnis für Mitteilungen noch.

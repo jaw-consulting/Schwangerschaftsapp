@@ -1,5 +1,5 @@
 import { getRandomBytes } from "expo-crypto";
-import { useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
@@ -21,6 +21,9 @@ export default function Sicherung() {
   const { farben } = useThema();
   const router = useRouter();
   const { profil, sicherungSammeln, sicherungEinspielen } = useProfil();
+  // QA Q-77: Ohne Profil kommt man nur über die Einwilligung im Einstieg hierher; sie wird mit eingespielt.
+  const { einwilligung } = useLocalSearchParams<{ einwilligung?: string }>();
+  const einwilligungOk = typeof einwilligung === "string" && !Number.isNaN(Date.parse(einwilligung)) ? einwilligung : undefined;
   const [pw1, setPw1] = useState("");
   const [pw2, setPw2] = useState("");
   const [pwEin, setPwEin] = useState("");
@@ -76,7 +79,7 @@ export default function Sicherung() {
   const zurueck = async (inhalt: SicherungsInhalt) => {
     setArbeitet("Daten werden eingespielt …");
     try {
-      const mitteilungenOk = await sicherungEinspielen(inhalt);
+      const mitteilungenOk = await sicherungEinspielen(inhalt, profil ? undefined : einwilligungOk);
       router.replace("/");
       if (!mitteilungenOk)
         Alert.alert("Erinnerungen", "Deine Erinnerungen sind eingestellt, aber Sprössling darf auf diesem Handy noch keine Mitteilungen senden. Du kannst das in den Einstellungen des Handys erlauben.");
@@ -112,6 +115,7 @@ export default function Sicherung() {
 
   const pwOk = pw1.length >= PASSWORT_MIN && pw1 === pw2;
 
+  if (!profil && !einwilligungOk && ein.schritt === "aus" && !arbeitet) return <Redirect href={{ pathname: "/einstieg", params: { sicherung: "1" } }} />;
   return (
     <Seite>
       <Absatz>Mit einer Sicherung nimmst du deine Daten auf ein neues Handy mit. Es gibt keinen Server: Die Datei liegt nur dort, wo du sie ablegst.</Absatz>

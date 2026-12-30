@@ -1,4 +1,4 @@
-import { Link, Redirect, useRouter } from "expo-router";
+import { Link, Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { ReactNode, useState } from "react";
 import { Linking, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
@@ -26,7 +26,10 @@ export default function Einstieg() {
   const { profil, einrichten, erinnerungSetzen } = useProfil();
   const router = useRouter();
   const { height } = useWindowDimensions();
-  const [schritt, setSchritt] = useState<Schritt>("willkommen");
+  // QA Q-77: "Ich habe eine Sicherung" führt zuerst durch die aktuelle Einwilligung.
+  const { sicherung } = useLocalSearchParams<{ sicherung?: string }>();
+  const [mitSicherung, setMitSicherung] = useState(sicherung === "1");
+  const [schritt, setSchritt] = useState<Schritt>(sicherung === "1" ? "einwilligung" : "willkommen");
   const [einwilligungAm, setEinwilligungAm] = useState<string | null>(null);
   const [nachgefragt, setNachgefragt] = useState(false);
   // Vorschlag aus der Zeitzone, sichtbar und änderbar.
@@ -45,7 +48,10 @@ export default function Einstieg() {
   const nr = REIHENFOLGE.indexOf(schritt);
   if (profil) return <Redirect href="/" />;
   const weiter = () => setSchritt(REIHENFOLGE[nr + 1]);
-  const zurueck = () => setSchritt(REIHENFOLGE[nr - 1]);
+  const zurueck = () => {
+    setMitSicherung(false);
+    setSchritt(REIHENFOLGE[nr - 1]);
+  };
 
   const fertig = async (wahl: Erinnerung) => {
     if (!land || !rolle || !einwilligungAm || !termin) return;
@@ -105,9 +111,16 @@ export default function Einstieg() {
             </>
           )}
           {schritt === "willkommen" && (
-            <Link href="/sicherung" style={s.sicherung}>
+            <Text
+              accessibilityRole="link"
+              style={s.sicherung}
+              onPress={() => {
+                setMitSicherung(true);
+                setSchritt("einwilligung");
+              }}
+            >
               Ich habe eine Sicherung
-            </Link>
+            </Text>
           )}
           <Link href="/notfall" style={s.notfall}>
             Warnzeichen & Notfall
@@ -158,7 +171,12 @@ export default function Einstieg() {
           <Knopf
             titel="Ich willige ein"
             onPress={() => {
-              setEinwilligungAm(new Date().toISOString());
+              const am = new Date().toISOString();
+              if (mitSicherung) {
+                router.push({ pathname: "/sicherung", params: { einwilligung: am } });
+                return;
+              }
+              setEinwilligungAm(am);
               weiter();
             }}
           />

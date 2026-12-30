@@ -3,7 +3,7 @@ import { frageSchluessel, MAX_FRAGEN } from "../logik/arztfragen";
 import { WUENSCHE_SCHLUESSEL } from "../logik/geburtswuensche";
 import { TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { SicherungsInhalt } from "../logik/sicherung";
-import { allesLoeschen, ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, PROFIL_SCHLUESSEL, Speicher } from "./profil";
+import { allesLoeschen, deserialisiere, ERINNERUNG_SCHLUESSEL, FORTSCHRITT_SCHLUESSEL, PROFIL_SCHLUESSEL, serialisiere, Speicher } from "./profil";
 
 const WOCHEN = Array.from({ length: 46 }, (_, i) => i);
 const ARCHIVE = Array.from({ length: 20 }, (_, i) => i + 1);
@@ -40,12 +40,20 @@ export async function sicherungSammeln(profil: Speicher, fortschritt: Speicher, 
  * Erst nach dem Prüfen wird gelöscht. Scheitert das Schreiben, kommen die alten Daten zurück (Testkunden T-67).
  * Die App lädt danach neu (Erinnerungen plant sie dabei selbst wieder ein).
  */
-export async function sicherungEinspielen(profil: Speicher, fortschritt: Speicher, inhalt: SicherungsInhalt): Promise<void> {
+export async function sicherungEinspielen(
+  profil: Speicher,
+  fortschritt: Speicher,
+  inhalt: SicherungsInhalt,
+  /** QA Q-77: auf diesem Gerät eben bestätigte Einwilligung (aktueller Text). */
+  einwilligungErneutAm?: string,
+): Promise<void> {
   const eintraege = erlaubteEintraege(inhalt);
   if (!eintraege.some(([k]) => k === PROFIL_SCHLUESSEL)) throw new Error("Sicherung ohne Profil");
   const vorher = await sicherungSammeln(profil, fortschritt, new Date());
   try {
     await allesSchreiben(profil, fortschritt, eintraege);
+    const p = einwilligungErneutAm ? deserialisiere(await profil.lesen(PROFIL_SCHLUESSEL)) : null;
+    if (p) await profil.schreiben(PROFIL_SCHLUESSEL, serialisiere({ ...p, einwilligungErneutAm }));
   } catch (fehler) {
     await allesSchreiben(profil, fortschritt, Object.entries(vorher.eintraege)).catch(() => {});
     throw fehler;

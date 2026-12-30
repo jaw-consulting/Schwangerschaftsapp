@@ -12,7 +12,8 @@ export const PASSWORT_MIN = 8;
 /** Stark genug gegen Raten, auf einem Handy in wenigen Sekunden. In der Datei vermerkt, damit es später änderbar ist. */
 export const KDF_STANDARD = { N: 2 ** 15, r: 8, p: 1 };
 /** Grenzen beim Einlesen, damit eine fremde Datei das Handy nicht lahmlegt. */
-const KDF_GRENZE = { N: 2 ** 18, r: 16, p: 4 };
+// QA Q-76: höchstens 64 MB Speicher (128 · N · r), damit eine fremde Datei das Handy nicht überlastet.
+const KDF_GRENZE = { N: 2 ** 16, r: 8, p: 1 };
 const DATEI_MAX = 2_000_000;
 
 export type Zufall = (n: number) => Uint8Array;

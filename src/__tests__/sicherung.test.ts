@@ -29,6 +29,8 @@ describe("Sicherung für den Handywechsel", () => {
     await expect(entschluesseln(JSON.stringify(d), "richtig-123")).rejects.toEqual(new SicherungsFehler("passwort"));
     await expect(entschluesseln("hallo", "x")).rejects.toEqual(new SicherungsFehler("format"));
     await expect(entschluesseln(JSON.stringify({ ...JSON.parse(datei), kdf: { ...JSON.parse(datei).kdf, N: 2 ** 30 } }), "x")).rejects.toEqual(new SicherungsFehler("format"));
+    // QA Q-76: nicht mehr als 64 MB
+    await expect(entschluesseln(JSON.stringify({ ...JSON.parse(datei), kdf: { ...JSON.parse(datei).kdf, r: 16 } }), "x")).rejects.toEqual(new SicherungsFehler("format"));
   });
 
   test("zu kurzes Passwort wird abgelehnt; Standard ist stark", async () => {
@@ -95,5 +97,14 @@ describe("Sicherung für den Handywechsel", () => {
     expect(await alt.lesen(PROFIL_SCHLUESSEL)).toBe("altes Profil");
     expect(await alt.lesen("app.frage.0")).toBe("alte Frage");
     expect(await alt.lesen("app.brief.20")).toBeNull();
+  });
+
+  test("Q-77: die neue Einwilligung kommt ins eingespielte Profil", async () => {
+    const neu = speicher();
+    const p = '{"version":1,"land":"CH","rolle":"schwanger","termin":"2027-03-01","einwilligungAm":"2026-06-01T08:00:00.000Z"}';
+    await sicherungEinspielen(neu, geteilterSpeicher(neu), { erstelltAm: "x", eintraege: { [PROFIL_SCHLUESSEL]: p } }, "2026-12-30T01:00:00.000Z");
+    const gelesen = JSON.parse((await neu.lesen(PROFIL_SCHLUESSEL))!);
+    expect(gelesen.einwilligungAm).toBe("2026-06-01T08:00:00.000Z");
+    expect(gelesen.einwilligungErneutAm).toBe("2026-12-30T01:00:00.000Z");
   });
 });
