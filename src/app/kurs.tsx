@@ -4,13 +4,16 @@ import { useProfil } from "../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wochenpaket } from "../inhalte";
 import { kursuebersicht, minutenProWoche, nachThema, UebersichtWoche } from "../logik/kursuebersicht";
 import { standAm } from "../logik/schwangerschaft";
-import { Absatz, Seite, Zwischentitel } from "../ui/bausteine";
-import { Zeichen } from "../ui/Bild";
+import { Absatz, EntwurfHinweis, Seite, Zwischentitel } from "../ui/bausteine";
+import { Fruchtbild, Zeichen } from "../ui/Bild";
+import { wochenbild } from "../ui/bilder/fruechte";
 import { abstand, radius } from "../ui/stil";
 import { stile, useThema } from "../ui/thema";
 import { ZumEinstieg, ZumStart } from "../ui/umleitung";
 
 const TRIMESTER = { 1: "Erstes Trimester", 2: "Zweites Trimester", 3: "Drittes Trimester" } as const;
+/** Vier Früchte als Vorgeschmack, von klein bis gross. */
+const VORGESCHMACK = [8, 15, 24, 36];
 
 /**
  * Wunsch Testkundschaft (Lea), Go Jamal 30.12.: "Das steckt in Kugelzeit". Vor dem Kauf alle Themen sehen.
@@ -22,7 +25,7 @@ export default function KursSeite() {
   const { farben, text } = useThema();
   const { profil, heuteDatum } = useProfil();
   const aktuell = profil ? standAm(profil.termin, heuteDatum).woche : 0;
-  // Das Trimester von heute ist offen, die anderen zugeklappt, sonst wird die Seite sehr lang.
+  // Alle zugeklappt: Zuerst zählt der Überblick, ein offenes Trimester ist mehrere Bildschirme lang.
   const [offen, setOffen] = useState<number | null>(null);
   // T-78: ein Thema antippen zeigt nur dessen Lektionen.
   const [thema, setThema] = useState<string | null>(null);
@@ -35,15 +38,22 @@ export default function KursSeite() {
   }));
   const u = kursuebersicht(pakete);
   const nachGeburt = profil.geburt !== null;
-  const offenesTrimester = offen ?? (nachGeburt ? null : (u.trimester.find((t) => aktuell <= t.bis)?.nr ?? null));
   const partner = profil.rolle === "partner";
 
   return (
     <Seite>
+      <View style={s.fruechte} accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        {VORGESCHMACK.map((w) => (
+          <View key={w} style={[s.frucht, { backgroundColor: farben.felder[wochenbild(w).feld] }]}>
+            <Fruchtbild woche={w} groesse={48} />
+          </View>
+        ))}
+      </View>
       <Absatz>
         {u.anzahl} kurze Lektionen von SSW {u.von} bis {u.bis}. Jede Woche öffnet sich ein kleines Paket von etwa {minutenProWoche(u)} Minuten
         {partner ? ", geschrieben für Partner:innen." : "."}
       </Absatz>
+      <EntwurfHinweis text="Entwurf: Lektionen noch nicht fachlich geprüft" />
 
       <View style={s.themen}>
         {u.themen.map((t) => {
@@ -79,7 +89,9 @@ export default function KursSeite() {
           .filter((x): x is string => x !== null)
           .map((x) => (
             <View key={x} style={s.punkt}>
-              <Zeichen name="haken" farbe={farben.akzent} groesse={18} />
+              <View style={s.haken}>
+                <Zeichen name="haken" farbe={farben.akzent} groesse={18} />
+              </View>
               <Text style={s.punktText}>{x}</Text>
             </View>
           ))}
@@ -101,15 +113,18 @@ export default function KursSeite() {
 
       {thema === null && <Zwischentitel>Alle Wochen</Zwischentitel>}
       {thema === null && u.trimester.map((t) => {
-        const auf = offenesTrimester === t.nr;
+        const auf = offen === t.nr;
         return (
           <View key={t.nr} style={s.trimester}>
             <Pressable
               accessibilityRole="button"
               accessibilityState={{ expanded: auf }}
-              onPress={() => setOffen(auf ? 0 : t.nr)}
+              onPress={() => setOffen(auf ? null : t.nr)}
               style={({ pressed }) => [s.kopf, pressed && s.gedrueckt]}
             >
+              <View style={[s.kopfbild, { backgroundColor: farben.felder[wochenbild(t.bis).feld] }]}>
+                <Fruchtbild woche={t.bis} groesse={32} />
+              </View>
               <View style={s.voll}>
                 <Text style={text.betont}>{TRIMESTER[t.nr]}</Text>
                 <Text style={text.klein}>
@@ -124,7 +139,7 @@ export default function KursSeite() {
           </View>
         );
       })}
-      <Absatz leise>Die Lektionen sind ein Entwurf und werden noch fachlich geprüft. Einzelne Titel können sich ändern.</Absatz>
+      <Absatz leise>Einzelne Titel können sich ändern.</Absatz>
     </Seite>
   );
 }
@@ -150,6 +165,8 @@ function WochenEintrag({ w, aktuell }: { w: UebersichtWoche; aktuell: boolean })
 }
 
 const useStile = stile(({ farben, text }) => ({
+  fruechte: { flexDirection: "row", justifyContent: "center", gap: abstand.s },
+  frucht: { width: 64, height: 64, borderRadius: radius.voll, alignItems: "center", justifyContent: "center" },
   themen: { flexDirection: "row", flexWrap: "wrap", gap: abstand.s },
   chip: { minHeight: 44, justifyContent: "center", backgroundColor: farben.akzentFlaeche, borderRadius: radius.voll, paddingHorizontal: abstand.m },
   chipAn: { backgroundColor: farben.akzent },
@@ -161,9 +178,11 @@ const useStile = stile(({ farben, text }) => ({
   thema: { ...text.klein, color: farben.textLeise },
   karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.l, gap: abstand.s },
   punkt: { flexDirection: "row", alignItems: "flex-start", gap: abstand.s },
+  haken: { marginTop: 4 },
   punktText: { ...text.normal, flex: 1 },
   trimester: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", overflow: "hidden" },
   kopf: { flexDirection: "row", alignItems: "center", gap: abstand.m, minHeight: 60, paddingHorizontal: abstand.l, paddingVertical: abstand.m },
+  kopfbild: { width: 44, height: 44, borderRadius: radius.voll, alignItems: "center", justifyContent: "center" },
   gedrueckt: { opacity: 0.65 },
   voll: { flex: 1 },
   pfeil: {},
