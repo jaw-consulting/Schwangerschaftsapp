@@ -112,6 +112,7 @@ export function Ruheseite() {
           />
         )}
         {exportieren && <Knopf titel="Daten exportieren" art="neben" onPress={exportieren} />}
+        <Knopf titel="Sicherung für den Handywechsel" art="neben" onPress={() => router.push("/sicherung")} />
         <Knopf
           titel="Alle Daten löschen"
           art="gefahr"

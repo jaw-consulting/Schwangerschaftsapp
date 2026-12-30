@@ -1,6 +1,6 @@
 import { alleFragenLoeschen, fragenLaden, frageSpeichern } from "../daten/arztfragen";
 import { allesLoeschen, Speicher } from "../daten/profil";
-import { Arztfrage, deserialisiereFrage, FRAGE_MAX, frageBereinigen, fragenExportZeilen, fragenSortiert, freierPlatz, MAX_FRAGEN, serialisiereFrage } from "../logik/arztfragen";
+import { antwortBereinigen, ANTWORT_MAX, Arztfrage, deserialisiereFrage, FRAGE_MAX, frageBereinigen, fragenExportZeilen, fragenSortiert, freierPlatz, MAX_FRAGEN, serialisiereFrage } from "../logik/arztfragen";
 
 const speicher = (): Speicher & { daten: Map<string, string> } => {
   const daten = new Map<string, string>();
@@ -45,5 +45,22 @@ describe("F-16 Fragen für den Arzttermin", () => {
     await frageSpeichern(sp, frage(4));
     await alleFragenLoeschen(sp);
     expect(sp.daten.size).toBe(0);
+  });
+});
+
+describe("Antwort zur Arztfrage", () => {
+  test("wird mitgespeichert, bleibt unter 2 KB, alte Einträge ohne Antwort gehen weiter", () => {
+    const f = { platz: 3, text: "Ä".repeat(200), erledigt: true, am: "2026-12-29T10:00:00.000Z", antwort: "ü".repeat(500) };
+    const roh = serialisiereFrage(f);
+    expect(new TextEncoder().encode(roh).length).toBeLessThan(2048);
+    expect(deserialisiereFrage(roh)!.antwort).toHaveLength(ANTWORT_MAX);
+    expect(deserialisiereFrage(JSON.stringify({ version: 1, platz: 1, text: "Eisen?", erledigt: false, am: "2026-12-29T10:00:00.000Z" }))!.antwort).toBeUndefined();
+  });
+  test("Zeilenumbrüche bleiben, Leerraum wird ruhig", () => {
+    expect(antwortBereinigen("  Wert gut  \n\n\n\nnochmal   in 4 Wochen ")).toBe("Wert gut\n\nnochmal in 4 Wochen");
+  });
+  test("steht im Export unter der Frage", () => {
+    const z = fragenExportZeilen([{ platz: 0, text: "Eisen?", erledigt: true, am: "2026-12-29T10:00:00.000Z", antwort: "Gut\nweiter so" }], () => "29.12.2026");
+    expect(z).toContain("  Antwort: Gut / weiter so");
   });
 });

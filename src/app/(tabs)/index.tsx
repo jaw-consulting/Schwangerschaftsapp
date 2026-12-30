@@ -9,7 +9,7 @@ import { ABZEICHEN, istAbgeschlossen } from "../../logik/fortschritt";
 import { dauerText } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAlsText, standAm } from "../../logik/schwangerschaft";
 import { endeEintrag, geburtTexte } from "../../logik/texte";
-import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zeilenkarte, Zwischentitel } from "../../ui/bausteine";
+import { Absatz, EntwurfHinweis, Karte, KeinErsatzHinweis, Knopf, Zeilenkarte, Zeilengruppe, Zwischentitel } from "../../ui/bausteine";
 import { frageDesTages, kurzfrage, suchen } from "../../logik/suche";
 import { tagesnummer } from "../../logik/datum";
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
@@ -19,6 +19,7 @@ import { DieseWoche } from "../../ui/DieseWoche";
 import { BriefKarte } from "../../ui/BriefKarte";
 import { FragenKarte } from "../../ui/FragenKarte";
 import { TaschenKarte } from "../../ui/TaschenKarte";
+import { WuenscheKarte } from "../../ui/WuenscheKarte";
 import { Ruheseite } from "../../ui/Ruheseite";
 import { abstand } from "../../ui/stil";
 import { ZumEinstieg } from "../../ui/umleitung";
@@ -179,9 +180,11 @@ function Wochenseite({ nachfrage }: { nachfrage: boolean }) {
 
             <BriefKarte ohneEntwurf={alleEntwurf} />
 
-            <FragenKarte />
-
-            <TaschenKarte />
+            <Zeilengruppe>
+              <FragenKarte />
+              <TaschenKarte />
+              <WuenscheKarte />
+            </Zeilengruppe>
 
             {p.mehrlinge && (
               <View onLayout={(e) => void (hinweisLage.current.hinweis = e.nativeEvent.layout.y)}>

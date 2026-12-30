@@ -199,3 +199,13 @@ Gebaut auf Freigabe des Koordinators nach Jamals "Mach so viel du kannst alleine
 3. Kliniktasche: Sichtbar ab SSW 30 für beide Rollen. Für Partner:innen heissen die Gruppen "Für deine Partnerin" und "Für dich", wie in Lektion P33-1. Nach der Geburt bleiben 42 Tage lang nur die Papiere, nach einem Verlust erscheint die Liste nie. Gespeichert werden nur die Haken.
 4. Frage des Tages (T-59): Sie erscheint nur nach dem fertigen Wochenpaket und wechselt täglich. Ausgenommen sind Medikamente und alles, was die Warnzeichen-Erkennung trifft. Es gibt keine Punkte und keine Serie.
 5. Tägliche Erinnerung (T-57): Nach dem fertigen Wochenpaket kommt bis zur neuen Woche keine tägliche Erinnerung mehr. Der Wochenhinweis bleibt.
+
+### F24 – Nacht 30.12., Teil 2 (Branch nacht-29-12-wuensche, Auswahl des Koordinators, Jamal hat sie noch nicht gesehen)
+1. Antwort zur Arztfrage: höchstens 300 Zeichen je Frage, nur auf dem Gerät. Sie steht im Export und wird beim Verlassen der Seite still gesichert.
+2. Meine Geburtswünsche (content/geburtswuensche.json): 7 kurze Fragen, **Entwurf für die Hebamme**. Daraus entsteht eine Seite als PDF. Die Zeile auf der Wochenseite erscheint ab SSW 28, nur für die Rolle schwanger und nur vor der Geburt, nach einem Verlust nie. Offen: Soll die Partnerin oder der Partner sie auch sehen?
+3. Sicherung für den Handywechsel:
+   - Es gibt keinen Server. Die Datei ist mit einem Passwort verschlüsselt: scrypt N=2^15 und AES-256-GCM, über @noble/ciphers und @noble/hashes, mit Zufall aus expo-crypto. Das Passwort braucht mindestens 8 Zeichen.
+   - Einspielen ersetzt alle Daten. Auf einem Gerät, auf dem schon Daten liegen, fragt die App vorher nach.
+   - Erreichbar ist die Sicherung in den Einstellungen, auf der Ruheseite und im Einstieg ("Ich habe eine Sicherung").
+   - Neue native Pakete sind expo-crypto und expo-document-picker. Sie brauchen einen neuen Build. Im Browser ist der Ablauf geprüft, auf einem echten Handy noch nicht.
+   - Offen für Jamal und Recht: Der Datenschutztext muss die Sicherung nennen. Ein Entwurf ist drin.

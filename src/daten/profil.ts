@@ -3,6 +3,7 @@ import { Geburt, nameBereinigen } from "../logik/geburt";
 import { LAENDER, Land } from "../inhalte/typen";
 import { alleFragenLoeschen } from "./arztfragen";
 import { TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
+import { WUENSCHE_SCHLUESSEL } from "../logik/geburtswuensche";
 import { alleBriefeLoeschen, ganzesArchivLoeschen } from "./briefe";
 
 export type Rolle = "schwanger" | "partner";
@@ -16,6 +17,11 @@ export type Profil = {
   rolle: Rolle;
   termin: Kalenderdatum;
   einwilligungAm: string;
+  /**
+   * QA Q-77: Nach dem Einspielen einer Sicherung hat die Person den aktuellen Text auf diesem Gerät neu bestätigt.
+   * einwilligungAm bleibt der alte Wert, weil daraus auch die Einstiegswoche (Brief, Album) folgt.
+   */
+  einwilligungErneutAm?: string;
   /** Gesetzt, wenn die Schwangerschaft beendet ist (S-1). Dann keine Baby-Inhalte mehr. */
   beendetAm: string | null;
   /** Wochenfakten auch zum Vater zeigen. Nur eine Anzeigewahl, keine Angabe zur Familie (S-7). Standard: aus. */
@@ -34,6 +40,7 @@ type Gespeichert = {
   rolle: string;
   termin: string;
   einwilligungAm: string;
+  einwilligungErneutAm?: string;
   beendetAm?: string | null;
   vaterFakten?: boolean;
   mehrlinge?: boolean;
@@ -58,6 +65,7 @@ export function serialisiere(p: Profil): string {
     rolle: p.rolle,
     termin: alsIso(p.termin),
     einwilligungAm: p.einwilligungAm,
+    ...(p.einwilligungErneutAm ? { einwilligungErneutAm: p.einwilligungErneutAm } : {}),
     beendetAm: p.beendetAm,
     vaterFakten: p.vaterFakten,
     mehrlinge: p.mehrlinge,
@@ -83,6 +91,7 @@ export function deserialisiere(text: string | null): Profil | null {
       rolle: g.rolle,
       termin,
       einwilligungAm: g.einwilligungAm,
+      ...(typeof g.einwilligungErneutAm === "string" ? { einwilligungErneutAm: g.einwilligungErneutAm } : {}),
       beendetAm,
       vaterFakten: g.vaterFakten === true,
       mehrlinge: g.mehrlinge === true,
@@ -129,5 +138,6 @@ export async function allesLoeschen(
   await alleFragenLoeschen(profilSpeicher);
   // Haken der Kliniktasche gehören zu dieser Schwangerschaft.
   await profilSpeicher.loeschen(TASCHE_SCHLUESSEL);
+  await profilSpeicher.loeschen(WUENSCHE_SCHLUESSEL);
   if (!archivBehalten) await ganzesArchivLoeschen(profilSpeicher);
 }

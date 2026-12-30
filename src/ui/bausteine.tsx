@@ -197,6 +197,11 @@ export function Karte({ children, style }: { children: ReactNode; style?: StyleP
   return <View style={[s.karte, style]}>{children}</View>;
 }
 
+/** Mehrere Zeilenkarten dicht beieinander, damit sie als eine Gruppe wirken. */
+export function Zeilengruppe({ children }: { children: ReactNode }) {
+  return <View style={{ gap: abstand.xs }}>{children}</View>;
+}
+
 /** Schmale Karte, die auf eine andere Seite führt: Titel, eine Zeile darunter, Pfeil. */
 export function Zeilenkarte({ titel, unter, onPress }: { titel: string; unter: string; onPress: () => void }) {
   const { farben, text } = useThema();

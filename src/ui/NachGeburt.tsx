@@ -7,7 +7,7 @@ import { useProfil } from "../daten/ProfilKontext";
 import { datumLang } from "../logik/datum";
 import { istFruehgeburt, WOCHENBETT_WARNZEICHEN } from "../logik/geburt";
 import { geburtTexte, verlustTexte } from "../logik/texte";
-import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite } from "./bausteine";
+import { Absatz, Karte, KeinErsatzHinweis, Knopf, Seite, Zeilengruppe } from "./bausteine";
 import { Sproessling } from "./Bild";
 import { BriefKarte } from "./BriefKarte";
 import { FragenKarte } from "./FragenKarte";
@@ -46,8 +46,10 @@ export function NachGeburt() {
       <Knopf titel="Warnzeichen nach der Geburt" art="gefahr" onPress={() => router.push(`/lektion/${WOCHENBETT_WARNZEICHEN[profil.rolle]}`)} />
       <Knopf titel="Album ansehen" art="neben" onPress={() => router.push("/album")} />
       <BriefKarte />
-      <FragenKarte />
-      <TaschenKarte />
+      <Zeilengruppe>
+        <FragenKarte />
+        <TaschenKarte />
+      </Zeilengruppe>
       <Karte>
         <Absatz>Alle Lektionen bleiben für dich offen. Lies gern nach, wann immer du Zeit und Lust hast.</Absatz>
         <Knopf titel="Zum Lernpfad" art="neben" onPress={() => router.push("/pfad")} />

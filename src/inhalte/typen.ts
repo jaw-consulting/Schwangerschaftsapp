@@ -141,3 +141,7 @@ export interface Inhaltsquelle {
 export type TaschenPunkt = { id: string; land: Land | "alle"; text: string; /** fällt nach der Geburt weg (T-66) */ nurVorGeburt?: boolean };
 export type TaschenGruppe = { id: string; titel: string; /** Überschrift für Partner:innen (T-62). */ titelPartner?: string; unter?: string; unterPartner?: string; unterNachGeburt?: string; punkte: TaschenPunkt[] };
 export type Kliniktasche = Pruefstatus & { quellen: Quelle[]; gruppen: TaschenGruppe[] };
+
+/** Wunsch Testkundschaft: Meine Geburtswünsche. Fragen sind Entwurf für die Hebamme. */
+export type WunschFrage = { id: string; frage: string; optionen: { id: string; text: string; /** werden beim Wählen abgewählt (T-73) */ schliesstAus?: string[] }[]; /** Platzhalter, wenn es ein Textfeld gibt. */ freitext?: string };
+export type Geburtswunschbogen = Pruefstatus & { einleitung: string; fussnote: string; fragen: WunschFrage[] };

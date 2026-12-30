@@ -7,8 +7,11 @@ import { Geburt, spaeterFragen } from "../logik/geburt";
 import { ERINNERUNG_AUS, Erinnerung, deserialisiereErinnerung, erinnerungsplan, serialisiereErinnerung } from "../logik/erinnerung";
 import { einstiegswoche } from "../logik/schwangerschaft";
 import { BriefEintrag, briefBereinigen } from "../logik/brief";
-import { Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
+import { antwortBereinigen, Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
 import { frageLoeschen as frageEntfernen, fragenLaden, frageSpeichern } from "./arztfragen";
+import { deserialisiereWuensche, Geburtswuensche, KEINE_WUENSCHE, serialisiereWuensche, WUENSCHE_SCHLUESSEL } from "../logik/geburtswuensche";
+import { sicherungEinspielen as einspielen, sicherungSammeln } from "./sicherung";
+import { SicherungsInhalt } from "../logik/sicherung";
 import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
@@ -65,8 +68,18 @@ type ProfilWert = {
   /** F-16: Fragen für den Arzttermin. */
   fragen: Arztfrage[];
   /** Kliniktasche: ids der abgehakten Punkte. */
+  /** Antwort aus dem Termin notieren oder (leer) entfernen. */
+  frageAntworten: (platz: number, antwort: string) => Promise<void>;
   tasche: string[];
   tascheAbhaken: (id: string, an: boolean) => Promise<void>;
+  /** Meine Geburtswünsche (nur auf dem Gerät). */
+  wuensche: Geburtswuensche;
+  /** Ändert vom neuesten Stand aus, damit schnelle Änderungen nacheinander nichts überschreiben. */
+  wuenscheAendern: (aendern: (w: Geburtswuensche) => Geburtswuensche) => Promise<void>;
+  /** Sicherung für den Handywechsel: alles sammeln (unverschlüsselt, nur im Speicher) bzw. einspielen und neu laden. */
+  sicherungSammeln: () => Promise<SicherungsInhalt>;
+  /** Gibt false zurück, wenn Erinnerungen an sind, das neue Handy aber keine Mitteilungen erlaubt (T-69). */
+  sicherungEinspielen: (inhalt: SicherungsInhalt, einwilligungErneutAm?: string) => Promise<boolean>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -101,6 +114,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   const [fruehere, setFruehere] = useState<BriefArchiv[]>([]);
   const [fragen, setFragen] = useState<Arztfrage[]>([]);
   const [tasche, setTasche] = useState<string[]>([]);
+  const [wuensche, setWuensche] = useState<Geburtswuensche>(KEINE_WUENSCHE);
+  const wuenscheJetzt = useRef<Geburtswuensche>(KEINE_WUENSCHE);
   // Aktueller Stand für Schreibvorgänge kurz nacheinander (ohne veraltete Closures).
   const aktuell = useRef<Fortschritt>(LEER);
 
@@ -115,9 +130,12 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
           archivLaden(geraeteSpeicher).catch(() => [] as BriefArchiv[]),
           fragenLaden(geraeteSpeicher).catch(() => [] as Arztfrage[]),
           geraeteSpeicher.lesen(TASCHE_SCHLUESSEL).then(deserialisiereTasche).catch(() => [] as string[]),
+          geraeteSpeicher.lesen(WUENSCHE_SCHLUESSEL).then(deserialisiereWuensche).catch(() => KEINE_WUENSCHE),
         ]),
       )
-      .then(([p, f, e, b, a, q, t]) => {
+      .then(([p, f, e, b, a, q, t, gw]) => {
+        wuenscheJetzt.current = gw;
+        setWuensche(gw);
         setFragen(q);
         setTasche(t);
         setFruehere(a);
@@ -291,6 +309,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setBriefe([]);
     setFragen([]);
     setTasche([]);
+    wuenscheJetzt.current = KEINE_WUENSCHE;
+    setWuensche(KEINE_WUENSCHE);
     if (!archivBehalten) setFruehere([]);
     aktuell.current = LEER;
     setFortschritt(LEER);
@@ -307,6 +327,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setBriefe([]);
     setFragen([]);
     setTasche([]);
+    wuenscheJetzt.current = KEINE_WUENSCHE;
+    setWuensche(KEINE_WUENSCHE);
     aktuell.current = LEER;
     setFortschritt(LEER);
     setProfil(null);
@@ -337,6 +359,19 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     [fragen],
   );
 
+  const frageAntworten = useCallback(
+    async (platz: number, antwort: string) => {
+      const f = fragen.find((x) => x.platz === platz);
+      if (!f) return;
+      const sauber = antwortBereinigen(antwort);
+      const { antwort: _alt, ...ohne } = f;
+      const neu: Arztfrage = sauber ? { ...ohne, antwort: sauber } : ohne;
+      await frageSpeichern(geraeteSpeicher, neu);
+      setFragen((alt) => alt.map((x) => (x.platz === platz ? neu : x)));
+    },
+    [fragen],
+  );
+
   const frageLoeschen = useCallback(async (platz: number) => {
     await frageEntfernen(geraeteSpeicher, platz);
     setFragen((alt) => alt.filter((x) => x.platz !== platz));
@@ -350,6 +385,29 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     },
     [tasche],
   );
+
+  const wuenscheAendern = useCallback(async (aendern: (w: Geburtswuensche) => Geburtswuensche) => {
+    const neu = aendern(wuenscheJetzt.current);
+    wuenscheJetzt.current = neu;
+    setWuensche(neu);
+    await geraeteSpeicher.schreiben(WUENSCHE_SCHLUESSEL, serialisiereWuensche(neu));
+  }, []);
+
+  const sicherungHolen = useCallback(() => sicherungSammeln(geraeteSpeicher, fortschrittSpeicher, new Date()), []);
+
+  const sicherungZurueck = useCallback(async (inhalt: SicherungsInhalt, einwilligungErneutAm?: string) => {
+    await benachrichtigungen.allesAbsagen().catch(() => {});
+    await einspielen(geraeteSpeicher, fortschrittSpeicher, inhalt, einwilligungErneutAm);
+    // Neu laden wie beim Start; die Seiten bleiben stehen, bis die Daten da sind.
+    setVersuch((v) => v + 1);
+    // T-69: Auf dem neuen Handy fehlt die Erlaubnis für Mitteilungen noch.
+    const e = deserialisiereErinnerung(inhalt.eintraege[ERINNERUNG_SCHLUESSEL] ?? null);
+    if (!e.taeglich && !e.neueWoche) return true;
+    const erlaubt = await benachrichtigungen.erlaubnisAnfragen().catch(() => false);
+    // Gleich danach einplanen, nicht erst beim nächsten Start (Testkunden-Nachtest T-69).
+    if (erlaubt) setAktiviert((n) => n + 1);
+    return erlaubt;
+  }, []);
 
   const fruehereLoeschen = useCallback(async (nr: number) => {
     await archivLoeschen(geraeteSpeicher, nr);
@@ -386,8 +444,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, tasche, tascheAbhaken],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungSammeln: sicherungHolen, sicherungEinspielen: sicherungZurueck }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungHolen, sicherungZurueck],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

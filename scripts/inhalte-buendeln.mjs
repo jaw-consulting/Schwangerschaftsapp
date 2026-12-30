@@ -24,10 +24,11 @@ function ordner(name) {
 const laender = JSON.parse(readFileSync(join(inhalt, "laender.json"), "utf8")).laender;
 // Der Hinweis ist nur für Autorin und Hebamme.
 const { _hinweis: _k, ...kliniktasche } = JSON.parse(readFileSync(join(inhalt, "kliniktasche.json"), "utf8"));
+const { _hinweis: _g, ...geburtswuensche } = JSON.parse(readFileSync(join(inhalt, "geburtswuensche.json"), "utf8"));
 const daten = { wochen: ordner("wochen"), lektionen: ordner("lektionen"), darfIch: ordner("darf-ich"),
   // Die Prüfnotiz ist nur für Autorin und Hebamme, sie kommt nicht in die App.
   brief: ordner("brief"),
-  wasHilft: ordner("was-hilft").map(({ pruefnotiz: _intern, ...k }) => k), entwicklung: ordner("entwicklung"), fakten: ordner("fakten"), laender, kliniktasche };
+  wasHilft: ordner("was-hilft").map(({ pruefnotiz: _intern, ...k }) => k), entwicklung: ordner("entwicklung"), fakten: ordner("fakten"), laender, kliniktasche, geburtswuensche };
 
 const ziel = join(wurzel, "src", "inhalte", "generiert");
 mkdirSync(ziel, { recursive: true });
