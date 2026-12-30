@@ -834,3 +834,5 @@ Ergebnis: 404 Tests, tsc und Lint sind grün, im Repo liegt kein node_modules. I
 **Produktpunkt (an Koordinator):** In spec F-13 steht "verschlüsselte Sicherung erst Phase 2". Die Sicherung ist also ein Vorziehen und braucht Jamals Ja. Rechtlich ist sie ein neuer Datenweg, der im Datenschutztext stehen muss (Entwurf vorhanden).
 
 Ergebnis: **bestanden mit Q-76 und Q-77.** Vor einem Merge braucht es Jamals Ja zur Sicherung und einen Gerätetest mit den neuen nativen Paketen.
+
+**Nachtrag P47, Stand 4643a02:** Gegenüber 1551b8d gibt es zwei kleine Änderungen. T-69: Erinnerungen werden nach erteilter Erlaubnis sofort eingeplant. T-75: Der Satz auf der Briefseite steht nach einem Verlust nicht mehr doppelt und bleibt neutral. Geprüft: 404 Tests, tsc und Lint grün. Die Änderungen sind im Code nachvollzogen, es gibt keine neuen Befunde. Offen bleiben Q-76, Q-77 und das Ja von Jamal zur Sicherung.
