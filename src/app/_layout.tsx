@@ -53,6 +53,7 @@ function Navigation() {
       <Stack.Screen name="termin" options={{ title: "Geburtstermin ändern" }} />
       <Stack.Screen name="land-rolle" options={{ title: "Rolle und Land" }} />
       <Stack.Screen name="fragen" options={{ title: "Fragen für den Arzttermin" }} />
+      <Stack.Screen name="sicherung" options={{ title: "Sicherung" }} />
       <Stack.Screen name="geburtswuensche" options={{ title: "Meine Geburtswünsche" }} />
       <Stack.Screen name="kliniktasche" options={{ title: "Kliniktasche und Papiere" }} />
       <Stack.Screen name="lektionen-suche" options={{ title: "In Lektionen suchen" }} />

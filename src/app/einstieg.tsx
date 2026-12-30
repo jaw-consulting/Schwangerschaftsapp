@@ -104,6 +104,11 @@ export default function Einstieg() {
               )}
             </>
           )}
+          {schritt === "willkommen" && (
+            <Link href="/sicherung" style={s.notfall}>
+              Ich habe eine Sicherung
+            </Link>
+          )}
           <Link href="/notfall" style={s.notfall}>
             Warnzeichen & Notfall
           </Link>

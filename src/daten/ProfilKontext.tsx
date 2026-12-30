@@ -10,6 +10,8 @@ import { BriefEintrag, briefBereinigen } from "../logik/brief";
 import { antwortBereinigen, Arztfrage, frageBereinigen, freierPlatz } from "../logik/arztfragen";
 import { frageLoeschen as frageEntfernen, fragenLaden, frageSpeichern } from "./arztfragen";
 import { deserialisiereWuensche, Geburtswuensche, KEINE_WUENSCHE, serialisiereWuensche, WUENSCHE_SCHLUESSEL } from "../logik/geburtswuensche";
+import { sicherungEinspielen as einspielen, sicherungSammeln } from "./sicherung";
+import { SicherungsInhalt } from "../logik/sicherung";
 import { abhaken, deserialisiereTasche, serialisiereTasche, TASCHE_SCHLUESSEL } from "../logik/kliniktasche";
 import { BriefArchiv, archivLaden, archivLoeschen, briefeArchivieren, briefeLaden, briefLoeschen, briefSpeichern } from "./briefe";
 import {
@@ -74,6 +76,9 @@ type ProfilWert = {
   wuensche: Geburtswuensche;
   /** Ändert vom neuesten Stand aus, damit schnelle Änderungen nacheinander nichts überschreiben. */
   wuenscheAendern: (aendern: (w: Geburtswuensche) => Geburtswuensche) => Promise<void>;
+  /** Sicherung für den Handywechsel: alles sammeln (unverschlüsselt, nur im Speicher) bzw. einspielen und neu laden. */
+  sicherungSammeln: () => Promise<SicherungsInhalt>;
+  sicherungEinspielen: (inhalt: SicherungsInhalt) => Promise<void>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -387,6 +392,15 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await geraeteSpeicher.schreiben(WUENSCHE_SCHLUESSEL, serialisiereWuensche(neu));
   }, []);
 
+  const sicherungHolen = useCallback(() => sicherungSammeln(geraeteSpeicher, fortschrittSpeicher, new Date()), []);
+
+  const sicherungZurueck = useCallback(async (inhalt: SicherungsInhalt) => {
+    await benachrichtigungen.allesAbsagen().catch(() => {});
+    await einspielen(geraeteSpeicher, fortschrittSpeicher, inhalt);
+    // Neu laden wie beim Start; die Seiten bleiben stehen, bis die Daten da sind.
+    setVersuch((v) => v + 1);
+  }, []);
+
   const fruehereLoeschen = useCallback(async (nr: number) => {
     await archivLoeschen(geraeteSpeicher, nr);
     setFruehere((alt) => alt.filter((a) => a.nr !== nr));
@@ -422,8 +436,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungSammeln: sicherungHolen, sicherungEinspielen: sicherungZurueck }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungHolen, sicherungZurueck],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }

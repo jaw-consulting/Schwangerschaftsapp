@@ -92,6 +92,8 @@ export default function Einstellungen() {
         <View style={s.linie} />
         <Listenzeile titel="Meine Daten exportieren" onPress={exportieren ?? undefined} />
         <View style={s.linie} />
+        <Listenzeile titel="Sicherung für den Handywechsel" onPress={() => router.push("/sicherung")} />
+        <View style={s.linie} />
         {profil.geburt ? (
           <>
             <Listenzeile titel="Urkunde" onPress={() => router.push("/urkunde")} />
