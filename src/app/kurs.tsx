@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useRef, useState } from "react";
+import { Pressable, ScrollViewInstance, Text, useWindowDimensions, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wochenpaket } from "../inhalte";
 import { kursuebersicht, minutenProWoche, nachThema, UebersichtWoche } from "../logik/kursuebersicht";
@@ -29,6 +29,8 @@ export default function KursSeite() {
   const [offen, setOffen] = useState<number | null>(null);
   // T-78: ein Thema antippen zeigt nur dessen Lektionen.
   const [thema, setThema] = useState<string | null>(null);
+  const rolle = useRef<ScrollViewInstance>(null);
+  const { height } = useWindowDimensions();
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
@@ -41,7 +43,7 @@ export default function KursSeite() {
   const partner = profil.rolle === "partner";
 
   return (
-    <Seite>
+    <Seite rolle={rolle}>
       <View style={s.fruechte} accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         {VORGESCHMACK.map((w) => (
           <View key={w} style={[s.frucht, { backgroundColor: farben.felder[wochenbild(w).feld] }]}>
@@ -104,7 +106,10 @@ export default function KursSeite() {
 
       {thema !== null && (
         <>
-          <Zwischentitel>{thema}</Zwischentitel>
+          {/* T-79: auf kleinen Bildschirmen lag die Liste unter dem Rand. Nach dem Antippen so rollen, dass ihr Anfang sichtbar ist. */}
+          <View key={thema} onLayout={(e) => rolle.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - height * 0.45), animated: true })}>
+            <Zwischentitel>{thema}</Zwischentitel>
+          </View>
           <View style={s.trimester}>
             {nachThema(u, thema).map((w) => (
               <WochenEintrag key={w.woche} w={w} aktuell={!nachGeburt && w.woche === aktuell} ohneThema />
