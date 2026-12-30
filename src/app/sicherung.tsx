@@ -1,5 +1,5 @@
 import { getRandomBytes } from "expo-crypto";
-import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
@@ -20,10 +20,9 @@ export default function Sicherung() {
   const s = useStile();
   const { farben } = useThema();
   const router = useRouter();
-  const { profil, sicherungSammeln, sicherungEinspielen } = useProfil();
-  // QA Q-77: Ohne Profil kommt man nur über die Einwilligung im Einstieg hierher; sie wird mit eingespielt.
-  const { einwilligung } = useLocalSearchParams<{ einwilligung?: string }>();
-  const einwilligungOk = typeof einwilligung === "string" && !Number.isNaN(Date.parse(einwilligung)) ? einwilligung : undefined;
+  const { profil, sicherungSammeln, sicherungEinspielen, einwilligungFuerSicherung } = useProfil();
+  // QA Q-77/Q-78: Ohne Profil kommt man nur über die Einwilligung im Einstieg hierher; der Zeitpunkt liegt im Kontext.
+  const einwilligungOk = einwilligungFuerSicherung !== null;
   const [pw1, setPw1] = useState("");
   const [pw2, setPw2] = useState("");
   const [pwEin, setPwEin] = useState("");
@@ -79,7 +78,7 @@ export default function Sicherung() {
   const zurueck = async (inhalt: SicherungsInhalt) => {
     setArbeitet("Daten werden eingespielt …");
     try {
-      const mitteilungenOk = await sicherungEinspielen(inhalt, profil ? undefined : einwilligungOk);
+      const mitteilungenOk = await sicherungEinspielen(inhalt);
       router.replace("/");
       if (!mitteilungenOk)
         Alert.alert("Erinnerungen", "Deine Erinnerungen sind eingestellt, aber Sprössling darf auf diesem Handy noch keine Mitteilungen senden. Du kannst das in den Einstellungen des Handys erlauben.");

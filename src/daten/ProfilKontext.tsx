@@ -79,7 +79,10 @@ type ProfilWert = {
   /** Sicherung für den Handywechsel: alles sammeln (unverschlüsselt, nur im Speicher) bzw. einspielen und neu laden. */
   sicherungSammeln: () => Promise<SicherungsInhalt>;
   /** Gibt false zurück, wenn Erinnerungen an sind, das neue Handy aber keine Mitteilungen erlaubt (T-69). */
-  sicherungEinspielen: (inhalt: SicherungsInhalt, einwilligungErneutAm?: string) => Promise<boolean>;
+  sicherungEinspielen: (inhalt: SicherungsInhalt) => Promise<boolean>;
+  /** QA Q-77/Q-78: Einwilligung im Einstieg vor dem Einspielen, nur im Speicher der laufenden App (nicht über die Adresse). */
+  einwilligungFuerSicherung: string | null;
+  sicherungEinwilligen: () => void;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -395,7 +398,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
 
   const sicherungHolen = useCallback(() => sicherungSammeln(geraeteSpeicher, fortschrittSpeicher, new Date()), []);
 
-  const sicherungZurueck = useCallback(async (inhalt: SicherungsInhalt, einwilligungErneutAm?: string) => {
+  const [einwilligungFuerSicherung, setEinwilligungFuerSicherung] = useState<string | null>(null);
+  const sicherungEinwilligen = useCallback(() => setEinwilligungFuerSicherung(new Date().toISOString()), []);
+  const sicherungZurueck = useCallback(async (inhalt: SicherungsInhalt) => {
+    // Nur ohne Profil (Einstieg) die eben gegebene Einwilligung mitschreiben.
+    const einwilligungErneutAm = profil ? undefined : (einwilligungFuerSicherung ?? undefined);
     await benachrichtigungen.allesAbsagen().catch(() => {});
     await einspielen(geraeteSpeicher, fortschrittSpeicher, inhalt, einwilligungErneutAm);
     // Neu laden wie beim Start; die Seiten bleiben stehen, bis die Daten da sind.
@@ -407,7 +414,7 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     // Gleich danach einplanen, nicht erst beim nächsten Start (Testkunden-Nachtest T-69).
     if (erlaubt) setAktiviert((n) => n + 1);
     return erlaubt;
-  }, []);
+  }, [profil, einwilligungFuerSicherung]);
 
   const fruehereLoeschen = useCallback(async (nr: number) => {
     await archivLoeschen(geraeteSpeicher, nr);
@@ -444,8 +451,8 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
   }, [fortschrittSetzen]);
 
   const wert = useMemo(
-    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungSammeln: sicherungHolen, sicherungEinspielen: sicherungZurueck }),
-    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungHolen, sicherungZurueck],
+    () => ({ tag, heuteDatum: ausIso(tag) ?? heute(), geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungSammeln: sicherungHolen, sicherungEinspielen: sicherungZurueck, einwilligungFuerSicherung, sicherungEinwilligen }),
+    [tag, geladen, ladefehler, nochmalLaden, profil, fortschritt, erinnerung, erinnerungSetzen, einrichten, terminAendern, vaterFaktenAendern, mehrlingeAendern, landRolleAendern, babyIstDa, nochSchwanger, datenLoeschen, schwangerschaftBeenden, endeZuruecknehmen, lektionSchritt, lektionAbschliessen, meilensteine, meilensteineGesehen, briefe, briefSchreiben, neuBeginnenMitEintraegen, fruehere, fruehereLoeschen, fragen, frageHinzufuegen, frageAbhaken, frageLoeschen, frageAntworten, tasche, tascheAbhaken, wuensche, wuenscheAendern, sicherungHolen, sicherungZurueck, einwilligungFuerSicherung, sicherungEinwilligen],
   );
   return <Kontext.Provider value={wert}>{children}</Kontext.Provider>;
 }
