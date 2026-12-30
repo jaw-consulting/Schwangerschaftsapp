@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { ERSTE_WOCHE, inhalte, LETZTE_WOCHE, wochenpaket } from "../inhalte";
-import { kursuebersicht, minutenProWoche } from "../logik/kursuebersicht";
+import { kursuebersicht, minutenProWoche, nachThema, UebersichtWoche } from "../logik/kursuebersicht";
 import { standAm } from "../logik/schwangerschaft";
 import { Absatz, Seite, Zwischentitel } from "../ui/bausteine";
 import { Zeichen } from "../ui/Bild";
@@ -24,6 +24,8 @@ export default function KursSeite() {
   const aktuell = profil ? standAm(profil.termin, heuteDatum).woche : 0;
   // Das Trimester von heute ist offen, die anderen zugeklappt, sonst wird die Seite sehr lang.
   const [offen, setOffen] = useState<number | null>(null);
+  // T-78: ein Thema antippen zeigt nur dessen Lektionen.
+  const [thema, setThema] = useState<string | null>(null);
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
@@ -44,20 +46,31 @@ export default function KursSeite() {
       </Absatz>
 
       <View style={s.themen}>
-        {u.themen.map((t) => (
-          <View key={t.thema} style={s.chip}>
-            <Text style={s.chipText}>
-              {t.thema} · {t.anzahl}
-            </Text>
-          </View>
-        ))}
+        {u.themen.map((t) => {
+          const an = thema === t.thema;
+          return (
+            <Pressable
+              key={t.thema}
+              accessibilityRole="button"
+              accessibilityState={{ selected: an }}
+              accessibilityHint={an ? "Zeigt wieder alle Wochen" : "Zeigt nur die Lektionen zu diesem Thema"}
+              onPress={() => setThema(an ? null : t.thema)}
+              style={({ pressed }) => [s.chip, an && s.chipAn, pressed && s.gedrueckt]}
+            >
+              <Text style={[s.chipText, an && s.chipTextAn]}>
+                {t.thema} · {t.anzahl}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
 
       <Zwischentitel>Dazu in der App</Zwischentitel>
       <View style={s.karte}>
         {[
           "Wachstumskarten für dein Album, Woche für Woche",
-          partner ? null : "Brief ans Baby: eine kleine Frage pro Woche",
+          // T-76: Partner:innen schreiben ihren eigenen Brief.
+          "Brief ans Baby: eine kleine Frage pro Woche",
           "Fragen für den Arzttermin, mit deinen Antworten",
           "Kliniktasche und Papiere zum Abhaken",
           partner ? null : "Meine Geburtswünsche als PDF für die Geburt",
@@ -72,8 +85,22 @@ export default function KursSeite() {
           ))}
       </View>
 
-      <Zwischentitel>Alle Wochen</Zwischentitel>
-      {u.trimester.map((t) => {
+      {thema !== null && (
+        <>
+          <Zwischentitel>{thema}</Zwischentitel>
+          <View style={s.trimester}>
+            {nachThema(u, thema).map((w) => (
+              <WochenEintrag key={w.woche} w={w} aktuell={!nachGeburt && w.woche === aktuell} />
+            ))}
+          </View>
+          <Pressable accessibilityRole="button" onPress={() => setThema(null)} style={s.zurueck}>
+            <Text style={s.zurueckText}>Alle Wochen zeigen</Text>
+          </Pressable>
+        </>
+      )}
+
+      {thema === null && <Zwischentitel>Alle Wochen</Zwischentitel>}
+      {thema === null && u.trimester.map((t) => {
         const auf = offenesTrimester === t.nr;
         return (
           <View key={t.nr} style={s.trimester}>
@@ -93,21 +120,7 @@ export default function KursSeite() {
                 <Zeichen name="weiter" farbe={farben.textLeise} groesse={18} />
               </View>
             </Pressable>
-            {auf &&
-              t.wochen.map((w) => (
-                <View key={w.woche} style={s.woche}>
-                  <Text style={s.wocheTitel}>
-                    SSW {w.woche}
-                    {!nachGeburt && w.woche === aktuell ? " · diese Woche" : ""}
-                  </Text>
-                  {w.titel.map((x) => (
-                    <Text key={x} style={s.lektion}>
-                      {x}
-                    </Text>
-                  ))}
-                  {w.warnzeichen && <Text style={s.leise}>und worauf du in dieser Zeit achten solltest</Text>}
-                </View>
-              ))}
+            {auf && t.wochen.map((w) => <WochenEintrag key={w.woche} w={w} aktuell={!nachGeburt && w.woche === aktuell} />)}
           </View>
         );
       })}
@@ -116,10 +129,36 @@ export default function KursSeite() {
   );
 }
 
+/** Eine Woche: Titel mit Thema klein darunter (T-77), Warnzeichen nur als ruhiger Hinweis. */
+function WochenEintrag({ w, aktuell }: { w: UebersichtWoche; aktuell: boolean }) {
+  const s = useStile();
+  return (
+    <View style={s.woche}>
+      <Text style={s.wocheTitel}>
+        SSW {w.woche}
+        {aktuell ? " · diese Woche" : ""}
+      </Text>
+      {w.titel.map((x) => (
+        <View key={x.titel} style={s.eintrag}>
+          <Text style={s.lektion}>{x.titel}</Text>
+          <Text style={s.thema}>{x.thema}</Text>
+        </View>
+      ))}
+      {w.warnThemen.length > 0 && <Text style={s.leise}>und worauf du in dieser Zeit achten solltest</Text>}
+    </View>
+  );
+}
+
 const useStile = stile(({ farben, text }) => ({
   themen: { flexDirection: "row", flexWrap: "wrap", gap: abstand.s },
-  chip: { backgroundColor: farben.flaeche, borderRadius: radius.voll, paddingHorizontal: abstand.m, paddingVertical: abstand.xs },
+  chip: { minHeight: 44, justifyContent: "center", backgroundColor: farben.akzentFlaeche, borderRadius: radius.voll, paddingHorizontal: abstand.m },
+  chipAn: { backgroundColor: farben.akzent },
   chipText: text.klein,
+  chipTextAn: { ...text.kleinBetont, color: farben.akzentText },
+  zurueck: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
+  zurueckText: { ...text.kleinBetont, color: farben.akzent },
+  eintrag: { paddingVertical: 2 },
+  thema: { ...text.klein, color: farben.textLeise },
   karte: { backgroundColor: farben.flaeche, borderRadius: radius.l, borderCurve: "continuous", padding: abstand.l, gap: abstand.s },
   punkt: { flexDirection: "row", alignItems: "flex-start", gap: abstand.s },
   punktText: { ...text.normal, flex: 1 },

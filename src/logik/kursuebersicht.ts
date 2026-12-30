@@ -2,7 +2,8 @@ import type { Lektion } from "../inhalte/typen";
 import { dauerMinuten } from "./lektion";
 import { trimesterFuer } from "./schwangerschaft";
 
-export type UebersichtWoche = { woche: number; titel: string[]; warnzeichen: boolean; anzahl: number };
+/** T-77: Titel mit Thema, weil viele Titel allein wenig sagen. `warnThemen`: Themen der Warnzeichen-Lektionen dieser Woche (ohne Titel). */
+export type UebersichtWoche = { woche: number; titel: { titel: string; thema: string }[]; warnThemen: string[]; anzahl: number };
 export type UebersichtTrimester = { nr: 1 | 2 | 3; von: number; bis: number; wochen: UebersichtWoche[] };
 export type Kursuebersicht = {
   anzahl: number;
@@ -31,8 +32,8 @@ export function kursuebersicht(pakete: { woche: number; lektionen: Lektion[] }[]
     t.bis = p.woche;
     t.wochen.push({
       woche: p.woche,
-      titel: p.lektionen.filter((l) => !l.warnzeichen).map((l) => l.titel),
-      warnzeichen: p.lektionen.some((l) => l.warnzeichen),
+      titel: p.lektionen.filter((l) => !l.warnzeichen).map((l) => ({ titel: l.titel, thema: l.thema })),
+      warnThemen: [...new Set(p.lektionen.filter((l) => l.warnzeichen).map((l) => l.thema))],
       anzahl: p.lektionen.length,
     });
   }
@@ -44,6 +45,14 @@ export function kursuebersicht(pakete: { woche: number; lektionen: Lektion[] }[]
     themen: [...themen].map(([thema, anzahl]) => ({ thema, anzahl })).sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema)),
     trimester,
   };
+}
+
+/** T-78: nur die Wochen mit Lektionen zu diesem Thema, Warnzeichen weiter ohne Titel. */
+export function nachThema(u: Kursuebersicht, thema: string): UebersichtWoche[] {
+  return u.trimester
+    .flatMap((t) => t.wochen)
+    .map((w) => ({ ...w, titel: w.titel.filter((x) => x.thema === thema), warnThemen: w.warnThemen.filter((x) => x === thema) }))
+    .filter((w) => w.titel.length > 0 || w.warnThemen.length > 0);
 }
 
 /** Minuten pro Wochenpaket im Schnitt, gerundet, mindestens 1. Sagt mehr als die Summe über 39 Wochen. */
