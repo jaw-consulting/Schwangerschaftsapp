@@ -811,3 +811,26 @@ Grundlage: Spec S-5, D-1, D-5 und S-1, dazu F-05 und F-16. Lektionssuche und Kli
 - Hinweis für den Inhaltsdurchgang: Der Text von Lektion 20 ("Warnzeichen in der zweiten Hälfte") sagt noch "Fruchtwasserabgang". Das gehört zur schon notierten Angleichung an die einfachen Worte (P43).
 
 Ergebnis: **bestanden**, keine Befunde. Offen bei Jamal laut F23: Dürfen kommende Themen als gesperrte Zeile sichtbar sein? Autorin und Hebamme sollen die Papiere je Land gegenlesen.
+
+## Prüfung 47 (30.12.2026): nacht-29-12-wuensche (11cb63f, dann 1551b8d), vorläufig nach dev-fragen F24
+
+Ergebnis: 404 Tests, tsc und Lint sind grün, im Repo liegt kein node_modules. Im Browser (320 px) gab es keine Konsolenfehler.
+
+**Antwort zur Arztfrage:** Mit "+ Antwort notieren" öffnet sich das Feld "Was wurde gesagt?". Es nimmt höchstens 300 Zeichen. Nach "Antwort speichern" steht die Antwort mit der Frage unter app.frage.N, ein Eintrag hat 402 Zeichen. Die Liste zeigt die Antwort an.
+
+**Meine Geburtswünsche:** Die Zeile erscheint ab SSW 28, aber nicht in SSW 27 und nicht für Partner:innen. Gespeichert wird nur app.geburtswuensche, also Auswahl und Freitext. Sonderzeichen bleiben dabei Text. Die Fragen sind als Entwurf für die Hebamme markiert. Die Fussnote "Wenn es nötig ist, entscheiden wir gemeinsam neu" passt.
+
+**Sicherung für den Handywechsel**
+- Erstellen geht erst mit mindestens 8 Zeichen und gleicher Wiederholung. Die Datei heisst sproessling-sicherung-2026-12-30.sproessling und enthält keinen Klartext (keine Frage, kein Land, kein Termin).
+- Auf einem leeren Gerät geht es über "Ich habe eine Sicherung" im Einstieg. Ein falsches Passwort zeigt "Das Passwort passt nicht". Mit dem richtigen Passwort kommen Wochenseite (SSW 30), Frage und Land (DE) mit.
+- Eine fremde Datei mit ungültigem N meldet "keine gültige Sicherung".
+- Code: Es werden nur bekannte Schlüssel eingespielt. Ohne Profil gibt es kein Einspielen. Scheitert das Schreiben, werden die alten Daten zurückgeschrieben (T-67).
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-76 | Robustheit, Sicherheit | Eine Datei darf scrypt bis N=2^18 und r=16 verlangen, das sind 512 MB Speicher. Im Desktop-Browser dauerte das 3 s. Auf einem Handy mit Hermes (reines JS) droht ein Absturz durch eine kaputte oder fremde Datei. Vorschlag: Grenze auf den Standard oder höchstens 64 MB (N=2^16, r=8). Auf dem Gerät prüfen, wie lange N=2^15 dauert. | niedrig |
+| Q-77 | D-2 (ausdrückliche Einwilligung beim Einstieg) | "Ich habe eine Sicherung" spielt im Einstieg ein, ohne dass die Einwilligung auf diesem Gerät gezeigt wird. Das Profil bringt die alte Einwilligung mit. Seit damals kann der Text gewachsen sein (Brief, Fragen, Geburtswünsche, Sicherung). Vorschlag: vor dem Einspielen die aktuelle Einwilligung zeigen oder danach einmal bestätigen lassen. | mittel |
+
+**Produktpunkt (an Koordinator):** In spec F-13 steht "verschlüsselte Sicherung erst Phase 2". Die Sicherung ist also ein Vorziehen und braucht Jamals Ja. Rechtlich ist sie ein neuer Datenweg, der im Datenschutztext stehen muss (Entwurf vorhanden).
+
+Ergebnis: **bestanden mit Q-76 und Q-77.** Vor einem Merge braucht es Jamals Ja zur Sicherung und einen Gerätetest mit den neuen nativen Paketen.
