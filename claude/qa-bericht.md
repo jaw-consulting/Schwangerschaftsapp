@@ -767,3 +767,98 @@ Inhalt: Warnsuche T-47, Hinweis bei Gefühlen T-53 und T-55, Einwilligung mit Br
 Ergebnis: **bestanden mit Q-75** (mittel). Q-75 hält die Probe nicht auf, gehört aber in die nächste Runde.
 
 **Nachprüfung Q-75 (probe-main-23-12 e4a47cb, testfassung-23-12 42b9b65 mit gleichem Inhalt):** Ergebnis: 364 Tests, tsc und Lint grün, kein node_modules im Repo. Diese Suchen zeigen jetzt den Notfall-Hinweis: "blurry vision", "headache", "head ache", "baby moves less", "frucht wasser" und "starke kopfschmerzen". "kopfweh" und "kopfschmerzen" führen wie gewollt zur Karte Kopfschmerzen (mit Hinweis, wann man anrufen soll, P28). Kein Alarm bei "head", "vision", "babymoon" und "weinessig". **Q-75 behoben.** Jamals Fassung e4a47cb ist damit geprüft.
+
+## Prüfung 45 (23.12.2026): F-16 Fragen für den Arzttermin, Branch arztfragen (9e99194, dann dbb0216)
+
+Grundlage: spec F-16 (bestätigt 23.12.), D-1, D-5. 369 Tests, tsc und Lint grün, kein node_modules im Repo. Im Browser bei 320 px geprüft, keine Konsolenfehler.
+
+- Notieren: Leere Eingaben werden nicht übernommen. Mehr als 200 Zeichen lassen sich nicht eingeben. Sonderzeichen erscheinen als Text. Enter fügt hinzu. Jede Frage liegt unter einem eigenen Schlüssel (app.frage.0 …). Bei 30 Fragen ist Schluss mit "Die Liste ist voll".
+- Abhaken verschiebt die Frage unter "Schon gefragt", und das überlebt ein Neuladen. "Erledigte entfernen" löscht nur die erledigten. Eine offene Frage wird erst nach "Diese Frage löschen? Ja, löschen / Abbrechen" gelöscht. Der Lösch-Knopf heisst "Frage löschen: …" und ist 44 px gross.
+- Getippter Text ohne Tippen auf "Hinzufügen" wird beim Zurückgehen gesichert ("1 offene Frage").
+- Wochenseite: Die schmale Zeile zeigt nur die Anzahl, nie den Text ("Notier dir, was du fragen möchtest" bzw. "30 offene Fragen").
+- Datenschutz nennt die Fragen. Nach einem Verlust steht auf der Ruheseite ein leiser Link "Fragen für den Arzttermin" für die Nachkontrolle.
+- Im Code geprüft: Export (Offene zuerst, Erledigte markiert), "Alle Daten löschen", Neubeginn und Neuinstallation löschen die Fragen mit. Kaputte Einträge werden verworfen.
+- axe: nur "aria-required-attr" am Kästchen (aria-checked fehlt im Web, bekannt) und "region".
+- Spec D-1 um die Fragen ergänzt.
+
+Ergebnis: **bestanden**, keine Befunde. Offen bei Jamal laut F-16: Umsetzungsvorschlag Karte auf der Wochenseite und Link auf der Ruheseite.
+
+## Prüfung 46 (29./30.12.2026): Nacht-Branch nacht-29-12 (8a4c4db, dann 9c9b951), vorläufig nach dev-fragen F23
+
+Grundlage: Spec S-5, D-1, D-5 und S-1, dazu F-05 und F-16. Lektionssuche und Kliniktasche stehen noch nicht in der Spec und sind nach F23 geprüft. Tests: 386, auch in UTC+14 und UTC−8 grün. tsc und Lint grün, kein node_modules im Repo. Browser bei 320 px, CH, DE und AT, keine Konsolenfehler.
+
+**Lektionssuche** (Lupe im Lernpfad, "In Lektionen suchen")
+- Treffer kommen nur bis zur aktuellen Woche und nur aus der eigenen Rolle ("tasche" in SSW 34: schwanger 3 Lektionen, Partner:in nur "Die Tasche, auch deine").
+- Kommende Wochen erscheinen als "Kommt in SSW …", höchstens 3 Zeilen, ohne Warnzeichen-Lektion.
+- "wehen" und "blutung" zeigen den Notfall-Hinweis, "selbstmord" die Nummer 143, "ich habe angst" den Gefühls-Hinweis. Unter dem Hinweis stehen weiter passende Lektionen.
+- Ohne Treffer: "Dazu haben wir bisher keine Lektion …". Gespeichert wird nichts, es entsteht kein neuer Schlüssel.
+- "Darf ich …?" zeigt "In deinen Lektionen" mit bis zu 3 Treffern.
+
+**Auf meine Fragenliste (T-56)**
+- Der Knopf erscheint bei Kaffee, Ibuprofen, Übelkeit und Sodbrennen.
+- Er fehlt bei "blutung" (Notfall), bei "selbstmord" und bei "Ja"-Antworten (Beckenboden).
+- Nach dem Tippen steht "✓ Steht auf deiner Liste". Ein zweites Mal entsteht kein Doppel, in der Fragenliste steht "Darf ich Kaffee trinken?".
+
+**Kliniktasche und Papiere**
+- Die Zeile auf der Wochenseite gibt es ab SSW 30, nicht in SSW 29. Partner:innen sehen sie auch, mit "Packt / Hakt ab" und der Gruppe "Für deine Partnerin".
+- Die Papiere richten sich nach dem Land: CH Familienbüchlein, DE Mutterpass, AT e-card und Eltern-Kind-Pass.
+- Gespeichert werden nur die Haken unter app.kliniktasche, zum Beispiel {"gepackt":["de-mutterpass",…]}. Sie überstehen ein Neuladen.
+- 3 Tage nach der Geburt: Die Zeile heisst "Papiere nach der Geburt", die Seite zeigt nur die 5 Papiere, der Haken bleibt. 43 Tage nach der Geburt: Die Zeile fehlt, und /kliniktasche führt zur Startseite.
+- Nach einem Verlust: Auf der Ruheseite steht nichts davon, und /kliniktasche führt zur Ruheseite.
+
+**Weiteres**
+- Frage des Tages (T-59): Im Code ist sie nur nach dem fertigen Paket sichtbar, ohne Medikamente und ohne Warnzeichen-Treffer.
+- Hinweis für den Inhaltsdurchgang: Der Text von Lektion 20 ("Warnzeichen in der zweiten Hälfte") sagt noch "Fruchtwasserabgang". Das gehört zur schon notierten Angleichung an die einfachen Worte (P43).
+
+Ergebnis: **bestanden**, keine Befunde. Offen bei Jamal laut F23: Dürfen kommende Themen als gesperrte Zeile sichtbar sein? Autorin und Hebamme sollen die Papiere je Land gegenlesen.
+
+## Prüfung 47 (30.12.2026): nacht-29-12-wuensche (11cb63f, dann 1551b8d), vorläufig nach dev-fragen F24
+
+Ergebnis: 404 Tests, tsc und Lint sind grün, im Repo liegt kein node_modules. Im Browser (320 px) gab es keine Konsolenfehler.
+
+**Antwort zur Arztfrage:** Mit "+ Antwort notieren" öffnet sich das Feld "Was wurde gesagt?". Es nimmt höchstens 300 Zeichen. Nach "Antwort speichern" steht die Antwort mit der Frage unter app.frage.N, ein Eintrag hat 402 Zeichen. Die Liste zeigt die Antwort an.
+
+**Meine Geburtswünsche:** Die Zeile erscheint ab SSW 28, aber nicht in SSW 27 und nicht für Partner:innen. Gespeichert wird nur app.geburtswuensche, also Auswahl und Freitext. Sonderzeichen bleiben dabei Text. Die Fragen sind als Entwurf für die Hebamme markiert. Die Fussnote "Wenn es nötig ist, entscheiden wir gemeinsam neu" passt.
+
+**Sicherung für den Handywechsel**
+- Erstellen geht erst mit mindestens 8 Zeichen und gleicher Wiederholung. Die Datei heisst sproessling-sicherung-2026-12-30.sproessling und enthält keinen Klartext (keine Frage, kein Land, kein Termin).
+- Auf einem leeren Gerät geht es über "Ich habe eine Sicherung" im Einstieg. Ein falsches Passwort zeigt "Das Passwort passt nicht". Mit dem richtigen Passwort kommen Wochenseite (SSW 30), Frage und Land (DE) mit.
+- Eine fremde Datei mit ungültigem N meldet "keine gültige Sicherung".
+- Code: Es werden nur bekannte Schlüssel eingespielt. Ohne Profil gibt es kein Einspielen. Scheitert das Schreiben, werden die alten Daten zurückgeschrieben (T-67).
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-76 | Robustheit, Sicherheit | Eine Datei darf scrypt bis N=2^18 und r=16 verlangen, das sind 512 MB Speicher. Im Desktop-Browser dauerte das 3 s. Auf einem Handy mit Hermes (reines JS) droht ein Absturz durch eine kaputte oder fremde Datei. Vorschlag: Grenze auf den Standard oder höchstens 64 MB (N=2^16, r=8). Auf dem Gerät prüfen, wie lange N=2^15 dauert. | niedrig |
+| Q-77 | D-2 (ausdrückliche Einwilligung beim Einstieg) | "Ich habe eine Sicherung" spielt im Einstieg ein, ohne dass die Einwilligung auf diesem Gerät gezeigt wird. Das Profil bringt die alte Einwilligung mit. Seit damals kann der Text gewachsen sein (Brief, Fragen, Geburtswünsche, Sicherung). Vorschlag: vor dem Einspielen die aktuelle Einwilligung zeigen oder danach einmal bestätigen lassen. | mittel |
+
+**Produktpunkt (an Koordinator):** In spec F-13 steht "verschlüsselte Sicherung erst Phase 2". Die Sicherung ist also ein Vorziehen und braucht Jamals Ja. Rechtlich ist sie ein neuer Datenweg, der im Datenschutztext stehen muss (Entwurf vorhanden).
+
+Ergebnis: **bestanden mit Q-76 und Q-77.** Vor einem Merge braucht es Jamals Ja zur Sicherung und einen Gerätetest mit den neuen nativen Paketen.
+
+**Nachtrag P47, Stand 4643a02:** Gegenüber 1551b8d gibt es zwei kleine Änderungen. T-69: Erinnerungen werden nach erteilter Erlaubnis sofort eingeplant. T-75: Der Satz auf der Briefseite steht nach einem Verlust nicht mehr doppelt und bleibt neutral. Geprüft: 404 Tests, tsc und Lint grün. Die Änderungen sind im Code nachvollzogen, es gibt keine neuen Befunde. Offen bleiben Q-76, Q-77 und das Ja von Jamal zur Sicherung.
+
+**Nachprüfung Q-76/Q-77 (nacht-29-12-wuensche 03603ca):** Tests (405), tsc und Lint sind grün. **Q-76 behoben:** KDF_GRENZE liegt jetzt bei N 2^16, r 8, p 1. **Q-77 behoben:** "Ich habe eine Sicherung" zeigt zuerst die aktuelle Einwilligung. Sie nennt Brief, Fragen mit Antworten, Geburtswünsche und Kliniktasche. Erst nach "Ich willige ein" öffnet sich /sicherung. Wer /sicherung ohne Profil direkt aufruft, landet bei /einstieg?sicherung=1. Nach dem Einspielen stehen im Profil einwilligungAm (alt) und einwilligungErneutAm (jetzt).
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-78 | D-2 (Nachweis der Einwilligung) | Der Zeitpunkt der neuen Einwilligung wird als Parameter in der Adresse weitergegeben. Wer /sicherung?einwilligung=2020-01-01… direkt öffnet, auf dem Handy auch per Link sproessling://sicherung?einwilligung=…, überspringt die Einwilligung. Der falsche Zeitpunkt landet dann im Profil. Für einen Missbrauch braucht es die eigene Datei und das Passwort, darum ist das kein Datenleck, aber der Nachweis wird unzuverlässig. Vorschlag: Die Einwilligung im Speicher oder Kontext merken und nicht in der Adresse. Den Zeitpunkt beim Einspielen selbst setzen. | niedrig |
+
+**Nachprüfung Q-78 (nacht-29-12-wuensche 4174ada, Grundlage für testfassung-4):** 405 Tests, tsc und Lint grün. /sicherung?einwilligung=2020-… ohne Profil führt jetzt zu /einstieg?sicherung=1 mit der Einwilligung. Die Adresse enthält keinen Zeitpunkt mehr. Der normale Weg funktioniert weiter: Einwilligung, Sicherung, Einspielen, Wochenseite. Im Profil steht einwilligungErneutAm mit dem tatsächlichen Zeitpunkt. **Q-78 behoben.** Damit ist P47 ohne offene Befunde. Es bleiben Jamals Ja zur Sicherung (F-13 sagt Phase 2) und der Gerätetest.
+
+## Prüfung 48 (30.12.2026): Kursübersicht "Das steckt in Kugelzeit", Branch kursuebersicht (10c8b2a), vorläufig nach F25
+
+Geprüft: 409 Tests, tsc und Lint grün, kein node_modules im Repo. Browser bei 320 px ohne Konsolenfehler.
+- Der Lernpfad hat die Zeile "Das steckt in Kugelzeit". Schwanger (SSW 20) zeigt sie 195 Lektionen von SSW 4 bis 42, etwa 5 Minuten pro Woche, Themen mit Anzahl, "Dazu in der App" und alle Wochen nach Trimester. Die aktuelle Woche ist markiert.
+- Partner:in (SSW 8) sieht nur die eigenen 78 Lektionen ("geschrieben für Partner:innen").
+- Warnzeichen-Lektionen stehen nie mit Titel da, nur als "und worauf du in dieser Zeit achten solltest". Es gibt keinen Preis, keinen Kaufknopf und kein "gratis". Am Ende steht der Hinweis auf den Entwurf.
+- Nach der Geburt fehlt die Zeile. Nach einem Verlust führt /kurs zur Ruheseite.
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-79 | F-13 (Brief für beide Rollen) | Für Partner:innen fehlt "Brief ans Baby" unter "Dazu in der App". Sie haben aber eigene Wochenfragen (P35). Geburtswünsche fehlen dort zu Recht. | niedrig |
+
+Hinweis ohne Befund: Nach der Geburt öffnet sich /kurs über die Adresse weiterhin. Das ist harmlos, weil keine Zeile dorthin führt.
+
+Ergebnis: **bestanden mit Q-79** (niedrig). Offen bei Jamal laut F25.3: Soll die Seite im Einstieg mit Preis erscheinen?
+
+**Nachprüfung P48 (kursuebersicht a473208):** 410 Tests, tsc und Lint grün. **Q-79 behoben:** Partner:innen sehen jetzt "Brief ans Baby" unter "Dazu in der App". Den Themenfilter habe ich für beide Rollen geprüft, mit "Vorsorge & Termine" und "Körper & Baby". Er zeigt nur Titel dieses Themas, und Warnzeichen-Titel bleiben auch gefiltert verborgen. "Alle Wochen zeigen" hebt den Filter auf. Der Entwurf-Hinweis steht oben. Kleinigkeit ohne Befund: Wochen, die im Thema nur eine Warnzeichen-Lektion haben, erscheinen gefiltert als "SSW 24 · und worauf du in dieser Zeit achten solltest". Das ist verständlich, aber etwas leer. **Bestanden.**
