@@ -6,7 +6,7 @@ import { ERSTE_WOCHE, inhalte, Lektion, wocheninhalt, wochenpaket } from "../../
 import { Fortschritt, istAbgeschlossen } from "../../logik/fortschritt";
 import { paketDauerText, paketVorschau } from "../../logik/lektion";
 import { anzeigewoche, LETZTE_ANZEIGEWOCHE, standAm } from "../../logik/schwangerschaft";
-import { Absatz, Knopf, Seite, SymbolKnopf, Titel, Zwischentitel } from "../../ui/bausteine";
+import { Absatz, Knopf, Seite, SymbolKnopf, Titel, Zeilenkarte, Zwischentitel } from "../../ui/bausteine";
 import { Fruchtbild, Zeichen } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { abstand, radius, schrift } from "../../ui/stil";
@@ -76,6 +76,9 @@ export default function Pfad() {
           <Zeichen name="schloss" farbe={farben.textLeise} />
         </View>
       ))}
+
+      {/* Wunsch Testkundschaft (Lea): alle Themen des Kurses auf einen Blick. */}
+      {!nachGeburt && <Zeilenkarte titel="Das steckt in Kugelzeit" unter="Alle Themen bis zur Geburt ansehen" onPress={() => router.push("/kurs")} />}
 
       {frueher.length > 0 && (
         <>

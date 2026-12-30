@@ -56,6 +56,7 @@ function Navigation() {
       <Stack.Screen name="sicherung" options={{ title: "Sicherung" }} />
       <Stack.Screen name="geburtswuensche" options={{ title: "Meine Geburtswünsche" }} />
       <Stack.Screen name="kliniktasche" options={{ title: "Kliniktasche und Papiere" }} />
+      <Stack.Screen name="kurs" options={{ title: "Das steckt in Kugelzeit" }} />
       <Stack.Screen name="lektionen-suche" options={{ title: "In Lektionen suchen" }} />
       <Stack.Screen name="erinnerungen" options={{ title: "Erinnerungen" }} />
       <Stack.Screen name="entwicklung" options={{ title: "Wie dein Baby wächst" }} />
