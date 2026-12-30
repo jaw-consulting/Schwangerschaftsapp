@@ -844,3 +844,19 @@ Ergebnis: **bestanden mit Q-76 und Q-77.** Vor einem Merge braucht es Jamals Ja 
 | Q-78 | D-2 (Nachweis der Einwilligung) | Der Zeitpunkt der neuen Einwilligung wird als Parameter in der Adresse weitergegeben. Wer /sicherung?einwilligung=2020-01-01… direkt öffnet, auf dem Handy auch per Link sproessling://sicherung?einwilligung=…, überspringt die Einwilligung. Der falsche Zeitpunkt landet dann im Profil. Für einen Missbrauch braucht es die eigene Datei und das Passwort, darum ist das kein Datenleck, aber der Nachweis wird unzuverlässig. Vorschlag: Die Einwilligung im Speicher oder Kontext merken und nicht in der Adresse. Den Zeitpunkt beim Einspielen selbst setzen. | niedrig |
 
 **Nachprüfung Q-78 (nacht-29-12-wuensche 4174ada, Grundlage für testfassung-4):** 405 Tests, tsc und Lint grün. /sicherung?einwilligung=2020-… ohne Profil führt jetzt zu /einstieg?sicherung=1 mit der Einwilligung. Die Adresse enthält keinen Zeitpunkt mehr. Der normale Weg funktioniert weiter: Einwilligung, Sicherung, Einspielen, Wochenseite. Im Profil steht einwilligungErneutAm mit dem tatsächlichen Zeitpunkt. **Q-78 behoben.** Damit ist P47 ohne offene Befunde. Es bleiben Jamals Ja zur Sicherung (F-13 sagt Phase 2) und der Gerätetest.
+
+## Prüfung 48 (30.12.2026): Kursübersicht "Das steckt in Kugelzeit", Branch kursuebersicht (10c8b2a), vorläufig nach F25
+
+Geprüft: 409 Tests, tsc und Lint grün, kein node_modules im Repo. Browser bei 320 px ohne Konsolenfehler.
+- Der Lernpfad hat die Zeile "Das steckt in Kugelzeit". Schwanger (SSW 20) zeigt sie 195 Lektionen von SSW 4 bis 42, etwa 5 Minuten pro Woche, Themen mit Anzahl, "Dazu in der App" und alle Wochen nach Trimester. Die aktuelle Woche ist markiert.
+- Partner:in (SSW 8) sieht nur die eigenen 78 Lektionen ("geschrieben für Partner:innen").
+- Warnzeichen-Lektionen stehen nie mit Titel da, nur als "und worauf du in dieser Zeit achten solltest". Es gibt keinen Preis, keinen Kaufknopf und kein "gratis". Am Ende steht der Hinweis auf den Entwurf.
+- Nach der Geburt fehlt die Zeile. Nach einem Verlust führt /kurs zur Ruheseite.
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-79 | F-13 (Brief für beide Rollen) | Für Partner:innen fehlt "Brief ans Baby" unter "Dazu in der App". Sie haben aber eigene Wochenfragen (P35). Geburtswünsche fehlen dort zu Recht. | niedrig |
+
+Hinweis ohne Befund: Nach der Geburt öffnet sich /kurs über die Adresse weiterhin. Das ist harmlos, weil keine Zeile dorthin führt.
+
+Ergebnis: **bestanden mit Q-79** (niedrig). Offen bei Jamal laut F25.3: Soll die Seite im Einstieg mit Preis erscheinen?
