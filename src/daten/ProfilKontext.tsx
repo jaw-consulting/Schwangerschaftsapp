@@ -402,7 +402,11 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     setVersuch((v) => v + 1);
     // T-69: Auf dem neuen Handy fehlt die Erlaubnis für Mitteilungen noch.
     const e = deserialisiereErinnerung(inhalt.eintraege[ERINNERUNG_SCHLUESSEL] ?? null);
-    return e.taeglich || e.neueWoche ? benachrichtigungen.erlaubnisAnfragen().catch(() => false) : true;
+    if (!e.taeglich && !e.neueWoche) return true;
+    const erlaubt = await benachrichtigungen.erlaubnisAnfragen().catch(() => false);
+    // Gleich danach einplanen, nicht erst beim nächsten Start (Testkunden-Nachtest T-69).
+    if (erlaubt) setAktiviert((n) => n + 1);
+    return erlaubt;
   }, []);
 
   const fruehereLoeschen = useCallback(async (nr: number) => {
