@@ -1,62 +1,144 @@
 {
-  "_hinweis": "Wunsch Testkundschaft (Sandra): Meine Geburtswünsche, daraus eine Seite als PDF zum Mitgeben. ENTWURF für die Hebamme: Fragen und Antworten bitte gegenlesen. Die id einer Frage oder Antwort nie ändern, sonst gehen gespeicherte Antworten verloren.",
+  "_hinweis": "Wunsch Testkundschaft (Sandra): Meine Geburtswünsche, daraus eine Seite als PDF zum Mitgeben. ENTWURF für die Hebamme: Fragen und Antworten bitte gegenlesen. Die id einer Frage oder Antwort nie ändern, sonst gehen gespeicherte Antworten verloren. schliesstAus: diese Antworten derselben Frage werden beim Wählen abgewählt.",
   "status": "entwurf",
   "geprueftVon": null,
   "geprueftAm": null,
   "einleitung": "Ein paar Wünsche, damit das Team dich besser kennt. Alles ist freiwillig, und du kannst es jederzeit ändern.",
   "fussnote": "Das sind meine Wünsche. Wenn es für mich oder das Baby nötig ist, entscheiden wir gemeinsam neu.",
   "fragen": [
-    { "id": "begleitung", "frage": "Wer soll bei der Geburt dabei sein?", "optionen": [], "freitext": "z. B. mein Partner, meine Schwester" },
+    {
+      "id": "begleitung",
+      "frage": "Wer soll bei der Geburt dabei sein?",
+      "optionen": [],
+      "freitext": "z. B. mein Partner, meine Schwester"
+    },
     {
       "id": "wohlfuehlen",
       "frage": "Was hilft dir, dich wohlzufühlen?",
       "optionen": [
-        { "id": "licht", "text": "Gedämpftes Licht" },
-        { "id": "musik", "text": "Eigene Musik" },
-        { "id": "ruhe", "text": "Ruhe und wenig Gespräche" },
-        { "id": "bewegung", "text": "Mich bewegen und die Position wechseln" },
-        { "id": "wasser", "text": "Warmes Wasser, Dusche oder Wanne" }
+        {
+          "id": "licht",
+          "text": "Gedämpftes Licht"
+        },
+        {
+          "id": "musik",
+          "text": "Eigene Musik"
+        },
+        {
+          "id": "ruhe",
+          "text": "Ruhe und wenig Gespräche"
+        },
+        {
+          "id": "bewegung",
+          "text": "Mich bewegen und die Position wechseln"
+        },
+        {
+          "id": "wasser",
+          "text": "Warmes Wasser, Dusche oder Wanne"
+        }
       ]
     },
     {
       "id": "schmerz",
       "frage": "Wie möchtest du mit Schmerzen umgehen?",
       "optionen": [
-        { "id": "ohne", "text": "Zuerst ohne Medikamente versuchen" },
-        { "id": "offen", "text": "Offen für alles, was hilft" },
-        { "id": "pda", "text": "Ich wünsche mir früh eine PDA" },
-        { "id": "fragen", "text": "Bitte frag mich, bevor du etwas anbietest" }
+        {
+          "id": "ohne",
+          "text": "Zuerst ohne Medikamente versuchen",
+          "schliesstAus": [
+            "pda"
+          ]
+        },
+        {
+          "id": "offen",
+          "text": "Offen für alles, was hilft"
+        },
+        {
+          "id": "pda",
+          "text": "Ich wünsche mir früh eine PDA",
+          "schliesstAus": [
+            "ohne"
+          ]
+        },
+        {
+          "id": "fragen",
+          "text": "Bitte frag mich, bevor du etwas anbietest"
+        }
       ]
     },
     {
       "id": "untersuchung",
       "frage": "Was ist dir bei Untersuchungen wichtig?",
       "optionen": [
-        { "id": "erklaeren", "text": "Vorher erklären, was gemacht wird" },
-        { "id": "wenig", "text": "So wenige Untersuchungen wie nötig" },
-        { "id": "frauen", "text": "Wenn möglich von Frauen" }
+        {
+          "id": "erklaeren",
+          "text": "Vorher erklären, was gemacht wird"
+        },
+        {
+          "id": "wenig",
+          "text": "So wenige Untersuchungen wie nötig"
+        },
+        {
+          "id": "frauen",
+          "text": "Wenn möglich von Frauen"
+        }
       ]
     },
     {
       "id": "danach",
       "frage": "Was wünschst du dir direkt nach der Geburt?",
       "optionen": [
-        { "id": "haut", "text": "Mein Baby gleich auf meine Brust, Haut an Haut" },
-        { "id": "nabelschnur", "text": "Die Nabelschnur auspulsieren lassen, wenn möglich" },
-        { "id": "durchtrennen", "text": "Meine Begleitung darf die Nabelschnur durchtrennen" },
-        { "id": "stillen", "text": "Ich möchte stillen" },
-        { "id": "nicht-stillen", "text": "Ich möchte nicht stillen" }
+        {
+          "id": "haut",
+          "text": "Mein Baby gleich auf meine Brust, Haut an Haut"
+        },
+        {
+          "id": "nabelschnur",
+          "text": "Die Nabelschnur auspulsieren lassen, wenn möglich"
+        },
+        {
+          "id": "durchtrennen",
+          "text": "Meine Begleitung darf die Nabelschnur durchtrennen"
+        },
+        {
+          "id": "stillen",
+          "text": "Ich möchte stillen",
+          "schliesstAus": [
+            "nicht-stillen"
+          ]
+        },
+        {
+          "id": "nicht-stillen",
+          "text": "Ich möchte nicht stillen",
+          "schliesstAus": [
+            "stillen"
+          ]
+        }
       ]
     },
     {
       "id": "kaiserschnitt",
       "frage": "Falls ein Kaiserschnitt nötig wird:",
       "optionen": [
-        { "id": "begleitung-dabei", "text": "Meine Begleitung soll dabei sein" },
-        { "id": "haut-op", "text": "Mein Baby möglichst bald Haut an Haut" },
-        { "id": "erklaeren-op", "text": "Mir sagen, was gerade passiert" }
+        {
+          "id": "begleitung-dabei",
+          "text": "Meine Begleitung soll dabei sein"
+        },
+        {
+          "id": "haut-op",
+          "text": "Mein Baby möglichst bald Haut an Haut"
+        },
+        {
+          "id": "erklaeren-op",
+          "text": "Mir sagen, was gerade passiert"
+        }
       ]
     },
-    { "id": "sonst", "frage": "Was soll das Team noch über dich wissen?", "optionen": [], "freitext": "z. B. Ängste, eine frühere Geburt, deine Sprache" }
+    {
+      "id": "sonst",
+      "frage": "Was soll das Team noch über dich wissen?",
+      "optionen": [],
+      "freitext": "z. B. Ängste, eine frühere Geburt, deine Sprache"
+    }
   ]
 }

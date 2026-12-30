@@ -37,12 +37,27 @@ export async function sicherungSammeln(profil: Speicher, fortschritt: Speicher, 
 
 /**
  * Ersetzt alle Daten dieses Geräts durch die Sicherung. Nur bekannte Schlüssel; ohne Profil kein Einspielen.
- * Erst nach dem Prüfen wird gelöscht. Die App lädt danach neu (Erinnerungen plant sie dabei selbst wieder ein).
+ * Erst nach dem Prüfen wird gelöscht. Scheitert das Schreiben, kommen die alten Daten zurück (Testkunden T-67).
+ * Die App lädt danach neu (Erinnerungen plant sie dabei selbst wieder ein).
  */
 export async function sicherungEinspielen(profil: Speicher, fortschritt: Speicher, inhalt: SicherungsInhalt): Promise<void> {
-  const erlaubt = new Set(sicherungsSchluessel());
-  const eintraege = Object.entries(inhalt.eintraege).filter(([k, w]) => (erlaubt.has(k) && w.length <= 4000) || (k === FORTSCHRITT_SCHLUESSEL && w.length <= 200_000));
+  const eintraege = erlaubteEintraege(inhalt);
   if (!eintraege.some(([k]) => k === PROFIL_SCHLUESSEL)) throw new Error("Sicherung ohne Profil");
+  const vorher = await sicherungSammeln(profil, fortschritt, new Date());
+  try {
+    await allesSchreiben(profil, fortschritt, eintraege);
+  } catch (fehler) {
+    await allesSchreiben(profil, fortschritt, Object.entries(vorher.eintraege)).catch(() => {});
+    throw fehler;
+  }
+}
+
+function erlaubteEintraege(inhalt: SicherungsInhalt): [string, string][] {
+  const erlaubt = new Set(sicherungsSchluessel());
+  return Object.entries(inhalt.eintraege).filter(([k, w]) => (erlaubt.has(k) && w.length <= 4000) || (k === FORTSCHRITT_SCHLUESSEL && w.length <= 200_000));
+}
+
+async function allesSchreiben(profil: Speicher, fortschritt: Speicher, eintraege: [string, string][]): Promise<void> {
   await allesLoeschen(profil, fortschritt);
   for (const [k, w] of eintraege) {
     if (k === FORTSCHRITT_SCHLUESSEL) await fortschritt.schreiben(k, w);

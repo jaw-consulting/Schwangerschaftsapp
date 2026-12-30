@@ -78,7 +78,8 @@ type ProfilWert = {
   wuenscheAendern: (aendern: (w: Geburtswuensche) => Geburtswuensche) => Promise<void>;
   /** Sicherung für den Handywechsel: alles sammeln (unverschlüsselt, nur im Speicher) bzw. einspielen und neu laden. */
   sicherungSammeln: () => Promise<SicherungsInhalt>;
-  sicherungEinspielen: (inhalt: SicherungsInhalt) => Promise<void>;
+  /** Gibt false zurück, wenn Erinnerungen an sind, das neue Handy aber keine Mitteilungen erlaubt (T-69). */
+  sicherungEinspielen: (inhalt: SicherungsInhalt) => Promise<boolean>;
   frageHinzufuegen(text: string): Promise<boolean>;
   frageAbhaken(platz: number, erledigt: boolean): Promise<void>;
   frageLoeschen(platz: number): Promise<void>;
@@ -399,6 +400,9 @@ export function ProfilAnbieter({ children }: { children: ReactNode }) {
     await einspielen(geraeteSpeicher, fortschrittSpeicher, inhalt);
     // Neu laden wie beim Start; die Seiten bleiben stehen, bis die Daten da sind.
     setVersuch((v) => v + 1);
+    // T-69: Auf dem neuen Handy fehlt die Erlaubnis für Mitteilungen noch.
+    const e = deserialisiereErinnerung(inhalt.eintraege[ERINNERUNG_SCHLUESSEL] ?? null);
+    return e.taeglich || e.neueWoche ? benachrichtigungen.erlaubnisAnfragen().catch(() => false) : true;
   }, []);
 
   const fruehereLoeschen = useCallback(async (nr: number) => {

@@ -105,7 +105,7 @@ export default function Einstieg() {
             </>
           )}
           {schritt === "willkommen" && (
-            <Link href="/sicherung" style={s.notfall}>
+            <Link href="/sicherung" style={s.sicherung}>
               Ich habe eine Sicherung
             </Link>
           )}
@@ -276,4 +276,5 @@ const useStile = stile(({ farben, text }) => ({
   info: { backgroundColor: farben.akzentFlaeche },
   fehler: { ...text.betont, color: farben.notfall },
   notfall: { ...text.kleinBetont, color: farben.notfall, textAlign: "center", paddingVertical: 12 },
+  sicherung: { ...text.kleinBetont, color: farben.akzent, textAlign: "center", paddingVertical: 12 },
 }));

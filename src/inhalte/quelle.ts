@@ -323,6 +323,7 @@ export function pruefeGeburtswuensche(b: Geburtswunschbogen = geburtswunschbogen
     if (!f.frage.trim() || (!f.optionen.length && !f.freitext)) fehler.push(`geburtswuensche ${f.id}: Frage, Antworten oder Textfeld fehlen`);
     const o = new Set(f.optionen.map((x) => x.id));
     if (o.size !== f.optionen.length) fehler.push(`geburtswuensche ${f.id}: Antwort-id doppelt`);
+    for (const x of f.optionen) for (const a of x.schliesstAus ?? []) if (!o.has(a) || a === x.id) fehler.push(`geburtswuensche ${f.id}: schliesstAus "${a}" unbekannt`);
   }
   return fehler;
 }

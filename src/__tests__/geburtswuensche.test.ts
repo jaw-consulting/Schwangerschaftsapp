@@ -69,4 +69,15 @@ describe("Meine Geburtswünsche", () => {
     await allesLoeschen(s, s);
     expect(daten.has(WUENSCHE_SCHLUESSEL)).toBe(false);
   });
+
+  test("T-73: Gegensätze schliessen sich aus", () => {
+    const stillen = bogen.fragen.find((f) => f.id === "danach")!.optionen.find((o) => o.id === "stillen")!;
+    const nicht = bogen.fragen.find((f) => f.id === "danach")!.optionen.find((o) => o.id === "nicht-stillen")!;
+    expect(stillen.schliesstAus).toEqual(["nicht-stillen"]);
+    let w = wahlUmschalten(KEINE_WUENSCHE, "danach", "stillen", true, am, stillen.schliesstAus);
+    w = wahlUmschalten(w, "danach", "nicht-stillen", true, am, nicht.schliesstAus);
+    expect(w.wahl.danach).toEqual(["nicht-stillen"]);
+    const ohne = bogen.fragen.find((f) => f.id === "schmerz")!.optionen.find((o) => o.id === "ohne")!;
+    expect(ohne.schliesstAus).toEqual(["pda"]);
+  });
 });

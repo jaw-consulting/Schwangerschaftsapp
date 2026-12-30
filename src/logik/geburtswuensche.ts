@@ -39,9 +39,10 @@ export function deserialisiereWuensche(roh: string | null): Geburtswuensche {
   }
 }
 
-export function wahlUmschalten(w: Geburtswuensche, frage: string, option: string, an: boolean, am: string): Geburtswuensche {
-  const alt = w.wahl[frage] ?? [];
-  return { ...w, wahl: { ...w.wahl, [frage]: an ? [...alt.filter((x) => x !== option), option] : alt.filter((x) => x !== option) }, am };
+/** `schliesstAus`: Antworten derselben Frage, die beim Wählen weggehen ("stillen" und "nicht stillen", T-73). */
+export function wahlUmschalten(w: Geburtswuensche, frage: string, option: string, an: boolean, am: string, schliesstAus: string[] = []): Geburtswuensche {
+  const alt = (w.wahl[frage] ?? []).filter((x) => x !== option && !(an && schliesstAus.includes(x)));
+  return { ...w, wahl: { ...w.wahl, [frage]: an ? [...alt, option] : alt }, am };
 }
 
 export function textSetzen(w: Geburtswuensche, frage: string, text: string, am: string): Geburtswuensche {
@@ -85,3 +86,6 @@ export function wuenscheExportZeilen(b: Geburtswunschbogen, w: Geburtswuensche):
 export function wuenscheZeigen(woche: number, rolle: string, geboren: boolean, beendet: boolean): boolean {
   return rolle === "schwanger" && woche >= WUENSCHE_AB_WOCHE && !geboren && !beendet;
 }
+
+/** Lektionen, an deren Ende der Weg zu "Meine Geburtswünsche" steht (Testkunden T-74). */
+export const WUENSCHE_LEKTIONEN = ["ssw-30-5-deine-wuensche-aufschreiben"];

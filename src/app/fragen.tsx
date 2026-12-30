@@ -102,7 +102,11 @@ export default function Fragen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={notiert ? `Antwort ändern: ${text}` : `Antwort notieren: ${text}`}
-            onPress={() => setAntwort({ platz, text: notiert ?? "" })}
+            onPress={() => {
+              // T-68: Getipptes bei einer anderen Frage nicht verwerfen.
+              if (antwort) frageAntworten(antwort.platz, antwort.text).catch(fehlgeschlagen);
+              setAntwort({ platz, text: notiert ?? "" });
+            }}
             style={({ pressed }) => [s.antwortLink, pressed && s.gedrueckt]}
           >
             <Text style={s.linkText}>{notiert ? "Antwort ändern" : "+ Antwort notieren"}</Text>

@@ -72,8 +72,10 @@ export default function Briefe() {
       {pdf && (
         <>
           {/* T-58 / CPO F11 (4.12.): klar sagen, dass die Einträge nur auf diesem Gerät liegen. Nach einem Verlust neutral. */}
-          <Absatz leise>{profil.beendetAm ? NEUTRAL_SICHERN : "Geht das Handy verloren, sind auch deine Einträge weg. Sichere sie ab und zu als PDF."}</Absatz>
+          <Absatz leise>{profil.beendetAm ? NEUTRAL_SICHERN : "Geht das Handy verloren, sind auch deine Einträge weg. Sichere sie ab und zu als PDF oder mit einer Sicherung fürs neue Handy."}</Absatz>
           <Knopf titel="Als PDF sichern" art="neben" onPress={pdf} />
+          {/* Testkunden T-71: auch zur Sicherung führen. */}
+          <Knopf titel="Sicherung fürs neue Handy" art="neben" onPress={() => router.push("/sicherung")} />
         </>
       )}
     </Seite>

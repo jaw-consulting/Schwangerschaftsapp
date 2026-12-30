@@ -11,7 +11,9 @@ import { Absatz, Auswahl, EntwurfHinweis, Fuss, Knopf, Seite, SymbolKnopf, Titel
 import { Fruchtbild, Sproessling } from "../../ui/Bild";
 import { wochenbild } from "../../ui/bilder/fruechte";
 import { NotfallHinweis } from "../../ui/NotfallHinweis";
+import { WuenscheKarte } from "../../ui/WuenscheKarte";
 import { TaschenKarte } from "../../ui/TaschenKarte";
+import { WUENSCHE_LEKTIONEN } from "../../logik/geburtswuensche";
 import { TASCHEN_LEKTIONEN } from "../../logik/kliniktasche";
 import { abstand, radius, schrift } from "../../ui/stil";
 import { auftritt } from "../../ui/auftritt";
@@ -147,6 +149,12 @@ function Ablauf({ lektionId, start }: { lektionId: string; start: number }) {
             {TASCHEN_LEKTIONEN.includes(l.id) && (
               <View style={s.tasche}>
                 <TaschenKarte unter="Zur Liste zum Abhaken" />
+              </View>
+            )}
+            {/* T-74: nach der Lektion gleich zu den eigenen Wünschen (blendet sich selbst aus, wo sie nicht passen). */}
+            {WUENSCHE_LEKTIONEN.includes(l.id) && (
+              <View style={s.tasche}>
+                <WuenscheKarte />
               </View>
             )}
             {ereignisse && (

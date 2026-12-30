@@ -143,5 +143,5 @@ export type TaschenGruppe = { id: string; titel: string; /** Überschrift für P
 export type Kliniktasche = Pruefstatus & { quellen: Quelle[]; gruppen: TaschenGruppe[] };
 
 /** Wunsch Testkundschaft: Meine Geburtswünsche. Fragen sind Entwurf für die Hebamme. */
-export type WunschFrage = { id: string; frage: string; optionen: { id: string; text: string }[]; /** Platzhalter, wenn es ein Textfeld gibt. */ freitext?: string };
+export type WunschFrage = { id: string; frage: string; optionen: { id: string; text: string; /** werden beim Wählen abgewählt (T-73) */ schliesstAus?: string[] }[]; /** Platzhalter, wenn es ein Textfeld gibt. */ freitext?: string };
 export type Geburtswunschbogen = Pruefstatus & { einleitung: string; fussnote: string; fragen: WunschFrage[] };

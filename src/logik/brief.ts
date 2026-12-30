@@ -85,4 +85,4 @@ export function briefBisWoche(p: { termin: Kalenderdatum; geburt: { am: Kalender
 }
 
 /** T-58: Hinweis beim PDF nach einem Verlust, ohne Druck und ohne Hinweis auf das Baby. */
-export const NEUTRAL_SICHERN = "Deine Einträge liegen nur auf diesem Gerät. Als PDF kannst du sie zusätzlich sichern.";
+export const NEUTRAL_SICHERN = "Deine Einträge liegen nur auf diesem Gerät. Als PDF oder mit einer Sicherung kannst du sie zusätzlich aufbewahren.";

@@ -28,7 +28,8 @@ export default function GeburtswuenscheSeite() {
   if (!profil) return <ZumEinstieg />;
   if (profil.beendetAm) return <ZumStart />;
 
-  const umschalten = (frage: string, option: string, an: boolean) => wuenscheAendern((w) => wahlUmschalten(w, frage, option, an, new Date().toISOString())).catch(fehlgeschlagen);
+  const umschalten = (frage: string, option: string, an: boolean, schliesstAus?: string[]) =>
+    wuenscheAendern((w) => wahlUmschalten(w, frage, option, an, new Date().toISOString(), schliesstAus)).catch(fehlgeschlagen);
   const tippen = (frage: string, t: string) => {
     setEntwurf({ ...entwurf, [frage]: t });
     if (wunschTextBereinigen(t) !== (wuensche.text[frage] ?? "")) wuenscheAendern((w) => textSetzen(w, frage, t, new Date().toISOString())).catch(fehlgeschlagen);
@@ -54,7 +55,7 @@ export default function GeburtswuenscheSeite() {
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: an }}
                     accessibilityLabel={o.text}
-                    onPress={() => umschalten(f.id, o.id, !an)}
+                    onPress={() => umschalten(f.id, o.id, !an, o.schliesstAus)}
                     style={({ pressed }) => [s.zeile, i > 0 && s.linie, pressed && s.gedrueckt]}
                   >
                     <View style={[s.kaestchen, an && s.kaestchenAn]}>{an && <Zeichen name="haken" farbe={farben.akzentText} groesse={16} stark />}</View>

@@ -1,7 +1,7 @@
 import { getRandomBytes } from "expo-crypto";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from "react-native";
 import { useProfil } from "../daten/ProfilKontext";
 import { sicherungTeilen, sicherungWaehlen } from "../daten/sicherungsDatei";
 import { entschluesseln, PASSWORT_MIN, SicherungsFehler, SicherungsInhalt, sicherungsDateiname, verschluesseln } from "../logik/sicherung";
@@ -27,6 +27,7 @@ export default function Sicherung() {
   const [arbeitet, setArbeitet] = useState<null | string>(null);
   const [meldung, setMeldung] = useState<{ text: string; fehler?: boolean } | null>(null);
   const [ein, setEin] = useState<Einspielen>({ schritt: "aus" });
+  const [zeigen, setZeigen] = useState(false);
 
   const erstellen = async () => {
     setMeldung(null);
@@ -75,8 +76,10 @@ export default function Sicherung() {
   const zurueck = async (inhalt: SicherungsInhalt) => {
     setArbeitet("Daten werden eingespielt …");
     try {
-      await sicherungEinspielen(inhalt);
+      const mitteilungenOk = await sicherungEinspielen(inhalt);
       router.replace("/");
+      if (!mitteilungenOk)
+        Alert.alert("Erinnerungen", "Deine Erinnerungen sind eingestellt, aber Sprössling darf auf diesem Handy noch keine Mitteilungen senden. Du kannst das in den Einstellungen des Handys erlauben.");
     } catch {
       setMeldung({ text: "Das Einspielen hat nicht geklappt. Bitte versuch es noch einmal.", fehler: true });
       setEin({ schritt: "aus" });
@@ -89,7 +92,7 @@ export default function Sicherung() {
     <TextInput
       value={wert}
       onChangeText={setzen}
-      secureTextEntry
+      secureTextEntry={!zeigen}
       autoCapitalize="none"
       autoCorrect={false}
       textContentType="password"
@@ -98,6 +101,13 @@ export default function Sicherung() {
       accessibilityLabel={label}
       style={s.feld}
     />
+  );
+
+  // Testkunden T-70: Passwort anzeigen, damit man sich nicht vertippt.
+  const anzeigen = (
+    <Pressable accessibilityRole="switch" accessibilityState={{ checked: zeigen }} onPress={() => setZeigen(!zeigen)} style={s.anzeigen}>
+      <Text style={s.anzeigenText}>{zeigen ? "Passwort verbergen" : "Passwort anzeigen"}</Text>
+    </Pressable>
   );
 
   const pwOk = pw1.length >= PASSWORT_MIN && pw1 === pw2;
@@ -126,6 +136,7 @@ export default function Sicherung() {
           </Karte>
           {feld(pw1, setPw1, "Passwort für die Sicherung", `Passwort, mindestens ${PASSWORT_MIN} Zeichen`)}
           {feld(pw2, setPw2, "Passwort wiederholen", "Passwort wiederholen")}
+          {anzeigen}
           {pw2.length > 0 && pw1 !== pw2 && <Text style={s.leise}>Die Passwörter sind noch nicht gleich.</Text>}
           <Knopf titel="Sicherung erstellen" onPress={erstellen} deaktiviert={!pwOk || !!arbeitet} />
         </View>
@@ -142,6 +153,7 @@ export default function Sicherung() {
         {ein.schritt === "passwort" && (
           <>
             {feld(pwEin, setPwEin, "Passwort der Sicherung", "Passwort der Sicherung")}
+            {anzeigen}
             <Knopf titel="Sicherung öffnen" onPress={oeffnen} deaktiviert={!pwEin || !!arbeitet} />
             <Knopf titel="Abbrechen" art="neben" onPress={() => setEin({ schritt: "aus" })} />
           </>
@@ -182,4 +194,6 @@ const useStile = stile(({ farben, text }) => ({
   meldungText: text.betont,
   arbeitet: { flexDirection: "row", alignItems: "center", gap: abstand.s },
   leise: text.klein,
+  anzeigen: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
+  anzeigenText: { ...text.kleinBetont, color: farben.akzent },
 }));

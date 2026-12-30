@@ -76,4 +76,24 @@ describe("Sicherung für den Handywechsel", () => {
     expect(neu.daten.has("boese.schluessel")).toBe(false);
     expect(neu.daten.has("app.brief.5")).toBe(false);
   });
+
+  test("T-67: scheitert das Schreiben, kommen die alten Daten zurück", async () => {
+    const alt = speicher();
+    const f = geteilterSpeicher(alt);
+    await alt.schreiben(PROFIL_SCHLUESSEL, "altes Profil");
+    await alt.schreiben("app.frage.0", "alte Frage");
+    let kaputt = true;
+    const schreiben = alt.schreiben;
+    alt.schreiben = async (k, v) => {
+      if (kaputt && k === "app.brief.20") {
+        kaputt = false;
+        throw new Error("voll");
+      }
+      return schreiben(k, v);
+    };
+    await expect(sicherungEinspielen(alt, f, inhalt)).rejects.toThrow("voll");
+    expect(await alt.lesen(PROFIL_SCHLUESSEL)).toBe("altes Profil");
+    expect(await alt.lesen("app.frage.0")).toBe("alte Frage");
+    expect(await alt.lesen("app.brief.20")).toBeNull();
+  });
 });
