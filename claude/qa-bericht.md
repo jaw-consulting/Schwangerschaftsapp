@@ -836,3 +836,9 @@ Ergebnis: 404 Tests, tsc und Lint sind grün, im Repo liegt kein node_modules. I
 Ergebnis: **bestanden mit Q-76 und Q-77.** Vor einem Merge braucht es Jamals Ja zur Sicherung und einen Gerätetest mit den neuen nativen Paketen.
 
 **Nachtrag P47, Stand 4643a02:** Gegenüber 1551b8d gibt es zwei kleine Änderungen. T-69: Erinnerungen werden nach erteilter Erlaubnis sofort eingeplant. T-75: Der Satz auf der Briefseite steht nach einem Verlust nicht mehr doppelt und bleibt neutral. Geprüft: 404 Tests, tsc und Lint grün. Die Änderungen sind im Code nachvollzogen, es gibt keine neuen Befunde. Offen bleiben Q-76, Q-77 und das Ja von Jamal zur Sicherung.
+
+**Nachprüfung Q-76/Q-77 (nacht-29-12-wuensche 03603ca):** Tests (405), tsc und Lint sind grün. **Q-76 behoben:** KDF_GRENZE liegt jetzt bei N 2^16, r 8, p 1. **Q-77 behoben:** "Ich habe eine Sicherung" zeigt zuerst die aktuelle Einwilligung. Sie nennt Brief, Fragen mit Antworten, Geburtswünsche und Kliniktasche. Erst nach "Ich willige ein" öffnet sich /sicherung. Wer /sicherung ohne Profil direkt aufruft, landet bei /einstieg?sicherung=1. Nach dem Einspielen stehen im Profil einwilligungAm (alt) und einwilligungErneutAm (jetzt).
+
+| Nr. | Spec-Stelle | Ist | Schweregrad |
+|---|---|---|---|
+| Q-78 | D-2 (Nachweis der Einwilligung) | Der Zeitpunkt der neuen Einwilligung wird als Parameter in der Adresse weitergegeben. Wer /sicherung?einwilligung=2020-01-01… direkt öffnet, auf dem Handy auch per Link sproessling://sicherung?einwilligung=…, überspringt die Einwilligung. Der falsche Zeitpunkt landet dann im Profil. Für einen Missbrauch braucht es die eigene Datei und das Passwort, darum ist das kein Datenleck, aber der Nachweis wird unzuverlässig. Vorschlag: Die Einwilligung im Speicher oder Kontext merken und nicht in der Adresse. Den Zeitpunkt beim Einspielen selbst setzen. | niedrig |
