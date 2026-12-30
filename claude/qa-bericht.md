@@ -860,3 +860,5 @@ Geprüft: 409 Tests, tsc und Lint grün, kein node_modules im Repo. Browser bei 
 Hinweis ohne Befund: Nach der Geburt öffnet sich /kurs über die Adresse weiterhin. Das ist harmlos, weil keine Zeile dorthin führt.
 
 Ergebnis: **bestanden mit Q-79** (niedrig). Offen bei Jamal laut F25.3: Soll die Seite im Einstieg mit Preis erscheinen?
+
+**Nachprüfung P48 (kursuebersicht a473208):** 410 Tests, tsc und Lint grün. **Q-79 behoben:** Partner:innen sehen jetzt "Brief ans Baby" unter "Dazu in der App". Den Themenfilter habe ich für beide Rollen geprüft, mit "Vorsorge & Termine" und "Körper & Baby". Er zeigt nur Titel dieses Themas, und Warnzeichen-Titel bleiben auch gefiltert verborgen. "Alle Wochen zeigen" hebt den Filter auf. Der Entwurf-Hinweis steht oben. Kleinigkeit ohne Befund: Wochen, die im Thema nur eine Warnzeichen-Lektion haben, erscheinen gefiltert als "SSW 24 · und worauf du in dieser Zeit achten solltest". Das ist verständlich, aber etwas leer. **Bestanden.**
