@@ -40,7 +40,7 @@ export default function GeburtswuenscheSeite() {
     <Seite>
       <Absatz>{bogen.einleitung}</Absatz>
       <Absatz leise>Bleibt nur auf diesem Gerät. Als PDF kannst du die Seite ausdrucken oder mitschicken.</Absatz>
-      {bogen.status === "entwurf" && <EntwurfHinweis text="Entwurf: Fragen noch nicht von einer Hebamme geprüft" />}
+      {bogen.status === "entwurf" && <EntwurfHinweis text="Entwurf: Fragen noch nicht fachlich geprüft" />}
       {bogen.fragen.map((f) => (
         <View key={f.id} style={s.gruppe}>
           <Zwischentitel>{f.frage}</Zwischentitel>
@@ -79,7 +79,7 @@ export default function GeburtswuenscheSeite() {
         </View>
       ))}
       <Knopf titel="Als PDF teilen oder drucken" onPress={pdf} deaktiviert={!hatWuensche(bogen, wuensche)} />
-      <Absatz leise>{bogen.fussnote}</Absatz>
+      <Absatz leise>Im PDF steht am Schluss: „{bogen.fussnote}“</Absatz>
     </Seite>
   );
 }

@@ -79,7 +79,8 @@ export default function Fragen() {
           <Zeichen name="kreuz" farbe={farben.textLeise} groesse={16} />
         </Pressable>
       </View>
-      {antwort?.platz === platz ? (
+      {/* Während der Rückfrage zum Löschen ist die Antwort ausgeblendet, ihr Text bleibt erhalten. */}
+      {loeschFrage === platz ? null : antwort?.platz === platz ? (
         <View style={s.antwortFeld}>
           <TextInput
             value={antwort.text}
@@ -183,9 +184,6 @@ const useStile = stile(({ farben, text }) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: abstand.s,
-    backgroundColor: farben.flaeche,
-    borderRadius: radius.m,
-    borderCurve: "continuous",
     paddingRight: abstand.s,
   },
   haken: { flex: 1, flexDirection: "row", alignItems: "center", gap: abstand.m, minHeight: 52, padding: abstand.m },
@@ -194,13 +192,15 @@ const useStile = stile(({ farben, text }) => ({
   kaestchenAn: { backgroundColor: farben.akzent, borderColor: farben.akzent },
   text: { ...text.normal, flex: 1 },
   textErledigt: { color: farben.textLeise, textDecorationLine: "line-through" },
-  zeileMitFrage: { gap: abstand.xs },
+  // Frage und Antwort gehören sichtbar zusammen: eine Karte je Frage.
+  zeileMitFrage: { backgroundColor: farben.flaeche, borderRadius: radius.m, borderCurve: "continuous" },
   feldMehrzeilig: { minHeight: 90, textAlignVertical: "top" },
-  antwortFeld: { gap: abstand.s },
-  antwortZeile: { paddingHorizontal: abstand.m, gap: 2 },
+  antwortFeld: { gap: abstand.s, padding: abstand.m, paddingTop: 0 },
+  // Bündig mit dem Fragetext, rechts vom Kästchen.
+  antwortZeile: { paddingLeft: abstand.m + 26 + abstand.m, paddingRight: abstand.m, marginTop: -abstand.s, gap: 2 },
   antwortText: { ...text.normal, color: farben.text, borderLeftWidth: 3, borderLeftColor: farben.akzentFlaeche, paddingLeft: abstand.s },
   antwortLink: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
   linkText: { ...text.kleinBetont, color: farben.akzent },
-  rueckfrage: { gap: abstand.s, paddingHorizontal: abstand.s },
+  rueckfrage: { gap: abstand.s, padding: abstand.m, paddingTop: 0 },
   loeschen: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
 }));
