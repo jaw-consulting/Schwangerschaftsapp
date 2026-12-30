@@ -209,3 +209,9 @@ Gebaut auf Freigabe des Koordinators nach Jamals "Mach so viel du kannst alleine
    - Erreichbar ist die Sicherung in den Einstellungen, auf der Ruheseite und im Einstieg ("Ich habe eine Sicherung").
    - Neue native Pakete sind expo-crypto und expo-document-picker. Sie brauchen einen neuen Build. Im Browser ist der Ablauf geprüft, auf einem echten Handy noch nicht.
    - Offen für Jamal und Recht: Der Datenschutztext muss die Sicherung nennen. Ein Entwurf ist drin.
+
+### F25 – 30.12., Kursübersicht "Das steckt in Kugelzeit" (Branch kursuebersicht, Go Jamal "top weiter so" in der Lesart des Koordinators)
+1. Neue Seite /kurs, erreichbar über eine Zeile im Lernpfad (nicht nach der Geburt, nie nach einem Verlust). Sie zeigt die Zahl der Lektionen, Minuten pro Woche, die Themen mit Anzahl, was die App sonst bietet und alle Wochen nach Trimester. Das aktuelle Trimester ist aufgeklappt, die anderen sind zugeklappt.
+2. Gezeigt werden nur die Titel der eigenen Rolle und des eigenen Lands, keine Inhalte. Warnzeichen-Lektionen erscheinen ohne Titel, nur als "und worauf du in dieser Zeit achten solltest" (wie bei T-61 und der Vorschau im Lernpfad).
+3. Vorsichtige Fassung, weil es den Kauf noch nicht gibt: kein Preis, kein Kaufknopf, keine Kennzeichnung "gratis" für die ersten zwei Wochen (P-1). Offen für den Kauf-Auftrag: Soll die Seite auch im Einstieg vor dem Profil erscheinen, mit Preis und "12 Monate ab Kauf" (P-7)?
+4. Hinweis am Ende: Lektionen sind ein Entwurf, einzelne Titel können sich ändern.
